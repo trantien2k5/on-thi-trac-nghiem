@@ -1352,8 +1352,44 @@
     bindSwipeGestures();
   }
 
+  // ---- Auto-Update Checker (Zero-Cache Hassle) ----
+  async function checkLatestVersion() {
+    if (!/^https?:$/i.test(location.protocol)) return;
+    try {
+      const res = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
+      if (!res.ok) return;
+      const info = await res.json();
+      const latest = info && info.version;
+      const current = window.APP_VERSION || '';
+      if (!latest || latest === current) return;
+
+      const guardKey = 'tax_quiz_reloaded_v';
+      if (sessionStorage.getItem(guardKey) === latest) return;
+      sessionStorage.setItem(guardKey, latest);
+
+      if ('caches' in window) {
+        const keys = await caches.keys();
+        await Promise.all(keys.map((k) => caches.delete(k)));
+      }
+      if ('serviceWorker' in navigator) {
+        const regs = await navigator.serviceWorker.getRegistrations();
+        await Promise.all(regs.map((r) => r.unregister()));
+      }
+
+      const url = new URL(location.href);
+      url.searchParams.set('v', latest);
+      location.replace(url.toString());
+    } catch (e) {
+      // Offline or network error — ignore silently
+    }
+  }
+
   // ---- Init ----
   applySettings();
   bindEvents();
   switchView('home');
+  checkLatestVersion();
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') checkLatestVersion();
+  });
 })();
