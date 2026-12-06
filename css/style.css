@@ -483,16 +483,20 @@ img, svg {
 .quick-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 9px;
+  gap: 10px;
   width: 100%;
+  max-width: 100%;
 }
 .quick-card {
   width: 100%;
+  max-width: 100%;
   min-width: 0;
+  overflow: hidden;
   display: flex;
-  align-items: center;
-  gap: 9px;
-  padding: 12px 10px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 13px 12px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
@@ -502,13 +506,13 @@ img, svg {
 }
 .quick-card:active { transform: scale(0.975); }
 .quick-icon {
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.1rem;
+  font-size: 1.15rem;
   flex-shrink: 0;
 }
 .quick-exam .quick-icon { background: var(--primary-soft); }
@@ -517,24 +521,24 @@ img, svg {
 .quick-bookmark .quick-icon { background: var(--success-soft); }
 
 .quick-body {
+  width: 100%;
   min-width: 0;
-  flex: 1 1 auto;
 }
 .quick-body strong {
   display: block;
-  font-size: 0.85rem;
+  font-size: 0.88rem;
   font-weight: 700;
-  line-height: 1.25;
+  line-height: 1.3;
   overflow-wrap: break-word;
 }
 .quick-body span {
   display: block;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   color: var(--text-muted);
-  margin-top: 2px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  margin-top: 3px;
+  line-height: 1.35;
+  white-space: normal;
+  overflow-wrap: break-word;
 }
 
 /* Chapter Cards */
