@@ -1,0 +1,18 @@
+{
+  "name": "Ôn Thi Trắc Nghiệm Môn Thuế (2025–2026)",
+  "short_name": "Ôn Thi Thuế",
+  "description": "Ứng dụng web tĩnh luyện thi trắc nghiệm môn Thuế cập nhật Luật Thuế Việt Nam mới nhất 2025–2026.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#1d4ed8",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
