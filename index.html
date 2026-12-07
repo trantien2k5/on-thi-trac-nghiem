@@ -13,9 +13,9 @@
   <meta http-equiv="Expires" content="0" />
   <title>Ôn Thi Trắc Nghiệm Môn Thuế — Luật Mới 2025–2026</title>
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
-  <link rel="manifest" href="./manifest.json?v=20261207-1" />
-  <link rel="stylesheet" href="./css/style.css?v=20261207-1" />
-  <script>window.APP_VERSION = '20261207-1';</script>
+  <link rel="manifest" href="./manifest.json?v=20261207-2" />
+  <link rel="stylesheet" href="./css/style.css?v=20261207-2" />
+  <script>window.APP_VERSION = '20261207-2';</script>
 </head>
 <body>
   <div id="app" class="app-shell">
@@ -52,11 +52,24 @@
     <!-- Main View Container -->
     <main class="main-content" id="mainContent">
 
-      <!-- VIEW 1: HOME / DASHBOARD -->
-      <section class="view active" id="viewHome" aria-label="Trang chủ">
-        <!-- Subject Switcher -->
-        <div class="subject-switcher" id="subjectSwitcher" role="tablist" aria-label="Chọn môn học"></div>
+      <!-- VIEW 0: SUBJECT LIST (MAIN LANDING) -->
+      <section class="view active" id="viewSubjects" aria-label="Danh sách môn học">
+        <div class="subjects-hero">
+          <div class="hero-pill">📚 Hệ thống ôn thi trắc nghiệm</div>
+          <h1 class="hero-title">Chọn môn học để bắt đầu</h1>
+          <p class="hero-sub" id="subjectsHeroSub">2 môn học • Đầy đủ chế độ ôn tập từng chương, thi thử tính giờ &amp; tra cứu</p>
+        </div>
 
+        <div class="section-header">
+          <h2>Danh sách môn học</h2>
+        </div>
+        <div class="subject-list" id="subjectList">
+          <!-- Rendered dynamically -->
+        </div>
+      </section>
+
+      <!-- VIEW 1: SUBJECT DETAIL / MODES -->
+      <section class="view" id="viewHome" aria-label="Chi tiết môn học">
         <!-- Hero Stats Card -->
         <div class="hero-card">
           <div class="hero-top">
@@ -445,8 +458,8 @@
     <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
   </div>
 
-  <script src="./data/questions.js?v=20261207-1"></script>
-  <script src="./data/cnxhkh.js?v=20261207-1"></script>
-  <script src="./js/app.js?v=20261207-1"></script>
+  <script src="./data/questions.js?v=20261207-2"></script>
+  <script src="./data/cnxhkh.js?v=20261207-2"></script>
+  <script src="./js/app.js?v=20261207-2"></script>
 </body>
 </html>

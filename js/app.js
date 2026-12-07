@@ -81,9 +81,9 @@
     },
   };
 
-  function loadStore() {
+  function loadStore(key = STORAGE_KEY) {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
+      const raw = localStorage.getItem(key);
       if (!raw) return structuredCloneSafe(defaultStore);
       const parsed = JSON.parse(raw);
       return {
@@ -111,7 +111,7 @@
   }
 
   // ---- Runtime State ----
-  let currentView = 'home'; // home | examSetup | quiz | result | bank
+  let currentView = 'subjects'; // subjects | home | examSetup | quiz | result | bank
   let session = null;       // current quiz/exam session
   let examTimerInterval = null;
   let lastResultData = null;
@@ -130,36 +130,38 @@
     shuffleOptions: true,
   };
 
-  function switchSubject(subjectId) {
+  function selectSubject(subjectId) {
     const target = SUBJECTS.find((s) => s.id === subjectId);
-    if (!target || target.id === currentSubject.id) return;
+    if (!target) return;
 
-    const sharedSettings = { ...store.settings };
-    currentSubject = target;
-    try {
-      localStorage.setItem(ACTIVE_SUBJECT_KEY, currentSubject.id);
-    } catch (e) {}
+    if (target.id !== currentSubject.id) {
+      const sharedSettings = { ...store.settings };
+      currentSubject = target;
+      try {
+        localStorage.setItem(ACTIVE_SUBJECT_KEY, currentSubject.id);
+      } catch (e) {}
 
-    indexSubjectData();
-    store = loadStore();
-    store.settings = { ...store.settings, ...sharedSettings };
-    saveStore();
+      indexSubjectData();
+      store = loadStore();
+      store.settings = { ...store.settings, ...sharedSettings };
+      saveStore();
 
-    session = null;
-    lastResultData = null;
-    bankFilter = 'all';
-    bankQuery = '';
-    bankLimit = 40;
-    if (els.bankSearchInput) {
-      els.bankSearchInput.value = '';
-      els.btnClearSearch.classList.add('hidden');
+      session = null;
+      lastResultData = null;
+      bankFilter = 'all';
+      bankQuery = '';
+      bankLimit = 40;
+      if (els.bankSearchInput) {
+        els.bankSearchInput.value = '';
+        els.btnClearSearch.classList.add('hidden');
+      }
+
+      examConfig.chapters = DATA.chapters.map((c) => c.chapter);
+      examConfig.count = Math.min(40, ALL_QUESTIONS.length);
+      applySettings();
     }
 
-    examConfig.chapters = DATA.chapters.map((c) => c.chapter);
-    examConfig.count = Math.min(40, ALL_QUESTIONS.length);
-    applySettings();
     switchView('home');
-    showToast(`Đã chuyển sang môn ${currentSubject.label}`, 1600);
   }
 
   // ---- DOM Helpers ----
@@ -179,14 +181,18 @@
     quizBottomBar: $('quizBottomBar'),
 
     // Views
+    viewSubjects: $('viewSubjects'),
     viewHome: $('viewHome'),
     viewExamSetup: $('viewExamSetup'),
     viewQuiz: $('viewQuiz'),
     viewResult: $('viewResult'),
     viewBank: $('viewBank'),
 
-    // Home
-    subjectSwitcher: $('subjectSwitcher'),
+    // Subjects Landing
+    subjectsHeroSub: $('subjectsHeroSub'),
+    subjectList: $('subjectList'),
+
+    // Home (Subject Detail)
     heroPill: $('heroPill'),
     heroTitle: $('heroTitle'),
     heroSub: $('heroSub'),
@@ -370,15 +376,16 @@
   // ---- Navigation ----
   function switchView(viewName) {
     currentView = viewName;
-    [els.viewHome, els.viewExamSetup, els.viewQuiz, els.viewResult, els.viewBank].forEach((v) =>
+    [els.viewSubjects, els.viewHome, els.viewExamSetup, els.viewQuiz, els.viewResult, els.viewBank].forEach((v) =>
       v.classList.remove('active')
     );
 
+    const isSubjects = viewName === 'subjects';
     const isQuiz = viewName === 'quiz';
     const isResult = viewName === 'result';
 
-    els.btnBack.classList.toggle('hidden', !isQuiz && !isResult);
-    els.bottomNav.classList.toggle('hidden', isQuiz || isResult);
+    els.btnBack.classList.toggle('hidden', isSubjects || viewName === 'examSetup' || viewName === 'bank');
+    els.bottomNav.classList.toggle('hidden', isSubjects || isQuiz || isResult);
     els.quizBottomBar.classList.toggle('hidden', !isQuiz);
     els.quizProgressTrack.classList.toggle('hidden', !isQuiz);
     if (!isQuiz) {
@@ -386,7 +393,11 @@
       stopExamTimer();
     }
 
-    if (viewName === 'home') {
+    if (viewName === 'subjects') {
+      els.viewSubjects.classList.add('active');
+      setHeaderTitle('Ôn Thi Trắc Nghiệm', `${SUBJECTS.length} môn học`);
+      renderSubjects();
+    } else if (viewName === 'home') {
       els.viewHome.classList.add('active');
       setHeaderTitle(currentSubject.headerTitle, currentSubject.headerBadge);
       renderHome();
@@ -418,6 +429,63 @@
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
+  // ---- SUBJECTS LANDING RENDERING ----
+  function renderSubjects() {
+    const totalAll = SUBJECTS.reduce(
+      (sum, s) => sum + s.data.chapters.reduce((cs, c) => cs + c.questions.length, 0),
+      0
+    );
+    if (els.subjectsHeroSub) {
+      els.subjectsHeroSub.textContent = `${SUBJECTS.length} môn học • Tổng ${totalAll} câu hỏi • Đầy đủ chế độ ôn tập, thi thử & tra cứu`;
+    }
+
+    els.subjectList.innerHTML = SUBJECTS.map((s) => {
+      const chCount = s.data.chapters.length;
+      const qCount = s.data.chapters.reduce((sum, c) => sum + c.questions.length, 0);
+      const sStore = s.id === currentSubject.id ? store : loadStore(s.storageKey);
+      const doneIds = Object.keys(sStore.progress || {});
+      const doneCount = doneIds.length;
+
+      let totalCorrect = 0;
+      let totalAttempts = 0;
+      doneIds.forEach((id) => {
+        totalCorrect += sStore.progress[id].correct || 0;
+        totalAttempts += (sStore.progress[id].correct || 0) + (sStore.progress[id].wrong || 0);
+      });
+
+      const pct = qCount ? Math.round((doneCount / qCount) * 100) : 0;
+      const acc = totalAttempts ? Math.round((totalCorrect / totalAttempts) * 100) : 0;
+      const hasResume = Boolean(sStore.activeSession && sStore.activeSession.items && sStore.activeSession.items.length);
+
+      return `
+        <button class="subject-card" data-subject="${s.id}">
+          <div class="subject-card-top">
+            <div class="subject-icon-box">${s.icon}</div>
+            <div class="subject-card-info">
+              <div class="subject-card-title">${escapeHtml(s.data.meta.title || s.label)}</div>
+              <div class="subject-card-sub">
+                <span>${qCount} câu</span>
+                <span>•</span>
+                <span>${chCount} ${s.id === 'thue' ? 'chương' : 'phần'}</span>
+                ${hasResume ? '<span class="subject-resume-pill">▶ Đang làm dở</span>' : ''}
+              </div>
+            </div>
+            <svg class="subject-card-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18l6-6-6-6"/></svg>
+          </div>
+          <div class="subject-card-footer">
+            <div class="subject-card-stats">
+              <span>Đã học: ${doneCount}/${qCount}${totalAttempts ? ` • Đúng ${acc}%` : ''}</span>
+              <span>${pct}%</span>
+            </div>
+            <div class="ch-bar-track">
+              <div class="ch-bar-fill" style="width:${pct}%"></div>
+            </div>
+          </div>
+        </button>
+      `;
+    }).join('');
+  }
+
   function setHeaderTitle(title, badge) {
     els.topBarTitle.innerHTML =
       `<span class="brand-title">${escapeHtml(title)}</span>` +
@@ -426,20 +494,6 @@
 
   // ---- HOME RENDERING ----
   function renderHome() {
-    // Subject Switcher
-    if (els.subjectSwitcher) {
-      els.subjectSwitcher.innerHTML = SUBJECTS.map((s) => {
-        const count = s.data.chapters.reduce((sum, c) => sum + c.questions.length, 0);
-        const active = s.id === currentSubject.id;
-        return `
-          <button class="subject-tab ${active ? 'active' : ''}" data-subject="${s.id}" role="tab" aria-selected="${active}">
-            <span>${s.icon} ${escapeHtml(s.label)}</span>
-            <span class="subject-tab-count">${count}</span>
-          </button>
-        `;
-      }).join('');
-    }
-
     els.heroPill.textContent = currentSubject.heroPill;
     els.heroTitle.textContent = currentSubject.heroTitle;
     els.heroSub.textContent = currentSubject.heroSub;
@@ -1190,6 +1244,10 @@
 
     // Top bar Back
     els.btnBack.addEventListener('click', () => {
+      if (currentView === 'home') {
+        switchView('subjects');
+        return;
+      }
       if (currentView === 'quiz' && session && session.mode === 'exam' && !session.submitted) {
         if (!confirm('Thoát khỏi bài thi thử? Tiến độ hiện tại sẽ được lưu để tiếp tục sau.')) return;
         store.activeSession = session;
@@ -1245,14 +1303,16 @@
       switchView('home');
     });
 
-    // Home quick actions
-    if (els.subjectSwitcher) {
-      els.subjectSwitcher.addEventListener('click', (e) => {
-        const tab = e.target.closest('.subject-tab');
-        if (!tab) return;
-        switchSubject(tab.dataset.subject);
+    // Subject list click
+    if (els.subjectList) {
+      els.subjectList.addEventListener('click', (e) => {
+        const card = e.target.closest('.subject-card');
+        if (!card) return;
+        selectSubject(card.dataset.subject);
       });
     }
+
+    // Home quick actions
     els.btnResumeSession.addEventListener('click', resumeSavedSession);
     els.qaExam.addEventListener('click', () => switchView('examSetup'));
     els.qaLawUpdated.addEventListener('click', () => {
@@ -1536,7 +1596,7 @@
   // ---- Init ----
   applySettings();
   bindEvents();
-  switchView('home');
+  switchView('subjects');
   checkLatestVersion();
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible') checkLatestVersion();
