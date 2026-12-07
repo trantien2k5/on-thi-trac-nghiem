@@ -13,9 +13,9 @@
   <meta http-equiv="Expires" content="0" />
   <title>Ôn Thi Trắc Nghiệm Môn Thuế — Luật Mới 2025–2026</title>
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
-  <link rel="manifest" href="./manifest.json?v=20261206-3" />
-  <link rel="stylesheet" href="./css/style.css?v=20261206-3" />
-  <script>window.APP_VERSION = '20261206-3';</script>
+  <link rel="manifest" href="./manifest.json?v=20261207-1" />
+  <link rel="stylesheet" href="./css/style.css?v=20261207-1" />
+  <script>window.APP_VERSION = '20261207-1';</script>
 </head>
 <body>
   <div id="app" class="app-shell">
@@ -54,13 +54,16 @@
 
       <!-- VIEW 1: HOME / DASHBOARD -->
       <section class="view active" id="viewHome" aria-label="Trang chủ">
+        <!-- Subject Switcher -->
+        <div class="subject-switcher" id="subjectSwitcher" role="tablist" aria-label="Chọn môn học"></div>
+
         <!-- Hero Stats Card -->
         <div class="hero-card">
           <div class="hero-top">
             <div class="hero-info">
-              <div class="hero-pill">⚡ Đã đối chiếu luật 2025–2026</div>
-              <h1 class="hero-title">Luyện Thi Trắc Nghiệm Môn Thuế</h1>
-              <p class="hero-sub">231 câu hỏi chuẩn đề cương • Kèm giải thích &amp; căn cứ pháp lý mới nhất</p>
+              <div class="hero-pill" id="heroPill">⚡ Đã đối chiếu luật 2025–2026</div>
+              <h1 class="hero-title" id="heroTitle">Luyện Thi Trắc Nghiệm Môn Thuế</h1>
+              <p class="hero-sub" id="heroSub">231 câu hỏi chuẩn đề cương • Kèm giải thích &amp; căn cứ pháp lý mới nhất</p>
             </div>
             <div class="progress-ring-wrap" aria-label="Tiến độ tổng">
               <svg class="progress-ring" viewBox="0 0 80 80">
@@ -120,6 +123,13 @@
               <span id="qaLawCount">36 câu đổi theo luật mới</span>
             </div>
           </button>
+          <button class="quick-card quick-law hidden" id="qaPracticeAllQuick">
+            <div class="quick-icon">📚</div>
+            <div class="quick-body">
+              <strong>Ôn toàn bộ đề</strong>
+              <span id="qaPracticeAllCount">Làm toàn bộ câu hỏi</span>
+            </div>
+          </button>
           <button class="quick-card quick-wrong" id="qaWrong">
             <div class="quick-icon">🔁</div>
             <div class="quick-body">
@@ -146,10 +156,10 @@
         </div>
 
         <!-- Legal Basis Footer Card -->
-        <div class="legal-card">
+        <div class="legal-card" id="legalCard">
           <div class="legal-card-head">
             <span>📜</span>
-            <strong>Hệ thống văn bản luật đã đối chiếu</strong>
+            <strong id="legalCardTitle">Hệ thống văn bản luật đã đối chiếu</strong>
           </div>
           <ul class="legal-list" id="legalList"></ul>
         </div>
@@ -435,7 +445,8 @@
     <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
   </div>
 
-  <script src="./data/questions.js?v=20261206-3"></script>
-  <script src="./js/app.js?v=20261206-3"></script>
+  <script src="./data/questions.js?v=20261207-1"></script>
+  <script src="./data/cnxhkh.js?v=20261207-1"></script>
+  <script src="./js/app.js?v=20261207-1"></script>
 </body>
 </html>

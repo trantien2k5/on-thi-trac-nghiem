@@ -4,24 +4,66 @@
 (function () {
   'use strict';
 
-  const DATA = window.TAX_QUIZ_DATA;
-  if (!DATA || !DATA.chapters) {
-    alert('Không tải được dữ liệu câu hỏi. Vui lòng kiểm tra file data/questions.js');
+  const SUBJECTS = [
+    {
+      id: 'thue',
+      icon: '🏛️',
+      label: 'Môn Thuế',
+      headerTitle: 'Ôn Thi Thuế',
+      headerBadge: 'Luật 2025–2026',
+      heroPill: '⚡ Đã đối chiếu luật 2025–2026',
+      heroTitle: 'Luyện Thi Trắc Nghiệm Môn Thuế',
+      heroSub: '231 câu hỏi chuẩn đề cương • Kèm giải thích & căn cứ pháp lý mới nhất',
+      legalTitle: 'Hệ thống văn bản luật đã đối chiếu',
+      storageKey: 'tax_quiz_vn_2026_v1',
+      data: window.TAX_QUIZ_DATA,
+    },
+    {
+      id: 'cnxhkh',
+      icon: '📘',
+      label: 'CNXHKH',
+      headerTitle: 'Ôn Thi CNXHKH',
+      headerBadge: '94 câu ôn tập',
+      heroPill: '📘 Đề cương ôn tập có đáp án',
+      heroTitle: 'Luyện Thi Trắc Nghiệm CNXHKH',
+      heroSub: '94 câu hỏi Chủ nghĩa xã hội khoa học • Kèm đáp án chuẩn đề cương',
+      legalTitle: 'Nguồn tài liệu & cấu trúc đề',
+      storageKey: 'cnxhkh_quiz_vn_2026_v1',
+      data: window.CNXHKH_QUIZ_DATA,
+    },
+  ].filter((s) => s.data && s.data.chapters);
+
+  if (!SUBJECTS.length) {
+    alert('Không tải được dữ liệu câu hỏi. Vui lòng kiểm tra thư mục data/');
     return;
   }
 
-  const STORAGE_KEY = 'tax_quiz_vn_2026_v1';
-  const ALL_QUESTIONS = [];
-  const QUESTION_MAP = {};
-  const CHAPTER_MAP = {};
+  const ACTIVE_SUBJECT_KEY = 'quiz_active_subject_v1';
+  let currentSubject =
+    SUBJECTS.find((s) => s.id === localStorage.getItem(ACTIVE_SUBJECT_KEY)) || SUBJECTS[0];
 
-  DATA.chapters.forEach((ch) => {
-    CHAPTER_MAP[ch.chapter] = ch;
-    ch.questions.forEach((q) => {
-      ALL_QUESTIONS.push(q);
-      QUESTION_MAP[q.id] = q;
+  let DATA = currentSubject.data;
+  let STORAGE_KEY = currentSubject.storageKey;
+  let ALL_QUESTIONS = [];
+  let QUESTION_MAP = {};
+  let CHAPTER_MAP = {};
+
+  function indexSubjectData() {
+    DATA = currentSubject.data;
+    STORAGE_KEY = currentSubject.storageKey;
+    ALL_QUESTIONS = [];
+    QUESTION_MAP = {};
+    CHAPTER_MAP = {};
+    DATA.chapters.forEach((ch) => {
+      CHAPTER_MAP[ch.chapter] = ch;
+      ch.questions.forEach((q) => {
+        ALL_QUESTIONS.push(q);
+        QUESTION_MAP[q.id] = q;
+      });
     });
-  });
+  }
+
+  indexSubjectData();
 
   // ---- Persistent Store ----
   const defaultStore = {
@@ -84,9 +126,41 @@
   let examConfig = {
     count: 40,
     minutes: 30,
-    chapters: [1, 2, 3, 4, 5, 6],
+    chapters: DATA.chapters.map((c) => c.chapter),
     shuffleOptions: true,
   };
+
+  function switchSubject(subjectId) {
+    const target = SUBJECTS.find((s) => s.id === subjectId);
+    if (!target || target.id === currentSubject.id) return;
+
+    const sharedSettings = { ...store.settings };
+    currentSubject = target;
+    try {
+      localStorage.setItem(ACTIVE_SUBJECT_KEY, currentSubject.id);
+    } catch (e) {}
+
+    indexSubjectData();
+    store = loadStore();
+    store.settings = { ...store.settings, ...sharedSettings };
+    saveStore();
+
+    session = null;
+    lastResultData = null;
+    bankFilter = 'all';
+    bankQuery = '';
+    bankLimit = 40;
+    if (els.bankSearchInput) {
+      els.bankSearchInput.value = '';
+      els.btnClearSearch.classList.add('hidden');
+    }
+
+    examConfig.chapters = DATA.chapters.map((c) => c.chapter);
+    examConfig.count = Math.min(40, ALL_QUESTIONS.length);
+    applySettings();
+    switchView('home');
+    showToast(`Đã chuyển sang môn ${currentSubject.label}`, 1600);
+  }
 
   // ---- DOM Helpers ----
   const $ = (id) => document.getElementById(id);
@@ -112,6 +186,10 @@
     viewBank: $('viewBank'),
 
     // Home
+    subjectSwitcher: $('subjectSwitcher'),
+    heroPill: $('heroPill'),
+    heroTitle: $('heroTitle'),
+    heroSub: $('heroSub'),
     homeRingFill: $('homeRingFill'),
     homePercent: $('homePercent'),
     statDone: $('statDone'),
@@ -123,12 +201,15 @@
     qaExam: $('qaExam'),
     qaLawUpdated: $('qaLawUpdated'),
     qaLawCount: $('qaLawCount'),
+    qaPracticeAllQuick: $('qaPracticeAllQuick'),
+    qaPracticeAllCount: $('qaPracticeAllCount'),
     qaWrong: $('qaWrong'),
     qaWrongCount: $('qaWrongCount'),
     qaBookmark: $('qaBookmark'),
     qaBookmarkCount: $('qaBookmarkCount'),
     btnPracticeAll: $('btnPracticeAll'),
     chapterList: $('chapterList'),
+    legalCardTitle: $('legalCardTitle'),
     legalList: $('legalList'),
 
     // Exam setup
@@ -307,11 +388,11 @@
 
     if (viewName === 'home') {
       els.viewHome.classList.add('active');
-      setHeaderTitle('Ôn Thi Thuế', 'Luật 2025–2026');
+      setHeaderTitle(currentSubject.headerTitle, currentSubject.headerBadge);
       renderHome();
     } else if (viewName === 'examSetup') {
       els.viewExamSetup.classList.add('active');
-      setHeaderTitle('Thi Thử Tính Giờ', '');
+      setHeaderTitle('Thi Thử Tính Giờ', currentSubject.label);
       renderExamSetup();
     } else if (viewName === 'quiz') {
       els.viewQuiz.classList.add('active');
@@ -321,6 +402,7 @@
     } else if (viewName === 'bank') {
       els.viewBank.classList.add('active');
       setHeaderTitle('Tra Cứu Câu Hỏi', `${ALL_QUESTIONS.length} câu`);
+      renderBankFilters();
       renderBank();
     }
 
@@ -344,7 +426,27 @@
 
   // ---- HOME RENDERING ----
   function renderHome() {
+    // Subject Switcher
+    if (els.subjectSwitcher) {
+      els.subjectSwitcher.innerHTML = SUBJECTS.map((s) => {
+        const count = s.data.chapters.reduce((sum, c) => sum + c.questions.length, 0);
+        const active = s.id === currentSubject.id;
+        return `
+          <button class="subject-tab ${active ? 'active' : ''}" data-subject="${s.id}" role="tab" aria-selected="${active}">
+            <span>${s.icon} ${escapeHtml(s.label)}</span>
+            <span class="subject-tab-count">${count}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    els.heroPill.textContent = currentSubject.heroPill;
+    els.heroTitle.textContent = currentSubject.heroTitle;
+    els.heroSub.textContent = currentSubject.heroSub;
+    els.legalCardTitle.textContent = currentSubject.legalTitle;
+
     const total = ALL_QUESTIONS.length;
+    els.btnPracticeAll.textContent = `Làm cả ${total} câu →`;
     const doneIds = Object.keys(store.progress);
     const doneCount = doneIds.length;
 
@@ -369,7 +471,14 @@
     els.statSaved.textContent = `${store.bookmarks.length}`;
 
     // Quick cards counts
-    els.qaLawCount.textContent = `${DATA.meta.lawUpdatedCount} câu đổi theo luật mới`;
+    const hasLawUpdated = (DATA.meta.lawUpdatedCount || 0) > 0;
+    els.qaLawUpdated.classList.toggle('hidden', !hasLawUpdated);
+    els.qaPracticeAllQuick.classList.toggle('hidden', hasLawUpdated);
+    if (hasLawUpdated) {
+      els.qaLawCount.textContent = `${DATA.meta.lawUpdatedCount} câu đổi theo luật mới`;
+    } else {
+      els.qaPracticeAllCount.textContent = `Làm toàn bộ ${total} câu`;
+    }
     els.qaWrongCount.textContent = store.wrongIds.length
       ? `${store.wrongIds.length} câu cần ôn lại`
       : 'Chưa có câu sai nào';
@@ -837,7 +946,7 @@
     const ratio = res.correct / res.total;
     if (ratio >= 0.85) {
       els.resultEmoji.textContent = '🏆';
-      els.resultTitle.textContent = 'Xuất sắc! Rất chắc luật thuế';
+      els.resultTitle.textContent = 'Xuất sắc! Nắm rất vững kiến thức';
     } else if (ratio >= 0.65) {
       els.resultEmoji.textContent = '👏';
       els.resultTitle.textContent = 'Khá tốt! Cố thêm chút nữa';
@@ -918,6 +1027,32 @@
   }
 
   // ---- BANK / SEARCH VIEW ----
+  function renderBankFilters() {
+    const total = ALL_QUESTIONS.length;
+    const hasLaw = (DATA.meta.lawUpdatedCount || 0) > 0;
+    const pills = [
+      { key: 'all', label: `Tất cả (${total})` },
+      ...(hasLaw ? [{ key: 'law', label: `⚡ Luật mới (${DATA.meta.lawUpdatedCount})` }] : []),
+      { key: 'wrong', label: '🔁 Hay sai' },
+      { key: 'saved', label: '⭐ Đánh dấu' },
+      ...DATA.chapters.map((ch) => ({
+        key: `ch${ch.chapter}`,
+        label: currentSubject.id === 'thue' ? `Ch.${ch.chapter}` : ch.shortTitle,
+      })),
+    ];
+
+    if (!pills.some((p) => p.key === bankFilter)) {
+      bankFilter = 'all';
+    }
+
+    els.bankFilterBar.innerHTML = pills
+      .map(
+        (p) =>
+          `<button class="filter-pill ${p.key === bankFilter ? 'active' : ''}" data-filter="${p.key}">${escapeHtml(p.label)}</button>`
+      )
+      .join('');
+  }
+
   function getFilteredBankQuestions() {
     const qNorm = removeDiacritics(bankQuery.trim());
     return ALL_QUESTIONS.filter((q) => {
@@ -1111,6 +1246,13 @@
     });
 
     // Home quick actions
+    if (els.subjectSwitcher) {
+      els.subjectSwitcher.addEventListener('click', (e) => {
+        const tab = e.target.closest('.subject-tab');
+        if (!tab) return;
+        switchSubject(tab.dataset.subject);
+      });
+    }
     els.btnResumeSession.addEventListener('click', resumeSavedSession);
     els.qaExam.addEventListener('click', () => switchView('examSetup'));
     els.qaLawUpdated.addEventListener('click', () => {
@@ -1119,6 +1261,13 @@
         mode: 'practice',
         title: 'Điểm mới Luật Thuế 2025–2026',
         questions: qs,
+      });
+    });
+    els.qaPracticeAllQuick.addEventListener('click', () => {
+      startSession({
+        mode: 'practice',
+        title: `Ôn tập toàn bộ ${ALL_QUESTIONS.length} câu`,
+        questions: ALL_QUESTIONS,
       });
     });
     els.qaWrong.addEventListener('click', () => {
@@ -1149,7 +1298,7 @@
     els.btnPracticeAll.addEventListener('click', () => {
       startSession({
         mode: 'practice',
-        title: 'Ôn tập toàn bộ 231 câu',
+        title: `Ôn tập toàn bộ ${ALL_QUESTIONS.length} câu`,
         questions: ALL_QUESTIONS,
       });
     });
