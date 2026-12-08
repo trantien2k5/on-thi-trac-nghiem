@@ -230,6 +230,19 @@
     topBarTitle: $('topBarTitle'),
     examTimer: $('examTimer'),
     examTimerText: $('examTimerText'),
+    btnMusic: $('btnMusic'),
+    btnMusicMute: $('btnMusicMute'),
+    musicPanel: $('musicPanel'),
+    musicUrlForm: $('musicUrlForm'),
+    musicUrlInput: $('musicUrlInput'),
+    musicHistory: $('musicHistory'),
+    musicControls: $('musicControls'),
+    btnMusicMinimize: $('btnMusicMinimize'),
+    btnMusicStop: $('btnMusicStop'),
+    btnMusicTogglePlay: $('btnMusicTogglePlay'),
+    btnMusicPanelMute: $('btnMusicPanelMute'),
+    btnMusicToggleVideo: $('btnMusicToggleVideo'),
+    musicIframeWrap: $('musicIframeWrap'),
     btnQuizCalc: $('btnQuizCalc'),
     btnTheme: $('btnTheme'),
     btnSettings: $('btnSettings'),
@@ -2387,6 +2400,11 @@
     document.addEventListener('keydown', (e) => {
       if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT') return;
 
+      if (e.key.toLowerCase() === 'm' && musicState.loaded) {
+        toggleMusicMute();
+        return;
+      }
+
       if (currentView === 'handbook' && handbookMode === 'flashcard' && fcCards.length) {
         if (e.key === ' ') {
           e.preventDefault();
@@ -2421,6 +2439,7 @@
         }
       } else if (e.key === 'Escape') {
         closeAllSheets();
+        if (musicState.open) setMusicPanelOpen(false);
       }
     });
 
@@ -2546,7 +2565,276 @@
       });
     }
 
+    bindMusicPlayer();
     bindSwipeGestures();
+  }
+
+  // ---- YOUTUBE MINI MUSIC PLAYER ----
+  const MUSIC_HIST_KEY = 'quiz_yt_music_history_v1';
+  const musicState = {
+    open: false,
+    loaded: false,
+    playing: false,
+    muted: false,
+    audioOnly: false,
+    iframe: null,
+  };
+
+  function loadMusicHistory() {
+    try {
+      const raw = localStorage.getItem(MUSIC_HIST_KEY);
+      const arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr.slice(0, 4) : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveMusicHistory(list) {
+    try {
+      localStorage.setItem(MUSIC_HIST_KEY, JSON.stringify(list.slice(0, 4)));
+    } catch (e) {}
+  }
+
+  function parseYouTubeUrl(input) {
+    const raw = (input || '').trim();
+    if (!raw) return null;
+
+    if (/^[A-Za-z0-9_-]{11}$/.test(raw)) {
+      return { videoId: raw, listId: '', url: `https://youtu.be/${raw}`, label: `Video ${raw}` };
+    }
+
+    let urlObj;
+    try {
+      urlObj = new URL(/^https?:\/\//i.test(raw) ? raw : `https://${raw}`);
+    } catch (e) {
+      return null;
+    }
+
+    const host = urlObj.hostname.replace(/^www\.|^m\./i, '').toLowerCase();
+    if (!['youtube.com', 'music.youtube.com', 'youtu.be', 'youtube-nocookie.com'].includes(host)) {
+      return null;
+    }
+
+    let videoId = '';
+    const listId = urlObj.searchParams.get('list') || '';
+    if (host === 'youtu.be') {
+      videoId = urlObj.pathname.replace(/^\//, '').split('/')[0];
+    } else {
+      videoId = urlObj.searchParams.get('v') || '';
+      if (!videoId) {
+        const m = urlObj.pathname.match(/^\/(?:shorts|live|embed)\/([A-Za-z0-9_-]{11})/);
+        if (m) videoId = m[1];
+      }
+    }
+
+    if (videoId && !/^[A-Za-z0-9_-]{11}$/.test(videoId)) videoId = '';
+    if (!videoId && !listId) return null;
+
+    const label = listId && !videoId ? `Playlist ${listId.slice(0, 10)}…` : `YouTube ${videoId || listId}`;
+    return { videoId, listId, url: raw, label };
+  }
+
+  function sendYouTubeCmd(func) {
+    if (!musicState.iframe || !musicState.iframe.contentWindow) return;
+    try {
+      musicState.iframe.contentWindow.postMessage(
+        JSON.stringify({ event: 'command', func, args: [] }),
+        '*'
+      );
+    } catch (e) {}
+  }
+
+  function syncMusicUi() {
+    if (!els.musicPanel) return;
+    els.musicPanel.classList.toggle('is-unloaded', !musicState.open && !musicState.loaded);
+    els.musicPanel.classList.toggle('is-open', musicState.open);
+    els.musicPanel.classList.toggle('is-minimized', !musicState.open && musicState.loaded);
+
+    if (els.btnMusic) els.btnMusic.classList.toggle('music-on', musicState.loaded);
+    if (els.btnMusicMute) {
+      els.btnMusicMute.classList.toggle('hidden', !musicState.loaded);
+      els.btnMusicMute.classList.toggle('is-muted', musicState.muted);
+      const volOn = els.btnMusicMute.querySelector('.icon-vol-on');
+      const volOff = els.btnMusicMute.querySelector('.icon-vol-off');
+      if (volOn) volOn.classList.toggle('hidden', musicState.muted);
+      if (volOff) volOff.classList.toggle('hidden', !musicState.muted);
+    }
+    if (els.btnMusicStop) els.btnMusicStop.classList.toggle('hidden', !musicState.loaded);
+    if (els.musicControls) els.musicControls.classList.toggle('hidden', !musicState.loaded);
+    if (els.musicIframeWrap) {
+      els.musicIframeWrap.classList.toggle('hidden', !musicState.loaded);
+      els.musicIframeWrap.classList.toggle('is-audio-only', musicState.audioOnly);
+    }
+    if (els.btnMusicTogglePlay) {
+      els.btnMusicTogglePlay.textContent = musicState.playing ? '⏸ Tạm dừng' : '▶ Phát tiếp';
+    }
+    if (els.btnMusicPanelMute) {
+      els.btnMusicPanelMute.textContent = musicState.muted ? '🔊 Bật tiếng' : '🔇 Tắt tiếng';
+    }
+    if (els.btnMusicToggleVideo) {
+      els.btnMusicToggleVideo.textContent = musicState.audioOnly ? '🎬 Hiện hình' : '👁️ Ẩn hình';
+    }
+  }
+
+  function setMusicPanelOpen(open) {
+    musicState.open = open;
+    syncMusicUi();
+    if (open && !musicState.loaded && els.musicUrlInput) {
+      setTimeout(() => els.musicUrlInput.focus(), 40);
+    }
+  }
+
+  function toggleMusicMute() {
+    if (!musicState.loaded) return;
+    musicState.muted = !musicState.muted;
+    sendYouTubeCmd(musicState.muted ? 'mute' : 'unMute');
+    syncMusicUi();
+    showToast(musicState.muted ? '🔇 Đã tắt tiếng nhạc YouTube' : '🔊 Đã bật lại tiếng', 1300);
+  }
+
+  function renderMusicHistory() {
+    if (!els.musicHistory) return;
+    const hist = loadMusicHistory();
+    if (!hist.length) {
+      els.musicHistory.classList.add('hidden');
+      els.musicHistory.innerHTML = '';
+      return;
+    }
+    els.musicHistory.classList.remove('hidden');
+    els.musicHistory.innerHTML = hist
+      .map(
+        (item, idx) => `
+          <span class="music-hist-chip">
+            <button type="button" data-play-hist="${idx}" title="${escapeHtml(item.url)}">▶ ${escapeHtml(item.label)}</button>
+            <button type="button" class="music-hist-del" data-del-hist="${idx}" aria-label="Xóa">✕</button>
+          </span>
+        `
+      )
+      .join('');
+  }
+
+  function loadYouTubeTrack(rawUrl) {
+    const parsed = parseYouTubeUrl(rawUrl);
+    if (!parsed) {
+      showToast('Link YouTube chưa hợp lệ! Hãy dán link youtube.com hoặc youtu.be.');
+      return;
+    }
+
+    const params = new URLSearchParams({
+      autoplay: '1',
+      rel: '0',
+      enablejsapi: '1',
+      playsinline: '1',
+    });
+    if (/^https?:$/i.test(location.protocol)) {
+      params.set('origin', location.origin);
+    }
+
+    let embedPath = '';
+    if (parsed.videoId && parsed.listId) {
+      embedPath = parsed.videoId;
+      params.set('list', parsed.listId);
+    } else if (parsed.listId) {
+      embedPath = 'videoseries';
+      params.set('list', parsed.listId);
+    } else {
+      embedPath = parsed.videoId;
+      params.set('loop', '1');
+      params.set('playlist', parsed.videoId);
+    }
+
+    const iframe = document.createElement('iframe');
+    iframe.src = `https://www.youtube-nocookie.com/embed/${embedPath}?${params.toString()}`;
+    iframe.title = 'YouTube Mini Player';
+    iframe.allow = 'autoplay; encrypted-media; picture-in-picture';
+    iframe.allowFullscreen = true;
+
+    els.musicIframeWrap.innerHTML = '';
+    els.musicIframeWrap.appendChild(iframe);
+
+    musicState.iframe = iframe;
+    musicState.loaded = true;
+    musicState.playing = true;
+    musicState.muted = false;
+    els.musicUrlInput.value = parsed.url;
+
+    const hist = loadMusicHistory().filter((h) => h.url !== parsed.url);
+    hist.unshift({ url: parsed.url, label: parsed.label });
+    saveMusicHistory(hist);
+    renderMusicHistory();
+    syncMusicUi();
+  }
+
+  function stopMusicPlayer() {
+    if (els.musicIframeWrap) els.musicIframeWrap.innerHTML = '';
+    musicState.iframe = null;
+    musicState.loaded = false;
+    musicState.playing = false;
+    musicState.muted = false;
+    musicState.open = false;
+    syncMusicUi();
+  }
+
+  function bindMusicPlayer() {
+    if (!els.btnMusic || !els.musicPanel) return;
+    renderMusicHistory();
+    syncMusicUi();
+
+    els.btnMusic.addEventListener('click', () => {
+      setMusicPanelOpen(!musicState.open);
+    });
+    if (els.btnMusicMute) {
+      els.btnMusicMute.addEventListener('click', toggleMusicMute);
+    }
+    if (els.btnMusicMinimize) {
+      els.btnMusicMinimize.addEventListener('click', () => setMusicPanelOpen(false));
+    }
+    if (els.btnMusicStop) {
+      els.btnMusicStop.addEventListener('click', stopMusicPlayer);
+    }
+    if (els.musicUrlForm) {
+      els.musicUrlForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        loadYouTubeTrack(els.musicUrlInput.value);
+      });
+    }
+    if (els.btnMusicTogglePlay) {
+      els.btnMusicTogglePlay.addEventListener('click', () => {
+        if (!musicState.loaded) return;
+        musicState.playing = !musicState.playing;
+        sendYouTubeCmd(musicState.playing ? 'playVideo' : 'pauseVideo');
+        syncMusicUi();
+      });
+    }
+    if (els.btnMusicPanelMute) {
+      els.btnMusicPanelMute.addEventListener('click', toggleMusicMute);
+    }
+    if (els.btnMusicToggleVideo) {
+      els.btnMusicToggleVideo.addEventListener('click', () => {
+        musicState.audioOnly = !musicState.audioOnly;
+        syncMusicUi();
+      });
+    }
+    if (els.musicHistory) {
+      els.musicHistory.addEventListener('click', (e) => {
+        const playBtn = e.target.closest('[data-play-hist]');
+        if (playBtn) {
+          const hist = loadMusicHistory();
+          const item = hist[Number(playBtn.dataset.playHist)];
+          if (item) loadYouTubeTrack(item.url);
+          return;
+        }
+        const delBtn = e.target.closest('[data-del-hist]');
+        if (delBtn) {
+          const idx = Number(delBtn.dataset.delHist);
+          const hist = loadMusicHistory();
+          hist.splice(idx, 1);
+          saveMusicHistory(hist);
+          renderMusicHistory();
+        }
+      });
+    }
   }
 
   // ---- PWA Service Worker & Auto-Update Checker ----
