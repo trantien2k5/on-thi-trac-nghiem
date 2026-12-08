@@ -1963,8 +1963,8 @@ img, svg {
   background: var(--surface);
   border: 1px solid var(--warning-border);
   border-radius: var(--radius-md);
-  padding: 14px;
-  margin-bottom: 16px;
+  padding: 13px 14px;
+  margin: 12px 0 14px;
   box-shadow: var(--shadow-sm);
 }
 
@@ -2438,45 +2438,56 @@ img, svg {
 
 @media (min-width: 960px) {
   .app-shell {
-    max-width: 1340px;
-    padding: 0 24px;
+    max-width: 1380px;
+    height: 100dvh;
+    max-height: 100dvh;
+    overflow: hidden;
+    padding: 0 22px;
   }
 
   .top-bar {
+    position: static;
+    flex-shrink: 0;
     background: var(--surface);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
-    border-radius: 0 0 18px 18px;
+    border-radius: 0 0 16px 16px;
     border-left: 1px solid var(--border);
     border-right: 1px solid var(--border);
   }
 
   .top-bar-inner {
-    height: 62px;
-    padding: 0 22px;
+    height: 54px;
+    padding: 0 20px;
   }
 
   .brand-title {
-    font-size: 1.12rem;
+    font-size: 1.08rem;
   }
 
   .app-workspace {
+    flex: 1 1 auto;
+    min-height: 0;
+    height: 100%;
     display: flex;
-    align-items: flex-start;
-    gap: 24px;
-    padding-top: 20px;
-    padding-bottom: 40px;
+    align-items: stretch;
+    gap: 20px;
+    padding: 14px 0 16px;
+    overflow: hidden;
   }
 
-  /* Left Navigation Sidebar */
+  /* Left Navigation Sidebar (Fits cleanly in 100dvh without sticky clipping) */
   .pc-sidebar:not(.hidden) {
     display: flex;
     flex-direction: column;
-    gap: 14px;
-    width: 264px;
+    gap: 10px;
+    width: 248px;
     flex-shrink: 0;
-    position: sticky;
-    top: 82px;
+    position: static;
+    height: 100%;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
   }
 
   .pc-side-brand,
@@ -2486,35 +2497,35 @@ img, svg {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius-md);
-    padding: 14px;
+    padding: 12px;
     box-shadow: var(--shadow-sm);
   }
 
   .pc-side-sublbl {
-    font-size: 0.72rem;
+    font-size: 0.7rem;
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.04em;
     color: var(--text-muted);
-    margin-bottom: 6px;
+    margin-bottom: 5px;
   }
 
   .pc-side-subject {
-    font-size: 0.98rem;
+    font-size: 0.94rem;
     font-weight: 800;
     color: var(--text);
     line-height: 1.3;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
   }
 
   .pc-side-switch {
     width: 100%;
-    padding: 7px 10px;
+    padding: 6px 10px;
     border-radius: 9px;
     background: var(--primary-soft);
     color: var(--primary);
     border: 1px solid var(--primary-border);
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     font-weight: 700;
     transition: background 0.15s;
   }
@@ -2526,7 +2537,7 @@ img, svg {
   .pc-nav {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 3px;
     padding: 8px;
   }
 
@@ -2534,10 +2545,10 @@ img, svg {
     width: 100%;
     display: flex;
     align-items: center;
-    gap: 10px;
-    padding: 11px 12px;
-    border-radius: 11px;
-    font-size: 0.88rem;
+    gap: 9px;
+    padding: 9px 11px;
+    border-radius: 10px;
+    font-size: 0.85rem;
     font-weight: 700;
     color: var(--text-secondary);
     text-align: left;
@@ -2555,7 +2566,7 @@ img, svg {
   .pc-quick-subjects {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 5px;
   }
 
   .pc-qsub-btn {
@@ -2563,11 +2574,11 @@ img, svg {
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: 8px 10px;
+    padding: 7px 10px;
     border-radius: 10px;
     border: 1px solid var(--border);
     background: var(--surface-2);
-    font-size: 0.81rem;
+    font-size: 0.8rem;
     font-weight: 700;
     color: var(--text-secondary);
     text-align: left;
@@ -2609,11 +2620,15 @@ img, svg {
     color: var(--text);
   }
 
-  /* Main Content Area on PC */
+  /* Main Content Area on PC (Isolated smooth scroll pane) */
   .main-content {
     flex: 1 1 auto;
     min-width: 0;
-    padding: 0;
+    min-height: 0;
+    height: 100%;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0 4px 12px 0;
   }
 
   /* Hide mobile bottom nav on PC */
@@ -2623,57 +2638,70 @@ img, svg {
 
   /* Subject Landing: 3-column wide cards */
   .subjects-hero {
-    padding: 28px 28px;
-    margin-bottom: 22px;
+    padding: 22px 24px;
+    margin-bottom: 16px;
   }
   .subjects-hero .hero-title {
-    font-size: 1.55rem;
+    font-size: 1.45rem;
   }
   .subject-list {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 16px;
+    gap: 14px;
   }
   .subject-card {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: 20px;
+    padding: 18px;
   }
 
-  /* Home View: wide hero, multi-col quick actions & 2-col chapters */
+  /* Home View: crisp compact Hero + horizontal 4-col Quick Grid + 2-col Chapters */
   .hero-card {
-    padding: 24px;
+    padding: 18px 20px;
   }
   .hero-title {
-    font-size: 1.45rem;
+    font-size: 1.35rem;
+  }
+  .hero-stats-grid {
+    margin-top: 12px;
+  }
+  .section-header {
+    margin: 14px 0 8px;
   }
   .quick-grid {
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-    gap: 12px;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+  }
+  .quick-card {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 12px;
   }
   .chapter-list {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
+    gap: 10px;
   }
   .chapter-card {
     height: 100%;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    padding: 12px 13px;
   }
 
   /* Two-Column Split for Exam Setup & Result View */
   .pc-two-col {
     display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.9fr);
-    gap: 20px;
+    grid-template-columns: minmax(0, 1.35fr) minmax(290px, 0.9fr);
+    gap: 16px;
     align-items: start;
   }
   .pc-col-side {
     position: sticky;
-    top: 82px;
+    top: 0;
   }
 
   /* ========================================================================

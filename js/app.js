@@ -238,6 +238,7 @@
     bottomNav: $('bottomNav'),
     quizBottomBar: $('quizBottomBar'),
     pcSidebar: $('pcSidebar'),
+    mainContent: $('mainContent'),
     pcSideSubjectTitle: $('pcSideSubjectTitle'),
     btnPcAllSubjects: $('btnPcAllSubjects'),
     pcNav: $('pcNav'),
@@ -590,6 +591,7 @@
     }
     renderPcSidebarSubjects();
 
+    if (els.mainContent) els.mainContent.scrollTop = 0;
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
