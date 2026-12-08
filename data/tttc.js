@@ -1,21 +1,22 @@
-// Auto-generated Financial Markets (Thị trường tài chính) Quiz Data (305 questions across 7 chapters)
+// Optimized Financial Markets (Thị trường tài chính) Quiz Data (223 refined questions, 135 core)
 window.TTTC_QUIZ_DATA = {
   "meta": {
     "id": "tttc",
     "shortName": "TTTC",
     "title": "Ôn Thi Trắc Nghiệm Thị Trường Tài Chính",
     "heroTitle": "Luyện Thi Trắc Nghiệm Thị Trường Tài Chính",
-    "badge": "305 câu • 7 chương",
-    "heroPill": "💹 Phủ 100% 7 Chương • 11 Buổi giảng & Đề cương",
-    "subtitle": "305 câu hỏi trắc nghiệm bao phủ toàn bộ 7 chương, công thức tính nhanh, mốc Luật Chứng khoán 2019 & bẫy thi",
-    "totalQuestions": 305,
+    "badge": "223 câu tinh gọn • 7 chương",
+    "heroPill": "🎯 135 câu trọng tâm 9+ • Tổng 223 câu tinh gọn",
+    "subtitle": "Bộ 223 câu tinh gọn (đã lọc trùng) với 135 câu trọng tâm hay thi, công thức tính nhanh, mốc Luật CK 2019 & bẫy thi",
+    "totalQuestions": 223,
     "lawUpdatedCount": 0,
     "laws": [
       "Giáo trình & Bài giảng 11 buổi môn Thị trường tài chính (Bản chép lời đầy đủ Chương 1–7)",
       "Tài liệu Tổng hợp Ôn thi Thị trường tài chính (7 Chương, 12+ công thức, Con số vàng & Bẫy trắc nghiệm)",
       "Luật Chứng khoán số 54/2019/QH14 (Điều 4, Điều 20, Điều 32, Điều 42, Điều 114...) & Nghị định 155/2020/NĐ-CP, Nghị định 65/2022/NĐ-CP",
       "Quy định giao dịch ngoại hối NHNN, Sở GDCK Việt Nam (VNX: HOSE, HNX, UPCoM), Sở GD Hàng hóa (MXV) & Tổng công ty Lưu ký VSD"
-    ]
+    ],
+    "coreQuestions": 135
   },
   "chapters": [
     {
@@ -44,35 +45,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 1 – Buổi 1: Hệ thống tài chính trong nền kinh tế",
           "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c1_q2",
-          "chapter": 1,
-          "num": 2,
-          "question": "Cơ sở hạ tầng tài chính của một quốc gia bao gồm ba yếu tố nào sau đây?",
-          "options": {
-            "A": "Hệ thống ngân hàng thương mại, hệ thống quỹ đầu tư và hệ thống công ty chứng khoán.",
-            "B": "Ngân sách nhà nước, dự trữ ngoại hối và thị trường liên ngân hàng.",
-            "C": "Cổ phiếu, trái phiếu và các công cụ phái sinh.",
-            "D": "Hệ thống pháp luật, hệ thống công nghệ thông tin và nguồn nhân lực ngành tài chính – ngân hàng."
-          },
-          "answer": "D",
-          "explanation": "Cơ sở hạ tầng tài chính gồm 3 yếu tố nền tảng: hệ thống pháp luật (ngăn chặn tín dụng đen, bảo vệ giao dịch), hệ thống công nghệ thông tin (thanh toán chuyển khoản điện tử) và nguồn nhân lực được đào tạo chuyên môn tài chính – ngân hàng.",
-          "optionReasons": {
-            "A": "Ngân hàng thương mại, quỹ đầu tư và công ty chứng khoán thuộc nhóm các định chế tài chính, không phải cơ sở hạ tầng tài chính.",
-            "B": "Ngân sách nhà nước là quỹ tiền tệ, còn dự trữ ngoại hối và thị trường liên ngân hàng không phải ba yếu tố nền tảng của cơ sở hạ tầng tài chính.",
-            "C": "Cổ phiếu, trái phiếu và công cụ phái sinh là các tài sản tài chính (hàng hóa giao dịch trên thị trường), không phải cơ sở hạ tầng.",
-            "D": "Cơ sở hạ tầng tài chính của quốc gia gồm ba yếu tố nền tảng: hệ thống pháp luật, hệ thống công nghệ thông tin và nguồn nhân lực chuyên ngành tài chính – ngân hàng."
-          },
-          "legalRef": "Chương 1 – Buổi 1: Cơ sở hạ tầng tài chính",
-          "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c1_q3",
           "chapter": 1,
-          "num": 3,
+          "num": 2,
           "question": "Trong nền kinh tế, quỹ tiền tệ lớn nhất là quỹ nào?",
           "options": {
             "A": "Quỹ dự phòng rủi ro của hộ gia đình.",
@@ -90,35 +69,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 1 – Buổi 1: Khái niệm hệ thống tài chính",
           "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c1_q4",
-          "chapter": 1,
-          "num": 4,
-          "question": "Nhận định nào sau đây đúng về vai trò của chủ thể sử dụng cuối cùng (nhà nước, doanh nghiệp, cá nhân) trong hệ thống tài chính?",
-          "options": {
-            "A": "Tại mỗi thời điểm khác nhau, cùng một chủ thể có thể đóng vai trò là chủ thể cung vốn hoặc chủ thể cầu vốn.",
-            "B": "Cá nhân luôn là chủ thể cung vốn, còn doanh nghiệp luôn là chủ thể cầu vốn.",
-            "C": "Nhà nước luôn là chủ thể cung vốn vì thu thuế quanh năm.",
-            "D": "Doanh nghiệp không bao giờ trở thành chủ thể cung vốn trên thị trường tài chính."
-          },
-          "answer": "A",
-          "explanation": "Vai trò cung vốn hay cầu vốn mang tính thời điểm: doanh nghiệp khi thu tiền bán hàng/học phí có tiền nhàn rỗi là chủ thể cung vốn, nhưng khi mở rộng đầu tư lại là chủ thể cầu vốn; cá nhân khi lãnh lương dư giả là cung vốn, khi mua nhà/đóng học phí thiếu tiền là cầu vốn.",
-          "optionReasons": {
-            "A": "Vai trò cung vốn hay cầu vốn mang tính thời điểm: cùng một chủ thể có lúc tạm thừa tiền nhàn rỗi (cung vốn) nhưng lúc khác thiếu hụt chi tiêu, đầu tư lại trở thành chủ thể cầu vốn.",
-            "B": "Cá nhân khi mua nhà, đóng học phí vẫn phải đi vay (cầu vốn), còn doanh nghiệp khi mới thu tiền bán hàng hay học phí nhàn rỗi lại trở thành chủ thể cung vốn.",
-            "C": "Nhà nước vào đợt thu thuế có tiền nhàn rỗi để ở Kho bạc (cung vốn), nhưng khi thiếu hụt ngân sách hay đầu tư công vẫn phải phát hành tín phiếu, trái phiếu để vay (cầu vốn).",
-            "D": "Doanh nghiệp hoàn toàn có thể trở thành chủ thể cung vốn khi tạm thời dư tiền nhàn rỗi và đem gửi ngân hàng hoặc đầu tư tài sản tài chính ngắn hạn."
-          },
-          "legalRef": "Chương 1 – Buổi 1: Chủ thể cung vốn và cầu vốn",
-          "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
         },
         {
           "id": "tt_c1_q5",
           "chapter": 1,
-          "num": 5,
+          "num": 3,
           "question": "Sự luân chuyển vốn trên thị trường tài chính được thực hiện qua bao nhiêu kênh và bao nhiêu phương thức giao dịch tài chính?",
           "options": {
             "A": "2 kênh và 2 phương thức.",
@@ -136,12 +93,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 1 – Buổi 1: Các phương thức giao dịch tài chính",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c1_q6",
           "chapter": 1,
-          "num": 6,
+          "num": 4,
           "question": "Trong phương thức giao dịch tài chính bán trực tiếp, chủ thể nào đứng ra giúp doanh nghiệp chào bán tài sản tài chính đến nhà đầu tư để hưởng hoa hồng?",
           "options": {
             "A": "Ngân hàng Trung ương.",
@@ -159,35 +117,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 1 – Buổi 1: Kênh trực tiếp – Bán trực tiếp",
           "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c1_q7",
-          "chapter": 1,
-          "num": 7,
-          "question": "Điểm khác biệt đặc trưng của phương thức giao dịch tài chính gián tiếp so với kênh trực tiếp là gì?",
-          "options": {
-            "A": "Trung gian tài chính tự phát hành tài sản tài chính riêng để huy động vốn rồi dùng vốn đó cho vay hoặc mua tài sản tài chính của doanh nghiệp.",
-            "B": "Chỉ có một loại tài sản tài chính duy nhất được lưu thông giữa người thừa vốn và doanh nghiệp.",
-            "C": "Không phát sinh bất kỳ tài sản tài chính nào.",
-            "D": "Người cung vốn chịu rủi ro cao hơn nhưng hưởng tỷ suất sinh lời cao hơn."
-          },
-          "answer": "A",
-          "explanation": "Trong kênh gián tiếp xuất hiện 2 loại tài sản tài chính: trung gian tài chính (ngân hàng...) phát hành tài sản tài chính riêng (như sổ tiết kiệm, CDs) để huy động vốn từ người thừa vốn, rồi dùng vốn đó mua TSTC hoặc cho doanh nghiệp vay.",
-          "optionReasons": {
-            "A": "Trong kênh gián tiếp, trung gian tài chính tự phát hành tài sản tài chính riêng (như sổ tiết kiệm, chứng chỉ tiền gửi) để huy động vốn rồi dùng vốn đó cho vay hoặc mua tài sản tài chính của doanh nghiệp.",
-            "B": "Kênh trực tiếp mới chỉ có một loại tài sản tài chính do doanh nghiệp phát hành; ngược lại, kênh gián tiếp làm xuất hiện tới hai loại tài sản tài chính.",
-            "C": "Giao dịch qua kênh gián tiếp vẫn phát sinh đồng thời hai loại tài sản tài chính (của trung gian tài chính và của bên cầu vốn), không thể không có tài sản tài chính.",
-            "D": "Người cung vốn qua kênh gián tiếp không trực tiếp chịu rủi ro phá sản của doanh nghiệp nên rủi ro thấp hơn và tỷ suất sinh lời cũng thường thấp hơn kênh trực tiếp."
-          },
-          "legalRef": "Chương 1 – Buổi 1: Kênh gián tiếp",
-          "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
         },
         {
           "id": "tt_c1_q8",
           "chapter": 1,
-          "num": 8,
+          "num": 5,
           "question": "So sánh giữa việc gửi tiết kiệm qua ngân hàng (kênh gián tiếp) và mua trái phiếu trực tiếp của doanh nghiệp (kênh trực tiếp), nhận định nào sau đây đúng?",
           "options": {
             "A": "Kênh trực tiếp có rủi ro thấp hơn vì nhà đầu tư tự chọn được doanh nghiệp tốt.",
@@ -205,12 +141,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 1 – Buổi 1: So sánh kênh trực tiếp và gián tiếp",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c1_q9",
           "chapter": 1,
-          "num": 9,
+          "num": 6,
           "question": "Doanh nghiệp thiếu vốn có thể huy động vốn thông qua hai hình thức nào sau đây?",
           "options": {
             "A": "Phát hành tín phiếu kho bạc và phát hành cổ phiếu.",
@@ -228,12 +165,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 1 – Buổi 1: Hình thức huy động vốn",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c1_q10",
           "chapter": 1,
-          "num": 10,
+          "num": 7,
           "question": "Nhận định nào sau đây đúng về quyền huy động vốn của Nhà nước trên thị trường tài chính?",
           "options": {
             "A": "Nhà nước chỉ huy động vốn vay, không huy động vốn góp.",
@@ -251,12 +189,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 1 – Buổi 1 & 2: Chủ thể cầu vốn",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c1_q11",
           "chapter": 1,
-          "num": 11,
+          "num": 8,
           "question": "Để tạo lập một thị trường tài chính sôi động, cần hội tụ đủ 4 yếu tố nào?",
           "options": {
             "A": "Lạm phát cao, lãi suất biến động mạnh, tỷ giá thả nổi và đầu cơ ngắn hạn.",
@@ -274,12 +213,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 1 – Buổi 1: 4 yếu tố tạo lập TTTC",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
         },
         {
           "id": "tt_c1_q12",
           "chapter": 1,
-          "num": 12,
+          "num": 9,
           "question": "Trong tình trạng bất cân xứng thông tin trên thị trường tài chính, bên nào nắm thông tin đầy đủ hơn và bên nào thường chịu thiệt hại?",
           "options": {
             "A": "Bên cung vốn nắm rõ hơn; bên phát hành chịu thiệt.",
@@ -297,12 +237,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 1 – Buổi 1: Bất cân xứng thông tin",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
         },
         {
           "id": "tt_c1_q13",
           "chapter": 1,
-          "num": 13,
+          "num": 10,
           "question": "Hiện tượng 'Chọn lựa đối nghịch' (Adverse Selection) do bất cân xứng thông tin xảy ra vào thời điểm nào?",
           "options": {
             "A": "Sau khi giao dịch chuyển giao vốn đã hoàn tất.",
@@ -320,12 +261,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 1 – Buổi 1: Chọn lựa đối nghịch",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c1_q14",
           "chapter": 1,
-          "num": 14,
+          "num": 11,
           "question": "Sau khi huy động được tiền từ nhà đầu tư, doanh nghiệp không đầu tư vào dự án sản xuất như đã hứa mà đem đi đầu cơ mạo hiểm làm mất khả năng trả nợ. Đây là biểu hiện của rủi ro nào?",
           "options": {
             "A": "Rủi ro đạo đức (Moral Hazard).",
@@ -343,35 +285,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 1 – Buổi 1: Rủi ro đạo đức",
           "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c1_q15",
-          "chapter": 1,
-          "num": 15,
-          "question": "Đặc điểm nào sau đây phản ánh đúng bản chất của Tài sản tài chính (TSTC)?",
-          "options": {
-            "A": "Là tài sản cố định dùng trực tiếp vào sản xuất như nhà xưởng, máy móc.",
-            "B": "Không thể mua bán hay chuyển nhượng cho người khác.",
-            "C": "Là tài sản hữu hình, giá trị phụ thuộc vào chất liệu giấy in chứng chỉ.",
-            "D": "Là tài sản vô hình, giá trị không phụ thuộc vào hình thức vật chất mà nằm ở quyền hợp pháp được hưởng lợi ích trong tương lai."
-          },
-          "answer": "D",
-          "explanation": "TSTC là tài sản vô hình, là bằng chứng chứng minh giao dịch chuyển giao vốn (như sổ tiết kiệm, cổ phiếu, trái phiếu); giá trị thực không nằm ở tờ giấy in mà ở quyền hợp pháp hưởng lợi ích tương lai và có thể chuyển nhượng được.",
-          "optionReasons": {
-            "A": "Nhà xưởng, máy móc là tài sản thực (tài sản cố định hữu hình), không phải tài sản tài chính.",
-            "B": "Một trong các đặc trưng của tài sản tài chính là có thể mua bán, chuyển nhượng lại cho người khác trên thị trường.",
-            "C": "Tài sản tài chính là tài sản vô hình và giá trị không nằm ở tờ giấy in (chẳng hạn sổ tiết kiệm một trăm triệu và mười tỷ đều in trên cùng loại sổ hoặc tồn tại dưới dạng điện tử).",
-            "D": "Tài sản tài chính là tài sản vô hình, là bằng chứng của giao dịch chuyển giao vốn và có giá trị thực nằm ở quyền hợp pháp được hưởng lợi ích trong tương lai."
-          },
-          "legalRef": "Chương 1 – Buổi 1: Bản chất tài sản tài chính",
-          "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c1_q16",
           "chapter": 1,
-          "num": 16,
+          "num": 12,
           "question": "Ba đặc điểm cơ bản của mọi Tài sản tài chính là gì?",
           "options": {
             "A": "Tính bắt buộc, tính cưỡng chế, tính không hoàn trả.",
@@ -389,12 +309,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 1 – Buổi 1: 3 đặc điểm của TSTC",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
         },
         {
           "id": "tt_c1_q17",
           "chapter": 1,
-          "num": 17,
+          "num": 13,
           "question": "Rủi ro nào được coi là rủi ro lớn nhất đối với nhà đầu tư khi nắm giữ tài sản tài chính?",
           "options": {
             "A": "Rủi ro mất bản gốc giấy tờ vật lý.",
@@ -412,12 +333,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 1 – Buổi 1: Đặc điểm rủi ro của TSTC",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
         },
         {
           "id": "tt_c1_q18",
           "chapter": 1,
-          "num": 18,
+          "num": 14,
           "question": "Thị trường tài chính thực hiện ba chức năng cơ bản nào?",
           "options": {
             "A": "Chức năng kiểm toán, chức năng bảo hiểm và chức năng phân phối hàng tiêu dùng.",
@@ -435,35 +357,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 1 – Buổi 1: 3 chức năng của TTTC",
           "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c1_q19",
-          "chapter": 1,
-          "num": 19,
-          "question": "Phát biểu nào KHÔNG đúng khi nói về vai trò của thị trường tài chính đối với nền kinh tế?",
-          "options": {
-            "A": "Đưa vốn nhàn rỗi vào sản xuất kinh doanh thay vì găm giữ vàng, đất, từ đó nâng cao hiệu quả nền kinh tế.",
-            "B": "Tạo điều kiện thuận lợi giúp chủ thể cung vốn và cầu vốn dễ dàng gặp nhau.",
-            "C": "Bảo đảm mọi doanh nghiệp niêm yết đều có lãi và không bao giờ phá sản.",
-            "D": "Tạo môi trường dung hòa lợi ích thông qua hình thành mặt bằng lãi suất cân bằng."
-          },
-          "answer": "C",
-          "explanation": "TTTC kích thích doanh nghiệp làm ăn lành mạnh (doanh nghiệp yếu kém sẽ bị nhà đầu tư quay lưng và đào thải), chứ không bảo đảm mọi doanh nghiệp đều có lãi hay miễn nhiễm phá sản.",
-          "optionReasons": {
-            "A": "Phát biểu này đúng vì thị trường tài chính giúp khơi thông nguồn vốn nhàn rỗi vào sản xuất kinh doanh thay vì găm giữ vàng hay đất đai.",
-            "B": "Phát biểu này đúng vì thị trường tài chính đóng vai trò cầu nối giúp chủ thể cung vốn và cầu vốn gặp nhau thuận lợi.",
-            "C": "Phát biểu này sai vì thị trường tài chính kích thích doanh nghiệp cạnh tranh lành mạnh và đào thải doanh nghiệp yếu kém, chứ không bảo đảm mọi doanh nghiệp đều có lãi hay miễn nhiễm phá sản.",
-            "D": "Phát biểu này đúng vì thị trường tài chính hình thành mặt bằng lãi suất cân bằng để dung hòa lợi ích giữa người gửi, người vay và trung gian tài chính."
-          },
-          "legalRef": "Chương 1 – Buổi 1: 4 vai trò của TTTC",
-          "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c1_q20",
           "chapter": 1,
-          "num": 20,
+          "num": 15,
           "question": "Căn cứ vào thời hạn luân chuyển vốn, thị trường tài chính được phân chia thành hai bộ phận nào?",
           "options": {
             "A": "Thị trường tiền tệ (≤ 12 tháng) và thị trường vốn (> 12 tháng).",
@@ -481,12 +381,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 1 – Buổi 1: Phân loại TTTC theo thời hạn",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c1_q21",
           "chapter": 1,
-          "num": 21,
+          "num": 16,
           "question": "Căn cứ vào cơ cấu tổ chức, thị trường sơ cấp và thị trường thứ cấp khác nhau cơ bản ở điểm nào?",
           "options": {
             "A": "Thị trường sơ cấp chỉ giao dịch cổ phiếu; thị trường thứ cấp chỉ giao dịch trái phiếu.",
@@ -504,12 +405,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 1 – Buổi 1: Phân loại theo cơ cấu tổ chức",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c1_q22",
           "chapter": 1,
-          "num": 22,
+          "num": 17,
           "question": "Xét theo tiêu chí thời hạn và tiêu chí nghĩa vụ tài chính, cặp công cụ 'Cổ phiếu và Trái phiếu' được xếp loại như thế nào?",
           "options": {
             "A": "Cùng thuộc thị trường vốn theo thời hạn, nhưng khác nhau theo nghĩa vụ tài chính (Trái phiếu thuộc thị trường nợ; Cổ phiếu thuộc thị trường vốn cổ phần).",
@@ -527,35 +429,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 1 – Buổi 1: Phân loại TTTC (Lưu ý bẫy thi)",
           "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c1_q23",
-          "chapter": 1,
-          "num": 23,
-          "question": "Xét theo tiêu chí thời hạn và tiêu chí nghĩa vụ tài chính, cặp công cụ 'Thương phiếu và Trái phiếu' được xếp loại như thế nào?",
-          "options": {
-            "A": "Cùng thuộc thị trường tiền tệ nhưng khác nhau theo nghĩa vụ tài chính.",
-            "B": "Khác nhau theo thời hạn (Thương phiếu ở thị trường tiền tệ, Trái phiếu ở thị trường vốn), nhưng cùng thuộc thị trường nợ theo nghĩa vụ tài chính.",
-            "C": "Thương phiếu thuộc thị trường vốn cổ phần, trái phiếu thuộc thị trường nợ.",
-            "D": "Cùng thuộc thị trường vốn và cùng thuộc thị trường vốn cổ phần."
-          },
-          "answer": "B",
-          "explanation": "Thương phiếu có thời hạn ≤ 12 tháng (thị trường tiền tệ), còn Trái phiếu > 12 tháng (thị trường vốn) nên khác nhau theo thời hạn; nhưng cả hai đều là công cụ nợ (phải trả gốc và lãi) nên cùng thuộc Thị trường nợ.",
-          "optionReasons": {
-            "A": "Chỉ thương phiếu mới thuộc thị trường tiền tệ (tối đa mười hai tháng), còn trái phiếu thuộc thị trường vốn; hơn nữa cả hai lại cùng thuộc thị trường nợ.",
-            "B": "Thương phiếu có thời hạn ngắn (từ mười hai tháng trở xuống, thuộc thị trường tiền tệ) còn trái phiếu dài hạn (trên mười hai tháng, thuộc thị trường vốn), nhưng cả hai đều là công cụ nợ nên cùng thuộc thị trường nợ.",
-            "C": "Thương phiếu là công cụ xác nhận nợ và phải hoàn trả gốc lãi, nên thuộc thị trường nợ chứ không thuộc thị trường vốn cổ phần.",
-            "D": "Thương phiếu không thuộc thị trường vốn và cả hai công cụ này đều không thuộc thị trường vốn cổ phần."
-          },
-          "legalRef": "Chương 1 – Buổi 1: Phân loại Thương phiếu và Trái phiếu",
-          "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c1_q24",
           "chapter": 1,
-          "num": 24,
+          "num": 18,
           "question": "Nhìn vào Bảng cân đối kế toán, dấu hiệu nhanh nhất để nhận biết một doanh nghiệp là Định chế tài chính là gì?",
           "options": {
             "A": "Doanh nghiệp có trụ sở đặt tại thành phố lớn.",
@@ -573,12 +453,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 1 – Buổi 2: Nhận biết Định chế tài chính",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
         },
         {
           "id": "tt_c1_q25",
           "chapter": 1,
-          "num": 25,
+          "num": 19,
           "question": "Hệ thống định chế tài chính ngân hàng (ngân hàng trung gian) gồm bốn loại hình nào?",
           "options": {
             "A": "Ngân hàng thương mại, Công ty tài chính, Công ty bảo hiểm, Quỹ đầu tư.",
@@ -596,12 +477,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 1 – Buổi 2: Định chế tài chính ngân hàng",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
         },
         {
           "id": "tt_c1_q26",
           "chapter": 1,
-          "num": 26,
+          "num": 20,
           "question": "Ba tầng ý nghĩa của từ 'trung gian' đối với Ngân hàng thương mại là gì?",
           "options": {
             "A": "Trung gian xuất khẩu; trung gian nhập khẩu; trung gian vận tải quốc tế.",
@@ -619,12 +501,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 1 – Buổi 2: Chức năng của NHTM",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
         },
         {
           "id": "tt_c1_q27",
           "chapter": 1,
-          "num": 27,
+          "num": 21,
           "question": "Theo quy định pháp luật, Định chế tài chính phi ngân hàng (như công ty tài chính, công ty bảo hiểm, quỹ đầu tư) KHÔNG được phép thực hiện ba hoạt động nào sau đây?",
           "options": {
             "A": "Cho vay tiêu dùng, phát hành trái phiếu và mua cổ phiếu.",
@@ -642,12 +525,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 1 – Buổi 2: Định chế tài chính phi ngân hàng",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c1_q28",
           "chapter": 1,
-          "num": 28,
+          "num": 22,
           "question": "Định chế nào sau đây thuộc nhóm Định chế tài chính phi ngân hàng?",
           "options": {
             "A": "Công ty tài chính (như FE Credit, HD Saison), Công ty bảo hiểm và Quỹ đầu tư.",
@@ -665,12 +549,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 1 – Buổi 2: Phân loại định chế tài chính",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
         },
         {
           "id": "tt_c1_q29",
           "chapter": 1,
-          "num": 29,
+          "num": 23,
           "question": "Công ty chứng khoán tại Việt Nam được xếp vào nhóm định chế tài chính nào?",
           "options": {
             "A": "Định chế tài chính bán trung gian (thực hiện giao dịch bán trực tiếp).",
@@ -688,12 +573,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 1 – Buổi 2: Định chế tài chính bán trung gian",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c1_q30",
           "chapter": 1,
-          "num": 30,
+          "num": 24,
           "question": "Đặc điểm hoạt động của Công ty tài chính (ví dụ FE Credit, HD Saison, Mcredit) là gì?",
           "options": {
             "A": "Cung cấp dịch vụ chuyển khoản thanh toán liên ngân hàng cho cá nhân.",
@@ -711,12 +597,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 1 – Buổi 2: Công ty tài chính",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
         },
         {
           "id": "tt_c1_q31",
           "chapter": 1,
-          "num": 31,
+          "num": 25,
           "question": "Một Quỹ đầu tư có Tổng tài sản là 260 tỷ đồng, Tổng nợ phải trả là 20 tỷ đồng và có 12 triệu chứng chỉ quỹ đang lưu hành. Giá trị tài sản ròng (NAV) của toàn quỹ và giá trị của 1 chứng chỉ quỹ lần lượt là bao nhiêu?",
           "options": {
             "A": "NAV = 260 tỷ đồng; Giá trị 1 CCQ = 21.667 đồng.",
@@ -734,35 +621,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 1 – Buổi 2: Công thức Quỹ đầu tư (NAV)",
           "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c1_q32",
-          "chapter": 1,
-          "num": 32,
-          "question": "Công cụ tài chính nào sau đây KHÔNG thuộc nhóm công cụ tài chính ngắn hạn (≤ 12 tháng)?",
-          "options": {
-            "A": "Tín phiếu kho bạc.",
-            "B": "Chứng chỉ tiền gửi ngắn hạn (CDs) và Hợp đồng Repo.",
-            "C": "Trái phiếu doanh nghiệp kỳ hạn 5 năm.",
-            "D": "Thương phiếu."
-          },
-          "answer": "C",
-          "explanation": "Công cụ ngắn hạn có thời hạn ≤ 12 tháng (tín phiếu kho bạc, thương phiếu, CDs ngắn hạn, chấp phiếu ngân hàng, hợp đồng Repo). Trái phiếu (kỳ hạn > 1 năm) và cổ phiếu thuộc nhóm công cụ dài hạn.",
-          "optionReasons": {
-            "A": "Tín phiếu kho bạc có kỳ hạn không quá 52 tuần (tối đa 12 tháng) nên thuộc nhóm công cụ tài chính ngắn hạn.",
-            "B": "Chứng chỉ tiền gửi ngắn hạn và hợp đồng mua lại (Repo) đều là các công cụ lưu thông trên thị trường tiền tệ với thời hạn từ 12 tháng trở xuống.",
-            "C": "Trái phiếu doanh nghiệp kỳ hạn 5 năm có thời hạn trên một năm nên thuộc nhóm công cụ tài chính dài hạn (thị trường vốn), không phải công cụ ngắn hạn.",
-            "D": "Thương phiếu có thời hạn lưu hành từ 12 tháng trở xuống, là một trong các công cụ cơ bản của thị trường tiền tệ."
-          },
-          "legalRef": "Chương 1 – Buổi 1: Phân loại công cụ tài chính",
-          "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c1_q33",
           "chapter": 1,
-          "num": 33,
+          "num": 26,
           "question": "Hai đặc điểm bắt buộc để nhận diện một công cụ phái sinh là gì?",
           "options": {
             "A": "Giá mua bán tài sản cơ sở được ấn định trước ở hiện tại và việc chuyển giao tài sản diễn ra vào một thời điểm trong tương lai.",
@@ -780,12 +645,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 1 – Buổi 1: Khái niệm công cụ phái sinh",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
         },
         {
           "id": "tt_c1_q34",
           "chapter": 1,
-          "num": 34,
+          "num": 27,
           "question": "Trong cấu trúc TTTC căn cứ vào tình trạng niêm yết, thị trường tập trung khác với thị trường phi tập trung (OTC) ở điểm nào?",
           "options": {
             "A": "Thị trường tập trung không có sự quản lý của Nhà nước; OTC do Bộ Tài chính trực tiếp vận hành.",
@@ -803,58 +669,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 1 – Buổi 1: Phân loại theo tình trạng niêm yết",
           "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c1_q35",
-          "chapter": 1,
-          "num": 35,
-          "question": "Tại sao một số doanh nghiệp phát hành tài sản tài chính lại cần đến công ty bảo hiểm khi đầu tư, và công ty bảo hiểm tạo nguồn thu để bồi thường bằng cách nào?",
-          "options": {
-            "A": "Công ty bảo hiểm chỉ giữ tiền mặt trong két sắt và không được phép đầu tư.",
-            "B": "Công ty bảo hiểm nhận tiền gửi tiết kiệm không kỳ hạn của người dân rồi cho vay lại.",
-            "C": "Công ty bảo hiểm được Ngân hàng Trung ương cấp tiền miễn phí hàng năm.",
-            "D": "Công ty bảo hiểm thu phí bảo hiểm theo hợp đồng, sau đó đầu tư vào cổ phiếu, trái phiếu, tiền gửi có tính thanh khoản cao để sinh lời và chi trả khi xảy ra sự kiện bảo hiểm."
-          },
-          "answer": "D",
-          "explanation": "Công ty bảo hiểm là định chế tài chính phi ngân hàng: huy động vốn qua thu phí bảo hiểm, dùng vốn mua TSTC (cổ phiếu, trái phiếu, công cụ tiền tệ thanh khoản cao) để sinh lời và sẵn sàng bồi thường khi có sự kiện bảo hiểm.",
-          "optionReasons": {
-            "A": "Công ty bảo hiểm không giữ tiền mặt thụ động trong két mà phải đầu tư số phí thu được để tạo ra lợi nhuận bù đắp chi phí và bồi thường.",
-            "B": "Là định chế tài chính phi ngân hàng, công ty bảo hiểm bị cấm nhận tiền gửi tiết kiệm không kỳ hạn của người dân.",
-            "C": "Ngân hàng Trung ương không cấp tiền miễn phí cho các doanh nghiệp bảo hiểm hoạt động.",
-            "D": "Công ty bảo hiểm thu phí từ hợp đồng bảo hiểm rồi đầu tư vào cổ phiếu, trái phiếu và tiền gửi có tính thanh khoản cao để sinh lời và sẵn sàng chi trả khi sự kiện bảo hiểm xảy ra."
-          },
-          "legalRef": "Chương 1 – Buổi 2: Công ty bảo hiểm",
-          "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c1_q36",
-          "chapter": 1,
-          "num": 36,
-          "question": "Vai trò cơ bản của cơ quan quản lý nhà nước khi tham gia thị trường tài chính là gì?",
-          "options": {
-            "A": "Ấn định giá giao dịch hàng ngày của mọi cổ phiếu trên sàn.",
-            "B": "Cấp vốn không hoàn lại cho mọi doanh nghiệp tư nhân.",
-            "C": "Quản lý, giám sát, giữ kỷ cương pháp luật, giảm thiểu bất cân xứng thông tin và tạo niềm tin cho người dân tham gia.",
-            "D": "Trực tiếp mua hết cổ phiếu của doanh nghiệp bị lỗ."
-          },
-          "answer": "C",
-          "explanation": "Cơ quan quản lý nhà nước không kinh doanh hay ấn định giá thị trường, mà thực hiện quản lý, giám sát tuân thủ pháp luật, hạn chế bất cân xứng thông tin và bảo vệ quyền lợi hợp pháp nhằm củng cố niềm tin thị trường.",
-          "optionReasons": {
-            "A": "Giá cổ phiếu trên sàn do cung – cầu thị trường quyết định, cơ quan quản lý nhà nước không trực tiếp ấn định mức giá giao dịch hằng ngày.",
-            "B": "Cơ quan quản lý nhà nước không cấp vốn không hoàn lại cho doanh nghiệp tư nhân tham gia thị trường tài chính.",
-            "C": "Cơ quan quản lý nhà nước thực hiện quản lý, giám sát kỷ cương pháp luật, hạn chế bất cân xứng thông tin và bảo vệ quyền lợi hợp pháp để củng cố niềm tin của người dân.",
-            "D": "Nhà nước không trực tiếp mua hết cổ phiếu của doanh nghiệp làm ăn thua lỗ; doanh nghiệp kém hiệu quả sẽ bị thị trường đào thải theo cơ chế cạnh tranh."
-          },
-          "legalRef": "Chương 1 – Buổi 2: Cơ quan quản lý nhà nước",
-          "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
         },
         {
           "id": "tt_c1_q37",
           "chapter": 1,
-          "num": 37,
+          "num": 28,
           "question": "Ngân hàng thương mại (NHTM) thực hiện ba chức năng cơ bản nào (thường gắn liền với KPI thực tế của nhân viên ngân hàng)?",
           "options": {
             "A": "Bán bảo hiểm nhân thọ, Quản lý quỹ đóng và Định giá đất đai.",
@@ -872,53 +693,56 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 1 – Buổi 2: 3 chức năng của NHTM",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
         },
         {
-          "id": "tt_c1_q38",
+          "id": "tt_c1_q40",
           "chapter": 1,
-          "num": 38,
-          "question": "Khi phân loại thị trường tài chính theo tính chất luân chuyển vốn thành 'Thị trường trực tiếp' và 'Thị trường gián tiếp', nhận định nào sau đây là ĐÚNG?",
+          "num": 29,
+          "question": "Theo hệ thống 10 tính chất của Tài sản tài chính (tính tiền tệ, phân chia giá trị, có thời hạn, chuyển đổi thành tiền, hối đoái, thanh khoản, có thể chuyển đổi, sinh lời, chịu thuế, phức tạp), yếu tố nào sau đây KHÔNG phải là tính chất của tài sản tài chính?",
           "options": {
-            "A": "Thị trường gián tiếp luôn mang lại lãi suất cao hơn thị trường trực tiếp.",
-            "B": "Thị trường trực tiếp giúp nhà đầu tư không cần kiến thức thẩm định doanh nghiệp vì luôn có ngân hàng đứng ra trả thay.",
-            "C": "Thị trường trực tiếp gồm phương thức trực tiếp và bán trực tiếp, đòi hỏi nhà đầu tư tự có kiến thức đánh giá doanh nghiệp và chịu rủi ro cao hơn; còn thị trường gián tiếp đi qua trung gian tài chính giúp giảm bất cân xứng thông tin và phân tán rủi ro.",
-            "D": "Thị trường trực tiếp chỉ dành cho hộ gia đình gửi tiết kiệm."
+            "A": "Tính chịu thuế và tính phức tạp.",
+            "B": "Tính thanh khoản và tính có thể phân chia giá trị.",
+            "C": "Tính phi rủi ro tuyệt đối và được Nhà nước bảo hiểm vốn 100%.",
+            "D": "Tính hối đoái và tính có thời hạn."
           },
           "answer": "C",
-          "explanation": "Thị trường gián tiếp qua TGTC giúp khắc phục bất cân xứng thông tin và giảm rủi ro cho người gửi (nhưng lãi suất thấp hơn); ngược lại thị trường trực tiếp đòi hỏi nhà đầu tư tự thẩm định doanh nghiệp và chấp nhận rủi ro cao hơn.",
+          "explanation": "Mọi tài sản tài chính đều gắn với mức độ rủi ro nhất định (không có tính phi rủi ro tuyệt đối hay bảo hiểm vốn 100%). Bộ 10 tính chất chuẩn gồm: tính tiền tệ, phân chia giá trị, có thời hạn, chuyển đổi thành tiền, hối đoái, thanh khoản, có thể chuyển đổi, sinh lời, chịu thuế và tính phức tạp.",
           "optionReasons": {
-            "A": "Thị trường gián tiếp an toàn hơn nên lãi suất thường thấp hơn so với thị trường trực tiếp chứ không cao hơn.",
-            "B": "Trên thị trường trực tiếp không có ngân hàng đứng ra trả thay nếu doanh nghiệp vỡ nợ, nên nhà đầu tư bắt buộc phải tự có kiến thức thẩm định doanh nghiệp.",
-            "C": "Thị trường trực tiếp (gồm phương thức trực tiếp và bán trực tiếp) đòi hỏi nhà đầu tư tự đánh giá doanh nghiệp và chịu rủi ro cao hơn; thị trường gián tiếp qua trung gian tài chính giúp giảm bất cân xứng thông tin và phân tán rủi ro.",
-            "D": "Hộ gia đình gửi tiết kiệm tại ngân hàng thuộc thị trường gián tiếp, không phải thị trường trực tiếp."
+            "A": "Tính chịu thuế (lợi tức phải nộp thuế theo quy định) và tính phức tạp (cấu trúc quyền, điều khoản đi kèm) đều nằm trong 10 tính chất của tài sản tài chính.",
+            "B": "Tính thanh khoản (khả năng chuyển thành tiền nhanh ít tổn thất) và tính có thể phân chia giá trị (chia nhỏ theo mệnh giá/lô) là hai tính chất cơ bản của tài sản tài chính.",
+            "C": "Không có tài sản tài chính nào mang tính phi rủi ro tuyệt đối hay được Nhà nước bảo hiểm vốn 100%; ngay cả trái phiếu Chính phủ vẫn tồn tại rủi ro lãi suất hoặc rủi ro lạm phát.",
+            "D": "Tính hối đoái (khả năng giao dịch, quy đổi ngoại tệ) và tính có thời hạn (xác định kỳ hạn gốc/hoàn trả vốn lãi) đều thuộc nhóm 10 tính chất của tài sản tài chính."
           },
-          "legalRef": "Chương 1 – Buổi 1: Phân loại theo tính chất luân chuyển vốn",
+          "legalRef": "Chương 1 – Tổng hợp Đề cương Ôn tập TTTC: 10 tính chất của Tài sản tài chính",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
-          "id": "tt_c1_q39",
+          "id": "tt_c1_q41",
           "chapter": 1,
-          "num": 39,
-          "question": "Theo tài liệu giảng dạy, sự khác biệt giữa hai định chế tài chính ngân hàng và bán trung gian (công ty chứng khoán) tại Việt Nam là gì?",
+          "num": 30,
+          "question": "Một nhà đầu tư gửi 100 triệu đồng kỳ hạn 2 năm với lãi suất 6%/năm. Tổng số tiền gốc và lãi nhận được cuối năm thứ 2 theo phương pháp LÃI SUẤT ĐƠN ($V_n = V_0(1 + n \\cdot i)$) và LÃI SUẤT KÉP ($V_n = V_0(1 + i)^n$, ghép lãi hàng năm) lần lượt là bao nhiêu?",
           "options": {
-            "A": "Công ty chứng khoán được nhận tiền gửi tiết kiệm cá nhân còn ngân hàng thì không.",
-            "B": "Ngân hàng tự phát hành tài sản tài chính (sổ tiết kiệm, CDs) để huy động vốn rồi cho vay lại; còn công ty chứng khoán là định chế bán trung gian thực hiện tư vấn, môi giới mở tài khoản chứng khoán chứ không nhận tiền gửi tiết kiệm.",
-            "C": "Việt Nam hiện đã chuyển đổi toàn bộ công ty chứng khoán thành ngân hàng đầu tư.",
-            "D": "Cả hai đều có chức năng độc quyền phát hành tiền."
+            "A": "112,00 triệu đồng (lãi đơn) và 112,36 triệu đồng (lãi kép).",
+            "B": "106,00 triệu đồng (lãi đơn) và 112,00 triệu đồng (lãi kép).",
+            "C": "112,36 triệu đồng (lãi đơn) và 112,00 triệu đồng (lãi kép).",
+            "D": "112,00 triệu đồng (lãi đơn) và 118,00 triệu đồng (lãi kép)."
           },
-          "answer": "B",
-          "explanation": "Định chế tài chính trung gian (NHTM) đứng giữa phát hành TSTC riêng huy động vốn rồi cho vay lại; còn Công ty chứng khoán là định chế bán trung gian (tư vấn, môi giới bán trực tiếp). Việt Nam hiện chưa có mô hình ngân hàng đầu tư.",
+          "answer": "A",
+          "explanation": "Lãi suất đơn chỉ tính lãi trên gốc ban đầu: 100 × (1 + 2 × 0,06) = 112,00 triệu đồng. Lãi suất kép tính lãi nhập gốc mỗi năm (lãi mẹ đẻ lãi con): 100 × (1 + 0,06)² = 100 × 1,1236 = 112,36 triệu đồng.",
           "optionReasons": {
-            "A": "Ngược lại hoàn toàn: chỉ ngân hàng mới được nhận tiền gửi tiết kiệm cá nhân, còn công ty chứng khoán bị cấm nhận tiền gửi tiết kiệm.",
-            "B": "Ngân hàng là định chế trung gian tự phát hành tài sản tài chính riêng (sổ tiết kiệm, chứng chỉ tiền gửi) để huy động vốn rồi cho vay lại; còn công ty chứng khoán là định chế bán trung gian chỉ tư vấn, môi giới mở tài khoản giao dịch chứng khoán.",
-            "C": "Theo tài liệu giảng dạy, tại Việt Nam hiện nay vẫn chưa có mô hình ngân hàng đầu tư, nên không có việc chuyển đổi công ty chứng khoán thành ngân hàng đầu tư.",
-            "D": "Không định chế nào trong hai loại hình này có chức năng phát hành tiền; quyền độc quyền phát hành tiền chỉ thuộc về Ngân hàng Trung ương."
+            "A": "Áp dụng đúng công thức: lãi đơn bằng 100 × (1 + 2 × 6%) = 112,00 triệu đồng; lãi kép ghép lãi hàng năm bằng 100 × (1 + 6%)² = 112,36 triệu đồng (chênh 0,36 triệu tiền lãi sinh ra từ lãi năm đầu).",
+            "B": "Mức 106 triệu chỉ mới tính cho 1 năm (thiếu nhân kỳ hạn 2 năm vào công thức lãi đơn), còn 112 triệu lại là kết quả của lãi đơn chứ không phải lãi kép.",
+            "C": "Bị đảo ngược kết quả giữa hai phương pháp; khi kỳ hạn lớn hơn 1 năm và ghép lãi định kỳ, giá trị theo lãi kép luôn lớn hơn lãi đơn.",
+            "D": "Mức 118 triệu tương ứng với lãi đơn trong 3 năm hoặc lãi suất 9%/năm, không khớp dữ kiện 2 năm với lãi suất 6%/năm."
           },
-          "legalRef": "Chương 1 – Buổi 2: ĐCTC trung gian vs bán trung gian",
+          "legalRef": "Chương 1 & 2 – Bài tập áp dụng: Giá trị thời gian của tiền (Lãi suất đơn vs Lãi suất kép)",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         }
       ]
     },
@@ -948,7 +772,8 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 2 – Buổi 2: Khái niệm và đặc điểm TTTT",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c2_q2",
@@ -971,7 +796,8 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 2 – Buổi 2: Chủ thể tham gia TTTT",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
         },
         {
           "id": "tt_c2_q3",
@@ -994,7 +820,8 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 2 – Buổi 2: Vai trò của Bộ Tài chính trên TTTT",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c2_q4",
@@ -1017,35 +844,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 2 – Buổi 2: Doanh nghiệp trên TTTT",
           "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c2_q5",
-          "chapter": 2,
-          "num": 5,
-          "question": "Hoạt động đi vay nào của cá nhân/hộ gia đình được xếp vào Thị trường tiền tệ?",
-          "options": {
-            "A": "Vay qua thẻ tín dụng hoặc vay thấu chi có thời hạn dưới 12 tháng.",
-            "B": "Phát hành tín phiếu cá nhân.",
-            "C": "Vay mua nhà trả góp thời hạn 15 năm.",
-            "D": "Vay mua ô tô thời hạn 5 năm."
-          },
-          "answer": "A",
-          "explanation": "Các khoản vay dài hạn (mua nhà, mua xe 5–20 năm) thuộc thị trường vốn. Cá nhân chỉ tham gia đi vay trên TTTT qua các khoản vay ngắn hạn ≤ 12 tháng như vay thẻ tín dụng, vay thấu chi.",
-          "optionReasons": {
-            "A": "Vay qua thẻ tín dụng và vay thấu chi có thời hạn dưới 12 tháng đáp ứng tiêu chí ngắn hạn của thị trường tiền tệ đối với chủ thể cá nhân.",
-            "B": "Cá nhân và hộ gia đình không có quyền phát hành tín phiếu; tín phiếu chỉ do Kho bạc Nhà nước hoặc Ngân hàng Trung ương phát hành.",
-            "C": "Khoản vay mua nhà thời hạn 15 năm có kỳ hạn trên 1 năm nên thuộc thị trường vốn dài hạn, không thuộc thị trường tiền tệ.",
-            "D": "Khoản vay mua ô tô kỳ hạn 5 năm vượt quá mốc 12 tháng nên thuộc thị trường vốn, không phải thị trường tiền tệ."
-          },
-          "legalRef": "Chương 2 – Buổi 2: Cá nhân và hộ gia đình trên TTTT",
-          "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
         },
         {
           "id": "tt_c2_q6",
           "chapter": 2,
-          "num": 6,
+          "num": 5,
           "question": "Cấu trúc của Thị trường tiền tệ gồm bốn bộ phận nào sau đây?",
           "options": {
             "A": "Sàn HOSE, sàn HNX, sàn UPCoM và Trung tâm lưu ký VSD.",
@@ -1063,12 +868,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 2 – Buổi 2: Cấu trúc Thị trường tiền tệ",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c2_q7",
           "chapter": 2,
-          "num": 7,
+          "num": 6,
           "question": "Trong bộ phận Thị trường tín dụng của TTTT, tín dụng thương mại (tín dụng doanh nghiệp) có đặc điểm nào sau đây?",
           "options": {
             "A": "Diễn ra giữa các doanh nghiệp với nhau (mua bán chịu qua thương phiếu), hoàn toàn không có sự tham gia của ngân hàng.",
@@ -1086,12 +892,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 2 – Buổi 2: Thị trường tín dụng",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
         },
         {
           "id": "tt_c2_q8",
           "chapter": 2,
-          "num": 8,
+          "num": 7,
           "question": "Trường hợp nào sau đây là tín dụng nhà nước trên Thị trường tiền tệ?",
           "options": {
             "A": "Phát hành tín phiếu kho bạc.",
@@ -1109,12 +916,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 2 – Buổi 2: Câu hỏi bẫy Tín dụng nhà nước trên TTTT",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c2_q9",
           "chapter": 2,
-          "num": 9,
+          "num": 8,
           "question": "Phát biểu nào sau đây đúng về Thị trường liên ngân hàng?",
           "options": {
             "A": "Là thị trường bán lẻ dành cho doanh nghiệp và hộ gia đình gửi tiền.",
@@ -1132,12 +940,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 2 – Buổi 2: Thị trường liên ngân hàng",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c2_q10",
           "chapter": 2,
-          "num": 10,
+          "num": 9,
           "question": "Lãi suất tham chiếu liên ngân hàng tại Việt Nam được ký hiệu là gì?",
           "options": {
             "A": "VN30.",
@@ -1155,35 +964,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 2 – Buổi 2: Lãi suất liên ngân hàng VNIBOR",
           "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c2_q11",
-          "chapter": 2,
-          "num": 11,
-          "question": "So với Thị trường liên ngân hàng, Thị trường mở (Thị trường tiền tệ mở rộng) mở rộng thêm đối tượng tham gia nào?",
-          "options": {
-            "A": "Các cá nhân và hộ gia đình.",
-            "B": "Các tổ chức đầu tư chuyên nghiệp như quỹ đầu tư, công ty bảo hiểm.",
-            "C": "Các hộ kinh doanh cá thể.",
-            "D": "Các doanh nghiệp sản xuất nhỏ lẻ."
-          },
-          "answer": "B",
-          "explanation": "Thị trường mở (TT tiền tệ mở rộng) ngoài NHTW và các tổ chức tín dụng còn mở rộng thêm cho các tổ chức đầu tư chuyên nghiệp như quỹ đầu tư, công ty bảo hiểm tham gia giao dịch công cụ < 12 tháng.",
-          "optionReasons": {
-            "A": "Cá nhân và hộ gia đình không đủ tiềm lực và điều kiện tham gia giao dịch trên thị trường mở.",
-            "B": "Ngoài Ngân hàng Trung ương và các tổ chức tín dụng, thị trường tiền tệ mở rộng bổ sung thêm các tổ chức đầu tư chuyên nghiệp như quỹ đầu tư và công ty bảo hiểm.",
-            "C": "Hộ kinh doanh cá thể chỉ tiếp cận vốn qua thị trường tín dụng ngân hàng bán lẻ, không được tham gia thị trường mở.",
-            "D": "Các doanh nghiệp sản xuất nhỏ lẻ không thuộc nhóm định chế tài chính hay tổ chức đầu tư chuyên nghiệp được giao dịch trên thị trường mở."
-          },
-          "legalRef": "Chương 2 – Buổi 2: Thị trường tiền tệ mở rộng",
-          "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c2_q12",
           "chapter": 2,
-          "num": 12,
+          "num": 10,
           "question": "Khi Ngân hàng Trung ương muốn BƠM TIỀN ra nền kinh tế để giảm lãi suất thông qua nghiệp vụ thị trường mở (OMO), NHTW sẽ làm gì?",
           "options": {
             "A": "Tăng tỷ lệ dự trữ bắt buộc lên tối đa.",
@@ -1201,35 +988,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 2 – Buổi 2: Cơ chế điều tiết OMO",
           "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c2_q13",
-          "chapter": 2,
-          "num": 13,
-          "question": "Khi Ngân hàng Trung ương BÁN ra giấy tờ có giá trên thị trường mở (OMO), tác động trực tiếp đến cung tiền và lãi suất thị trường là gì?",
-          "options": {
-            "A": "Cung tiền tăng, lãi suất thị trường giảm.",
-            "B": "Cung tiền giảm và lãi suất thị trường cũng giảm theo.",
-            "C": "Cung tiền giảm (rút tiền về), lãi suất thị trường tăng.",
-            "D": "Cung tiền không đổi, lãi suất thị trường giảm."
-          },
-          "answer": "C",
-          "explanation": "Khi NHTW bán giấy tờ có giá, các định chế tài chính trả tiền về cho NHTW → tiền trong lưu thông giảm (chính sách thắt chặt), dẫn tới lãi suất thị trường tăng lên.",
-          "optionReasons": {
-            "A": "Trạng thái cung tiền tăng và lãi suất giảm chỉ xảy ra khi Ngân hàng Trung ương mua vào giấy tờ có giá để bơm tiền.",
-            "B": "Khi cung tiền trong lưu thông bị rút giảm trong khi cầu vốn không đổi, giá vốn (lãi suất) phải tăng lên chứ không thể giảm theo.",
-            "C": "Bán ra giấy tờ có giá thu tiền từ các định chế tài chính về Ngân hàng Trung ương làm giảm cung tiền (thắt chặt), khiến lãi suất thị trường tăng lên.",
-            "D": "Nghiệp vụ bán giấy tờ có giá trực tiếp hút tiền từ hệ thống ngân hàng về nên cung tiền chắc chắn giảm chứ không giữ nguyên."
-          },
-          "legalRef": "Chương 2 – Buổi 2: Cơ chế điều tiết OMO",
-          "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c2_q14",
           "chapter": 2,
-          "num": 14,
+          "num": 11,
           "question": "Ngân hàng Trung ương thường KHÔNG sử dụng loại giấy tờ có giá nào sau đây trong nghiệp vụ thị trường mở (OMO)?",
           "options": {
             "A": "Thương phiếu hoặc trái phiếu của một doanh nghiệp tư nhân nhỏ.",
@@ -1247,12 +1012,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 2 – Buổi 2: Công cụ giao dịch OMO",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
         },
         {
           "id": "tt_c2_q15",
           "chapter": 2,
-          "num": 15,
+          "num": 12,
           "question": "Trong nghiệp vụ thị trường mở (OMO), 4 hình thức giao dịch giấy tờ có giá gồm những hình thức nào?",
           "options": {
             "A": "Phát hành cổ phiếu, chuyển đổi trái phiếu, chia cổ tức và niêm yết.",
@@ -1270,12 +1036,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 2 – Buổi 2: 4 hình thức giao dịch OMO",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
         },
         {
           "id": "tt_c2_q16",
           "chapter": 2,
-          "num": 16,
+          "num": 13,
           "question": "Trong phiên đấu thầu khối lượng OMO, NHNN chào bán 6.000 tỷ đồng; tổng khối lượng các TCTD đăng ký dự thầu là 12.000 tỷ đồng, trong đó Sacombank đăng ký 2.400 tỷ đồng. Khối lượng Sacombank trúng thầu là bao nhiêu?",
           "options": {
             "A": "2.400 tỷ đồng.",
@@ -1293,35 +1060,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 2 – Buổi 2: Ví dụ đấu thầu khối lượng OMO",
           "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c2_q17",
-          "chapter": 2,
-          "num": 17,
-          "question": "Trong phiên đấu thầu khối lượng OMO, NHNN chào bán 10.000 tỷ đồng nhưng tổng khối lượng các TCTD đăng ký chỉ là 7.500 tỷ đồng (trong đó BIDV đăng ký 2.000 tỷ đồng). Kết quả phân bổ sẽ như thế nào?",
-          "options": {
-            "A": "NHNN bắt buộc các ngân hàng mua nốt 2.500 tỷ còn lại.",
-            "B": "Các TCTD trúng thầu đúng toàn bộ khối lượng đã đăng ký (BIDV trúng đủ 2.000 tỷ đồng).",
-            "C": "Phiên đấu thầu bị hủy bắt buộc vì không đủ 10.000 tỷ.",
-            "D": "BIDV chỉ được mua tỷ lệ 75% lượng đăng ký."
-          },
-          "answer": "B",
-          "explanation": "Khi tổng khối lượng dự thầu nhỏ hơn hoặc bằng khối lượng NHNN chào bán, các TCTD trúng thầu đúng theo khối lượng đã đăng ký (chỉ khi vượt mới chia theo tỷ lệ).",
-          "optionReasons": {
-            "A": "Đấu thầu OMO phân bổ dựa trên nhu cầu đăng ký tự nguyện của các tổ chức tín dụng, không ép mua thêm phần dư khi lượng đăng ký thấp hơn mức chào bán.",
-            "B": "Khi tổng khối lượng dự thầu (7.500 tỷ) nhỏ hơn khối lượng NHNN chào bán (10.000 tỷ), các tổ chức tín dụng được trúng thầu trọn vẹn đúng khối lượng đã đăng ký.",
-            "C": "Phiên đấu thầu khối lượng không bị hủy khi lượng đăng ký thấp hơn mức chào bán mà vẫn phân bổ đủ cho các tổ chức tham gia.",
-            "D": "Việc chia theo tỷ lệ chỉ áp dụng khi tổng khối lượng đăng ký vượt mức chào bán, còn ở đây tổng đăng ký thấp hơn mức chào bán."
-          },
-          "legalRef": "Chương 2 – Buổi 2: Quy tắc đấu thầu khối lượng OMO",
-          "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c2_q18",
           "chapter": 2,
-          "num": 18,
+          "num": 14,
           "question": "Trong đấu thầu lãi suất trên thị trường mở (OMO), thứ tự ưu tiên xét trúng thầu của Ngân hàng Nhà nước được thực hiện như thế nào?",
           "options": {
             "A": "Khi NHNN mua: ưu tiên lãi suất từ thấp đến cao; khi NHNN bán: ưu tiên từ cao xuống thấp.",
@@ -1339,12 +1084,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 2 – Buổi 2: Đấu thầu lãi suất OMO",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c2_q19",
           "chapter": 2,
-          "num": 19,
+          "num": 15,
           "question": "Đặc điểm nào sau đây đúng với Tín phiếu kho bạc tại Việt Nam?",
           "options": {
             "A": "Trả lãi định kỳ 6 tháng một lần theo lãi suất coupon.",
@@ -1362,12 +1108,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 2 – Buổi 3: Tín phiếu kho bạc",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
         },
         {
           "id": "tt_c2_q20",
           "chapter": 2,
-          "num": 20,
+          "num": 16,
           "question": "Tín phiếu kho bạc tại Việt Nam được phát hành thông qua hai hình thức nào?",
           "options": {
             "A": "Đấu thầu qua Sở Giao dịch NHNN và phát hành trực tiếp cho NHNN.",
@@ -1385,35 +1132,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 2 – Buổi 3: Hình thức phát hành tín phiếu kho bạc",
           "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c2_q21",
-          "chapter": 2,
-          "num": 21,
-          "question": "Công thức chuẩn tính lãi suất chiết khấu năm ($Y_{\\text{discount}}$) của tín phiếu kho bạc (quy ước 1 năm 360 ngày) là gì? (F: mệnh giá, B: giá bán chiết khấu, N: số ngày lưu hành)",
-          "options": {
-            "A": "Y_discount = [(F - B) / F] × (N / 360)",
-            "B": "Y_discount = [(F - B) / F] × (360 / N)",
-            "C": "Y_discount = [(F - B) / B] × (360 / N)",
-            "D": "Y_discount = (B / F) × (360 / N)"
-          },
-          "answer": "B",
-          "explanation": "Lãi suất chiết khấu tín phiếu tính trên mệnh giá F: Y_discount = [(F - B) / F] × (360 / N). Lưu ý phân biệt mẫu số là mệnh giá F, không phải giá mua B.",
-          "optionReasons": {
-            "A": "Hệ số quy đổi năm phải là (360 / N) để đưa tỷ suất sinh lời trong N ngày về mức cả năm, không phải (N / 360).",
-            "B": "Lãi suất chiết khấu tính tỷ lệ mức chiết khấu (F - giá bán chiết khấu) trên mệnh giá F rồi nhân với hệ số quy đổi năm (360 / N).",
-            "C": "Công thức chia phần chênh lệch cho giá mua chiết khấu phản ánh lợi suất đầu tư thực tế chứ không phải lãi suất chiết khấu (vốn dùng mẫu số là mệnh giá F).",
-            "D": "Tử số phải là khoản chiết khấu (mệnh giá trừ giá bán) thể hiện phần tiền lãi nhận được, không phải giá bán chiết khấu."
-          },
-          "legalRef": "Chương 2 – Buổi 3: Công thức lãi suất chiết khấu",
-          "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
         },
         {
           "id": "tt_c2_q22",
           "chapter": 2,
-          "num": 22,
+          "num": 17,
           "question": "Một tín phiếu kho bạc có mệnh giá 1.000.000 đồng, được bán với giá chiết khấu 980.000 đồng và có thời hạn lưu hành còn lại là 90 ngày. Lãi suất chiết khấu theo năm của tín phiếu này là bao nhiêu?",
           "options": {
             "A": "8,16%/năm.",
@@ -1431,12 +1156,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 2 – Buổi 3: Ví dụ tính lãi suất chiết khấu",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c2_q23",
           "chapter": 2,
-          "num": 23,
+          "num": 18,
           "question": "Một tín phiếu kho bạc mệnh giá 1.000.000 đồng, thời hạn 45 ngày, được chào bán với lãi suất chiết khấu 8%/năm. Giá bán chiết khấu (B) của tín phiếu này là bao nhiêu?",
           "options": {
             "A": "992.000 đồng.",
@@ -1454,35 +1180,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 2 – Buổi 3: Ví dụ tìm giá bán chiết khấu",
           "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c2_q24",
-          "chapter": 2,
-          "num": 24,
-          "question": "Một tín phiếu kho bạc mệnh giá 1.000.000 đồng, giá bán 960.000 đồng với lãi suất chiết khấu 8%/năm. Số ngày lưu hành (N) của tín phiếu là bao nhiêu?",
-          "options": {
-            "A": "90 ngày.",
-            "B": "270 ngày.",
-            "C": "120 ngày.",
-            "D": "180 ngày."
-          },
-          "answer": "D",
-          "explanation": "Từ Y = [(F - B)/F] × (360/N) suy ra N = [(F - B) / (F × Y)] × 360 = [40.000 / (1.000.000 × 0,08)] × 360 = 0,5 × 360 = 180 ngày.",
-          "optionReasons": {
-            "A": "Nếu thời hạn là 90 ngày với lãi suất chiết khấu 8%/năm, số tiền chiết khấu chỉ là 20.000 đồng (giá bán 980.000 đồng), không phải 40.000 đồng.",
-            "B": "Nếu thời hạn là 270 ngày với lãi suất chiết khấu 8%/năm, mức chiết khấu phải là 60.000 đồng (giá bán 940.000 đồng).",
-            "C": "Nếu thời hạn là 120 ngày với lãi suất chiết khấu 8%/năm, mức chiết khấu khoảng 26.667 đồng (giá bán khoảng 973.333 đồng).",
-            "D": "Từ tỷ lệ chiết khấu 40.000 / 1.000.000 = 4% bằng một nửa lãi suất năm 8%/năm, suy ra số ngày lưu hành = (0,04 / 0,08) × 360 = 180 ngày."
-          },
-          "legalRef": "Chương 2 – Buổi 3: Công thức tìm số ngày lưu hành N",
-          "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c2_q25",
           "chapter": 2,
-          "num": 25,
+          "num": 19,
           "question": "Mục đích chính của Ngân hàng Trung ương khi phát hành Tín phiếu NHTW (Tín phiếu NHNN) là gì?",
           "options": {
             "A": "Thực hiện chính sách tiền tệ thắt chặt nhằm rút bớt tiền trong lưu thông về.",
@@ -1500,35 +1204,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 2 – Buổi 3: Tín phiếu Ngân hàng Trung ương",
           "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c2_q26",
-          "chapter": 2,
-          "num": 26,
-          "question": "Trong trường hợp không có tổ chức tín dụng nào tự nguyện mua Tín phiếu NHTW khi đấu thầu, NHTW có thể xử lý như thế nào?",
-          "options": {
-            "A": "Không được phép phát hành dưới bất kỳ hình thức nào.",
-            "B": "Bán tín phiếu NHTW trực tiếp cho sinh viên và hộ gia đình.",
-            "C": "Chuyển sang phát hành cổ phiếu của Ngân hàng Trung ương.",
-            "D": "Bắt buộc/chỉ định các tổ chức tín dụng phải mua nhằm thực thi mục tiêu chính sách tiền tệ."
-          },
-          "answer": "D",
-          "explanation": "Ngoài đấu thầu trên thị trường mở, NHTW có quyền áp dụng hình thức bắt buộc/chỉ định các TCTD phải mua tín phiếu NHTW để đảm bảo rút tiền về theo mục tiêu chính sách tiền tệ.",
-          "optionReasons": {
-            "A": "Ngân hàng Trung ương vẫn có quyền triển khai phát hành tín phiếu theo cơ chế bắt buộc để đảm bảo mục tiêu chính sách tiền tệ.",
-            "B": "Tín phiếu Ngân hàng Trung ương chỉ giao dịch với các tổ chức tín dụng, không bán trực tiếp cho cá nhân hay sinh viên.",
-            "C": "Ngân hàng Trung ương là cơ quan nhà nước đặc biệt, không phát hành cổ phiếu ra thị trường.",
-            "D": "Khi không có tổ chức tín dụng nào tự nguyện đấu thầu, Ngân hàng Trung ương có quyền áp dụng hình thức chỉ định bắt buộc các tổ chức tín dụng phải mua tín phiếu để hút tiền về."
-          },
-          "legalRef": "Chương 2 – Buổi 3: Phương thức phát hành Tín phiếu NHNN",
-          "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
         },
         {
           "id": "tt_c2_q27",
           "chapter": 2,
-          "num": 27,
+          "num": 20,
           "question": "Ba thông tin bắt buộc phải ghi rõ trên Chứng chỉ tiền gửi (CDs) là gì?",
           "options": {
             "A": "Ngày đáo hạn, lãi suất và mệnh giá.",
@@ -1546,12 +1228,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 2 – Buổi 3: Chứng chỉ tiền gửi (CDs)",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
         },
         {
           "id": "tt_c2_q28",
           "chapter": 2,
-          "num": 28,
+          "num": 21,
           "question": "Vì sao lãi suất của Chứng chỉ tiền gửi (CDs) thường cao hơn lãi suất gửi tiết kiệm thông thường cùng kỳ hạn tại ngân hàng?",
           "options": {
             "A": "Vì CDs do doanh nghiệp tư nhân không uy tín phát hành.",
@@ -1569,12 +1252,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 2 – Buổi 3: So sánh CDs và sổ tiết kiệm",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c2_q29",
           "chapter": 2,
-          "num": 29,
+          "num": 22,
           "question": "Một chứng chỉ tiền gửi có mệnh giá 1.000.000 đồng, lãi suất danh nghĩa 7,5%/năm, kỳ hạn 181 ngày (tính theo năm 360 ngày). Tổng số tiền gốc và lãi người nắm giữ nhận được khi đáo hạn là bao nhiêu?",
           "options": {
             "A": "1.075.000 đồng.",
@@ -1592,12 +1276,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 2 – Buổi 3: Ví dụ tính tiền đáo hạn CDs",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c2_q30",
           "chapter": 2,
-          "num": 30,
+          "num": 23,
           "question": "Phân biệt đúng hai loại Thương phiếu phát sinh trong quan hệ tín dụng thương mại (mua bán chịu giữa các doanh nghiệp):",
           "options": {
             "A": "Cả Hối phiếu đòi nợ và Lệnh phiếu đều do Ngân hàng thương mại phát hành.",
@@ -1615,12 +1300,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 2 – Buổi 3: Phân loại Thương phiếu",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c2_q31",
           "chapter": 2,
-          "num": 31,
+          "num": 24,
           "question": "Nhận định nào sau đây ĐÚNG về Thương phiếu?",
           "options": {
             "A": "Có tính thanh khoản cao hơn tín phiếu kho bạc.",
@@ -1638,12 +1324,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 2 – Buổi 3: Đặc điểm Thương phiếu",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
         },
         {
           "id": "tt_c2_q32",
           "chapter": 2,
-          "num": 32,
+          "num": 25,
           "question": "Chấp phiếu ngân hàng là gì và thường được sử dụng phổ biến nhất trong lĩnh vực nào?",
           "options": {
             "A": "Là tín phiếu kho bạc được doanh nghiệp bảo lãnh; dùng trong chi ngân sách.",
@@ -1661,12 +1348,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 2 – Buổi 3: Chấp phiếu ngân hàng",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
         },
         {
           "id": "tt_c2_q33",
           "chapter": 2,
-          "num": 33,
+          "num": 26,
           "question": "Điểm khác biệt cốt lõi giữa Hợp đồng Repo và hoạt động cầm đồ/cầm cố thông thường là gì?",
           "options": {
             "A": "Repo CÓ chuyển giao quyền sở hữu tài sản tài chính tạm thời trong thời gian hợp đồng; cầm đồ KHÔNG chuyển giao quyền sở hữu.",
@@ -1684,104 +1372,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 2 – Buổi 3: Hợp đồng Repo vs Cầm cố",
           "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c2_q34",
-          "chapter": 2,
-          "num": 34,
-          "question": "Trong một giao dịch Repo trái phiếu, vào ngày phát sinh tiền lãi coupon của trái phiếu khi đang trong thời gian hiệu lực của hợp đồng Repo, chủ thể nào được hưởng khoản lãi đó?",
-          "options": {
-            "A": "Tổ chức phát hành trái phiếu giữ lại không trả.",
-            "B": "Bên mua ban đầu (bên đang tạm giữ quyền sở hữu trái phiếu trong thời gian Repo).",
-            "C": "Bên bán ban đầu (bên đi vay).",
-            "D": "Ngân hàng Trung ương thu giữ."
-          },
-          "answer": "B",
-          "explanation": "Vì Hợp đồng Repo có chuyển giao quyền sở hữu tạm thời cho bên mua ban đầu, nên trong thời gian Repo nếu TSTC phát sinh tiền lãi thì bên đang nắm giữ quyền sở hữu (bên mua ban đầu) được hưởng.",
-          "optionReasons": {
-            "A": "Tổ chức phát hành vẫn có nghĩa vụ thanh toán tiền lãi coupon đúng hạn cho người đang đứng tên sở hữu trái phiếu tại ngày chốt quyền.",
-            "B": "Vì hợp đồng Repo chuyển giao quyền sở hữu tài sản tạm thời cho bên mua ban đầu, nên khoản lãi coupon phát sinh trong thời gian hiệu lực thuộc về bên mua ban đầu.",
-            "C": "Trong thời gian hợp đồng Repo đang có hiệu lực, bên bán ban đầu đã tạm chuyển quyền sở hữu trái phiếu sang cho đối tác nên không trực tiếp nhận khoản lãi này.",
-            "D": "Ngân hàng Trung ương không có quyền thu giữ tiền lãi coupon của trái phiếu trong các giao dịch Repo hợp pháp giữa các chủ thể."
-          },
-          "legalRef": "Chương 2 – Buổi 3: Quyền lợi phát sinh trong Hợp đồng Repo",
-          "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c2_q35",
-          "chapter": 2,
-          "num": 35,
-          "question": "Trong nghiệp vụ phát hành theo giá xác định trước trên thị trường tiền tệ, mức giá của Hợp đồng Repo ban đầu được ấn định như thế nào so với giá thị trường của tài sản tài chính?",
-          "options": {
-            "A": "Luôn lớn hơn giá thị trường.",
-            "B": "Bằng 10% mệnh giá.",
-            "C": "Luôn bằng đúng 100% giá thị trường.",
-            "D": "Nhỏ hơn giá thị trường để dự phòng tiền lãi phát sinh và tránh bên bán bỏ hợp đồng không mua lại."
-          },
-          "answer": "D",
-          "explanation": "Giá phát hành ban đầu của Hợp đồng Repo luôn nhỏ hơn giá thị trường (VD tài sản 20 triệu chỉ Repo 15–16 triệu) nhằm bảo vệ bên mua trước biến động giá, dự phòng lãi phát sinh và hạn chế bên bán bùng kèo không mua lại.",
-          "optionReasons": {
-            "A": "Nếu ấn định giá cao hơn giá thị trường, bên bán có động cơ bỏ hợp đồng không mua lại và bên mua sẽ chịu lỗ.",
-            "B": "Giá trị Repo được xác định theo mức chiết khấu an toàn dựa trên giá thị trường chứ không cố định cứng ở mức 10% mệnh giá.",
-            "C": "Mức giá bằng 100% giá thị trường không tạo ra vùng đệm an toàn cho tiền lãi phát sinh và rủi ro giảm giá tài sản.",
-            "D": "Hợp đồng Repo luôn định giá ban đầu thấp hơn giá thị trường (tạo tỷ lệ an toàn) nhằm dự phòng tiền lãi phát sinh, biến động giá và ngăn bên bán từ bỏ nghĩa vụ mua lại."
-          },
-          "legalRef": "Chương 2 – Buổi 3: Nghiệp vụ phát hành trên TTTT",
-          "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c2_q36",
-          "chapter": 2,
-          "num": 36,
-          "question": "Ba nghiệp vụ giao dịch cơ bản trên Thị trường tiền tệ là gì?",
-          "options": {
-            "A": "Nghiệp vụ phát hành, Nghiệp vụ chiết khấu (mua hẳn/bán hẳn) và Nghiệp vụ mua bán có kỳ hạn (Repo).",
-            "B": "Nghiệp vụ cổ phần hóa, Nghiệp vụ IPO và Nghiệp vụ bảo lãnh phát hành.",
-            "C": "Nghiệp vụ niêm yết, Nghiệp vụ lưu ký và Nghiệp vụ chia cổ tức.",
-            "D": "Nghiệp vụ hoán đổi, Nghiệp vụ quyền chọn và Nghiệp vụ ký quỹ."
-          },
-          "answer": "A",
-          "explanation": "3 nghiệp vụ trên thị trường tiền tệ gồm: (1) Nghiệp vụ phát hành (trên sơ cấp của TTTT), (2) Nghiệp vụ chiết khấu/tái chiết khấu (mua hẳn bán hẳn ở thứ cấp), và (3) Nghiệp vụ mua bán có kỳ hạn (Repo).",
-          "optionReasons": {
-            "A": "Thị trường tiền tệ vận hành qua đúng ba nghiệp vụ cơ bản: phát hành trên sơ cấp, chiết khấu/tái chiết khấu (mua bán hẳn) và mua bán có kỳ hạn (Repo) trên thứ cấp.",
-            "B": "Cổ phần hóa, IPO và bảo lãnh phát hành cổ phiếu là các nghiệp vụ huy động vốn dài hạn trên thị trường vốn.",
-            "C": "Niêm yết, lưu ký và chia cổ tức thuộc hoạt động tổ chức và phân phối lợi nhuận trên thị trường chứng khoán vốn.",
-            "D": "Hoán đổi và quyền chọn thuộc thị trường công cụ phái sinh, không phải ba nghiệp vụ cơ bản của thị trường tiền tệ."
-          },
-          "legalRef": "Chương 2 – Buổi 3: Ba nghiệp vụ trên TTTT",
-          "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c2_q37",
-          "chapter": 2,
-          "num": 37,
-          "question": "Trong nghiệp vụ phát hành trên thị trường tiền tệ, trị giá của thương phiếu gắn liền với hợp đồng mua bán chịu thương mại được xác định như thế nào?",
-          "options": {
-            "A": "Luôn cố định 100.000 đồng.",
-            "B": "Chỉ bằng 50% giá trị hợp đồng mua bán chịu.",
-            "C": "Bằng đúng trị giá của hợp đồng mua bán chịu đó (ví dụ hợp đồng 99,5 triệu thì thương phiếu trị giá 99,5 triệu).",
-            "D": "Bắt buộc là bội số của 100 triệu đồng."
-          },
-          "answer": "C",
-          "explanation": "Thương phiếu gắn giao dịch thương mại phản ánh đúng khoản nợ phát sinh nên có trị giá bằng đúng trị giá hợp đồng mua bán chịu (khác với CDs hay thương phiếu huy động vốn phát hành theo mệnh giá chẵn).",
-          "optionReasons": {
-            "A": "Mức 100.000 đồng là mệnh giá phổ biến của một số chứng khoán chuẩn hóa, không phải quy tắc định trị giá cho thương phiếu thương mại.",
-            "B": "Thương phiếu phát sinh từ mua bán chịu phải phản ánh toàn bộ nghĩa vụ nợ của giao dịch, không cắt giảm còn 50%.",
-            "C": "Thương phiếu gắn giao dịch thương mại được lập nhằm xác nhận đúng khoản nợ mua bán chịu thực tế nên có trị giá bằng chính giá trị hợp đồng.",
-            "D": "Việc phát hành theo mệnh giá chẵn thường áp dụng cho chứng chỉ tiền gửi hoặc thương phiếu huy động vốn độc lập, không bắt buộc cho thương phiếu gắn hợp đồng mua bán chịu."
-          },
-          "legalRef": "Chương 2 – Buổi 3: Trị giá thương phiếu thương mại",
-          "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c2_q38",
           "chapter": 2,
-          "num": 38,
+          "num": 27,
           "question": "Khi Ngân hàng thương mại mang giấy tờ có giá ngắn hạn đến Ngân hàng Trung ương để chiết khấu lấy tiền mặt (mua hẳn/bán hẳn), giao dịch này diễn ra tại bộ phận nào của thị trường tiền tệ?",
           "options": {
             "A": "Thị trường chứng khoán thứ cấp.",
@@ -1799,81 +1396,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 2 – Buổi 3: Nghiệp vụ chiết khấu trên TTTT",
           "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c2_q39",
-          "chapter": 2,
-          "num": 39,
-          "question": "Nghiệp vụ mua bán có kỳ hạn (Repo) trên thị trường tiền tệ có thể diễn ra trên những bộ phận thị trường nào?",
-          "options": {
-            "A": "Chỉ diễn ra trên Sở Giao dịch Hàng hóa Việt Nam (MXV).",
-            "B": "Chỉ diễn ra trên thị trường tín dụng thương mại giữa hai doanh nghiệp.",
-            "C": "Diễn ra trên cả Thị trường mở (NHTW với ĐCTC), Thị trường liên ngân hàng (giữa các NHTM) và Thị trường tín dụng ngân hàng (NHTM với khách hàng).",
-            "D": "Chỉ diễn ra tại Bộ Tài chính."
-          },
-          "answer": "C",
-          "explanation": "Giao dịch Repo trên TTTT diễn ra trên cả 3 không gian: Thị trường mở (NHTW–ĐCTC), Thị trường liên ngân hàng (NHTM–NHTM) và Thị trường tín dụng ngân hàng (NHTM–khách hàng).",
-          "optionReasons": {
-            "A": "Sở Giao dịch Hàng hóa giao dịch các hợp đồng hàng hóa kỳ hạn/quyền chọn (cà phê, kim loại, nông sản), không phải bộ phận của thị trường tiền tệ.",
-            "B": "Tín dụng thương mại giữa hai doanh nghiệp chủ yếu là mua bán chịu hàng hóa qua thương phiếu, không bao quát hoạt động Repo tài sản tài chính.",
-            "C": "Giao dịch Repo trên thị trường tiền tệ diễn ra linh hoạt trên cả ba bộ phận: thị trường mở, thị trường liên ngân hàng và thị trường tín dụng ngân hàng.",
-            "D": "Bộ Tài chính chỉ tham gia với tư cách người đi vay phát hành tín phiếu kho bạc, không phải nơi tổ chức mọi giao dịch Repo trên thị trường tiền tệ."
-          },
-          "legalRef": "Chương 2 – Buổi 3: Phạm vi nghiệp vụ Repo",
-          "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c2_q40",
-          "chapter": 2,
-          "num": 40,
-          "question": "Khi phân tích vai trò của Công ty bảo hiểm trên Thị trường tiền tệ, lý do công ty bảo hiểm ưu tiên nắm giữ các công cụ của thị trường này là gì?",
-          "options": {
-            "A": "Vì công cụ thị trường tiền tệ có tính thanh khoản cao và rủi ro thấp, giúp công ty bảo hiểm kịp thời bán thu tiền mặt để chi trả bồi thường khi xảy ra sự kiện bảo hiểm.",
-            "B": "Để được hưởng quyền biểu quyết tại các ngân hàng thương mại.",
-            "C": "Vì công ty bảo hiểm bị cấm đầu tư vào thị trường vốn.",
-            "D": "Vì công cụ thị trường tiền tệ có kỳ hạn 20 năm giúp giữ vốn lâu."
-          },
-          "answer": "A",
-          "explanation": "Sự kiện bảo hiểm (tai nạn, cháy nổ, tử vong...) xảy ra bất ngờ nên công ty bảo hiểm cần phân bổ một phần vốn vào các công cụ TTTT thanh khoản cao, an toàn để kịp bán chi trả bồi thường nhanh chóng.",
-          "optionReasons": {
-            "A": "Do rủi ro tai nạn, cháy nổ hay sự kiện bảo hiểm phát sinh bất ngờ, công ty bảo hiểm cần nắm giữ tài sản ngắn hạn an toàn và thanh khoản cao để kịp thời quy đổi thành tiền chi trả bồi thường.",
-            "B": "Công cụ thị trường tiền tệ là công cụ nợ ngắn hạn chứ không phải cổ phiếu phổ thông nên không mang lại quyền biểu quyết.",
-            "C": "Công ty bảo hiểm vẫn được đầu tư vào cổ phiếu và trái phiếu dài hạn trên thị trường vốn chứ không bị cấm, nhưng vẫn phải dự trữ một tỷ trọng công cụ ngắn hạn để bảo đảm thanh khoản.",
-            "D": "Các công cụ của thị trường tiền tệ chỉ có kỳ hạn tối đa 12 tháng, không có kỳ hạn 20 năm."
-          },
-          "legalRef": "Chương 2 – Buổi 2: Tổ chức tài chính khác trên TTTT",
-          "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c2_q41",
-          "chapter": 2,
-          "num": 41,
-          "question": "Trên bộ phận Thị trường tiền gửi của Thị trường tiền tệ, chủ thể nào được phép nhận tiền gửi tiết kiệm của cá nhân và hộ gia đình?",
-          "options": {
-            "A": "Mọi doanh nghiệp sản xuất kinh doanh khi thiếu vốn ngắn hạn.",
-            "B": "Các tổ chức tín dụng được cấp phép nhận tiền gửi, trọng yếu là Ngân hàng thương mại (các định chế TC phi ngân hàng không được nhận tiền gửi của cá nhân).",
-            "C": "Chỉ có Sở Giao dịch Chứng khoán TP.HCM (HOSE).",
-            "D": "Mọi công ty cổ phần và công ty tài chính đều được nhận tiền gửi tiết kiệm cá nhân."
-          },
-          "answer": "B",
-          "explanation": "Chỉ định chế được cấp phép (trọng yếu là NHTM) mới được nhận tiền gửi cá nhân dưới 12 tháng, phát hành kỳ phiếu, CDs; định chế tài chính phi ngân hàng bị cấm nhận tiền gửi cá nhân và tiền gửi không kỳ hạn.",
-          "optionReasons": {
-            "A": "Doanh nghiệp sản xuất kinh doanh không được cấp phép hoạt động ngân hàng nên bị cấm huy động tiền gửi tiết kiệm từ cá nhân.",
-            "B": "Chỉ các tổ chức tín dụng được cấp phép nhận tiền gửi (trọng yếu là ngân hàng thương mại) mới được nhận tiền gửi tiết kiệm cá nhân, còn định chế tài chính phi ngân hàng bị cấm.",
-            "C": "Sở Giao dịch Chứng khoán là tổ chức vận hành giao dịch chứng khoán niêm yết, không có chức năng nhận tiền gửi tiết kiệm.",
-            "D": "Công ty cổ phần thông thường và công ty tài chính (định chế phi ngân hàng) đều bị pháp luật cấm nhận tiền gửi tiết kiệm của cá nhân."
-          },
-          "legalRef": "Chương 2 – Buổi 2: Thị trường tiền gửi",
-          "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
         },
         {
           "id": "tt_c2_q42",
           "chapter": 2,
-          "num": 42,
+          "num": 28,
           "question": "So sánh giữa Tín phiếu kho bạc và Thương phiếu trên Thị trường tiền tệ, nhận định nào sau đây là ĐÚNG?",
           "options": {
             "A": "Thương phiếu có tính thanh khoản cao hơn và được miễn thuế thu nhập còn Tín phiếu kho bạc thì không.",
@@ -1891,30 +1420,80 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 2 – Buổi 3: So sánh Tín phiếu KB & Thương phiếu",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
         },
         {
-          "id": "tt_c2_q43",
+          "id": "tt_c2_q44",
           "chapter": 2,
-          "num": 43,
-          "question": "Trên Thị trường tiền tệ, Công ty tài chính và Công ty cho thuê tài chính huy động vốn ngắn hạn chủ yếu bằng cách nào vì bị cấm nhận tiền gửi tiết kiệm cá nhân?",
+          "num": 29,
+          "question": "Một người gửi tiết kiệm với lãi suất danh nghĩa là 7,0%/năm trong bối cảnh tỷ lệ lạm phát của năm đó là 3,0%/năm. Theo phương trình Fisher, lãi suất thực xấp xỉ ($r \\approx i - \\pi$) và lãi suất thực chính xác ($r = \\frac{1+i}{1+\\pi} - 1$) mà người gửi thực sự nhận được là bao nhiêu?",
           "options": {
-            "A": "Phát hành giấy tờ có giá ngắn hạn (hoặc nhận tiền gửi có kỳ hạn từ các tổ chức).",
-            "B": "In tiền mặt bổ sung trực tiếp.",
-            "C": "Phát hành tín phiếu kho bạc thay Bộ Tài chính.",
-            "D": "Nhận tiền gửi không kỳ hạn qua tài khoản thanh toán của sinh viên."
+            "A": "Xấp xỉ 10,0%/năm (cộng dồn với lạm phát).",
+            "B": "Xấp xỉ 4,0%/năm (chính xác khoảng 3,88%/năm).",
+            "C": "Xấp xỉ 2,33%/năm (lấy lãi danh nghĩa chia lạm phát).",
+            "D": "Bằng đúng 7,0%/năm vì lạm phát không ảnh hưởng sức mua."
+          },
+          "answer": "B",
+          "explanation": "Lãi suất thực phản ánh sức mua thực tế sau khi đã LOẠI TRỪ lạm phát (tránh bẫy cộng dồn sai): xấp xỉ r ≈ 7% − 3% = 4,0%/năm; tính chính xác theo công thức Fisher: (1,07 / 1,03) − 1 ≈ 3,88%/năm.",
+          "optionReasons": {
+            "A": "Phép cộng (7% + 3% = 10%) là nhầm lẫn phổ biến khi tính ngược; để bù đắp lạm phát mới lấy lãi thực cộng lạm phát để ra lãi danh nghĩa, còn tính lãi thực phải trừ đi lạm phát.",
+            "B": "Theo phương trình Fisher, lãi suất thực xấp xỉ bằng lãi suất danh nghĩa trừ tỷ lệ lạm phát (7% − 3% = 4,0%/năm), và công thức chính xác cho kết quả (1,07 / 1,03) − 1 ≈ 3,88%/năm.",
+            "C": "Không có công thức lấy lãi suất danh nghĩa chia cho tỷ lệ lạm phát; tỷ số đúng trong phương trình Fisher là (1 + lãi suất danh nghĩa) chia cho (1 + tỷ lệ lạm phát) rồi trừ 1.",
+            "D": "Mức 7,0%/năm chỉ là lãi suất danh nghĩa trên hợp đồng; khi giá cả tăng 3%, sức mua thực tế của khoản tiền nhận về bị suy giảm tương ứng."
+          },
+          "legalRef": "Chương 2 – Bài tập áp dụng: Lãi suất danh nghĩa vs Lãi suất thực (Phương trình Fisher)",
+          "lawUpdated": false,
+          "lawNote": "",
+          "isCore": true
+        },
+        {
+          "id": "tt_c2_q45",
+          "chapter": 2,
+          "num": 30,
+          "question": "Trong điều hành chính sách tiền tệ của Ngân hàng Nhà nước (NHNN) trên Thị trường tiền tệ, điểm khác biệt giữa nghiệp vụ 'Tái cấp vốn' và 'Tái chiết khấu' là gì?",
+          "options": {
+            "A": "Tái cấp vốn là NHTM cho NHNN vay tiền, còn tái chiết khấu là NHTM bán cổ phiếu cho doanh nghiệp.",
+            "B": "Cả hai đều là giao dịch giữa doanh nghiệp sản xuất với quỹ đầu tư.",
+            "C": "Tái cấp vốn áp dụng với khách hàng cá nhân, còn tái chiết khấu áp dụng với Kho bạc Nhà nước.",
+            "D": "Tái cấp vốn là NHNN cấp tín dụng có bảo đảm bằng cầm cố giấy tờ có giá (hoặc cho vay lại theo hồ sơ tín dụng) cho TCTD, còn tái chiết khấu là NHNN mua lại giấy tờ có giá chưa đến hạn thanh toán từ TCTD."
+          },
+          "answer": "D",
+          "explanation": "Lãi suất tái cấp vốn và lãi suất tái chiết khấu là hai công cụ lãi suất điều hành chủ chốt của NHNN đối với các TCTD nhằm điều tiết thanh khoản ngắn hạn và cung tiền trên thị trường tiền tệ.",
+          "optionReasons": {
+            "A": "Trong cả hai nghiệp vụ, NHNN đóng vai trò là 'người cho vay cuối cùng' cung ứng vốn cho các tổ chức tín dụng, không phải chiều ngược lại và không giao dịch cổ phiếu doanh nghiệp.",
+            "B": "Đây là nghiệp vụ điều hành chính sách tiền tệ độc quyền giữa NHTW (NHNN) và các tổ chức tín dụng, không phải giao dịch giữa doanh nghiệp với quỹ đầu tư.",
+            "C": "NHNN không thực hiện tái cấp vốn trực tiếp cho khách hàng cá nhân; đối tượng của cả tái cấp vốn và tái chiết khấu là các tổ chức tín dụng.",
+            "D": "Theo Luật NHNN Việt Nam, tái cấp vốn gồm cho vay có bảo đảm bằng cầm cố giấy tờ có giá hoặc cho vay lại theo hồ sơ tín dụng, còn tái chiết khấu là NHNN mua lại có kỳ hạn hoặc mua hẳn giấy tờ có giá còn thời hạn của TCTD."
+          },
+          "legalRef": "Chương 2 – Buổi 1 & Luật Ngân hàng Nhà nước 2010: Công cụ tái cấp vốn và tái chiết khấu",
+          "lawUpdated": false,
+          "lawNote": "",
+          "isCore": true
+        },
+        {
+          "id": "tt_c2_q46",
+          "chapter": 2,
+          "num": 31,
+          "question": "Trên thị trường tiền tệ Việt Nam, 'Tín phiếu Ngân hàng Nhà nước' khác với 'Tín phiếu Kho bạc' ở mục tiêu phát hành cốt lõi nào?",
+          "options": {
+            "A": "Tín phiếu NHNN dùng để hút/điều tiết lượng tiền lưu thông trong điều hành chính sách tiền tệ; Tín phiếu Kho bạc dùng để bù đắp thiếu hụt tạm thời quỹ Ngân sách Nhà nước trong năm tài khóa.",
+            "B": "Tín phiếu NHNN có kỳ hạn trên 10 năm; Tín phiếu Kho bạc có kỳ hạn 5 năm.",
+            "C": "Tín phiếu NHNN bán trực tiếp cho mọi hộ gia đình để huy động vốn xây dựng đường cao tốc.",
+            "D": "Cả hai loại đều do Bộ Công Thương phát hành để bình ổn giá xăng dầu."
           },
           "answer": "A",
-          "explanation": "Công ty tài chính và công ty cho thuê tài chính là định chế tài chính phi ngân hàng nên không được nhận tiền gửi tiết kiệm của cá nhân; trên TTTT họ phải phát hành giấy tờ có giá ngắn hạn hoặc nhận tiền gửi có kỳ hạn của tổ chức để huy động vốn.",
+          "explanation": "Dù cùng là công cụ nợ ngắn hạn (≤ 12 tháng) thanh khoản cao và rủi ro gần như bằng 0, Tín phiếu NHNN phục vụ điều hành tiền tệ (hút tiền dư thừa khỏi hệ thống ngân hàng), còn Tín phiếu Kho bạc do KBNN phát hành để giải quyết thâm hụt ngân sách tạm thời.",
           "optionReasons": {
-            "A": "Do bị cấm nhận tiền gửi cá nhân và tiền gửi không kỳ hạn, công ty tài chính và công ty cho thuê tài chính phải huy động vốn bằng cách phát hành giấy tờ có giá ngắn hạn hoặc nhận tiền gửi có kỳ hạn của tổ chức.",
-            "B": "Quyền độc quyền phát hành tiền thuộc về Ngân hàng Trung ương, không một công ty tài chính nào được phép in tiền.",
-            "C": "Tín phiếu kho bạc chỉ do Bộ Tài chính (Kho bạc Nhà nước) phát hành để bù đắp thiếu hụt ngân sách, công ty tài chính không được phát hành thay.",
-            "D": "Định chế tài chính phi ngân hàng bị cấm tuyệt đối cả việc nhận tiền gửi không kỳ hạn lẫn cung ứng dịch vụ thanh toán qua tài khoản và nhận tiền gửi của cá nhân."
+            "A": "Phân biệt đúng chủ thể và mục đích: NHNN phát hành tín phiếu NHNN để hút bớt tiền từ các TCTD nhằm điều tiết thanh khoản/lạm phát; Bộ Tài chính (qua KBNN) phát hành tín phiếu KBNN để bù đắp thiếu hụt ngân sách tạm thời.",
+            "B": "Cả tín phiếu NHNN và tín phiếu Kho bạc đều là công cụ ngắn hạn của thị trường tiền tệ với kỳ hạn tối đa 12 tháng (52 tuần), không có kỳ hạn 5 hay 10 năm.",
+            "C": "Tín phiếu NHNN phát hành qua hệ thống đấu thầu tiền tệ cho các tổ chức tín dụng tham gia, không bán trực tiếp cho hộ gia đình để xây dựng hạ tầng.",
+            "D": "Bộ Công Thương không có thẩm quyền phát hành tín phiếu NHNN hay tín phiếu Kho bạc Nhà nước."
           },
-          "legalRef": "Chương 2 – Buổi 2: Tổ chức tài chính khác trên TTTT",
+          "legalRef": "Chương 2 – Buổi 2 & Nghị định 95/2018/NĐ-CP: Phân biệt Tín phiếu NHNN và Tín phiếu Kho bạc",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         }
       ]
     },
@@ -1944,7 +1523,8 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 3 – Buổi 3 & 4; Điều 4 Luật Chứng khoán 2019",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c3_q2",
@@ -1967,35 +1547,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 3 – Buổi 4; Khoản 3 Điều 4 Luật Chứng khoán 2019",
           "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c3_q3",
-          "chapter": 3,
-          "num": 3,
-          "question": "Trong giao dịch phát hành trái phiếu, người phát hành và người mua trái phiếu được gọi lần lượt là gì?",
-          "options": {
-            "A": "Nhà bảo lãnh và Người thụ hưởng bảo hiểm.",
-            "B": "Con nợ (người đi vay) và Trái chủ (chủ nợ/người cho vay).",
-            "C": "Công ty quản lý quỹ và Thành viên lập quỹ.",
-            "D": "Cổ đông và Ban kiểm soát."
-          },
-          "answer": "B",
-          "explanation": "Trái phiếu là chứng khoán nợ: tổ chức phát hành là bên đi vay (con nợ), còn người mua/nắm giữ trái phiếu là trái chủ (chủ nợ), có quyền đòi gốc và lãi theo cam kết.",
-          "optionReasons": {
-            "A": "Nhà bảo lãnh và người thụ hưởng bảo hiểm là các chủ thể trong quan hệ bảo hiểm hoặc bảo lãnh, không phải tên gọi hai bên phát hành và nắm giữ trái phiếu.",
-            "B": "Vì trái phiếu là chứng khoán nợ, tổ chức phát hành đóng vai trò người đi vay (con nợ) còn người mua nắm giữ trái phiếu là trái chủ (chủ nợ) có quyền đòi gốc và lãi.",
-            "C": "Công ty quản lý quỹ và thành viên lập quỹ là các chủ thể trong hoạt động của quỹ đầu tư chứng khoán (chứng chỉ quỹ), không phải giao dịch trái phiếu.",
-            "D": "Cổ đông là chủ sở hữu cổ phần trong công ty cổ phần và Ban kiểm soát là cơ quan giám sát nội bộ, không phải bên đi vay và cho vay trong quan hệ trái phiếu."
-          },
-          "legalRef": "Chương 3 – Buổi 3: Khái niệm trái phiếu; Khoản 3 Điều 4 Luật Chứng khoán 2019",
-          "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c3_q4",
           "chapter": 3,
-          "num": 4,
+          "num": 3,
           "question": "Thu nhập từ lãi của trái phiếu (trái tức) có phụ thuộc vào kết quả kinh doanh hàng năm của doanh nghiệp phát hành hay không?",
           "options": {
             "A": "Có, chỉ khi doanh nghiệp có lãi mới phải trả trái tức.",
@@ -2013,12 +1571,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 3 – Buổi 3: Đặc điểm thu nhập trái phiếu",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
         },
         {
           "id": "tt_c3_q5",
           "chapter": 3,
-          "num": 5,
+          "num": 4,
           "question": "Một trái phiếu có mệnh giá 100.000 đồng, lãi suất coupon (danh nghĩa) là 9%/năm, trả lãi định kỳ 6 tháng một lần. Tổng trái tức nhận được mỗi năm và số tiền nhận mỗi kỳ 6 tháng là bao nhiêu?",
           "options": {
             "A": "9.000 đồng/năm; mỗi kỳ 6 tháng nhận 4.500 đồng.",
@@ -2036,12 +1595,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 3 – Buổi 3: Công thức tính trái tức",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c3_q6",
           "chapter": 3,
-          "num": 6,
+          "num": 5,
           "question": "Khi phân loại theo chủ thể phát hành tại Việt Nam, ba công cụ nào thuộc nhóm Trái phiếu Chính phủ?",
           "options": {
             "A": "Trái phiếu kho bạc, Chứng chỉ tiền gửi và Cổ phiếu ưu đãi.",
@@ -2059,12 +1619,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 3 – Buổi 3: Phân loại theo chủ thể phát hành (Luật Quản lý nợ công 2017 & Nghị định 95/2018/NĐ-CP)",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c3_q7",
           "chapter": 3,
-          "num": 7,
+          "num": 6,
           "question": "Loại hình doanh nghiệp nào được phép phát hành 'Trái phiếu được Chính phủ bảo lãnh'?",
           "options": {
             "A": "Chỉ dành cho các doanh nghiệp thuộc sở hữu nhà nước (DNNN) có Chính phủ đứng ra bảo lãnh.",
@@ -2082,12 +1643,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 3 – Buổi 3: Trái phiếu được Chính phủ bảo lãnh (Luật Quản lý nợ công 2017)",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
         },
         {
           "id": "tt_c3_q8",
           "chapter": 3,
-          "num": 8,
+          "num": 7,
           "question": "Khi một Ngân hàng thương mại hoặc Công ty chứng khoán phát hành trái phiếu kỳ hạn 5 năm để huy động vốn, loại trái phiếu này được gọi là gì?",
           "options": {
             "A": "Trái phiếu định chế tài chính.",
@@ -2105,12 +1667,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 3 – Buổi 3: Lưu ý thuật ngữ Trái phiếu doanh nghiệp; Luật Chứng khoán 2019",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c3_q9",
           "chapter": 3,
-          "num": 9,
+          "num": 8,
           "question": "Theo phương thức hoàn trả, hai loại trái phiếu thuộc nhóm Trái phiếu Zero-coupon (không trả lãi định kỳ) là gì?",
           "options": {
             "A": "Trái phiếu ký danh và trái phiếu vô danh.",
@@ -2128,35 +1691,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 3 – Buổi 3: Phân loại theo phương thức hoàn trả",
           "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c3_q10",
-          "chapter": 3,
-          "num": 10,
-          "question": "Một trái phiếu kỳ hạn 5 năm trong suốt 5 năm không trả lãi định kỳ, đến cuối năm thứ 5 mới thanh toán toàn bộ vốn gốc cộng tổng tiền lãi một lần. Đây là loại trái phiếu gì?",
-          "options": {
-            "A": "Trái phiếu chuyển đổi.",
-            "B": "Trái phiếu chiết khấu.",
-            "C": "Trái phiếu coupon.",
-            "D": "Trái phiếu gộp."
-          },
-          "answer": "D",
-          "explanation": "Trái phiếu gộp là một dạng Zero-coupon bond không trả lãi định kỳ mà gộp toàn bộ tiền lãi thanh toán cùng vốn gốc một lần duy nhất vào ngày đáo hạn.",
-          "optionReasons": {
-            "A": "Trái phiếu chuyển đổi là trái phiếu cho phép chuyển thành cổ phiếu của công ty cổ phần phát hành, không định nghĩa bởi việc gộp trả gốc và lãi cuối kỳ.",
-            "B": "Trái phiếu chiết khấu được bán thấp hơn mệnh giá để hưởng lãi ngay từ đầu kỳ và chỉ nhận đúng mệnh giá khi đáo hạn, không cộng thêm tiền lãi vào cuối kỳ.",
-            "C": "Trái phiếu coupon thực hiện trả lãi định kỳ (thường 6 tháng hoặc 1 năm một lần) chứ không dồn toàn bộ lãi đến cuối năm thứ 5 mới trả.",
-            "D": "Trái phiếu gộp thuộc nhóm Zero-coupon, không trả lãi định kỳ mà gộp toàn bộ tiền lãi để thanh toán cùng vốn gốc một lần duy nhất vào ngày đáo hạn."
-          },
-          "legalRef": "Chương 3 – Buổi 3: Trái phiếu gộp",
-          "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c3_q11",
           "chapter": 3,
-          "num": 11,
+          "num": 9,
           "question": "Trái phiếu có đảm bảo có thể được đảm bảo bằng ba hình thức nào sau đây?",
           "options": {
             "A": "Uy tín thương hiệu; lượng khách hàng hiện tại; và báo cáo doanh thu chưa kiểm toán.",
@@ -2174,12 +1715,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 3 – Buổi 3: Trái phiếu có đảm bảo; Nghị định 155/2020/NĐ-CP & Nghị định 65/2022/NĐ-CP",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
         },
         {
           "id": "tt_c3_q12",
           "chapter": 3,
-          "num": 12,
+          "num": 10,
           "question": "Loại hình doanh nghiệp nào được phép phát hành Trái phiếu chuyển đổi?",
           "options": {
             "A": "Chỉ công ty cổ phần mới được phát hành.",
@@ -2197,12 +1739,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 3 – Buổi 3 & Buổi 9; Điều 15, Điều 31 Luật Chứng khoán 2019; Nghị định 65/2022/NĐ-CP",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c3_q13",
           "chapter": 3,
-          "num": 13,
+          "num": 11,
           "question": "So sánh lợi ích của 'Trái phiếu có thể mua lại' (Callable) và 'Trái phiếu có thể bán lại' (Puttable):",
           "options": {
             "A": "Trái phiếu có thể mua lại có lợi cho trái chủ; trái phiếu có thể bán lại có lợi cho tổ chức phát hành.",
@@ -2220,12 +1763,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 3 – Buổi 3: Trái phiếu mua lại vs bán lại",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c3_q14",
           "chapter": 3,
-          "num": 14,
+          "num": 12,
           "question": "Về hình thức sở hữu trái phiếu, điểm khác biệt giữa Trái phiếu ký danh và Trái phiếu vô danh là gì?",
           "options": {
             "A": "Trái phiếu vô danh chỉ do Chính phủ phát hành.",
@@ -2243,12 +1787,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 3 – Buổi 3: Hình thức sở hữu trái phiếu",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
         },
         {
           "id": "tt_c3_q15",
           "chapter": 3,
-          "num": 15,
+          "num": 13,
           "question": "Theo quy định pháp luật hiện hành tại Việt Nam (bao gồm Nghị định 65), mệnh giá trái phiếu phát hành ra công chúng và trái phiếu doanh nghiệp phát hành riêng lẻ lần lượt là bao nhiêu?",
           "options": {
             "A": "Ra công chúng: 10.000 đồng; Riêng lẻ: 100.000 đồng.",
@@ -2266,12 +1811,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 3 – Buổi 3; Khoản 2 Điều 10 Luật Chứng khoán 2019 & Khoản 4 Điều 1 Nghị định 65/2022/NĐ-CP",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c3_q16",
           "chapter": 3,
-          "num": 16,
+          "num": 14,
           "question": "Một trái phiếu có kỳ hạn gốc 10 năm được phát hành vào năm 2020. Tính đến năm 2026, 'thời hạn của trái phiếu' này được xác định là bao nhiêu?",
           "options": {
             "A": "10 năm.",
@@ -2289,12 +1835,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 3 – Buổi 3: Thời hạn còn lại của trái phiếu",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c3_q17",
           "chapter": 3,
-          "num": 17,
+          "num": 15,
           "question": "Trong phân loại riêng đối với trái phiếu, 'trái phiếu ngắn hạn' thường có thời hạn là bao nhiêu?",
           "options": {
             "A": "Trên 10 năm.",
@@ -2312,12 +1859,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 3 – Buổi 3 & Phụ lục: Thời hạn trái phiếu",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c3_q18",
           "chapter": 3,
-          "num": 18,
+          "num": 16,
           "question": "Một trái phiếu áp dụng lãi suất thả nổi được công bố bằng: Lãi suất tham chiếu (bình quân lãi suất huy động 12 tháng của 4 ngân hàng quốc doanh) + biên độ phụ trội cố định 4%/năm. Nếu tại kỳ tính lãi, lãi suất tham chiếu bình quân là 8%/năm thì lãi suất trái phiếu của kỳ đó là bao nhiêu?",
           "options": {
             "A": "12%/năm.",
@@ -2335,35 +1883,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 3 – Buổi 3: Lãi suất thả nổi trái phiếu",
           "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c3_q19",
-          "chapter": 3,
-          "num": 19,
-          "question": "Trái phiếu trả lãi trì hoãn thường được doanh nghiệp phát hành trong bối cảnh nào?",
-          "options": {
-            "A": "Khi Bộ Tài chính phát hành tín phiếu kho bạc dưới 3 tháng.",
-            "B": "Khi doanh nghiệp đã hoàn toàn ngừng hoạt động kinh doanh.",
-            "C": "Khi doanh nghiệp muốn trốn thuế thu nhập doanh nghiệp vĩnh viễn.",
-            "D": "Khi dự án đầu tư ban đầu chưa phát sinh dòng tiền nên trả một số kỳ rồi tạm ngưng, sau đó khi dự án đi vào vận hành mới tiếp tục trả lãi."
-          },
-          "answer": "D",
-          "explanation": "Trái phiếu trả lãi trì hoãn thiết kế phù hợp với dự án chưa có dòng tiền ngay ở giai đoạn đầu (tạm ngưng trả lãi một thời gian, rồi tiếp tục trả khi dự án vận hành sinh tiền), tuy nhiên loại này ít được phát hành.",
-          "optionReasons": {
-            "A": "Tín phiếu kho bạc dưới 3 tháng do Bộ Tài chính phát hành là công cụ chiết khấu ngắn hạn trên thị trường tiền tệ, không trả lãi coupon hay trì hoãn lãi.",
-            "B": "Nếu doanh nghiệp đã hoàn toàn ngừng hoạt động kinh doanh thì sẽ mất khả năng phát hành và thanh toán trái phiếu chứ không phải thiết kế trả lãi trì hoãn cho dự án.",
-            "C": "Việc giãn nhịp trả lãi là để phù hợp với dòng tiền của dự án đầu tư chứ không phải công cụ để trốn thuế thu nhập doanh nghiệp vĩnh viễn.",
-            "D": "Trái phiếu trả lãi trì hoãn được thiết kế khi dự án ở giai đoạn đầu chưa sinh dòng tiền (tạm ngưng trả lãi một thời gian sau vài kỳ đầu), đến khi dự án vận hành tạo dòng tiền mới tiếp tục chi trả."
-          },
-          "legalRef": "Chương 3 – Buổi 3: Các loại lãi suất coupon",
-          "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c3_q20",
           "chapter": 3,
-          "num": 20,
+          "num": 17,
           "question": "Khi khách hàng đến ngân hàng mua trái phiếu doanh nghiệp do nhân viên ngân hàng giới thiệu/tư vấn, rủi ro và trách nhiệm pháp lý thực tế là gì?",
           "options": {
             "A": "Khách hàng có quyền đòi nhân viên tư vấn ngân hàng tự bỏ tiền túi bồi thường.",
@@ -2381,12 +1907,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 3 – Buổi 3: Rủi ro tín dụng trái phiếu doanh nghiệp; Thông tư 16/2021/TT-NHNN & Nghị định 65/2022/NĐ-CP",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
         },
         {
           "id": "tt_c3_q21",
           "chapter": 3,
-          "num": 21,
+          "num": 18,
           "question": "Theo quy định tại Nghị định 65 về trái phiếu doanh nghiệp phát hành riêng lẻ được giảng trên lớp, quy định nào sau đây là ĐÚNG?",
           "options": {
             "A": "Nhà đầu tư khi mua trái phiếu riêng lẻ phải ký văn bản xác nhận đã hiểu và chấp nhận rủi ro; giá trị giao dịch tối thiểu 100 triệu đồng; NĐT chuyên nghiệp cần danh mục tối thiểu 2 tỷ đồng trong 180 ngày.",
@@ -2404,12 +1931,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 3 – Buổi 3; Nghị định 65/2022/NĐ-CP (sửa đổi NĐ 153/2020/NĐ-CP) & Điều 11 Luật Chứng khoán 2019",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
         },
         {
           "id": "tt_c3_q22",
           "chapter": 3,
-          "num": 22,
+          "num": 19,
           "question": "Rủi ro lãi suất (rủi ro thị trường) tác động trực tiếp và mạnh mẽ nhất đến loại trái phiếu nào?",
           "options": {
             "A": "Tín phiếu kho bạc có kỳ hạn 1 tuần.",
@@ -2427,12 +1955,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 3 – Buổi 3 & 4: Rủi ro lãi suất",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
         },
         {
           "id": "tt_c3_q23",
           "chapter": 3,
-          "num": 23,
+          "num": 20,
           "question": "Trên thị trường sơ cấp, đối với trái phiếu coupon (hoặc trái phiếu gộp), nếu tổ chức phát hành bán ra với 'Giá bán < Mệnh giá' thì lãi suất thực tế mà trái chủ được hưởng sẽ như thế nào so với lãi suất coupon?",
           "options": {
             "A": "Lớn hơn lãi suất coupon.",
@@ -2450,35 +1979,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 3 – Buổi 4: Quan hệ giá bán và lãi suất sơ cấp",
           "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c3_q24",
-          "chapter": 3,
-          "num": 24,
-          "question": "Trên thị trường sơ cấp, đối với trái phiếu coupon, nếu nhà đầu tư mua với 'Giá bán > Mệnh giá' thì lãi suất thực tế được hưởng sẽ như thế nào?",
-          "options": {
-            "A": "Lớn hơn lãi suất coupon.",
-            "B": "Bằng đúng lãi suất coupon.",
-            "C": "Nhỏ hơn lãi suất coupon.",
-            "D": "Gấp đôi lãi suất coupon."
-          },
-          "answer": "C",
-          "explanation": "Do phải bỏ số tiền mua ban đầu cao hơn mệnh giá trong khi khi đáo hạn chỉ thu hồi đúng mệnh giá gốc, phần chênh lệch bị lỗ vốn làm lãi suất thực tế nhận được nhỏ hơn lãi suất coupon.",
-          "optionReasons": {
-            "A": "Lãi suất thực tế chỉ lớn hơn lãi suất coupon khi nhà đầu tư mua được trái phiếu với giá thấp hơn mệnh giá.",
-            "B": "Lãi suất thực tế chỉ tương đương lãi suất coupon khi giá bán sơ cấp bằng đúng mệnh giá trái phiếu.",
-            "C": "Do phải bỏ số vốn ban đầu cao hơn mệnh giá trong khi ngày đáo hạn chỉ thu về đúng mệnh giá gốc, phần lỗ chênh lệch vốn này làm lãi suất thực tế thấp hơn lãi suất coupon.",
-            "D": "Giá mua cao hơn mệnh giá làm giảm lợi suất thực nhận chứ không làm lãi suất thực tế tăng gấp đôi."
-          },
-          "legalRef": "Chương 3 – Buổi 4: Quan hệ giá bán và lãi suất sơ cấp",
-          "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c3_q25",
           "chapter": 3,
-          "num": 25,
+          "num": 21,
           "question": "Trên thị trường thứ cấp, mối quan hệ giữa Thị giá của trái phiếu lãi suất cố định và Lãi suất thị trường là gì?",
           "options": {
             "A": "Hoàn toàn độc lập, không liên quan đến nhau.",
@@ -2496,12 +2003,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 3 – Buổi 3 & 4: Quan hệ giá trái phiếu và lãi suất",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c3_q26",
           "chapter": 3,
-          "num": 26,
+          "num": 22,
           "question": "Một nhà đầu tư đang nắm giữ trái phiếu lãi suất coupon cố định 10%/năm. Nếu lãi suất thị trường hiện tại tăng lên 12%/năm, diễn biến nào sau đây sẽ xảy ra trên thị trường thứ cấp?",
           "options": {
             "A": "Nhà đầu tư tranh nhau mua trái phiếu 10% khiến thị giá tăng cao hơn mệnh giá.",
@@ -2519,35 +2027,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 3 – Buổi 3 & 4: Ví dụ coupon 10% vs thị trường 12%",
           "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c3_q27",
-          "chapter": 3,
-          "num": 27,
-          "question": "Một trái phiếu có lãi suất coupon cố định 10%/năm đang giao dịch trên thị trường thứ cấp khi lãi suất thị trường giảm xuống 8%/năm. Thị giá trái phiếu lúc này sẽ ở trạng thái nào?",
-          "options": {
-            "A": "Thị giá > Mệnh giá (phụ trội).",
-            "B": "Thị giá = Mệnh giá.",
-            "C": "Thị giá < Mệnh giá (chiết khấu).",
-            "D": "Thị giá = 0 đồng."
-          },
-          "answer": "A",
-          "explanation": "Vì lãi suất coupon (10%) cao hơn lãi suất thị trường (8%), nhà đầu tư đổ xô đi mua trái phiếu 10% để hưởng lãi cao, đẩy cầu vượt cung khiến thị giá tăng cao hơn mệnh giá.",
-          "optionReasons": {
-            "A": "Do lãi suất coupon 10%/năm hấp dẫn hơn mức lãi suất thị trường 8%/năm, nhu cầu mua tăng mạnh khiến cầu vượt cung và đẩy thị giá cao hơn mệnh giá (trái phiếu phụ trội).",
-            "B": "Thị giá chỉ bằng mệnh giá khi lãi suất thị trường bằng đúng lãi suất coupon (10%/năm).",
-            "C": "Trạng thái thị giá nhỏ hơn mệnh giá (chiết khấu) chỉ xảy ra khi lãi suất thị trường cao hơn lãi suất coupon.",
-            "D": "Trái phiếu vẫn trả đều lãi 10%/năm và hoàn trả gốc khi đáo hạn nên thị giá tăng cao hơn mệnh giá chứ không thể bằng 0 đồng."
-          },
-          "legalRef": "Chương 3 – Buổi 4: Ví dụ coupon 10% vs thị trường 8%",
-          "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
         },
         {
           "id": "tt_c3_q28",
           "chapter": 3,
-          "num": 28,
+          "num": 23,
           "question": "Theo 'Quy luật hội tụ về mệnh giá', nếu doanh nghiệp phát hành không gặp biến cố mất khả năng thanh toán, vào đúng ngày đáo hạn thì thị giá trái phiếu sẽ như thế nào?",
           "options": {
             "A": "Luôn cao hơn mệnh giá 10%.",
@@ -2565,12 +2051,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 3 – Buổi 4: Quy luật hội tụ về mệnh giá",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c3_q29",
           "chapter": 3,
-          "num": 29,
+          "num": 24,
           "question": "Một trái phiếu mệnh giá 100.000 đồng trước đó đang giao dịch với thị giá 115.000 đồng (Thị giá > Mệnh giá). Nếu doanh nghiệp không vỡ nợ và lãi suất không đổi, càng tiến sát về ngày đáo hạn thì xu hướng thị giá của trái phiếu này là gì?",
           "options": {
             "A": "Tiếp tục tăng lên 130.000 đồng.",
@@ -2588,81 +2075,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 3 – Buổi 4: Xu hướng thị giá sát ngày đáo hạn",
           "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c3_q30",
-          "chapter": 3,
-          "num": 30,
-          "question": "Tại sao việc phát triển thị trường trái phiếu lại giúp hỗ trợ Ngân hàng Trung ương thực thi chính sách tiền tệ qua nghiệp vụ thị trường mở (OMO)?",
-          "options": {
-            "A": "Vì thị trường trái phiếu cho phép NHTW trực tiếp phát hành cổ phiếu.",
-            "B": "Vì trái phiếu giúp xóa bỏ hoàn toàn vai trò của ngân hàng thương mại.",
-            "C": "Vì NHTW chỉ thích mua cổ phiếu đầu cơ giá rẻ.",
-            "D": "Vì Trái phiếu Chính phủ đáp ứng hai tiêu chí NHTW ưa thích trong OMO là quy mô giá trị lớn và độ an toàn cực cao."
-          },
-          "answer": "D",
-          "explanation": "Khi thực hiện OMO mua bán GTCG để điều tiết cung tiền, NHTW ưu tiên tài sản có quy mô giá trị lớn và độ an toàn cực cao, mà Trái phiếu Chính phủ đáp ứng hoàn hảo cả hai yêu cầu này.",
-          "optionReasons": {
-            "A": "Ngân hàng Trung ương thực thi OMO bằng cách mua bán giấy tờ có giá (như tín phiếu, trái phiếu Chính phủ), không phải cơ quan phát hành cổ phiếu.",
-            "B": "Ngân hàng thương mại là đối tác giao dịch chủ yếu của Ngân hàng Trung ương trên thị trường mở chứ không bị xóa bỏ vai trò.",
-            "C": "Ngân hàng Trung ương không đầu cơ cổ phiếu và tuyệt đối tránh tài sản rủi ro cao khi thực hiện nghiệp vụ thị trường mở.",
-            "D": "Khi thực hiện OMO để bơm hoặc hút tiền, Ngân hàng Trung ương ưu tiên giấy tờ có giá có quy mô đủ lớn và độ an toàn cực cao, và Trái phiếu Chính phủ đáp ứng hoàn hảo cả hai tiêu chí này."
-          },
-          "legalRef": "Chương 3 – Buổi 4: Lợi ích vĩ mô của Thị trường trái phiếu",
-          "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c3_q31",
-          "chapter": 3,
-          "num": 31,
-          "question": "Tại sao sự phát triển của Thị trường trái phiếu doanh nghiệp lại giúp giảm áp lực và rủi ro thanh khoản cho hệ thống Ngân hàng thương mại?",
-          "options": {
-            "A": "Vì NHTM chủ yếu huy động vốn ngắn hạn (3–12 tháng, dễ bị rút trước hạn); nếu doanh nghiệp vay dài hạn 5–10 năm hoàn toàn từ NHTM sẽ gây mất cân đối kỳ hạn, nên phát hành trái phiếu giúp chia sẻ gánh nặng vốn trung dài hạn.",
-            "B": "Vì doanh nghiệp phát hành trái phiếu phải chuyển toàn bộ lợi nhuận về cho NHTM.",
-            "C": "Vì trái phiếu giúp NHTM không cần duy trì dự trữ bắt buộc.",
-            "D": "Vì NHTM không bao giờ cho doanh nghiệp vay ngắn hạn."
-          },
-          "answer": "A",
-          "explanation": "Nguồn huy động của NHTM chủ yếu là tiền gửi ngắn hạn (người gửi có thể rút sớm), nên việc cho vay quá nhiều dự án 5–10 năm dễ gây rủi ro thanh khoản. Phát triển thị trường trái phiếu (kênh trực tiếp/bán trực tiếp) giúp doanh nghiệp huy động vốn dài hạn mà không dồn hết áp lực lên ngân hàng.",
-          "optionReasons": {
-            "A": "Nguồn vốn huy động của ngân hàng thương mại chủ yếu là tiền gửi ngắn hạn có thể bị rút sớm, nên thị trường trái phiếu giúp doanh nghiệp tự huy động vốn trung dài hạn trực tiếp/bán trực tiếp, tránh dồn rủi ro mất cân đối kỳ hạn lên ngân hàng.",
-            "B": "Doanh nghiệp phát hành trái phiếu trả gốc và lãi cho trái chủ chứ không phải nộp toàn bộ lợi nhuận cho ngân hàng thương mại.",
-            "C": "Dự trữ bắt buộc là công cụ chính sách tiền tệ bắt buộc đối với mọi ngân hàng thương mại nhận tiền gửi, không thể miễn trừ nhờ thị trường trái phiếu.",
-            "D": "Cho vay ngắn hạn bổ sung vốn lưu động cho doanh nghiệp là một trong những hoạt động tín dụng thường xuyên và cốt lõi nhất của ngân hàng thương mại."
-          },
-          "legalRef": "Chương 3 – Buổi 4: Lợi ích vi mô đối với hệ thống tài chính",
-          "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c3_q32",
-          "chapter": 3,
-          "num": 32,
-          "question": "Nhận định nào sau đây ĐÚNG về dòng vốn khi giao dịch trái phiếu trên Thị trường sơ cấp và Thị trường thứ cấp?",
-          "options": {
-            "A": "Thị trường sơ cấp không tạo vốn; chỉ thị trường thứ cấp mới tạo vốn.",
-            "B": "Thị trường sơ cấp mang lại nguồn vốn cho tổ chức phát hành một lần duy nhất; thị trường thứ cấp chỉ tạo thanh khoản và KHÔNG mang lại vốn cho tổ chức phát hành.",
-            "C": "Cả sơ cấp và thứ cấp đều mang thêm vốn mới về cho tổ chức phát hành.",
-            "D": "Thị trường thứ cấp bắt buộc phải mua lại trái phiếu cho doanh nghiệp mỗi ngày."
-          },
-          "answer": "B",
-          "explanation": "Khi phát hành trên thị trường sơ cấp, tiền từ nhà đầu tư chảy về tổ chức phát hành 1 lần duy nhất. Khi mua đi bán lại trên thị trường thứ cấp, tiền chỉ luân chuyển giữa các nhà đầu tư, giúp tạo thanh khoản chứ không mang thêm vốn cho tổ chức phát hành.",
-          "optionReasons": {
-            "A": "Nhận định này bị đảo ngược hoàn toàn chức năng của hai thị trường: thị trường sơ cấp mới là nơi huy động vốn, còn thị trường thứ cấp tạo tính thanh khoản.",
-            "B": "Trên thị trường sơ cấp, tiền mua trái phiếu chảy trực tiếp về tổ chức phát hành một lần duy nhất khi phát hành mới; trên thị trường thứ cấp, tiền chỉ luân chuyển giữa các nhà đầu tư nên không tạo thêm vốn cho tổ chức phát hành.",
-            "C": "Giao dịch sang tay trên thị trường thứ cấp chỉ chuyển quyền sở hữu và tiền giữa các nhà đầu tư, tổ chức phát hành không thu thêm đồng vốn mới nào.",
-            "D": "Thị trường thứ cấp kết nối nhu cầu mua bán giữa các nhà đầu tư chứ không bắt buộc nhà đầu tư hay sàn giao dịch phải mua lại trái phiếu thay cho doanh nghiệp mỗi ngày."
-          },
-          "legalRef": "Chương 3 – Buổi 4: Cấu trúc Thị trường trái phiếu",
-          "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
         },
         {
           "id": "tt_c3_q33",
           "chapter": 3,
-          "num": 33,
+          "num": 25,
           "question": "Trái phiếu được đảm bảo bằng căn nhà riêng của ông Tổng Giám đốc (không phải tài sản của công ty phát hành) thuộc hình thức trái phiếu nào?",
           "options": {
             "A": "Trái phiếu chiết khấu phi rủi ro.",
@@ -2680,104 +2099,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 3 – Buổi 3: Phân loại theo phương thức đảm bảo",
           "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c3_q34",
-          "chapter": 3,
-          "num": 34,
-          "question": "Trong cấu trúc thị trường chứng khoán theo Điều 4 Luật Chứng khoán 2019, Thị trường trái phiếu nằm ở vị trí nào?",
-          "options": {
-            "A": "Thuộc Thị trường tiền tệ, tách rời khỏi Thị trường chứng khoán.",
-            "B": "Thuộc Thị trường giao ngay ngoại hối.",
-            "C": "Thuộc Thị trường chứng khoán, nằm trong Thị trường vốn (dài hạn).",
-            "D": "Thuộc Thị trường hàng hóa phái sinh."
-          },
-          "answer": "C",
-          "explanation": "Theo Điều 4 Luật CK 2019, trái phiếu là một loại chứng khoán nên Thị trường trái phiếu thuộc Thị trường chứng khoán và nằm trong Thị trường vốn (tài chính dài hạn).",
-          "optionReasons": {
-            "A": "Trái phiếu có kỳ hạn trên 1 năm nên không thuộc thị trường tiền tệ và theo Điều 4 Luật Chứng khoán 2019 là một loại chứng khoán nằm trong thị trường chứng khoán.",
-            "B": "Thị trường ngoại hối là nơi giao dịch tiền tệ và ngoại tệ (như USD, EUR), không phải nơi xếp loại giao dịch trái phiếu.",
-            "C": "Theo Điều 4 Luật Chứng khoán 2019, trái phiếu được xếp là một loại chứng khoán nên thị trường trái phiếu thuộc thị trường chứng khoán và nằm trong phân khu thị trường vốn dài hạn.",
-            "D": "Thị trường hàng hóa phái sinh giao dịch hợp đồng dựa trên hàng hóa cơ sở (nông sản, kim loại, năng lượng), không phải vị trí của thị trường trái phiếu."
-          },
-          "legalRef": "Chương 3 – Buổi 4; Khoản 1 & Khoản 3 Điều 4 Luật Chứng khoán 2019",
-          "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c3_q35",
-          "chapter": 3,
-          "num": 35,
-          "question": "Trái phiếu gia hạn (Extendable bonds) được nhắc tới trong bài học có đặc điểm gì so với trái phiếu thông thường không thể gia hạn?",
-          "options": {
-            "A": "Không bao giờ có ngày đáo hạn.",
-            "B": "Cho phép trái chủ hoặc bên phát hành gia hạn ngày đáo hạn; thường có giá bán cao hơn và lãi suất thấp hơn trái phiếu không gia hạn.",
-            "C": "Luôn có giá bán rẻ hơn và lãi suất cao hơn gấp đôi.",
-            "D": "Chỉ dành cho Chính phủ Việt Nam phát hành."
-          },
-          "answer": "B",
-          "explanation": "Theo tư liệu bài giảng (phóng sự tham khảo thị trường Mỹ), extendable bonds cho phép gia hạn ngày đáo hạn nên thường được bán với giá cao hơn và lãi suất thấp hơn trái phiếu không thể gia hạn.",
-          "optionReasons": {
-            "A": "Trái phiếu gia hạn vẫn có ngày đáo hạn xác định ban đầu và chỉ có quyền gia hạn thêm thời hạn đáo hạn theo điều kiện thỏa thuận, chứ không phải vô thời hạn hoàn toàn.",
-            "B": "Theo tư liệu bài học tham khảo từ thị trường Mỹ, trái phiếu gia hạn cho phép trái chủ hoặc tổ chức phát hành kéo dài thời gian đáo hạn nên có tính linh hoạt cao hơn, thường đi kèm giá bán cao hơn và lãi suất thấp hơn loại không gia hạn.",
-            "C": "Do có thêm quyền chọn gia hạn có giá trị nên giá bán thường cao hơn và lãi suất thấp hơn, chứ không phải giá rẻ hơn với lãi suất cao gấp đôi.",
-            "D": "Trái phiếu gia hạn được nêu trong bài giảng như một sản phẩm tham khảo trên thị trường Mỹ, không phải công cụ chỉ dành riêng cho Chính phủ Việt Nam."
-          },
-          "legalRef": "Chương 3 – Buổi 3: Trái phiếu gia hạn (Extendable bonds)",
-          "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c3_q36",
-          "chapter": 3,
-          "num": 36,
-          "question": "Khi phân tích lợi ích của thị trường trái phiếu đối với một doanh nghiệp đang có nguồn tiền nhàn rỗi (thặng dư vốn), doanh nghiệp đó có thể làm gì?",
-          "options": {
-            "A": "Mua trái phiếu của doanh nghiệp khác hoặc trái phiếu Chính phủ để đầu tư sinh lời thay vì chỉ gửi ngân hàng.",
-            "B": "Không được phép tham gia thị trường trái phiếu.",
-            "C": "Bắt buộc phải tự phát hành trái phiếu để vay thêm nợ.",
-            "D": "Chỉ được phép mua vàng miếng."
-          },
-          "answer": "A",
-          "explanation": "Ở góc độ vi mô, ngoài việc đa dạng hóa kênh huy động vốn khi thiếu vốn, thị trường trái phiếu còn tạo thêm kênh đầu tư sinh lời cho doanh nghiệp khi thặng dư vốn nhàn rỗi.",
-          "optionReasons": {
-            "A": "Khi tạm thời thặng dư vốn, doanh nghiệp có thể đóng vai trò chủ thể cung vốn mua trái phiếu Chính phủ hoặc trái phiếu doanh nghiệp khác để đa dạng hóa danh mục và tối ưu lợi suất thay vì chỉ gửi tiết kiệm.",
-            "B": "Doanh nghiệp là một trong những chủ thể đầu tư tổ chức quan trọng tham gia mua bán trên thị trường trái phiếu.",
-            "C": "Khi đang thừa tiền nhàn rỗi, doanh nghiệp cần tìm kênh đầu tư sinh lời chứ không bắt buộc phải phát hành trái phiếu để đi vay thêm nợ.",
-            "D": "Doanh nghiệp không bị giới hạn chỉ được mua vàng miếng mà hoàn toàn có quyền đầu tư vào các công cụ tài chính hợp pháp như trái phiếu."
-          },
-          "legalRef": "Chương 3 – Buổi 4: Lợi ích vi mô của Thị trường trái phiếu",
-          "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c3_q37",
-          "chapter": 3,
-          "num": 37,
-          "question": "Trên thị trường sơ cấp, đối với Trái phiếu Chính phủ dạng chiết khấu (zero-coupon chiết khấu), mối quan hệ giữa giá bán ban đầu và mệnh giá là gì?",
-          "options": {
-            "A": "Giá bán bằng mệnh giá và hàng tháng trả thêm lãi coupon.",
-            "B": "Giá bán luôn cao hơn mệnh giá.",
-            "C": "Không có mệnh giá cố định.",
-            "D": "Giá bán luôn thấp hơn mệnh giá và phần chênh lệch giữa mệnh giá với giá bán được coi là tiền lãi (trả đầu kỳ)."
-          },
-          "answer": "D",
-          "explanation": "Tương tự tín phiếu kho bạc, trái phiếu chiết khấu không trả lãi định kỳ mà bán với giá thấp hơn mệnh giá; phần chênh lệch (Mệnh giá - Giá bán) chính là tiền lãi của trái chủ.",
-          "optionReasons": {
-            "A": "Trái phiếu chiết khấu thuộc nhóm Zero-coupon nên không trả lãi coupon hàng tháng hay định kỳ.",
-            "B": "Nếu giá bán sơ cấp cao hơn mệnh giá trong khi không có lãi coupon và đáo hạn chỉ nhận đúng mệnh giá thì nhà đầu tư sẽ chắc chắn bị lỗ.",
-            "C": "Mọi trái phiếu phát hành đều phải có mệnh giá cố định để làm căn cứ hoàn trả vốn gốc khi đáo hạn (tại Việt Nam là 100.000 đồng hoặc bội số của 100.000 đồng).",
-            "D": "Tương tự tín phiếu kho bạc, trái phiếu chiết khấu không trả lãi định kỳ mà bán với giá thấp hơn mệnh giá; phần chênh lệch giữa mệnh giá thu về khi đáo hạn và giá mua ban đầu chính là tiền lãi."
-          },
-          "legalRef": "Chương 3 – Buổi 4: Giá bán sơ cấp trái phiếu chiết khấu",
-          "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
         },
         {
           "id": "tt_c3_q38",
           "chapter": 3,
-          "num": 38,
+          "num": 26,
           "question": "Trái phiếu Chính quyền địa phương tại Việt Nam do cơ quan nào phát hành và phục vụ mục đích gì?",
           "options": {
             "A": "Do Ngân hàng thương mại tư nhân phát hành để trả lương nhân viên.",
@@ -2795,12 +2123,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 3 – Buổi 3: Trái phiếu chính quyền địa phương (Luật Quản lý nợ công 2017 & Nghị định 93/2018/NĐ-CP)",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
         },
         {
           "id": "tt_c3_q39",
           "chapter": 3,
-          "num": 39,
+          "num": 27,
           "question": "Khi một công ty cổ phần phát hành Trái phiếu chuyển đổi, ba thông tin nào bắt buộc phải công bố rõ ngay khi phát hành?",
           "options": {
             "A": "Tỷ lệ chuyển đổi, giá chuyển đổi và lộ trình/thời gian chuyển đổi.",
@@ -2818,30 +2147,80 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 3 – Buổi 3: Quy định Trái phiếu chuyển đổi; Nghị định 155/2020/NĐ-CP & Nghị định 65/2022/NĐ-CP",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
         },
         {
-          "id": "tt_c3_q40",
+          "id": "tt_c3_q41",
           "chapter": 3,
-          "num": 40,
-          "question": "Một trái phiếu doanh nghiệp mệnh giá 100.000đ trước đó đang giao dịch trên thị trường thứ cấp ở mức 88.000đ (Discount bond: Thị giá < Mệnh giá). Nếu doanh nghiệp vẫn làm ăn bình thường và thanh toán đầy đủ gốc lãi, càng gần ngày đáo hạn thì thị giá trái phiếu này sẽ diễn biến như thế nào?",
+          "num": 28,
+          "question": "Một trái phiếu mệnh giá 100.000 đồng, lãi suất danh nghĩa (coupon) 8%/năm (trả lãi định kỳ mỗi năm 1 lần), đang được giao dịch trên thị trường thứ cấp với thị giá 80.000 đồng. Lãi suất hiện hành (Current Yield) của trái phiếu này là bao nhiêu và mối quan hệ với lãi suất danh nghĩa thế nào?",
           "options": {
-            "A": "Bị khóa vĩnh viễn không giao dịch được.",
-            "B": "Giảm tiếp xuống 50.000đ vào ngày đáo hạn.",
-            "C": "Tăng dần và tiến về đúng bằng 100.000đ (Mệnh giá) vào ngày đáo hạn.",
-            "D": "Đứng yên mãi ở mức 88.000đ."
+            "A": "8,0%/năm (bằng với lãi suất danh nghĩa).",
+            "B": "6,4%/năm (nhỏ hơn lãi suất danh nghĩa).",
+            "C": "10,0%/năm (lớn hơn lãi suất danh nghĩa vì thị giá đang thấp hơn mệnh giá).",
+            "D": "12,5%/năm (lớn hơn lãi suất danh nghĩa)."
           },
           "answer": "C",
-          "explanation": "Theo quy luật hội tụ về mệnh giá, nếu không có rủi ro vỡ nợ thì khi tiến sát ngày đáo hạn, trái phiếu chiết khấu (Thị giá < Mệnh giá) sẽ có thị giá tăng dần để về đúng bằng Mệnh giá (100.000đ) là số gốc được hoàn trả.",
+          "explanation": "Trái tức hàng năm = 100.000 × 8% = 8.000đ. Lãi suất hiện hành (Current Yield) = Trái tức hàng năm ÷ Thị giá hiện tại = 8.000 ÷ 80.000 = 10,0%/năm. Do nhà đầu tư chỉ bỏ 80.000đ nhưng vẫn nhận đủ 8.000đ tiền lãi nên lãi suất hiện hành luôn lớn hơn lãi suất danh nghĩa khi Thị giá < Mệnh giá.",
           "optionReasons": {
-            "A": "Trái phiếu doanh nghiệp vẫn được giao dịch bình thường trên thị trường thứ cấp cho đến sát thời điểm chốt danh sách thanh toán đáo hạn chứ không bị khóa vĩnh viễn.",
-            "B": "Nếu doanh nghiệp vẫn thanh toán đầy đủ gốc và lãi thì không có lý do gì thị giá giảm xuống 50.000đ khi sắp thu hồi đủ 100.000đ vốn gốc.",
-            "C": "Theo quy luật hội tụ về mệnh giá, khi không có rủi ro mất khả năng thanh toán, trái phiếu đang giao dịch dưới mệnh giá (88.000đ) sẽ có thị giá tăng dần và tiến về đúng bằng mệnh giá 100.000đ vào ngày đáo hạn.",
-            "D": "Nếu thị giá đứng yên ở 88.000đ ngay sát ngày đáo hạn, nhà đầu tư mua vào sẽ thu lợi bất thường 12.000đ chỉ sau vài ngày, nên lực cầu mua vào sẽ đẩy thị giá tăng dần về 100.000đ."
+            "A": "Mức 8,0% chỉ là lãi suất coupon tính trên mệnh giá 100.000đ, không phải lợi tức tính trên số vốn 80.000đ mà nhà đầu tư thực bỏ ra để mua trên thị trường thứ cấp.",
+            "B": "Lãi suất hiện hành chỉ nhỏ hơn lãi suất danh nghĩa khi trái phiếu được giao dịch với thị giá cao hơn mệnh giá (trên 100.000đ), không phải khi mua với giá chiết khấu 80.000đ.",
+            "C": "Áp dụng công thức Current Yield = Tiền lãi coupon hàng năm / Thị giá = 8.000 / 80.000 = 10,0%/năm; vì bỏ ra ít hơn mệnh giá để nhận cùng mức trái tức nên lãi suất hiện hành cao hơn lãi suất danh nghĩa.",
+            "D": "Mức 12,5% nhầm lẫn phép chia (100.000 / 80.000 trừ 1 là 25%, chia 2 là 12,5%), không phản ánh đúng công thức lấy tiền lãi coupon chia cho thị giá."
           },
-          "legalRef": "Chương 3 – Buổi 4: Quy luật hội tụ về mệnh giá (Discount bond)",
+          "legalRef": "Chương 3 – Bài tập áp dụng: Lãi suất hiện hành (Current Yield) và quan hệ Thị giá – Mệnh giá",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
+        },
+        {
+          "id": "tt_c3_q42",
+          "chapter": 3,
+          "num": 29,
+          "question": "Trong phân tích thị trường trái phiếu, hai thuật ngữ 'Đường cong lợi suất (Yield Curve)' và 'Chênh lệch tín dụng (Credit Spread)' dùng để chỉ điều gì?",
+          "options": {
+            "A": "Yield Curve biểu diễn giá cổ phiếu theo từng tháng; Credit Spread là phí môi giới chứng khoán.",
+            "B": "Yield Curve biểu diễn mức lợi suất đáo hạn của các trái phiếu cùng chất lượng tín dụng theo các kỳ hạn khác nhau; Credit Spread là phần chênh lệch lãi suất giữa trái phiếu doanh nghiệp và trái phiếu Chính phủ cùng kỳ hạn.",
+            "C": "Yield Curve chỉ áp dụng cho hợp đồng kỳ hạn ngoại hối; Credit Spread là tỷ lệ dự trữ bắt buộc của NHNN.",
+            "D": "Cả hai thuật ngữ đều chỉ mệnh giá trái phiếu phát hành lần đầu."
+          },
+          "answer": "B",
+          "explanation": "Đường cong lợi suất chuẩn (thường dựng từ trái phiếu Chính phủ nhiều kỳ hạn) cho thấy cấu trúc kỳ hạn của lãi suất; còn Credit Spread (lãi suất TPDN − lãi suất TPCP cùng kỳ hạn) phản ánh phần bù rủi ro tín dụng/vỡ nợ mà nhà đầu tư yêu cầu thêm khi mua TPDN.",
+          "optionReasons": {
+            "A": "Cả hai đều là khái niệm chuyên sâu của thị trường trái phiếu và định giá công cụ nợ, không phải biểu đồ giá cổ phiếu hay biểu phí môi giới của công ty chứng khoán.",
+            "B": "Yield Curve thể hiện mối quan hệ giữa lợi suất đáo hạn (YTM) và thời gian đáo hạn của các trái phiếu cùng mức xếp hạng tín dụng; Credit Spread đo phần lãi suất cộng thêm của TPDN so với TPCP cùng kỳ hạn để bù đắp rủi ro vỡ nợ.",
+            "C": "Giao dịch ngoại hối kỳ hạn dùng điểm kỳ hạn (forward points) theo chênh lệch lãi suất hai đồng tiền, còn dự trữ bắt buộc là công cụ chính sách tiền tệ, đều không phải ý nghĩa của hai thuật ngữ này.",
+            "D": "Mệnh giá trái phiếu tại Việt Nam được ấn định cố định theo quy định pháp luật (ví dụ 100.000đ hoặc 100 triệu đồng) chứ không phải đường cong lợi suất hay chênh lệch tín dụng."
+          },
+          "legalRef": "Chương 3 – Kiến thức mở rộng chọn lọc: Yield Curve & Credit Spread",
+          "lawUpdated": false,
+          "lawNote": "",
+          "isCore": false
+        },
+        {
+          "id": "tt_c3_q43",
+          "chapter": 3,
+          "num": 30,
+          "question": "Hệ số 'Duration' (kỳ hạn bình quân gia quyền) của một trái phiếu và khái niệm 'Trái phiếu mức độ đầu tư (Investment Grade)' có ý nghĩa chính xác là gì?",
+          "options": {
+            "A": "Duration đo mức độ nhạy cảm của giá trái phiếu trước biến động lãi suất thị trường; Investment Grade là trái phiếu được tổ chức xếp hạng đánh giá an toàn, rủi ro vỡ nợ thấp (từ BBB-/Baa3 trở lên).",
+            "B": "Duration là tổng số lần trả cổ tức của công ty; Investment Grade là cổ phiếu có thị giá thấp nhất sàn.",
+            "C": "Duration là số ngày nghỉ lễ trong năm; Investment Grade là trái phiếu có rủi ro vỡ nợ rất cao (rác).",
+            "D": "Duration càng nhỏ thì giá trái phiếu biến động càng mạnh khi lãi suất thay đổi."
+          },
+          "answer": "A",
+          "explanation": "Trái phiếu có kỳ hạn càng dài và lãi suất coupon càng thấp thì Duration càng lớn, đồng nghĩa giá biến động càng mạnh khi lãi suất thị trường thay đổi. Nhóm Investment Grade có xếp hạng tín nhiệm từ BBB- (S&P/Fitch) hoặc Baa3 (Moody's) trở lên.",
+          "optionReasons": {
+            "A": "Duration vừa thể hiện thời gian thu hồi vốn bình quân vừa đo độ nhạy của giá trái phiếu khi lãi suất biến động 1%; Investment Grade chỉ nhóm trái phiếu chất lượng tốt, rủi ro tín dụng thấp (từ BBB-/Baa3 trở lên).",
+            "B": "Trái phiếu trả trái tức (không phải cổ tức), và Investment Grade dùng để phân loại chất lượng tín nhiệm trái phiếu chứ không phải phân loại thị giá cổ phiếu.",
+            "C": "Trái phiếu rủi ro cao, xếp hạng dưới mức đầu tư (BB+/Ba1 trở xuống) gọi là trái phiếu rác/lợi suất cao (High-yield / Junk bond), trái ngược với Investment Grade.",
+            "D": "Mối quan hệ bị đảo ngược: Duration càng LỚN (ví dụ trái phiếu dài hạn hoặc zero-coupon) thì giá trái phiếu càng biến động mạnh khi lãi suất thị trường tăng hoặc giảm."
+          },
+          "legalRef": "Chương 3 – Kiến thức mở rộng chọn lọc: Duration & Xếp hạng tín nhiệm Investment Grade",
+          "lawUpdated": false,
+          "lawNote": "",
+          "isCore": false
         }
       ]
     },
@@ -2871,7 +2250,8 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 4 – Buổi 4: Khái niệm Công ty cổ phần (Điểm b khoản 1 Điều 111 Luật Doanh nghiệp 59/2020/QH14)",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c4_q2",
@@ -2894,7 +2274,8 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 4 – Buổi 4: Đặc điểm Công ty cổ phần (Điểm c khoản 1 Điều 111 Luật Doanh nghiệp 59/2020/QH14)",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
         },
         {
           "id": "tt_c4_q3",
@@ -2917,7 +2298,8 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 4 – Buổi 4: Điều 32 Luật CK 54/2019/QH14 (sửa đổi bởi Luật 56/2024/QH15)",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c4_q4",
@@ -2940,7 +2322,8 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 4 – Buổi 4: Phân biệt Cổ phần và Cổ phiếu (Điều 111, Điều 121 Luật Doanh nghiệp 59/2020/QH14)",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c4_q5",
@@ -2963,7 +2346,8 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 4 – Buổi 4: Thuật ngữ Cổ đông lớn (Khoản 18 Điều 4 Luật CK 54/2019/QH14)",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c4_q6",
@@ -2986,7 +2370,8 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 4 – Buổi 4: Quy định về Cổ đông sáng lập (Khoản 2, 3 Điều 120 Luật Doanh nghiệp 59/2020/QH14)",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c4_q7",
@@ -3009,7 +2394,8 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 4 – Buổi 4: Quyền của cổ đông phổ thông (Khoản 5 Điều 115 Luật Doanh nghiệp 59/2020/QH14)",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c4_q8",
@@ -3032,7 +2418,8 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 4 – Buổi 4: Thứ tự ưu tiên thanh toán khi phá sản (Điều 54 Luật Phá sản 2014)",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c4_q9",
@@ -3055,7 +2442,8 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 4 – Buổi 4: Quy tắc chuyển đổi cổ phần (Khoản 5 Điều 114 Luật Doanh nghiệp 59/2020/QH14)",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c4_q10",
@@ -3078,7 +2466,8 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 4 – Buổi 4: Cổ phiếu ưu đãi biểu quyết (Điều 116 Luật Doanh nghiệp 59/2020/QH14)",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c4_q11",
@@ -3101,7 +2490,8 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 4 – Buổi 4: Cổ phiếu ưu đãi cổ tức & hoàn lại (Điều 117, Điều 118 Luật Doanh nghiệp 59/2020/QH14)",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c4_q12",
@@ -3124,7 +2514,8 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 4 – Buổi 4: Phân loại theo tình trạng phát hành (Điều 36 Luật CK 54/2019/QH14)",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c4_q13",
@@ -3147,7 +2538,8 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 4 – Buổi 4: Công thức SLCP đang lưu hành & Vốn điều lệ",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c4_q14",
@@ -3170,7 +2562,8 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 4 – Buổi 4: Công thức Vốn hóa thị trường",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c4_q15",
@@ -3193,7 +2586,8 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 4 – Buổi 4: Công thức Giá trị sổ sách (BV)",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c4_q16",
@@ -3216,7 +2610,8 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 4 – Buổi 4: Công thức EPS",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c4_q17",
@@ -3239,81 +2634,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 4 – Buổi 4: Công thức cổ tức tiền mặt",
           "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c4_q18",
-          "chapter": 4,
-          "num": 18,
-          "question": "So sánh mối quan hệ giữa Thị giá và Giá trị nội tại của cổ phiếu trong ngắn hạn và dài hạn:",
-          "options": {
-            "A": "Trong ngắn hạn thị giá luôn bằng đúng giá trị nội tại; trong dài hạn thị giá tách rời giá trị nội tại.",
-            "B": "Giá trị nội tại của cổ phiếu luôn cố định bằng 10.000 đồng.",
-            "C": "Trong ngắn hạn thị giá có thể lệch xa giá trị nội tại do tâm lý đầu cơ hoặc hoảng loạn; nhưng về dài hạn thị giá luôn phản ánh và bám sát giá trị nội tại của doanh nghiệp.",
-            "D": "Thị giá luôn luôn cao hơn giá trị nội tại ở mọi thời điểm."
-          },
-          "answer": "C",
-          "explanation": "Trong ngắn hạn tâm lý hưng phấn hay hoảng loạn khiến thị giá lệch khỏi giá trị nội tại; nhưng về dài hạn, thị giá luôn phản ánh đúng và hội tụ về giá trị nội tại. Khi Thị giá < Giá trị nội tại là cơ hội nên mua.",
-          "optionReasons": {
-            "A": "Bị đảo ngược hoàn toàn quy luật vận động giá cổ phiếu giữa ngắn hạn và dài hạn.",
-            "B": "10.000 đồng là mệnh giá cố định ghi trên cổ phiếu phổ thông ở Việt Nam, không phải giá trị nội tại (giá trị thực biến động theo kết quả kinh doanh của doanh nghiệp).",
-            "C": "Đúng bản chất quy luật định giá được giảng viên phân tích: tâm lý thị trường chi phối ngắn hạn làm giá lệch khỏi giá trị thực, nhưng dài hạn giá luôn hội tụ về giá trị nội tại.",
-            "D": "Khi thị trường hoảng loạn bán tháo, thị giá hoàn toàn có thể giảm xuống thấp hơn nhiều so với giá trị nội tại."
-          },
-          "legalRef": "Chương 4 – Buổi 4: Thị giá vs Giá trị nội tại",
-          "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c4_q19",
-          "chapter": 4,
-          "num": 19,
-          "question": "Theo giải đáp của giảng viên cho sinh viên về đầu tư cổ phiếu dài hạn tại Việt Nam, yếu tố nào là quan trọng nhất quyết định giá trị bền vững?",
-          "options": {
-            "A": "Tin đồn lướt sóng hàng ngày trên mạng xã hội.",
-            "B": "Yếu tố vi mô nội tại của doanh nghiệp (sản phẩm/dịch vụ cạnh tranh, ban điều hành có tâm và năng lực, xu hướng ngành).",
-            "C": "Chỉ nhìn vào mệnh giá 10.000 đồng.",
-            "D": "Đầu tư vào các sàn ngoại hối tự do."
-          },
-          "answer": "B",
-          "explanation": "Vĩ mô biến động theo chu kỳ không ai kiểm soát được, còn đầu tư dài hạn thì yếu tố vi mô nội tại doanh nghiệp (năng lực quản trị, ban điều hành, sản phẩm tốt, triển vọng ngành) quyết định sự tăng trưởng bền vững của giá trị nội tại.",
-          "optionReasons": {
-            "A": "Tin đồn ngắn hạn gây nhiễu tâm lý thị trường và rủi ro đầu cơ, không tạo ra giá trị nội tại bền vững cho doanh nghiệp.",
-            "B": "Trong đầu tư dài hạn, các biến số vĩ mô biến động theo chu kỳ không thể kiểm soát, nên chất lượng nội tại của doanh nghiệp là yếu tố quyết định tăng trưởng giá trị bền vững.",
-            "C": "Mệnh giá 10.000 đồng chỉ là giá trị danh nghĩa để tính vốn điều lệ và cổ tức tiền mặt, không phản ánh năng lực sinh lời hay giá trị thực của doanh nghiệp.",
-            "D": "Giao dịch ngoại hối tự do trên các sàn trôi nổi không liên quan đến đầu tư cổ phiếu dài hạn và chưa được pháp luật Việt Nam công nhận bảo vệ."
-          },
-          "legalRef": "Chương 4 – Buổi 4: Thảo luận Q&A đầu tư dài hạn",
-          "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c4_q20",
-          "chapter": 4,
-          "num": 20,
-          "question": "Thu nhập của nhà đầu tư khi đầu tư cổ phiếu bao gồm hai khoản nào?",
-          "options": {
-            "A": "Cổ tức và lãi trên vốn đầu tư (chênh lệch giữa giá bán và giá mua).",
-            "B": "Tiền lãi chiết khấu và phí lưu ký.",
-            "C": "Lãi suất tham chiếu và phụ trội.",
-            "D": "Trái tức và phí quyền chọn."
-          },
-          "answer": "A",
-          "explanation": "Khác với trái phiếu chỉ có tiền lãi, nhà đầu tư cổ phiếu có 2 nguồn thu nhập: (1) Cổ tức (từ LN ròng và chính sách chia của ĐHĐCĐ) và (2) Lãi trên vốn (Giá bán - Giá mua trước đây).",
-          "optionReasons": {
-            "A": "Nhà đầu tư cổ phiếu nhận được thu nhập từ cổ tức do doanh nghiệp chia từ lợi nhuận ròng và phần chênh lệch giá tăng thêm khi bán cổ phiếu.",
-            "B": "Lãi chiết khấu áp dụng cho công cụ nợ như tín phiếu hay trái phiếu chiết khấu, còn phí lưu ký là khoản chi phí nhà đầu tư phải trả chứ không phải thu nhập.",
-            "C": "Lãi suất tham chiếu và phần biên độ phụ trội là cơ chế tính lãi của trái phiếu thả nổi hoặc khoản vay tín dụng, không phải thu nhập từ cổ phiếu.",
-            "D": "Trái tức là tiền lãi của trái phiếu, còn phí quyền chọn thuộc về hợp đồng quyền chọn trên thị trường phái sinh."
-          },
-          "legalRef": "Chương 4 – Buổi 4: Hai nguồn lợi nhuận cổ phiếu",
-          "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c4_q21",
           "chapter": 4,
-          "num": 21,
+          "num": 18,
           "question": "Rủi ro nào sau đây thuộc nhóm Rủi ro hệ thống và KHÔNG thể phòng ngừa bằng cách đa dạng hóa danh mục đầu tư?",
           "options": {
             "A": "Một nhà máy bị cháy kho nguyên liệu riêng lẻ.",
@@ -3331,35 +2658,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 4 – Buổi 4: Rủi ro hệ thống vs Phi hệ thống",
           "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c4_q22",
-          "chapter": 4,
-          "num": 22,
-          "question": "Khi lạm phát tăng cao khiến rủi ro sức mua gia tăng, dòng tiền của người dân thường có xu hướng dịch chuyển như thế nào và tác động ra sao đến giá cổ phiếu?",
-          "options": {
-            "A": "Cổ phiếu tự động chuyển thành trái phiếu Chính phủ.",
-            "B": "Lạm phát không hề ảnh hưởng tới tâm lý nắm giữ tài sản tài chính.",
-            "C": "Người dân có xu hướng rút khỏi tài sản tài chính để chuyển sang giữ tài sản thực (vàng, bất động sản), khiến giá cổ phiếu giảm.",
-            "D": "Người dân bán tài sản thực để mua ồ ạt cổ phiếu làm giá cổ phiếu tăng mạnh."
-          },
-          "answer": "C",
-          "explanation": "Khi lạm phát tăng cao, người dân lo ngại mất sức mua của tài sản tài chính nên chuyển sang trú ẩn ở tài sản thực (vàng, BĐS), gây áp lực giảm giá trên thị trường cổ phiếu.",
-          "optionReasons": {
-            "A": "Cổ phiếu là chứng khoán vốn của doanh nghiệp, không có cơ chế tự chuyển đổi thành công cụ nợ của Chính phủ.",
-            "B": "Lạm phát làm suy giảm sức mua thực tế của tiền và tài sản tài chính nên tác động trực tiếp đến hành vi dịch chuyển dòng tiền của nhà đầu tư.",
-            "C": "Lo ngại mất giá tiền tệ khi lạm phát cao thúc đẩy dòng tiền tìm kênh trú ẩn vào tài sản thực như vàng, bất động sản, làm giảm lực cầu và kéo giá cổ phiếu đi xuống.",
-            "D": "Ngược với quy luật trú ẩn lạm phát vì tài sản thực giữ giá trị tốt hơn tiền mặt và chứng khoán trong giai đoạn lạm phát tăng cao."
-          },
-          "legalRef": "Chương 4 – Buổi 4: Rủi ro sức mua (lạm phát)",
-          "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c4_q23",
           "chapter": 4,
-          "num": 23,
+          "num": 19,
           "question": "Sàn giao dịch chứng khoán nào ở Việt Nam là nơi giao dịch cổ phiếu của các Công ty đại chúng CHƯA niêm yết và được xếp vào Thị trường tập trung?",
           "options": {
             "A": "Sàn giao dịch ngoại hối tự do.",
@@ -3377,35 +2682,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 4 – Buổi 5: Phân loại sàn giao dịch (Điều 42, Điều 43 Luật CK 54/2019/QH14)",
           "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c4_q24",
-          "chapter": 4,
-          "num": 24,
-          "question": "Sở Giao dịch Chứng khoán TP.HCM (HOSE) và Sở Giao dịch Chứng khoán Hà Nội (HNX) hiện nay có mối quan hệ sở hữu như thế nào với Sở Giao dịch Chứng khoán Việt Nam (VNX)?",
-          "options": {
-            "A": "Cả HOSE và HNX đều là công ty con của Sở Giao dịch Chứng khoán Việt Nam (VNX).",
-            "B": "VNX là công ty con trực thuộc HOSE.",
-            "C": "HOSE và HNX là hai cơ quan hoàn toàn độc lập, không liên quan đến VNX.",
-            "D": "HNX là công ty mẹ quản lý HOSE và VNX."
-          },
-          "answer": "A",
-          "explanation": "Cơ cấu tổ chức hiện nay: Sở Giao dịch Chứng khoán Việt Nam (VNX) là công ty mẹ quản lý hai công ty con là Sở GDCK TP.HCM (HOSE) và Sở GDCK Hà Nội (HNX; HNX quản lý cả sàn HNX và sàn UPCoM).",
-          "optionReasons": {
-            "A": "Theo mô hình tổ chức hiện hành tại Điều 43 Luật Chứng khoán 54/2019/QH14, Sở Giao dịch Chứng khoán Việt Nam (VNX) là công ty mẹ quản lý hai công ty con là HOSE và HNX.",
-            "B": "Đảo ngược quan hệ sở hữu vì VNX đóng vai trò công ty mẹ quản lý chung, còn HOSE là công ty con.",
-            "C": "HOSE và HNX chịu sự quản lý, điều phối thống nhất của công ty mẹ VNX chứ không hoạt động tách rời hoàn toàn.",
-            "D": "HNX chỉ quản lý sàn HNX và sàn UPCoM với tư cách công ty con của VNX, không quản lý HOSE hay VNX."
-          },
-          "legalRef": "Chương 4 – Buổi 5 & Chương 7: VNX, HOSE, HNX (Điều 43 Luật CK 54/2019/QH14)",
-          "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c4_q25",
           "chapter": 4,
-          "num": 25,
+          "num": 20,
           "question": "Sàn giao dịch chứng khoán tập trung đầu tiên ở Việt Nam (HOSE) chính thức đi vào hoạt động từ ngày nào?",
           "options": {
             "A": "Ngày 08/03/2005.",
@@ -3423,35 +2706,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 4 – Buổi 5: Lịch sử sàn HOSE",
           "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c4_q26",
-          "chapter": 4,
-          "num": 26,
-          "question": "Công ty cổ phần A thực hiện phát hành cổ phiếu mới chỉ cho 45 nhà đầu tư cá nhân bình thường (không phải NĐT chuyên nghiệp), không quảng cáo trên truyền thông đại chúng. Đây là hình thức phát hành nào?",
-          "options": {
-            "A": "Chào bán cổ phiếu ra công chúng.",
-            "B": "Chào bán lần đầu ra công chúng (IPO).",
-            "C": "Chào bán cổ phiếu riêng lẻ.",
-            "D": "Chào bán qua sàn HOSE."
-          },
-          "answer": "C",
-          "explanation": "Chào bán riêng lẻ là chào bán cho dưới 100 nhà đầu tư (tối đa 99 người), không kể nhà đầu tư chứng khoán chuyên nghiệp, hoặc chỉ chào bán cho NĐT CK chuyên nghiệp, mang tính kín đáo không qua truyền thông đại chúng.",
-          "optionReasons": {
-            "A": "Chào bán ra công chúng áp dụng khi phát hành qua phương tiện thông tin đại chúng, cho từ 100 nhà đầu tư trở lên (không kể nhà đầu tư chứng khoán chuyên nghiệp) hoặc cho đối tượng không xác định.",
-            "B": "IPO là đợt chào bán cổ phiếu lần đầu ra công chúng, không phải đợt chào bán kín đáo cho dưới 100 nhà đầu tư.",
-            "C": "Theo khoản 20 Điều 4 Luật Chứng khoán 54/2019/QH14, việc chào bán không qua phương tiện truyền thông đại chúng và chỉ dành cho dưới 100 nhà đầu tư (45 người) không phải nhà đầu tư chuyên nghiệp là chào bán cổ phiếu riêng lẻ.",
-            "D": "Sàn HOSE là thị trường thứ cấp giao dịch cổ phiếu đã phát hành và niêm yết, không phải tên gọi hình thức chào bán sơ cấp cho 45 nhà đầu tư."
-          },
-          "legalRef": "Chương 4 – Buổi 5: Phát hành riêng lẻ vs Ra công chúng (Khoản 20 Điều 4, Điều 31 Luật CK 54/2019/QH14)",
-          "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
         },
         {
           "id": "tt_c4_q27",
           "chapter": 4,
-          "num": 27,
+          "num": 21,
           "question": "Trong trường hợp nào sau đây doanh nghiệp thường áp dụng phương thức phát hành cổ phiếu trực tiếp (không qua công ty chứng khoán bảo lãnh/đại lý)?",
           "options": {
             "A": "Chào bán cổ phiếu lần đầu ra công chúng (IPO) quy mô lớn cho hàng nghìn nhà đầu tư không xác định.",
@@ -3469,35 +2730,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 4 – Buổi 5: Phát hành trực tiếp vs qua CTCK",
           "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c4_q28",
-          "chapter": 4,
-          "num": 28,
-          "question": "Thách thức lớn nhất về mặt quyền lực quản trị mà nhóm cổ đông sáng lập phải đối mặt khi phát hành cổ phiếu rộng rãi ra công chúng là gì?",
-          "options": {
-            "A": "Phân tán quyền sở hữu (pha loãng tỷ lệ biểu quyết) và nguy cơ bị các cổ đông mới liên kết thâu tóm công ty.",
-            "B": "Bắt buộc phải trả lãi cố định hàng tháng cho cổ đông mới.",
-            "C": "Không được phép mở rộng quy mô sản xuất kinh doanh.",
-            "D": "Mất hoàn toàn quyền bán cổ phiếu trên thị trường thứ cấp."
-          },
-          "answer": "A",
-          "explanation": "Phát hành cổ phiếu mới ra công chúng giúp huy động vốn lớn nhưng làm giảm tỷ lệ biểu quyết của nhóm sáng lập (VD từ 50%/người xuống 25%/người), dẫn đến nguy cơ mất quyền kiểm soát hoặc bị thâu tóm, cùng chi phí phát hành cao và nghĩa vụ công bố thông tin.",
-          "optionReasons": {
-            "A": "Phát hành thêm cổ phiếu ra công chúng làm tăng tổng số cổ phần biểu quyết, khiến tỷ lệ sở hữu của nhóm sáng lập bị pha loãng và đối diện nguy cơ mất quyền kiểm soát nếu các cổ đông mới liên kết thâu tóm.",
-            "B": "Cổ phiếu phổ thông không có nghĩa vụ trả lãi cố định hàng tháng (cổ tức phụ thuộc lợi nhuận và quyết định của Đại hội đồng cổ đông); nghĩa vụ trả lãi định kỳ thuộc về trái phiếu hoặc nợ vay.",
-            "C": "Trái ngược thực tế, mục đích lớn của việc phát hành cổ phiếu ra công chúng chính là huy động vốn lớn để mở rộng quy mô sản xuất kinh doanh.",
-            "D": "Sau khi hết thời hạn hạn chế chuyển nhượng theo luật định (như 3 năm với cổ đông sáng lập), cổ đông vẫn được quyền chuyển nhượng cổ phiếu tự do trên thị trường thứ cấp."
-          },
-          "legalRef": "Chương 4 – Buổi 5: Cơ hội và thách thức khi phát hành cổ phiếu",
-          "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
         },
         {
           "id": "tt_c4_q29",
           "chapter": 4,
-          "num": 29,
+          "num": 22,
           "question": "So với vay vốn ngân hàng, việc doanh nghiệp huy động vốn thông qua phát hành cổ phiếu mang lại lợi thế nổi bật nào về áp lực tài chính?",
           "options": {
             "A": "Doanh nghiệp được trả lãi cổ tức trừ vào chi phí hợp lý để giảm thuế TNDN.",
@@ -3515,12 +2754,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 4 – Buổi 5: Tầm quan trọng của Thị trường cổ phiếu",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
         },
         {
           "id": "tt_c4_q30",
           "chapter": 4,
-          "num": 30,
+          "num": 23,
           "question": "Theo bài giảng về nguyên tắc giao dịch bảo vệ nhà đầu tư tại Việt Nam, loại tài sản nào hiện nay ĐƯỢC pháp luật Việt Nam công nhận và bảo vệ khi giao dịch qua hệ thống chính thức?",
           "options": {
             "A": "Chơi hụi không có hợp đồng công chứng.",
@@ -3538,12 +2778,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 4 – Buổi 5: Nguyên tắc giao dịch Thị trường cổ phiếu",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
         },
         {
           "id": "tt_c4_q31",
           "chapter": 4,
-          "num": 31,
+          "num": 24,
           "question": "Nhà đầu tư chiến lược tham gia đầu tư vào doanh nghiệp phải đáp ứng yêu cầu cơ bản nào về thời gian gắn bó?",
           "options": {
             "A": "Không cần cam kết thời gian nắm giữ.",
@@ -3561,12 +2802,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 4 – Buổi 4: Thuật ngữ Nhà đầu tư chiến lược (Điều 31 Luật CK 54/2019/QH14)",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
         },
         {
           "id": "tt_c4_q32",
           "chapter": 4,
-          "num": 32,
+          "num": 25,
           "question": "Trong một doanh nghiệp, những chức danh nào sau đây được xếp vào nhóm 'Người nội bộ'?",
           "options": {
             "A": "Bất kỳ nhà đầu tư nào vừa mua 100 cổ phiếu trên sàn.",
@@ -3584,35 +2826,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 4 – Buổi 4: Thuật ngữ Người nội bộ (Khoản 45 Điều 4 Luật CK 54/2019/QH14)",
           "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c4_q33",
-          "chapter": 4,
-          "num": 33,
-          "question": "Mối quan hệ giữa số lượng 'Cổ phiếu đã phát hành' và 'Cổ phiếu được quyền phát hành' luôn phải thỏa mãn điều kiện nào?",
-          "options": {
-            "A": "Cổ phiếu đã phát hành luôn nhỏ hơn hoặc bằng cổ phiếu được quyền phát hành.",
-            "B": "Cổ phiếu đã phát hành luôn lớn hơn cổ phiếu được quyền phát hành.",
-            "C": "Hai con số này không có bất kỳ mối liên hệ nào.",
-            "D": "Cổ phiếu đã phát hành luôn bằng đúng 50% cổ phiếu được quyền phát hành."
-          },
-          "answer": "A",
-          "explanation": "Cổ phiếu được quyền phát hành là trần tối đa do Đại hội đồng cổ đông phê duyệt; công ty có thể phát hành dần nhưng số cổ phiếu đã phát hành không bao giờ được vượt quá số được quyền phát hành.",
-          "optionReasons": {
-            "A": "Số cổ phiếu được quyền phát hành là mức trần tối đa được Đại hội đồng cổ đông thông qua (theo Điều 112 Luật Doanh nghiệp 59/2020/QH14), nên số cổ phiếu đã bán ra thực tế không bao giờ vượt quá giới hạn này.",
-            "B": "Doanh nghiệp không được phép phát hành vượt quá tổng số cổ phần được quyền chào bán đã đăng ký và được Đại hội đồng cổ đông phê duyệt.",
-            "C": "Số cổ phiếu đã phát hành được trích ra từ tổng hạn mức cổ phiếu được quyền phát hành nên bị ràng buộc trực tiếp bởi mức trần đó.",
-            "D": "Tỷ lệ phát hành thực tế do doanh nghiệp chủ động quyết định theo nhu cầu huy động vốn (có thể là 70%, 80% hay 100%), không có quy tắc cứng bằng 50%."
-          },
-          "legalRef": "Chương 4 – Buổi 4: Phân loại theo tình trạng phát hành (Điều 112 Luật Doanh nghiệp 59/2020/QH14)",
-          "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
         },
         {
           "id": "tt_c4_q34",
           "chapter": 4,
-          "num": 34,
+          "num": 26,
           "question": "Một nhà đầu tư mua cổ phiếu FPT vào đầu năm với giá 42.000 đồng/CP, cuối năm bán ra với giá 51.000 đồng/CP (chưa tính cổ tức). Khoản lợi nhuận 9.000 đồng/CP thu được gọi là gì?",
           "options": {
             "A": "Cổ tức tiền mặt.",
@@ -3630,35 +2850,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 4 – Buổi 4: Công thức Lãi trên vốn",
           "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c4_q35",
-          "chapter": 4,
-          "num": 35,
-          "question": "Vì sao trong công thức Giá trị sổ sách (BV) của cổ phiếu phổ thông phải lấy (Vốn chủ sở hữu - Giá trị cổ phiếu ưu đãi) chia cho Số lượng cổ phiếu đang lưu hành?",
-          "options": {
-            "A": "Vì cổ phiếu ưu đãi không phải là vốn góp của doanh nghiệp.",
-            "B": "Vì cổ phiếu ưu đãi luôn bị tính vào nợ ngắn hạn của Nhà nước.",
-            "C": "Vì theo quy ước chuẩn, chỉ số BV của doanh nghiệp phản ánh giá trị sổ sách của cổ phần phổ thông nên phải loại trừ phần giá trị thuộc về cổ phiếu ưu đãi.",
-            "D": "Vì cổ phiếu quỹ có quyền biểu quyết gấp đôi cổ phiếu ưu đãi."
-          },
-          "answer": "C",
-          "explanation": "Giảng viên nhấn mạnh: khi nói đến Giá trị sổ sách (BV) hay EPS của doanh nghiệp là mặc nhiên tính cho cổ phần phổ thông, nên ở tử số bắt buộc phải trừ Giá trị cổ phiếu ưu đãi (với BV) và trừ Cổ tức ưu đãi (với EPS), còn mẫu số chia cho SLCP đang lưu hành.",
-          "optionReasons": {
-            "A": "Cổ phiếu ưu đãi vẫn là một phần vốn chủ sở hữu hợp pháp của doanh nghiệp, nhưng cần tách riêng phần giá trị của cổ đông ưu đãi khi tính chỉ tiêu dành cho cổ đông phổ thông.",
-            "B": "Cổ phiếu ưu đãi là chứng khoán vốn thuộc nguồn vốn chủ sở hữu doanh nghiệp, không phải khoản nợ ngắn hạn của Nhà nước.",
-            "C": "Chỉ số giá trị sổ sách (BV) mặc nhiên đo lường giá trị ròng trên mỗi cổ phần phổ thông đang lưu hành, do đó tử số phải trừ đi phần vốn thuộc về cổ phiếu ưu đãi.",
-            "D": "Cổ phiếu quỹ không có quyền biểu quyết và cũng không được chia cổ tức, nên không liên quan đến lý do trừ giá trị cổ phiếu ưu đãi."
-          },
-          "legalRef": "Chương 4 – Buổi 4: Lưu ý công thức BV & EPS",
-          "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
         },
         {
           "id": "tt_c4_q36",
           "chapter": 4,
-          "num": 36,
+          "num": 27,
           "question": "Một cổ phiếu được định giá Giá trị nội tại là 20.000 đồng, nhưng do tâm lý thị trường hoảng loạn bán tháo nên Thị giá trên sàn chỉ còn 10.000 đồng. Theo nguyên tắc đầu tư giá trị, nhà đầu tư nên quyết định thế nào?",
           "options": {
             "A": "Không nên mua vì giá đang giảm sâu là công ty sắp phá sản.",
@@ -3676,35 +2874,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 4 – Buổi 4: Quyết định đầu tư theo Giá trị nội tại",
           "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c4_q37",
-          "chapter": 4,
-          "num": 37,
-          "question": "Thực trạng quy mô niêm yết cổ phiếu tại Việt Nam được giảng viên nhấn mạnh là có đặc điểm gì?",
-          "options": {
-            "A": "Trong gần 1 triệu doanh nghiệp tại Việt Nam, tổng số doanh nghiệp niêm yết trên cả HOSE và HNX mới chưa tới 1.000 doanh nghiệp nên dư địa phát triển còn rất lớn.",
-            "B": "Doanh nghiệp không cần làm công ty đại chúng cũng được niêm yết thẳng trên HOSE.",
-            "C": "Gần như toàn bộ 1 triệu doanh nghiệp Việt Nam đã niêm yết trên sàn HOSE.",
-            "D": "Sàn HNX có nhiều cổ phiếu niêm yết hơn sàn HOSE và tổng cộng vượt 500.000 mã."
-          },
-          "answer": "A",
-          "explanation": "Việt Nam có gần 1 triệu doanh nghiệp nhưng số doanh nghiệp niêm yết trên HOSE (~415) và HNX (~333) tổng cộng chưa tới 1.000 doanh nghiệp, cho thấy dư địa phát triển thị trường chứng khoán Việt Nam còn rất lớn.",
-          "optionReasons": {
-            "A": "Phản ánh đúng số liệu bài giảng nêu: cả nước có gần 1 triệu doanh nghiệp nhưng tổng số mã niêm yết trên hai sàn tập trung (khoảng 415 trên HOSE và 333 trên HNX) chưa đến 1.000 doanh nghiệp, cho thấy tiềm năng mở rộng rất lớn.",
-            "B": "Doanh nghiệp bắt buộc phải trở thành công ty đại chúng và đáp ứng các điều kiện chặt chẽ mới được niêm yết trên HOSE.",
-            "C": "Tỷ lệ doanh nghiệp niêm yết thực tế rất nhỏ (chưa tới 1.000 doanh nghiệp), hoàn toàn không phải toàn bộ 1 triệu doanh nghiệp.",
-            "D": "Theo số liệu bài giảng, số mã niêm yết trên HOSE (~415) nhiều hơn HNX (~333) và tổng cộng chỉ dưới 1.000 chứ không vượt 500.000 mã."
-          },
-          "legalRef": "Chương 4 – Buổi 5: Thực trạng niêm yết tại Việt Nam",
-          "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
         },
         {
           "id": "tt_c4_q38",
           "chapter": 4,
-          "num": 38,
+          "num": 28,
           "question": "Tỷ lệ cổ tức của một công ty cổ phần phụ thuộc trực tiếp vào hai yếu tố nào?",
           "options": {
             "A": "Mệnh giá trái phiếu Chính phủ và lãi suất liên ngân hàng.",
@@ -3722,12 +2898,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 4 – Buổi 4: Cổ tức của cổ phiếu (Điều 135 Luật Doanh nghiệp 59/2020/QH14)",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
         },
         {
           "id": "tt_c4_q39",
           "chapter": 4,
-          "num": 39,
+          "num": 29,
           "question": "Khi Ngân hàng Trung ương tăng mạnh lãi suất điều hành, điều này tác động tới thị trường cổ phiếu như thế nào và được xếp vào loại rủi ro gì?",
           "options": {
             "A": "Rủi ro phi hệ thống; làm chi phí vay của doanh nghiệp giảm và kích thích chứng khoán tăng.",
@@ -3745,122 +2922,104 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 4 – Buổi 4: Rủi ro lãi suất đối với cổ phiếu",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
         },
         {
-          "id": "tt_c4_q40",
+          "id": "tt_c4_q45",
           "chapter": 4,
-          "num": 40,
-          "question": "Trên thị trường cổ phiếu Việt Nam, phát biểu nào ĐÚNG về quyền sở hữu của cổ đông nắm giữ 100% cổ phiếu của một công ty cổ phần?",
+          "num": 30,
+          "question": "Một nhà đầu tư cá nhân bán 1.000 cổ phiếu niêm yết trên sàn HOSE với giá 45.000 đồng/cổ phiếu (tổng giá trị bán 45 triệu đồng), biết trước đó đã mua vào với giá 50.000 đồng/cổ phiếu (tạm tính đang lỗ 5 triệu đồng). Thuế Thu nhập cá nhân (TNCN) từ chuyển nhượng chứng khoán phải nộp khi thực hiện giao dịch bán này là bao nhiêu?",
           "options": {
-            "A": "Họ chỉ là chủ nợ ngắn hạn, không có quyền với tài sản thực.",
-            "B": "Họ phải đợi đúng 5 năm đáo hạn để đòi công ty hoàn lại tiền mặt.",
-            "C": "Họ chỉ được hưởng lãi cố định hàng năm.",
-            "D": "Họ thực chất là người sở hữu toàn bộ tài sản thực sự của doanh nghiệp (nhà xưởng, máy móc, đất đai, hàng hóa...) sau khi trừ nghĩa vụ nợ."
+            "A": "0 đồng vì giao dịch bị lỗ nên được miễn thuế TNCN.",
+            "B": "45.000 đồng (tính bằng 0,1% nhân trên tổng giá chuyển nhượng 45 triệu đồng từng lần).",
+            "C": "450.000 đồng (tính bằng 1% trên tổng giá chuyển nhượng).",
+            "D": "100.000 đồng (tính bằng 0,2% trên giá trị bán)."
           },
-          "answer": "D",
-          "explanation": "Cổ phiếu là chứng khoán vốn vô thời hạn; người sở hữu cổ phiếu là đồng chủ sở hữu tài sản thực sự của doanh nghiệp (nếu mua 100% cổ phần sẽ sở hữu toàn bộ doanh nghiệp).",
+          "answer": "B",
+          "explanation": "Theo pháp luật Thuế TNCN hiện hành tại Việt Nam đối với cá nhân chuyển nhượng chứng khoán, thuế suất áp dụng thống nhất là 0,1% trên GIÁ CHUYỂN NHƯỢNG từng lần, không phân biệt giao dịch có lãi hay bị lỗ: 45.000.000 × 0,1% = 45.000 đồng.",
           "optionReasons": {
-            "A": "Vai trò chủ nợ thuộc về trái chủ hoặc ngân hàng cho vay; cổ đông là chủ sở hữu doanh nghiệp chứ không phải chủ nợ.",
-            "B": "Cổ phiếu là chứng khoán vô thời hạn (không có ngày đáo hạn 5 năm) và cổ đông phổ thông không được đòi công ty hoàn lại vốn góp.",
-            "C": "Hưởng lãi cố định hàng năm là đặc trưng của trái phiếu hoặc cổ phần ưu đãi cổ tức mức cố định, không phản ánh bản chất sở hữu toàn bộ công ty.",
-            "D": "Cổ phiếu xác nhận quyền sở hữu phần vốn góp của công ty, nên nắm giữ 100% cổ phiếu đồng nghĩa là chủ sở hữu toàn bộ tài sản ròng thực sự của doanh nghiệp."
+            "A": "Quy định thuế chuyển nhượng chứng khoán đối với cá nhân ở Việt Nam tính theo tỷ lệ 0,1% trên tổng doanh thu bán ra chứ không khấu trừ giá vốn theo kết quả lãi hay lỗ.",
+            "B": "Áp dụng đúng thuế suất 0,1% trên giá bán từng lần theo Luật Thuế TNCN: 1.000 × 45.000 × 0,1% = 45.000 đồng (thường do công ty chứng khoán khấu trừ ngay khi bán).",
+            "C": "Thuế suất 1% gấp 10 lần mức quy định thực tế; 1% là mức sai, dễ nhầm với một số loại thuế suất khoán khác.",
+            "D": "Mức 0,2% không đúng quy định thuế suất chuyển nhượng chứng khoán 0,1%; lưu ý 0,1% trên 45 triệu đồng chỉ là 45.000 đồng."
           },
-          "legalRef": "Chương 4 – Buổi 4: Đặc điểm của cổ phiếu",
+          "legalRef": "Chương 4 – Bài tập áp dụng: Thuế TNCN chuyển nhượng chứng khoán (Luật Thuế TNCN & TT 111/2013/TT-BTC)",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
-          "id": "tt_c4_q41",
+          "id": "tt_c4_q46",
           "chapter": 4,
-          "num": 41,
-          "question": "Sự kiện khủng hoảng cục bộ khi khách hàng đồng loạt bán tháo vàng/kim cương khiến một doanh nghiệp trang sức (như ví dụ PNJ thầy nêu trên lớp) bị thiếu hụt tiền mặt và cổ phiếu giảm giá riêng lẻ (trong khi cổ phiếu các ngành khác không giảm) là ví dụ của loại rủi ro nào?",
+          "num": 31,
+          "question": "Khi một công ty cổ phần thực hiện TRẢ CỔ TỨC BẰNG CỔ PHIẾU cho toàn bộ cổ đông hiện hữu (ví dụ tỷ lệ 20%: cổ đông giữ 100 CP được nhận thêm 20 CP mới), tác động đúng đối với doanh nghiệp và cổ đông là gì?",
           "options": {
-            "A": "Rủi ro lãi suất do Ngân hàng Trung ương tăng lãi suất.",
-            "B": "Rủi ro sức mua do lạm phát toàn nền kinh tế.",
-            "C": "Rủi ro phi hệ thống — rủi ro đặc thù của một doanh nghiệp/ngành, CÓ THỂ giảm thiểu bằng cách đa dạng hóa danh mục đầu tư.",
-            "D": "Rủi ro hệ thống — không thể phòng ngừa bằng đa dạng hóa."
+            "A": "Làm tăng tỷ lệ sở hữu (%) của từng cổ đông hiện hữu trong công ty.",
+            "B": "Làm giảm tổng số lượng cổ phiếu đang lưu hành trên thị trường.",
+            "C": "Không làm thay đổi tổng Vốn chủ sở hữu (chỉ kết chuyển từ lợi nhuận sau thuế sang vốn góp/vốn điều lệ) và KHÔNG làm thay đổi tỷ lệ sở hữu (%) của mỗi cổ đông.",
+            "D": "Công ty phải chi một khoản tiền mặt lớn trích từ tài khoản ngân hàng ngay lập tức."
           },
           "answer": "C",
-          "explanation": "Rủi ro phi hệ thống chỉ tác động lên một công ty hoặc một ngành nhất định (như sự cố cục bộ của PNJ); nhà đầu tư có thể phòng ngừa/giảm thiểu bằng cách đa dạng hóa nắm giữ cổ phiếu của nhiều ngành nghề khác nhau.",
+          "explanation": "Khắc phục hiểu nhầm phổ biến: mọi cổ đông đều nhận thêm cổ phiếu cùng một tỷ lệ (20%) nên tỷ lệ nắm giữ (%) của từng cổ đông giữ nguyên; tổng Vốn chủ sở hữu không đổi (tiền không ra khỏi công ty), chỉ có số lượng cổ phiếu tăng lên và giá tham chiếu điều chỉnh giảm tương ứng.",
           "optionReasons": {
-            "A": "Đây là sự cố nội tại về thanh khoản mua lại hàng hóa tại một doanh nghiệp cụ thể, không phải tác động từ chính sách lãi suất của Ngân hàng Trung ương.",
-            "B": "Nếu do lạm phát toàn nền kinh tế thì toàn bộ thị trường cùng chịu áp lực chứ không chỉ giảm giá cục bộ ở riêng cổ phiếu một doanh nghiệp trang sức.",
-            "C": "Biến cố chỉ xảy ra riêng ở một doanh nghiệp hoặc một ngành cụ thể (như ví dụ PNJ trong bài giảng) là rủi ro phi hệ thống, có thể phân tán thông qua việc đầu tư nhiều mã ở nhiều ngành khác nhau.",
-            "D": "Rủi ro hệ thống tác động đồng loạt lên mọi ngành nghề trên thị trường, khác với sự cố cục bộ khiến chỉ riêng cổ phiếu một doanh nghiệp sụt giảm."
+            "A": "Do tất cả cổ đông đều được chia thêm cổ phiếu theo cùng một tỷ lệ phần trăm, tử số và mẫu số đều tăng cùng hệ số nên tỷ lệ sở hữu của từng cổ đông không hề thay đổi.",
+            "B": "Trả cổ tức bằng cổ phiếu làm phát hành thêm cổ phiếu mới nên tổng số cổ phiếu lưu hành tăng lên, không phải giảm xuống.",
+            "C": "Đây là bản chất kế toán và tài chính chuẩn: công ty giữ lại tiền mặt để tái đầu tư (chuyển nguồn từ lợi nhuận chưa phân phối sang vốn điều lệ), tổng vốn chủ sở hữu và tỷ lệ quyền biểu quyết của từng cổ đông đều giữ nguyên.",
+            "D": "Chi tiền mặt ngay lập tức chỉ xảy ra khi trả cổ tức bằng tiền mặt, còn trả cổ tức bằng cổ phiếu giúp doanh nghiệp giữ lại được dòng tiền."
           },
-          "legalRef": "Chương 4 – Buổi 4: Ví dụ Rủi ro phi hệ thống (PNJ)",
+          "legalRef": "Chương 4 – Sửa lỗi ôn tập & Kiến thức chuẩn: Tác động của trả cổ tức bằng cổ phiếu",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
-          "id": "tt_c4_q42",
+          "id": "tt_c4_q47",
           "chapter": 4,
-          "num": 42,
-          "question": "Khi nào hai giá trị 'Số lượng cổ phiếu đã phát hành' và 'Số lượng cổ phiếu đang lưu hành' của một công ty cổ phần bằng nhau hoàn toàn?",
+          "num": 32,
+          "question": "Cổ phiếu của công ty X đang có giá đóng cửa trước ngày giao dịch không hưởng quyền (GDKHQ) là 35.000 đồng/CP. Công ty thông báo chốt quyền trả cổ tức bằng tiền mặt 1.000 đồng/CP (tỷ lệ 10% mệnh giá) đồng thời phát hành cổ phiếu thưởng tỷ lệ 10% (cứ 10 CP được nhận thêm 1 CP mới). Giá tham chiếu điều chỉnh của cổ phiếu X tại ngày GDKHQ (làm tròn theo quy tắc gần đúng) là bao nhiêu?",
           "options": {
-            "A": "Khi công ty chưa từng mua lại bất kỳ cổ phiếu quỹ nào (Cổ phiếu quỹ = 0).",
-            "B": "Không bao giờ bằng nhau trong mọi trường hợp.",
-            "C": "Khi công ty đang giữ số cổ phiếu quỹ bằng 50% vốn điều lệ.",
-            "D": "Khi công ty phát hành thêm trái phiếu chuyển đổi."
+            "A": "30.900 đồng/CP.",
+            "B": "34.000 đồng/CP.",
+            "C": "35.000 đồng/CP.",
+            "D": "38.500 đồng/CP."
           },
           "answer": "A",
-          "explanation": "Theo công thức: SLCP đang lưu hành = SLCP đã phát hành - SLCP quỹ. Vì vậy khi công ty không có cổ phiếu quỹ (CP quỹ = 0) thì hai con số này bằng nhau; chỉ khi có cổ phiếu quỹ thì SLCP đang lưu hành mới nhỏ hơn SLCP đã phát hành.",
+          "explanation": "Áp dụng công thức điều chỉnh giá ngày GDKHQ: P_tc = (P_trước − Cổ tức tiền mặt) ÷ (1 + Tỷ lệ thưởng CP) = (35.000 − 1.000) ÷ (1 + 0,10) = 34.000 ÷ 1,1 ≈ 30.909đ (làm tròn bước giá sàn thành 30.900đ/CP).",
           "optionReasons": {
-            "A": "Theo công thức Số cổ phiếu đang lưu hành = Số cổ phiếu đã phát hành - Số cổ phiếu quỹ, hai giá trị này bằng nhau khi và chỉ khi số cổ phiếu quỹ bằng 0.",
-            "B": "Phần lớn doanh nghiệp chưa mua lại cổ phiếu quỹ đều có hai con số này bằng nhau hoàn toàn.",
-            "C": "Khi có cổ phiếu quỹ lớn hơn 0, số cổ phiếu đang lưu hành sẽ nhỏ hơn số cổ phiếu đã phát hành đúng bằng lượng cổ phiếu quỹ đang giữ.",
-            "D": "Trái phiếu chuyển đổi là công cụ nợ khi chưa thực hiện chuyển đổi, không trực tiếp tạo ra sự cân bằng giữa cổ phiếu đã phát hành và đang lưu hành nếu công ty vẫn đang nắm giữ cổ phiếu quỹ."
+            "A": "Trừ 1.000đ cổ tức tiền mặt còn 34.000đ, sau đó chia cho (1 + 10% = 1,1) do pha loãng thêm 10% số cổ phiếu thưởng ra mức xấp xỉ 30.909đ, làm tròn về 30.900 đồng/CP.",
+            "B": "Mức 34.000đ mới chỉ trừ phần cổ tức tiền mặt 1.000đ mà quên chia điều chỉnh cho phần cổ phiếu thưởng 10%.",
+            "C": "Giữ nguyên 35.000đ sẽ tạo lỗ hổng chênh lệch phi lý vì người bán trước ngày GDKHQ vừa giữ lại quyền hưởng cổ tức và cổ phiếu thưởng mà vẫn bán được nguyên giá cũ.",
+            "D": "Việc trả cổ tức và phát hành thêm cổ phiếu thưởng làm giá điều chỉnh giảm kỹ thuật tại ngày GDKHQ để bảo toàn tổng tài sản nhà đầu tư, không tăng lên 38.500đ."
           },
-          "legalRef": "Chương 4 – Buổi 4: So sánh CP đã phát hành và đang lưu hành",
+          "legalRef": "Chương 4 & 7 – Bài tập áp dụng: Công thức giá tham chiếu điều chỉnh ngày GDKHQ (Quy chế HOSE/HNX)",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
-          "id": "tt_c4_q43",
+          "id": "tt_c4_q48",
           "chapter": 4,
-          "num": 43,
-          "question": "Trong nghiệp vụ phát hành cổ phiếu qua trung gian là Công ty chứng khoán (tương ứng phương thức giao dịch bán trực tiếp), Công ty chứng khoán thường tham gia dưới hai hình thức chính nào?",
+          "num": 33,
+          "question": "Khi phân loại cổ phiếu theo đặc điểm ngành nghề và biến động chu kỳ kinh tế, 'Cổ phiếu phòng thủ (Defensive Stock)' được hiểu chính xác là gì?",
           "options": {
-            "A": "Bảo lãnh phát hành hoặc làm đại lý phát hành (tư vấn và bán chứng khoán cho tổ chức phát hành).",
-            "B": "Thanh toán tiền mặt tại BIDV.",
-            "C": "Cấp giấy chứng nhận đăng ký doanh nghiệp và thu thuế.",
-            "D": "Cho vay tiêu dùng và nhận tiền gửi tiết kiệm."
+            "A": "Là cổ phiếu của công ty có doanh thu, lợi nhuận ít biến động và vẫn ổn định ngay cả khi nền kinh tế suy thoái (như điện, nước, dược phẩm, hàng tiêu dùng thiết yếu).",
+            "B": "Là cổ phiếu chỉ được phép mua bán trong nội bộ quân đội hoặc công an.",
+            "C": "Là cổ phiếu có độ biến động cực lớn, tăng gấp nhiều lần khi kinh tế bùng nổ và lỗ nặng khi suy thoái.",
+            "D": "Là cổ phiếu bị tạm ngừng giao dịch trên Sở Giao dịch Chứng khoán."
           },
           "answer": "A",
-          "explanation": "Khi doanh nghiệp không tự phát hành trực tiếp mà nhờ định chế bán trung gian là CTCK, CTCK sẽ thực hiện tư vấn, tìm kiếm nhà đầu tư để bảo lãnh phát hành hoặc làm đại lý phát hành.",
+          "explanation": "Cổ phiếu phòng thủ gắn với nhu cầu thiết yếu ít co giãn theo thu nhập (điện, nước, y tế, thực phẩm thiết yếu) nên giữ lợi nhuận và cổ tức ổn định khi kinh tế đi xuống; ngược lại với cổ phiếu chu kỳ (bất động sản, thép, hàng xa xỉ).",
           "optionReasons": {
-            "A": "Theo bài giảng về phát hành gián tiếp qua định chế bán trung gian, công ty chứng khoán hỗ trợ tổ chức phát hành tìm kiếm nhà đầu tư thông qua hai nghiệp vụ chính là bảo lãnh phát hành hoặc đại lý phát hành.",
-            "B": "Thanh toán tiền mặt tại ngân hàng thương mại không phải nghiệp vụ phát hành chứng khoán đặc thù của công ty chứng khoán.",
-            "C": "Cấp giấy chứng nhận đăng ký doanh nghiệp thuộc thẩm quyền Sở Kế hoạch và Đầu tư (cơ quan đăng ký kinh doanh), còn thu thuế thuộc cơ quan thuế Nhà nước.",
-            "D": "Nhận tiền gửi tiết kiệm và cho vay tiêu dùng là chức năng của ngân hàng thương mại, không phải nghiệp vụ của công ty chứng khoán."
+            "A": "Đặc trưng của cổ phiếu phòng thủ là tính ổn định cao của doanh thu và cổ tức qua các chu kỳ kinh tế nhờ cung cấp sản phẩm, dịch vụ thiết yếu ít bị cắt giảm chi tiêu.",
+            "B": "Thuật ngữ 'phòng thủ' ở đây mang ý nghĩa bảo vệ danh mục đầu tư trước suy thoái kinh tế, hoàn toàn không liên quan đến lĩnh vực quốc phòng hay hạn chế đối tượng mua.",
+            "C": "Mô tả này thuộc về 'cổ phiếu chu kỳ' (Cyclical Stock) hoặc cổ phiếu có hệ số beta cao, hoàn toàn trái ngược với cổ phiếu phòng thủ.",
+            "D": "Cổ phiếu bị tạm ngừng giao dịch là cổ phiếu đang bị xử lý vi phạm công bố thông tin hoặc lỗ lũy kế nghiêm trọng, không phải cổ phiếu phòng thủ."
           },
-          "legalRef": "Chương 4 – Buổi 5: Phát hành qua Công ty chứng khoán",
+          "legalRef": "Chương 4 – Phân loại cổ phiếu: Cổ phiếu phòng thủ vs Cổ phiếu chu kỳ",
           "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c4_q44",
-          "chapter": 4,
-          "num": 44,
-          "question": "Để phát triển thị trường cổ phiếu Việt Nam bền vững, bốn điều kiện giải pháp đồng bộ được nêu trong bài giảng gồm những trụ cột nào?",
-          "options": {
-            "A": "Chỉ phát hành trái phiếu chiết khấu và xóa bỏ cổ phiếu phổ thông.",
-            "B": "Bắt buộc mọi cá nhân mở tài khoản Forex tự do; bỏ quy định công bố thông tin.",
-            "C": "Cấm hoàn toàn nhà đầu tư nước ngoài; chỉ giữ lại 10 doanh nghiệp niêm yết; đóng cửa sàn UPCoM.",
-            "D": "Phát triển nguồn cung (DN chuyển đổi & niêm yết); đa dạng hóa hàng hóa (cổ phiếu, CCQ, CW...); thu hút nguồn cầu (niềm tin NĐT); và hoàn thiện cơ sở hạ tầng (pháp luật, thông tin, thanh toán, nhân lực)."
-          },
-          "answer": "D",
-          "explanation": "4 điều kiện phát triển thị trường cổ phiếu: phát triển nguồn cung chất lượng, đa dạng hóa sản phẩm chứng khoán, thu hút nguồn cầu từ NĐT trong và ngoài nước, và hoàn thiện hạ tầng pháp lý – công nghệ – thanh toán – nhân lực.",
-          "optionReasons": {
-            "A": "Xóa bỏ cổ phiếu phổ thông sẽ làm triệt tiêu thị trường cổ phiếu vì đây là sản phẩm cốt lõi nhất của công ty cổ phần.",
-            "B": "Bỏ công bố thông tin làm mất tính minh bạch và niềm tin nhà đầu tư, còn Forex tự do không phải giải pháp phát triển thị trường cổ phiếu chính thống.",
-            "C": "Thu hẹp nguồn cung và cấm dòng vốn ngoại đi ngược hoàn toàn mục tiêu mở rộng quy mô và nâng hạng thị trường chứng khoán.",
-            "D": "Tổng hợp đầy đủ 4 trụ cột giải pháp trong bài giảng: mở rộng nguồn cung doanh nghiệp niêm yết, đa dạng hóa sản phẩm chứng khoán, củng cố nguồn cầu nhà đầu tư và hoàn thiện hạ tầng pháp lý – công nghệ – nhân lực."
-          },
-          "legalRef": "Chương 4 – Buổi 5: Giải pháp phát triển Thị trường cổ phiếu",
-          "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
         }
       ]
     },
@@ -3890,7 +3049,8 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 5 – Buổi 5: 4 loại công cụ phái sinh | Điều 4 Luật Chứng khoán 2019",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c5_q2",
@@ -3913,7 +3073,8 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 5 – Buổi 5 & 7: Quy định TTCK phái sinh VN | Quy chế VNX & Luật Chứng khoán 2019",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c5_q3",
@@ -3936,7 +3097,8 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 5 – Buổi 5 & 7: Quy định TT ngoại hối VN | Quy định ngoại hối NHNN",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c5_q4",
@@ -3959,35 +3121,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 5 – Buổi 5: Chủ thể giao dịch phái sinh ngoại tệ | Quy định ngoại hối NHNN",
           "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c5_q5",
-          "chapter": 5,
-          "num": 5,
-          "question": "Về vai trò 'chỉ báo giá cả' của thị trường công cụ phái sinh, phát biểu nào sau đây là CHÍNH XÁC nhất?",
-          "options": {
-            "A": "Giá hợp đồng phái sinh do Bộ Tài chính ấn định cố định suốt năm.",
-            "B": "Giá hợp đồng phái sinh chỉ phản ánh KỲ VỌNG của thành viên thị trường về giá tương lai, KHÔNG cung cấp dự báo chắc chắn giá tương lai.",
-            "C": "Giá hợp đồng phái sinh luôn phải bằng đúng giá giao ngay hiện tại trên thị trường.",
-            "D": "Giá hợp đồng kỳ hạn/tương lai cung cấp dự báo chính xác 100% giá thực tế sẽ xảy ra trong tương lai."
-          },
-          "answer": "B",
-          "explanation": "Bẫy thi hay hỏi: Thị trường công cụ phái sinh chỉ phản ánh KỲ VỌNG về giá cả tương lai chứ KHÔNG cung cấp dự báo chắc chắn (VD giá ngô hiện tại 4.000đ, kỳ hạn có thể ký 5.000đ hoặc 3.000đ tùy kỳ vọng, nhưng 1 tháng sau giá thực tế có thể lên 10.000đ hoặc xuống 1.000đ).",
-          "optionReasons": {
-            "A": "Giá hợp đồng phái sinh hình thành theo thỏa thuận hoặc cung cầu giữa các thành viên thị trường, không do Bộ Tài chính ấn định cố định.",
-            "B": "Giá hợp đồng phái sinh chỉ phản ánh kỳ vọng hiện tại của thành viên thị trường về giá tương lai chứ không cung cấp dự báo chắc chắn giá thực tế sẽ xảy ra.",
-            "C": "Giá hợp đồng phái sinh có thể cao hơn hoặc thấp hơn giá giao ngay tùy thuộc vào kỳ vọng khan hiếm hay dư thừa của thị trường trong tương lai.",
-            "D": "Không chủ thể nào biết chắc chắn giá thực tế trong tương lai (có thể tăng hoặc giảm mạnh ngoài dự kiến), nên thị trường phái sinh không dự báo chính xác 100%."
-          },
-          "legalRef": "Chương 5 – Buổi 7: Vai trò thị trường phái sinh",
-          "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c5_q6",
           "chapter": 5,
-          "num": 6,
+          "num": 5,
           "question": "Ông A ký hợp đồng kỳ hạn mua ngô của ông B với giá ấn định 5.000đ/kg, kỳ hạn giao vào ngày 30/5. Đến ngày 20/5 (chưa đáo hạn), giá ngô thị trường tăng lên 10.000đ/kg. Lúc này giá trị kinh tế của hợp đồng nghiêng về bên nào?",
           "options": {
             "A": "Mang lại lợi ích lớn cho bên mua (ông A), vì ông A chỉ phải mua giá 5.000đ thay vì 10.000đ và có thể chuyển nhượng hợp đồng hưởng chênh lệch 5.000đ/kg.",
@@ -4005,12 +3145,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 5 – Buổi 5: Ví dụ minh họa Hợp đồng kỳ hạn ngô",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
         },
         {
           "id": "tt_c5_q7",
           "chapter": 5,
-          "num": 7,
+          "num": 6,
           "question": "Đặc điểm nào sau đây ĐÚNG với Hợp đồng kỳ hạn (Forward)?",
           "options": {
             "A": "Được tiêu chuẩn hóa hoàn toàn và giao dịch trên Sở Giao dịch tập trung.",
@@ -4028,12 +3169,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 5 – Buổi 5: Đặc điểm Hợp đồng kỳ hạn",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c5_q8",
           "chapter": 5,
-          "num": 8,
+          "num": 7,
           "question": "Trên thị trường ngoại hối Việt Nam, ranh giới số ngày làm việc để phân biệt Giao dịch giao ngay (Spot) và Hợp đồng kỳ hạn (Forward) là gì?",
           "options": {
             "A": "Từ 2 ngày làm việc trở xuống (≤ 2 ngày làm việc) là giao ngay; từ 3 ngày làm việc trở lên (≥ 3 ngày làm việc) là kỳ hạn.",
@@ -4051,35 +3193,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 5 – Buổi 5: Quy định ngoại hối VN | Quy định ngoại hối NHNN",
           "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c5_q9",
-          "chapter": 5,
-          "num": 9,
-          "question": "Giả sử thứ Bảy và Chủ nhật là ngày nghỉ, không có ngày lễ. Vào thứ Sáu, một doanh nghiệp ký hợp đồng mua bán USD/VND với ngày thanh toán ấn định là thứ Ba tuần kế tiếp. Theo quy định tại Việt Nam, đây là giao dịch gì?",
-          "options": {
-            "A": "Hợp đồng quyền chọn kiểu Mỹ.",
-            "B": "Hợp đồng tương lai (Futures).",
-            "C": "Hợp đồng kỳ hạn (Forward).",
-            "D": "Giao dịch giao ngay (Spot), vì từ thứ Sáu đến thứ Ba chỉ mới qua 2 ngày làm việc (thứ Hai và thứ Ba)."
-          },
-          "answer": "D",
-          "explanation": "Theo ví dụ giảng viên dạy trên lớp: Ký thứ Sáu, giao thứ Hai là 1 ngày làm việc, giao thứ Ba là 2 ngày làm việc → đều là Giao dịch giao ngay. Phải giao từ thứ Tư tuần sau trở đi (≥ 3 ngày làm việc) mới là Hợp đồng kỳ hạn.",
-          "optionReasons": {
-            "A": "Giao dịch này là mua bán ngoại tệ thông thường với ngày thanh toán xác định, không phải hợp đồng mua quyền lựa chọn.",
-            "B": "Thị trường ngoại hối Việt Nam không giao dịch hợp đồng tương lai ngoại tệ và giao dịch trên cũng không thực hiện trên sở giao dịch tập trung.",
-            "C": "Phải ấn định thanh toán từ thứ Tư tuần kế tiếp trở đi (đạt tối thiểu 3 ngày làm việc) mới được phân loại là hợp đồng kỳ hạn.",
-            "D": "Thứ Bảy và Chủ nhật là ngày nghỉ nên từ thứ Sáu đến thứ Ba chỉ mới qua 2 ngày làm việc (thứ Hai và thứ Ba), thuộc phạm vi giao dịch giao ngay."
-          },
-          "legalRef": "Chương 5 – Buổi 5: Ví dụ ngày làm việc ngoại hối | Quy định ngoại hối NHNN",
-          "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c5_q10",
           "chapter": 5,
-          "num": 10,
+          "num": 8,
           "question": "Quy định về thời hạn TỐI ĐA của Hợp đồng kỳ hạn ngoại tệ tại Việt Nam được áp dụng như thế nào?",
           "options": {
             "A": "Mọi hợp đồng kỳ hạn ngoại tệ đều bị khống chế tối đa 90 ngày.",
@@ -4097,12 +3217,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 5 – Buổi 5 & 7: Thời hạn tối đa kỳ hạn & hoán đổi ngoại tệ | Quy định ngoại hối NHNN",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c5_q11",
           "chapter": 5,
-          "num": 11,
+          "num": 9,
           "question": "Về bản chất, Hợp đồng tương lai (Hợp đồng giao sau / Futures) là gì?",
           "options": {
             "A": "Là quyền chọn cho phép người mua bỏ quyền khi lỗ.",
@@ -4120,12 +3241,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 5 – Buổi 6: Bản chất Hợp đồng tương lai | Điều 4 Luật Chứng khoán 2019",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
         },
         {
           "id": "tt_c5_q12",
           "chapter": 5,
-          "num": 12,
+          "num": 10,
           "question": "Khi đang nắm giữ vị thế MUA Hợp đồng tương lai trên sàn tập trung và muốn thoát khỏi hợp đồng trước ngày đáo hạn, nhà đầu tư phải làm gì?",
           "options": {
             "A": "Đặt lệnh BÁN đối ứng ngay trên sàn giao dịch để đóng vị thế mà không cần sự đồng ý của đối tác.",
@@ -4143,12 +3265,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 5 – Buổi 6: Đóng vị thế Hợp đồng tương lai | Quy chế VNX/MXV",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c5_q13",
           "chapter": 5,
-          "num": 13,
+          "num": 11,
           "question": "Tại Việt Nam, nhà đầu tư muốn giao dịch Hợp đồng tương lai Hàng hóa (ngô, cà phê, đồng...) hoặc Hợp đồng tương lai Chứng khoán phải mở tài khoản qua công ty thành viên của hai Sở nào lần lượt tương ứng?",
           "options": {
             "A": "Sở GDCK Việt Nam (VNX) cho hàng hóa và Sở Giao dịch Hàng hóa (MXV) cho chứng khoán.",
@@ -4166,35 +3289,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 5 – Buổi 6: Sở giao dịch HĐTL tại Việt Nam | Quy chế MXV & VNX",
           "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c5_q14",
-          "chapter": 5,
-          "num": 14,
-          "question": "Trong giao dịch Hợp đồng tương lai, khi dự báo giá tài sản cơ sở SẼ GIẢM trong thời gian tới, nhà đầu tư nên mở vị thế nào để có lãi?",
-          "options": {
-            "A": "Mua chứng chỉ quỹ đóng.",
-            "B": "Không thể kiếm lời khi giá giảm.",
-            "C": "Mở vị thế Bán (Short).",
-            "D": "Mở vị thế Mua (Long)."
-          },
-          "answer": "C",
-          "explanation": "Nguyên tắc chiều lãi/lỗ HĐTL: Giá tăng → vị thế Mua LÃI, vị thế Bán LỖ; Giá giảm → vị thế Bán LÃI, vị thế Mua LỖ. Vì vậy dự báo giá giảm thì mở vị thế Bán.",
-          "optionReasons": {
-            "A": "Chứng chỉ quỹ đóng là công cụ đầu tư trên thị trường cơ sở và thường hưởng lợi khi giá tài sản tăng, không phải vị thế phái sinh kiếm lời khi giá giảm.",
-            "B": "Hợp đồng tương lai cho phép nhà đầu tư kiếm lời theo cả hai chiều biến động giá, bao gồm kiếm lời khi giá giảm thông qua vị thế bán.",
-            "C": "Theo nguyên tắc lãi lỗ của hợp đồng tương lai, khi dự báo giá tài sản cơ sở giảm thì mở vị thế bán (Short) sẽ tạo ra lợi nhuận.",
-            "D": "Vị thế mua (Long) chỉ mang lại lợi nhuận khi giá tài sản cơ sở tăng; nếu giá giảm đúng như dự báo thì vị thế mua sẽ bị lỗ."
-          },
-          "legalRef": "Chương 5 – Buổi 6: Chiều lãi/lỗ Hợp đồng tương lai",
-          "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
         },
         {
           "id": "tt_c5_q15",
           "chapter": 5,
-          "num": 15,
+          "num": 12,
           "question": "Trong cơ chế ký quỹ Hợp đồng tương lai, nếu cuối ngày số dư tài khoản ký quỹ bị giảm xuống THẤP HƠN mức Ký quỹ duy trì, nhà đầu tư bắt buộc phải nộp bổ sung bao nhiêu tiền?",
           "options": {
             "A": "Không cần nộp thêm nếu chưa đến ngày đáo hạn.",
@@ -4212,12 +3313,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 5 – Buổi 6: Quy tắc ký quỹ bổ sung | Quy chế giao dịch VNX/MXV",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c5_q16",
           "chapter": 5,
-          "num": 16,
+          "num": 13,
           "question": "Một Hợp đồng tương lai gồm 100 cổ phiếu XYZ có giá ban đầu 30.000đ/CP (quy mô 3.000.000đ). Ký quỹ ban đầu là 600.000đ, Ký quỹ duy trì là 400.000đ. Ngày 1/10 nhà đầu tư A mở vị thế MUA. Cuối ngày 2/10 giá còn 28.000đ; cuối ngày 3/10 giá còn 27.000đ. Kết thúc ngày 3/10, nhà đầu tư A phải nộp ký quỹ bổ sung là bao nhiêu?",
           "options": {
             "A": "300.000 đồng.",
@@ -4235,12 +3337,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 5 – Buổi 6: Bài tập ký quỹ HĐTL cổ phiếu XYZ",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c5_q17",
           "chapter": 5,
-          "num": 17,
+          "num": 14,
           "question": "Tiếp tục tình huống trên (KQ ban đầu 600.000đ, KQ duy trì 400.000đ, 1 HĐ = 100 CP XYZ, giá 1/10 = 30.000đ): Nhà đầu tư B mở vị thế BÁN từ ngày 1/10. Sau 2 ngày giảm giá (ngày 2/10 xuống 28.000đ, ngày 3/10 xuống 27.000đ), số dư tài khoản của B cuối ngày 3/10 là bao nhiêu và B được rút tối đa bao nhiêu tiền nếu vẫn giữ vị thế?",
           "options": {
             "A": "Số dư 300.000đ; không được rút.",
@@ -4258,35 +3361,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 5 – Buổi 6: Bài tập rút lãi ký quỹ HĐTL",
           "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c5_q18",
-          "chapter": 5,
-          "num": 18,
-          "question": "Theo bài giảng về Hợp đồng quyền chọn (Options), cảnh báo thuật ngữ nào sau đây là CHÍNH XÁC?",
-          "options": {
-            "A": "Người bán quyền có quyền chọn thực hiện hoặc không thực hiện hợp đồng.",
-            "B": "Hợp đồng quyền chọn có khái niệm 'giá quyền chọn' và không có phí quyền chọn.",
-            "C": "Phí quyền chọn được hoàn lại 100% nếu người mua bỏ quyền.",
-            "D": "KHÔNG có khái niệm 'giá quyền chọn' — chỉ có khái niệm Giá thực hiện (X) và Phí quyền chọn."
-          },
-          "answer": "D",
-          "explanation": "Giảng viên nhấn mạnh bẫy hay nhầm: sinh viên hay suy diễn từ 'giá kỳ hạn' sang 'giá quyền chọn', nhưng trong Options KHÔNG có 'giá quyền chọn' — chỉ có Giá thực hiện (X) và Phí quyền chọn (khoản tiền người mua trả trước cho người bán để có quyền lựa chọn).",
-          "optionReasons": {
-            "A": "Chỉ người mua quyền mới có quyền chọn thực hiện hay bỏ quyền; người bán đã thu phí nên bắt buộc phải thực hiện nếu người mua yêu cầu.",
-            "B": "Nhận định này sai ngược hoàn toàn với thuật ngữ chuẩn vì hợp đồng quyền chọn không có khái niệm 'giá quyền chọn' mà bắt buộc có phí quyền chọn.",
-            "C": "Phí quyền chọn là khoản tiền người mua trả trước để sở hữu quyền lựa chọn nên không được hoàn lại khi người mua từ bỏ thực hiện quyền.",
-            "D": "Bài giảng nhấn mạnh trong hợp đồng quyền chọn không có khái niệm 'giá quyền chọn', mà chỉ tồn tại khái niệm giá thực hiện và phí quyền chọn."
-          },
-          "legalRef": "Chương 5 – Buổi 6: Thuật ngữ Hợp đồng quyền chọn",
-          "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c5_q19",
           "chapter": 5,
-          "num": 19,
+          "num": 15,
           "question": "Nghĩa vụ và quyền lợi của hai bên trong Hợp đồng quyền chọn (Options) khác nhau như thế nào?",
           "options": {
             "A": "Người mua bắt buộc thực hiện, người bán được lựa chọn.",
@@ -4304,12 +3385,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 5 – Buổi 6: Nghĩa vụ trong Hợp đồng quyền chọn",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c5_q20",
           "chapter": 5,
-          "num": 20,
+          "num": 16,
           "question": "Sự khác biệt giữa Quyền chọn kiểu Châu Âu và Quyền chọn kiểu Mỹ là gì?",
           "options": {
             "A": "Kiểu Châu Âu giao dịch bằng đồng EUR; kiểu Mỹ giao dịch bằng USD.",
@@ -4327,12 +3409,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 5 – Buổi 6: Kiểu Châu Âu vs Kiểu Mỹ",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c5_q21",
           "chapter": 5,
-          "num": 21,
+          "num": 17,
           "question": "Một nhà đầu tư mua Quyền chọn mua (Call Option) kiểu Châu Âu đối với cổ phiếu với Giá thực hiện X = 50.000 đồng, kỳ hạn 6 tháng. Tại ngày đáo hạn, nếu giá thị trường là S_T = 40.000 đồng (trường hợp 1) hoặc S_T = 60.000 đồng (trường hợp 2), người mua sẽ hành động thế nào?",
           "options": {
             "A": "Trường hợp 1 (40.000đ): Thực hiện quyền; Trường hợp 2 (60.000đ): Bỏ quyền.",
@@ -4350,12 +3433,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 5 – Buổi 6: Ví dụ Quyền chọn mua",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
         },
         {
           "id": "tt_c5_q22",
           "chapter": 5,
-          "num": 22,
+          "num": 18,
           "question": "Người đang nắm giữ Quyền chọn bán (Put Option) kỳ vọng giá tài sản cơ sở biến động thế nào, và tại ngày đáo hạn chỉ thực hiện quyền khi nào?",
           "options": {
             "A": "Thực hiện bất kể S_T cao hay thấp hơn X.",
@@ -4373,12 +3457,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 5 – Buổi 6: Quyền chọn bán (Put Option)",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
         },
         {
           "id": "tt_c5_q23",
           "chapter": 5,
-          "num": 23,
+          "num": 19,
           "question": "Ba trạng thái của một Hợp đồng quyền chọn (theo Slide) gồm những trạng thái nào?",
           "options": {
             "A": "Có lời (In-the-money), Hòa vốn (At-the-money, S_t = X) và Không có lời (Out-of-the-money).",
@@ -4396,12 +3481,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 5 – Tài liệu ôn tập Slide 28: 3 trạng thái Quyền chọn",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
         },
         {
           "id": "tt_c5_q24",
           "chapter": 5,
-          "num": 24,
+          "num": 20,
           "question": "Điểm khác biệt cốt lõi nhất của Hợp đồng hoán đổi (Swap) so với Hợp đồng kỳ hạn, tương lai và quyền chọn là gì?",
           "options": {
             "A": "Swap luôn có rủi ro bằng 0 và không bao giờ bắt buộc thực hiện.",
@@ -4419,12 +3505,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 5 – Buổi 7: Bản chất Hợp đồng hoán đổi",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
         },
         {
           "id": "tt_c5_q25",
           "chapter": 5,
-          "num": 25,
+          "num": 21,
           "question": "Giao dịch nào sau đây KHÔNG thỏa mãn 4 yếu tố bắt buộc của một Hợp đồng hoán đổi ngoại tệ (FX Swap) tại Việt Nam?",
           "options": {
             "A": "1 giao dịch mua giao ngay 1 triệu USD và 1 giao dịch bán kỳ hạn 900.000 USD (hoặc 2 giao dịch đều là mua).",
@@ -4442,12 +3529,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 5 – Buổi 7: 4 yếu tố cấu thành FX Swap | Quy định ngoại hối NHNN",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
         },
         {
           "id": "tt_c5_q26",
           "chapter": 5,
-          "num": 26,
+          "num": 22,
           "question": "Trong ví dụ Công ty Alimet nhập khẩu phân bón cần thanh toán USD ngay hôm nay và có nguồn thu USD từ xuất khẩu sau 6 tháng, công ty nên ký Hợp đồng hoán đổi ngoại tệ có cấu trúc như thế nào?",
           "options": {
             "A": "1 giao dịch bán giao ngay và 1 giao dịch bán kỳ hạn 6 tháng.",
@@ -4465,35 +3553,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 5 – Buổi 7: Ví dụ Công ty Alimet | Quy định ngoại hối NHNN",
           "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c5_q27",
-          "chapter": 5,
-          "num": 27,
-          "question": "Nhược điểm chính của Hợp đồng hoán đổi ngoại tệ (FX Swap) giống với Hợp đồng kỳ hạn là gì?",
-          "options": {
-            "A": "Chỉ dùng được cho 1 giao dịch duy nhất.",
-            "B": "Đến ngày đáo hạn bắt buộc phải thực hiện hợp đồng dù tỷ giá thị trường biến động có lợi hay bất lợi cho doanh nghiệp.",
-            "C": "Phải ký quỹ bổ sung hàng ngày qua Sở GDCK.",
-            "D": "Không xác định được tỷ giá trước khi ký."
-          },
-          "answer": "B",
-          "explanation": "Giống hợp đồng kỳ hạn, Swap khóa cứng tỷ giá và bắt buộc các bên thực hiện nghĩa vụ vào ngày đáo hạn, nên nếu thị trường biến động có lợi hơn thì doanh nghiệp cũng không bỏ hợp đồng được.",
-          "optionReasons": {
-            "A": "Trái lại, ưu điểm của hợp đồng hoán đổi là cho phép giải quyết đồng thời nhiều hơn một giao dịch vào các thời điểm khác nhau.",
-            "B": "Giống hợp đồng kỳ hạn, tỷ giá trong hợp đồng hoán đổi bị khóa cố định và các bên bắt buộc phải thực hiện đúng ngày đáo hạn dù tỷ giá thị trường biến động thuận lợi hơn.",
-            "C": "Hợp đồng hoán đổi ngoại tệ giao dịch trên thị trường OTC với ngân hàng nên không phải ký quỹ bổ sung hàng ngày qua sở giao dịch chứng khoán.",
-            "D": "Tỷ giá cho cả hai giao dịch trong hợp đồng hoán đổi đều được xác định trước ngay tại thời điểm ký kết hợp đồng."
-          },
-          "legalRef": "Chương 5 – Buổi 7: Ưu nhược điểm FX Swap | Quy định ngoại hối NHNN",
-          "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
         },
         {
           "id": "tt_c5_q28",
           "chapter": 5,
-          "num": 28,
+          "num": 23,
           "question": "Chứng quyền có đảm bảo (Covered Warrant - CW) do chủ thể nào phát hành và có bản chất pháp lý là gì?",
           "options": {
             "A": "Chỉ do Công ty chứng khoán phát hành; là một loại chứng khoán (khác với Hợp đồng quyền chọn là công cụ phái sinh).",
@@ -4511,12 +3577,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 5 – Buổi 7: Khái niệm & chủ thể phát hành CW | Điều 4 Luật Chứng khoán 2019 & Quy chế CW",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c5_q29",
           "chapter": 5,
-          "num": 29,
+          "num": 24,
           "question": "Đặc điểm thực tế của Chứng quyền có đảm bảo (CW) đang giao dịch tại thị trường Việt Nam hiện nay là gì?",
           "options": {
             "A": "Chỉ phát hành chứng quyền bán trên thị trường OTC.",
@@ -4534,12 +3601,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 5 – Buổi 7: Thực tế CW tại Việt Nam | Quy chế CW",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c5_q30",
           "chapter": 5,
-          "num": 30,
+          "num": 25,
           "question": "Theo quy định tại Việt Nam, thời hạn của Chứng quyền có đảm bảo (CW) và Ngày giao dịch cuối cùng (GDCC) được quy định như thế nào?",
           "options": {
             "A": "Thời hạn tối thiểu 3 năm; ngày GDCC là sau ngày đáo hạn 2 ngày.",
@@ -4557,12 +3625,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 5 – Buổi 7: Thời hạn & ngày GDCC của CW | Quy chế CW",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c5_q31",
           "chapter": 5,
-          "num": 31,
+          "num": 26,
           "question": "Cách đọc đúng mã Chứng quyền có đảm bảo 'CHPG2301' là gì?",
           "options": {
             "A": "Chứng quyền Mua (C = Call) cổ phiếu cơ sở HPG (Hòa Phát), phát hành năm 2023, đợt 01.",
@@ -4580,12 +3649,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 5 – Buổi 7: Quy tắc đọc mã CW | Quy chế CW",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c5_q32",
           "chapter": 5,
-          "num": 32,
+          "num": 27,
           "question": "Chứng quyền mua CHPG2301 có giá giao dịch là 1.680 đồng/CW, tỷ lệ chuyển đổi 2:1 và giá thực hiện là 19.000 đồng. Để sở hữu đủ quyền mua tương ứng 1 cổ phiếu HPG, nhà đầu tư phải bỏ chi phí mua chứng quyền là bao nhiêu; và nếu vào ngày đáo hạn giá thanh toán HPG là 25.000 đồng thì nhận được tiền chênh lệch từ CTCK là bao nhiêu?",
           "options": {
             "A": "Chi phí quyền = 3.360đ; Tiền chênh lệch nhận = 25.000đ.",
@@ -4603,12 +3673,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 5 – Buổi 7: Ví dụ tính toán CW CHPG2301 | Quy chế CW",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c5_q33",
           "chapter": 5,
-          "num": 33,
+          "num": 28,
           "question": "Một chứng quyền mua cổ phiếu MBB có giá 960 đồng/CW, tỷ lệ chuyển đổi 4:1, giá thực hiện 16.300 đồng. Chi phí mua quyền tương ứng cho 1 cổ phiếu MBB là bao nhiêu, và điểm hòa vốn (không tính phí giao dịch) vào ngày đáo hạn là bao nhiêu?",
           "options": {
             "A": "Chi phí = 4.800đ; Điểm hòa vốn = 21.100đ.",
@@ -4626,12 +3697,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 5 – Buổi 7: Ví dụ mã CW MBB | Quy chế CW",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c5_q34",
           "chapter": 5,
-          "num": 34,
+          "num": 29,
           "question": "Trong mô hình Quỹ đầu tư chứng khoán, cần phân biệt tách bạch ba chủ thể (Quỹ đầu tư, Công ty quản lý quỹ, Ngân hàng giám sát) như thế nào?",
           "options": {
             "A": "Nhà đầu tư mua chứng chỉ quỹ tức là trở thành cổ đông sở hữu Công ty quản lý quỹ.",
@@ -4649,35 +3721,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 5 – Buổi 7: Mô hình Quỹ đầu tư, CTQLQ, NH giám sát | Điều 4 Luật Chứng khoán 2019",
           "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c5_q35",
-          "chapter": 5,
-          "num": 35,
-          "question": "Quỹ đầu tư hướng tới ba mục tiêu đầu tư cơ bản nào?",
-          "options": {
-            "A": "Phát hành tiền tệ, Thu thuế ngân sách và Cho vay thấu chi.",
-            "B": "Đầu cơ ngoại hối, Mua bán vàng miếng và Cầm đồ.",
-            "C": "Tăng trưởng vốn, Thu nhập thường xuyên (cổ tức quỹ) và Bảo toàn vốn.",
-            "D": "Độc quyền niêm yết, Bảo lãnh trái phiếu Chính phủ và Thanh toán bù trừ."
-          },
-          "answer": "C",
-          "explanation": "3 mục tiêu của Quỹ đầu tư: (1) Tăng trưởng vốn (vốn phình to theo thời gian), (2) Thu nhập thường xuyên (thu cổ tức/trái tức chia lại cho NĐT gọi là cổ tức quỹ), (3) Bảo toàn vốn (tránh thua lỗ mất gốc).",
-          "optionReasons": {
-            "A": "Phát hành tiền tệ, thu thuế ngân sách và cho vay thấu chi là chức năng của ngân hàng trung ương, cơ quan thuế và ngân hàng thương mại.",
-            "B": "Đầu cơ ngoại hối, mua bán vàng miếng và cầm đồ không phải mục tiêu hay phạm vi hoạt động của quỹ đầu tư chứng khoán.",
-            "C": "Quỹ đầu tư hướng tới ba mục tiêu cơ bản gồm tăng trưởng vốn theo thời gian, tạo thu nhập thường xuyên (cổ tức quỹ) và bảo toàn vốn cho nhà đầu tư.",
-            "D": "Niêm yết chứng khoán, bảo lãnh trái phiếu Chính phủ và thanh toán bù trừ là nghiệp vụ của sở giao dịch, tổ chức bảo lãnh và trung tâm bù trừ."
-          },
-          "legalRef": "Chương 5 – Buổi 7: 3 mục tiêu của Quỹ đầu tư",
-          "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c5_q36",
           "chapter": 5,
-          "num": 36,
+          "num": 30,
           "question": "So với người sở hữu Cổ phiếu phổ thông của công ty cổ phần, người sở hữu Chứng chỉ quỹ (CCQ) có điểm khác biệt cơ bản nào?",
           "options": {
             "A": "Không có quyền biểu quyết, không sở hữu CTQLQ và không có quyền kiểm soát/can thiệp hàng ngày vào quyết định đầu tư danh mục của quỹ.",
@@ -4695,12 +3745,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 5 – Buổi 7: So sánh Chứng chỉ quỹ và Cổ phiếu phổ thông | Điều 4 Luật Chứng khoán 2019",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
         },
         {
           "id": "tt_c5_q37",
           "chapter": 5,
-          "num": 37,
+          "num": 31,
           "question": "Quỹ thành viên (Quỹ tư nhân) khác với Quỹ đại chúng ở những quy định nào sau đây?",
           "options": {
             "A": "Quỹ thành viên niêm yết tự do trên sàn HOSE.",
@@ -4718,12 +3769,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 5 – Buổi 8: Quỹ thành viên vs Quỹ đại chúng | Luật Chứng khoán 2019",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c5_q38",
           "chapter": 5,
-          "num": 38,
+          "num": 32,
           "question": "Khi so sánh giữa Quỹ đóng và Quỹ mở (Quỹ hỗ tương), nhận định nào sau đây là ĐÚNG?",
           "options": {
             "A": "Quỹ đóng mua lại CCQ theo yêu cầu NĐT mỗi ngày; Quỹ mở không bao giờ mua lại.",
@@ -4741,35 +3793,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 5 – Buổi 8: So sánh Quỹ đóng và Quỹ mở | Luật Chứng khoán 2019",
           "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c5_q39",
-          "chapter": 5,
-          "num": 39,
-          "question": "Vì sao Quỹ mở bắt buộc phải luôn dự trữ một tỷ lệ tiền mặt nhất định (ví dụ huy động 100 tỷ chỉ đầu tư 90 tỷ, giữ lại 10 tỷ) mà không thể đem toàn bộ 100% vốn đi đầu tư dài hạn?",
-          "options": {
-            "A": "Vì Quỹ mở có nghĩa vụ mua lại chứng chỉ quỹ theo yêu cầu của nhà đầu tư bất kỳ lúc nào nên phải giữ tiền mặt để chi trả khi NĐT rút vốn.",
-            "B": "Vì Quỹ mở không được phép mua cổ phiếu niêm yết.",
-            "C": "Vì Quỹ mở phải trả lãi coupon hàng tháng như trái phiếu.",
-            "D": "Vì pháp luật cấm quỹ mở đầu tư quá 50 tỷ đồng."
-          },
-          "answer": "A",
-          "explanation": "Quỹ mở cho phép nhà đầu tư bán lại CCQ trực tiếp cho quỹ căn cứ theo NAV nên quỹ phải dự trữ một phần tiền mặt để sẵn sàng thanh toán khi NĐT rút vốn (thanh khoản tốt hơn quỹ đóng).",
-          "optionReasons": {
-            "A": "Quỹ mở có nghĩa vụ mua lại chứng chỉ quỹ bất kỳ lúc nào khi nhà đầu tư yêu cầu rút vốn nên bắt buộc phải dự trữ một tỷ lệ tiền mặt để bảo đảm thanh toán.",
-            "B": "Quỹ mở vẫn được phép đầu tư vào cổ phiếu niêm yết trên thị trường chứng khoán theo chiến lược của từng quỹ.",
-            "C": "Chứng chỉ quỹ mở không phải công cụ nợ nên không có nghĩa vụ trả lãi coupon cố định hàng tháng như trái phiếu.",
-            "D": "Pháp luật không giới hạn quy mô đầu tư tối đa 50 tỷ đồng đối với quỹ mở; tổng vốn của quỹ mở biến động liên tục theo dòng tiền mua bán."
-          },
-          "legalRef": "Chương 5 – Buổi 8: Đặc điểm dự trữ tiền mặt của Quỹ mở",
-          "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c5_q40",
           "chapter": 5,
-          "num": 40,
+          "num": 33,
           "question": "Tại Việt Nam theo Điều 114 Luật Chứng khoán 2019, Quỹ đầu tư dạng công ty được gọi là gì và có đặc điểm nổi bật nào?",
           "options": {
             "A": "Gọi là Công ty chứng khoán; chỉ làm môi giới cổ phiếu.",
@@ -4787,12 +3817,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 5 – Buổi 8: Quỹ dạng công ty vs Quỹ dạng hợp đồng | Điều 114 Luật Chứng khoán 2019",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c5_q41",
           "chapter": 5,
-          "num": 41,
+          "num": 34,
           "question": "Theo Luật Chứng khoán 2019, Quỹ đầu tư bất động sản (REIT) tại Việt Nam được đầu tư vào bất động sản hoặc chứng khoán của tổ chức phát hành có doanh thu từ sở hữu và kinh doanh bất động sản đạt tối thiểu bao nhiêu phần trăm?",
           "options": {
             "A": "Từ 50% trở lên.",
@@ -4810,12 +3841,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 5 – Buổi 8: Quỹ đầu tư bất động sản (REIT) | Điều 114 Luật Chứng khoán 2019",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c5_q42",
           "chapter": 5,
-          "num": 42,
+          "num": 35,
           "question": "Quỹ hoán đổi danh mục (ETF) có tính chất 'lai' đặc biệt như thế nào giữa Quỹ đóng và Quỹ mở?",
           "options": {
             "A": "Chỉ đầu tư vào bất động sản.",
@@ -4833,12 +3865,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 5 – Buổi 8: Tính chất lai của Quỹ ETF | Điều 4 Luật Chứng khoán 2019",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c5_q43",
           "chapter": 5,
-          "num": 43,
+          "num": 36,
           "question": "Trên thị trường sơ cấp, Quỹ ETF thực hiện phát hành và mua lại chứng chỉ quỹ bằng phương thức nào?",
           "options": {
             "A": "Hoán đổi danh mục chứng khoán cơ cấu (rổ cổ phiếu mô phỏng chỉ số) lấy lô đơn vị quỹ lớn (khoảng 100.000 CCQ/lô) với thành viên lập quỹ và tổ chức đầu tư.",
@@ -4856,196 +3889,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 5 – Buổi 8: Cơ chế giao dịch 2 cấp của ETF",
           "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c5_q44",
-          "chapter": 5,
-          "num": 44,
-          "question": "Vì sao Quỹ đầu tư được gọi là đóng vai trò 'trung gian mệnh giá' giúp nhà đầu tư vốn nhỏ tiếp cận được các cổ phiếu đắt đỏ?",
-          "options": {
-            "A": "Vì Quỹ đầu tư ép công ty niêm yết hạ giá cổ phiếu xuống còn 1.000 đồng.",
-            "B": "Vì Quỹ đầu tư cho phép NĐT vay không hoàn trả.",
-            "C": "Vì NĐT mua CCQ được miễn phí 100% thuế và nhận cổ phiếu miễn phí.",
-            "D": "Vì mệnh giá chứng chỉ quỹ chỉ khoảng 10.000 đồng nên với số vốn nhỏ, NĐT mua CCQ đã gián tiếp sở hữu một phần rổ nhiều cổ phiếu có thị giá hàng trăm nghìn đồng (như VIC, FPT...)."
-          },
-          "answer": "D",
-          "explanation": "Một cổ phiếu blue-chip có thể có thị giá hàng trăm nghìn đồng (1 lô 100 CP cần hàng chục triệu đồng), trong khi CCQ có mệnh giá/giá chỉ khoảng mười mấy nghìn đồng giúp NĐT nhỏ đa dạng hóa gián tiếp vào nhiều mã lớn.",
-          "optionReasons": {
-            "A": "Quỹ đầu tư không có quyền ép doanh nghiệp niêm yết hạ thấp thị giá cổ phiếu xuống còn 1.000 đồng.",
-            "B": "Nhà đầu tư bỏ tiền thật mua chứng chỉ quỹ để góp vốn đầu tư, không phải hình thức cho vay không hoàn trả.",
-            "C": "Quỹ đầu tư không cấp phát cổ phiếu miễn phí và giao dịch chứng chỉ quỹ vẫn tuân thủ các quy định phí, thuế hiện hành.",
-            "D": "Nhờ mệnh giá chứng chỉ quỹ nhỏ (khoảng 10.000 đồng), nhà đầu tư ít vốn mua CCQ vẫn gián tiếp sở hữu một phần rổ nhiều cổ phiếu có thị giá cao."
-          },
-          "legalRef": "Chương 5 – Buổi 8: Vai trò của Quỹ đầu tư",
-          "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c5_q45",
-          "chapter": 5,
-          "num": 45,
-          "question": "Nhóm Công ty quản lý quỹ nào sau đây ở Việt Nam thuộc nhóm Công ty quản lý quỹ ĐỘC LẬP (không gắn trực tiếp với hệ sinh thái một ngân hàng hay CTCK nội địa cụ thể)?",
-          "options": {
-            "A": "MB Capital, Techcom Capital, VCBF, VietinBank Capital.",
-            "B": "VinaCapital, Dragon Capital, Pacific Capital.",
-            "C": "Manulife, Dai-ichi, Prudential (Eastspring).",
-            "D": "SSI Asset Management (SSIAM), IPA Asset Management, FPT Capital."
-          },
-          "answer": "B",
-          "explanation": "4 nhóm CTQLQ tại VN theo bài giảng: (1) Độc lập (VinaCapital, Dragon Capital, Pacific Capital); (2) Gắn CTCK (SSIAM, IPA/VNDirect, FPT Capital); (3) Ngân hàng (MB Capital, Techcom Capital, VCBF, VietinBank Capital); (4) Bảo hiểm (Manulife, Dai-ichi, PVI, Prudential).",
-          "optionReasons": {
-            "A": "Các đơn vị này thuộc nhóm công ty quản lý quỹ gắn liền với hệ sinh thái các ngân hàng thương mại (MBBank, Techcombank, Vietcombank, VietinBank).",
-            "B": "Theo phân loại trong bài giảng, VinaCapital, Dragon Capital và Pacific Capital thuộc nhóm công ty quản lý quỹ độc lập tại Việt Nam.",
-            "C": "Các đơn vị này thuộc nhóm công ty quản lý quỹ gắn với các tập đoàn bảo hiểm.",
-            "D": "Các đơn vị này thuộc nhóm công ty quản lý quỹ gắn trực tiếp với hệ sinh thái công ty chứng khoán (SSI, VNDirect, FPT)."
-          },
-          "legalRef": "Chương 5 – Buổi 8: 4 nhóm CTQLQ tại Việt Nam",
-          "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c5_q46",
-          "chapter": 5,
-          "num": 46,
-          "question": "Trên Sở Giao dịch Hàng hóa Việt Nam (MXV), nhóm nông sản nào hiện được niêm yết giao dịch hợp đồng tương lai (theo nội dung giảng trên lớp)?",
-          "options": {
-            "A": "Gạo trắng và củ sắn.",
-            "B": "Tôm sú và cá tra.",
-            "C": "Ngô, đậu tương, lúa mì (cùng nhóm nguyên liệu CN như cà phê, cao su, ca cao và kim loại như đồng, kẽm, thép).",
-            "D": "Hạt tiêu và hạt điều."
-          },
-          "answer": "C",
-          "explanation": "Giảng viên lưu ý trên MXV: nông sản có ngô, đậu tương, lúa mì (không có gạo, củ sắn); nguyên liệu công nghiệp có cà phê, cao su, ca cao (không có tiêu, điều); kim loại có đồng, quặng, kẽm, thép...",
-          "optionReasons": {
-            "A": "Theo lưu ý trong bài giảng, gạo trắng và củ sắn hiện không có trong danh mục nông sản niêm yết trên MXV.",
-            "B": "Các mặt hàng thủy sản như tôm sú và cá tra không thuộc danh mục hợp đồng tương lai nông sản giao dịch trên MXV.",
-            "C": "Bài giảng nêu rõ nhóm nông sản niêm yết hợp đồng tương lai trên MXV gồm ngô, đậu tương và lúa mì (cùng nhóm nguyên liệu công nghiệp và kim loại).",
-            "D": "Theo nội dung giảng trên lớp, hạt tiêu và hạt điều hiện không được niêm yết giao dịch hợp đồng tương lai trên MXV."
-          },
-          "legalRef": "Chương 5 – Buổi 6: Tài sản niêm yết trên MXV | Quy chế MXV",
-          "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c5_q47",
-          "chapter": 5,
-          "num": 47,
-          "question": "Một Hợp đồng tương lai chỉ số chứng khoán trên sàn tập trung đang có ký quỹ ban đầu 20 triệu đồng, ký quỹ duy trì 15 triệu đồng. Nếu cuối ngày tài khoản của nhà đầu tư A tăng lên 26 triệu đồng và tài khoản của nhà đầu tư B giảm xuống 14 triệu đồng, hành động hợp lệ tương ứng là gì?",
-          "options": {
-            "A": "A được rút hết 26 triệu mà không cần đóng vị thế; B không cần nộp gì.",
-            "B": "A được rút tối đa 6 triệu đồng (để lại 20 triệu); B bắt buộc nộp bổ sung 6 triệu đồng (để số dư quay về 20 triệu).",
-            "C": "A được rút tối đa 11 triệu; B phải nộp thêm 1 triệu.",
-            "D": "A được rút 6 triệu; B chỉ cần nộp thêm 1 triệu cho đủ 15 triệu."
-          },
-          "answer": "B",
-          "explanation": "Theo công thức chuẩn: Khi số dư > KQ ban đầu (26 > 20), rút tối đa = 26 - 20 = 6 triệu. Khi số dư < KQ duy trì (14 < 15), nộp bổ sung về KQ ban đầu = 20 - 14 = 6 triệu.",
-          "optionReasons": {
-            "A": "Khi vẫn giữ vị thế thì không được rút toàn bộ số dư 26 triệu, đồng thời tài khoản tụt xuống 14 triệu (< 15 triệu duy trì) bắt buộc phải nộp bổ sung.",
-            "B": "Tài khoản tăng lên 26 triệu đồng được rút tối đa 26 - 20 = 6 triệu đồng (giữ lại 20 triệu ký quỹ ban đầu); tài khoản giảm xuống 14 triệu (< 15 triệu duy trì) phải nộp bù 20 - 14 = 6 triệu đồng về mức ban đầu.",
-            "C": "Khi còn giữ vị thế không được phép rút xuống tới mức duy trì 15 triệu (tức 11 triệu), và người bị gọi ký quỹ phải nộp đủ về mức ban đầu 20 triệu chứ không chỉ bù thêm 1 triệu.",
-            "D": "Mức rút tối đa 6 triệu đồng là hợp lệ, nhưng người có số dư dưới mức duy trì phải nộp bổ sung đủ về mức ký quỹ ban đầu 20 triệu đồng (6 triệu) chứ không chỉ bù về 15 triệu."
-          },
-          "legalRef": "Chương 5 – Buổi 6: Công thức ký quỹ HĐTL | Quy chế VNX",
-          "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c5_q48",
-          "chapter": 5,
-          "num": 48,
-          "question": "Trong giao dịch Chứng quyền có đảm bảo (CW), cơ chế thực hiện thanh toán cuối cùng diễn ra trực tiếp giữa hai chủ thể nào?",
-          "options": {
-            "A": "Giữa người sở hữu CW cuối cùng đến ngày đáo hạn và Công ty chứng khoán phát hành CW đó.",
-            "B": "Giữa Ngân hàng Nhà nước và Bộ Tài chính.",
-            "C": "Giữa Sở GDCK và doanh nghiệp có cổ phiếu cơ sở.",
-            "D": "Giữa người mua CW trên thứ cấp và người bán CW trước đó trên thứ cấp."
-          },
-          "answer": "A",
-          "explanation": "Dù NĐT có thể mua đi bán lại CW với NĐT khác trên thị trường thứ cấp, nhưng đến khi thực hiện quyền vào ngày đáo hạn thì Công ty chứng khoán phát hành CW (bên đã thu phí IPO) là bên có nghĩa vụ thanh toán tiền chênh lệch cho người nắm giữ CW cuối cùng.",
-          "optionReasons": {
-            "A": "Đến ngày đáo hạn, công ty chứng khoán đã phát hành chứng quyền (bên thu phí ban đầu) có nghĩa vụ thanh toán trực tiếp khoản tiền chênh lệch cho người sở hữu CW cuối cùng.",
-            "B": "Ngân hàng Nhà nước và Bộ Tài chính là cơ quan quản lý nhà nước, không phải chủ thể đối ứng thanh toán của chứng quyền có bảo đảm.",
-            "C": "Sở giao dịch chỉ tổ chức thị trường và doanh nghiệp có cổ phiếu cơ sở không phát hành CW nên hai chủ thể này không trực tiếp thanh toán quyền.",
-            "D": "Người bán CW trên thị trường thứ cấp đã hoàn tất chuyển nhượng quyền cho người mua mới, không còn trách nhiệm thanh toán khi chứng quyền đáo hạn."
-          },
-          "legalRef": "Chương 5 – Buổi 7: Chủ thể đối ứng của CW | Quy chế CW",
-          "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c5_q49",
-          "chapter": 5,
-          "num": 49,
-          "question": "Trong Hợp đồng hoán đổi ngoại tệ (FX Swap) giữa đồng EUR và đồng USD (không liên quan đến VND), quy định thời hạn tối đa 365 ngày theo pháp luật ngoại hối Việt Nam có áp dụng không?",
-          "options": {
-            "A": "Có, nhưng tối đa chỉ 90 ngày.",
-            "B": "Không được phép hoán đổi giữa hai ngoại tệ.",
-            "C": "Không, pháp luật Việt Nam không khống chế thời hạn tối đa 365 ngày đối với giao dịch giữa ngoại tệ với ngoại tệ.",
-            "D": "Có, bắt buộc tối đa 365 ngày như với VND."
-          },
-          "answer": "C",
-          "explanation": "Giới hạn tối đa 365 ngày chỉ áp dụng cho hợp đồng kỳ hạn và hoán đổi giữa Ngoại tệ với VND; giao dịch giữa Ngoại tệ với Ngoại tệ do hai bên thỏa thuận và không bị khống chế trần 365 ngày.",
-          "optionReasons": {
-            "A": "Pháp luật ngoại hối Việt Nam không đặt giới hạn tối đa 90 ngày đối với hợp đồng hoán đổi giữa hai đồng ngoại tệ.",
-            "B": "Các tổ chức tín dụng được phép hoàn toàn có quyền thực hiện hợp đồng hoán đổi giữa hai đồng ngoại tệ như EUR và USD.",
-            "C": "Giới hạn tối đa 365 ngày theo quy định ngoại hối chỉ áp dụng đối với giao dịch liên quan đến VND, còn hoán đổi giữa hai ngoại tệ với nhau không bị khống chế trần 365 ngày.",
-            "D": "Thời hạn tối đa 365 ngày không áp dụng cho các giao dịch hoán đổi ngoại tệ không có sự tham gia của đồng Việt Nam (VND)."
-          },
-          "legalRef": "Chương 5 – Buổi 7: Thời hạn FX Swap ngoại tệ – ngoại tệ | Quy định ngoại hối NHNN",
-          "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c5_q50",
-          "chapter": 5,
-          "num": 50,
-          "question": "Một Quỹ đầu tư mở có Tổng tài sản cuối ngày là 525 tỷ đồng, Tổng nợ phải trả (gồm phí quản lý, phí giám sát phải trả...) là 25 tỷ đồng, tổng số chứng chỉ quỹ đang lưu hành là 25 triệu CCQ. Khi nhà đầu tư A đặt lệnh bán lại 1.000 CCQ cho Quỹ mở (giả sử phí bán lại bằng 0), nhà đầu tư A nhận được bao nhiêu tiền?",
-          "options": {
-            "A": "22.000.000 đồng.",
-            "B": "10.000.000 đồng.",
-            "C": "21.000.000 đồng.",
-            "D": "20.000.000 đồng."
-          },
-          "answer": "D",
-          "explanation": "NAV toàn quỹ = 525 - 25 = 500 tỷ đồng. NAV/1 CCQ = 500 tỷ / 25 triệu = 20.000 đồng/CCQ. Vì là Quỹ mở giao dịch trực tiếp theo NAV nên bán 1.000 CCQ sẽ nhận 1.000 × 20.000 = 20.000.000 đồng.",
-          "optionReasons": {
-            "A": "Mức 22.000.000 đồng tính theo đơn giá 22.000đ/CCQ là sai vì chưa trừ 25 tỷ đồng tổng nợ phải trả và cộng nhầm giá trị.",
-            "B": "Con số 10.000.000 đồng tính theo mệnh giá 10.000đ/CCQ, trong khi quỹ mở mua lại chứng chỉ quỹ căn cứ theo NAV thực tế là 20.000đ/CCQ.",
-            "C": "Mức 21.000.000 đồng tính sai do lấy thẳng tổng tài sản 525 tỷ đồng chia cho 25 triệu CCQ mà quên trừ 25 tỷ đồng nợ phải trả.",
-            "D": "NAV toàn quỹ bằng 525 - 25 = 500 tỷ đồng, tương ứng NAV mỗi chứng chỉ quỹ là 500 tỷ / 25 triệu = 20.000đ, nên bán 1.000 CCQ thu về đúng 20.000.000 đồng."
-          },
-          "legalRef": "Chương 5 – Buổi 7 & 8: Giao dịch Quỹ mở theo NAV",
-          "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c5_q51",
-          "chapter": 5,
-          "num": 51,
-          "question": "Tổng kết lại cả hai vị thế trong ví dụ Hợp đồng tương lai 100 cổ phiếu XYZ (ngày 1/10 giá 30.000đ, đóng vị thế ngày 8/10 ở giá 32.000đ; Bên Mua nộp tổng 900.000đ gồm 600k ban đầu + 300k bổ sung và rút về 1.100.000đ; Bên Bán nộp 600.000đ và rút về 400.000đ). Kết quả ròng của hai bên phản ánh nguyên tắc gì của Hợp đồng tương lai?",
-          "options": {
-            "A": "Bên Mua lãi ròng +200.000đ; Bên Bán lỗ ròng -200.000đ (khoản lỗ của bên này chính bằng khoản lãi của bên kia, Nhà nước không bỏ tiền bù lỗ).",
-            "B": "Cả hai bên cùng lãi 200.000đ do Trung tâm bù trừ tự in thêm tiền.",
-            "C": "Bên Mua lỗ 200.000đ và Bên Bán lãi 200.000đ.",
-            "D": "Cả hai bên đều hòa vốn 0 đồng."
-          },
-          "answer": "A",
-          "explanation": "Giá tăng từ 30.000đ lên 32.000đ (+2.000đ × 100 CP = +200.000đ): Bên Mua lãi ròng 1.100k - 900k = +200.000đ, Bên Bán lỗ ròng 400k - 600k = -200.000đ. Tổng lãi + lỗ bằng 0; Trung tâm bù trừ chỉ chuyển tiền từ bên lỗ sang bên lãi.",
-          "optionReasons": {
-            "A": "Giá tăng 2.000đ/CP giúp bên mua lãi ròng +200.000đ đúng bằng khoản lỗ ròng -200.000đ của bên bán; trung tâm bù trừ chỉ chuyển tiền từ bên lỗ sang bên lãi chứ Nhà nước không bỏ tiền bù.",
-            "B": "Trung tâm thanh toán bù trừ chỉ điều chuyển tiền ký quỹ giữa hai phía đối ứng, không tự tạo thêm tiền để cả hai bên cùng có lãi.",
-            "C": "Chiều lãi lỗ bị đảo ngược vì khi giá tăng từ 30.000đ lên 32.000đ thì bên mở vị thế mua là bên có lãi (+200.000đ) và bên mở vị thế bán bị lỗ (-200.000đ).",
-            "D": "Do giá đóng vị thế (32.000đ) chênh lệch 2.000đ/CP so với giá mở vị thế (30.000đ) nên phát sinh bên lãi và bên lỗ tương ứng 200.000đ chứ không hòa vốn."
-          },
-          "legalRef": "Chương 5 – Buổi 6: Tổng kết dòng tiền HĐTL cổ phiếu XYZ | Quy chế VNX",
-          "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
         },
         {
           "id": "tt_c5_q52",
           "chapter": 5,
-          "num": 52,
+          "num": 37,
           "question": "Trên ba thị trường cơ sở tại Việt Nam (Chứng khoán phái sinh, Phái sinh tiền tệ/ngoại hối, Hàng hóa trên MXV), thị trường nào hiện giao dịch ĐẦY ĐỦ cả 4 loại công cụ phái sinh (Kỳ hạn, Tương lai, Quyền chọn, Hoán đổi)?",
           "options": {
             "A": "Thị trường chứng khoán phái sinh.",
@@ -5063,145 +3913,80 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 5 – Buổi 7: So sánh 3 thị trường phái sinh tại VN | Quy chế MXV & VNX",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
         },
         {
-          "id": "tt_c5_q53",
+          "id": "tt_c5_q59",
           "chapter": 5,
-          "num": 53,
-          "question": "Một Hợp đồng hoán đổi ngoại tệ (FX Swap) giữa hai bên có thể được ghép cấu trúc từ những giao dịch nào sau đây?",
+          "num": 38,
+          "question": "Theo quy định quản lý ngoại hối tại Việt Nam, khi doanh nghiệp hoặc khách hàng ký hợp đồng MUA ngoại tệ KỲ HẠN với Ngân hàng thương mại, điều kiện bắt buộc cần đáp ứng là gì?",
           "options": {
-            "A": "Chỉ duy nhất 1 giao dịch giao ngay đơn lẻ.",
-            "B": "1 giao dịch hợp đồng tương lai kết hợp 1 cổ phiếu.",
-            "C": "2 giao dịch giao ngay; HOẶC 2 giao dịch kỳ hạn; HOẶC 1 giao dịch giao ngay kết hợp 1 giao dịch kỳ hạn (miễn khác ngày thanh toán, trái chiều mua/bán và cùng số lượng).",
-            "D": "2 giao dịch đều là chiều mua vào cùng một ngày."
+            "A": "Phải có văn bản đồng ý trực tiếp của Ủy ban Chứng khoán Nhà nước.",
+            "B": "Không cần bất kỳ điều kiện nào, ai cũng được mua tự do để tích trữ.",
+            "C": "Bắt buộc phải xuất trình giấy tờ, chứng từ chứng minh mục đích sử dụng ngoại tệ hợp pháp (ví dụ hợp đồng nhập khẩu, thanh toán dịch vụ nước ngoài...).",
+            "D": "Chỉ áp dụng cho khách hàng là công ty chứng khoán đang niêm yết trên HOSE."
           },
           "answer": "C",
-          "explanation": "FX Swap gồm 1 mua và 1 bán cùng số lượng ngoại tệ, tỷ giá chốt trước và khác ngày thanh toán; về cấu trúc có thể gồm 2 giao ngay, hoặc 2 kỳ hạn, hoặc 1 giao ngay + 1 kỳ hạn.",
+          "explanation": "Trên thị trường ngoại hối Việt Nam, giao dịch mua ngoại tệ kỳ hạn phục vụ nhu cầu thanh toán hợp pháp và phòng ngừa rủi ro tỷ giá thực tế nên khách hàng phải xuất trình chứng từ chứng minh mục đích sử dụng ngoại tệ hợp pháp.",
           "optionReasons": {
-            "A": "Một giao dịch giao ngay đơn lẻ không thỏa mãn điều kiện gồm ít nhất hai giao dịch vào các ngày thanh toán khác nhau của hợp đồng hoán đổi.",
-            "B": "Thị trường ngoại hối Việt Nam không có hợp đồng tương lai ngoại tệ và cổ phiếu không phải tài sản ngoại tệ dùng trong FX Swap.",
-            "C": "Một hợp đồng hoán đổi ngoại tệ hợp lệ có thể ghép từ hai giao dịch giao ngay, hai giao dịch kỳ hạn hoặc một giao ngay kết hợp một kỳ hạn miễn trái chiều mua/bán, cùng số lượng và khác ngày thanh toán.",
-            "D": "Hai giao dịch cùng chiều mua vào cùng một ngày vi phạm cả hai yếu tố bắt buộc là phải trái chiều mua/bán và phải khác ngày thanh toán."
+            "A": "Giao dịch ngoại hối kỳ hạn thuộc thẩm quyền quản lý của Ngân hàng Nhà nước và thực hiện qua NHTM được phép, không liên quan đến Ủy ban Chứng khoán Nhà nước.",
+            "B": "Pháp luật quản lý ngoại hối của Việt Nam hạn chế tình trạng đầu cơ và đô la hóa, không cho phép cá nhân/tổ chức mua ngoại tệ kỳ hạn tự do không cần lý do.",
+            "C": "Theo Thông tư 02/2021/TT-NHNN (sửa đổi bởi Thông tư 26/2021/TT-NHNN), khách hàng mua ngoại tệ kỳ hạn phải xuất trình hồ sơ, chứng từ chứng minh mục đích sử dụng ngoại tệ hợp pháp theo quy định.",
+            "D": "Mọi tổ chức kinh tế và cá nhân có nhu cầu thanh toán ngoại tệ hợp pháp (như doanh nghiệp xuất nhập khẩu, thanh toán hợp đồng quốc tế...) đều có thể giao dịch với NHTM được phép."
           },
-          "legalRef": "Chương 5 – Buổi 7: Cấu trúc ghép của FX Swap | Quy định ngoại hối NHNN",
+          "legalRef": "Chương 5 – Quy định giao dịch ngoại hối (Thông tư 02/2021/TT-NHNN)",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
         },
         {
-          "id": "tt_c5_q54",
+          "id": "tt_c5_q60",
           "chapter": 5,
-          "num": 54,
-          "question": "Trong giao dịch Chứng quyền có đảm bảo (CW) mua cổ phiếu HPG với giá thực hiện 19.000 đồng, tỷ lệ chuyển đổi 2:1, nhà đầu tư đã bỏ 3.360 đồng mua 2 CW. Nếu vào ngày đáo hạn giá thanh toán của HPG giảm xuống còn 17.000 đồng (< 19.000 đồng), nhà đầu tư sẽ nhận được bao nhiêu tiền từ CTCK?",
+          "num": 39,
+          "question": "Hợp đồng hoán đổi tiền tệ (Currency Swap) khác với Hợp đồng hoán đổi lãi suất (Interest Rate Swap - IRS) ở điểm cốt lõi nào?",
           "options": {
-            "A": "Nhận 2.000 đồng chênh lệch.",
-            "B": "Nhận 0 đồng (không được nhận tiền chênh lệch, mất khoản phí 3.360đ đã bỏ ra mua CW).",
-            "C": "Phải bù lỗ thêm 2.000 đồng cho CTCK.",
-            "D": "Được CTCK hoàn trả lại 3.360 đồng tiền mua CW."
+            "A": "Hoán đổi lãi suất giao dịch trên sàn HOSE, còn hoán đổi tiền tệ giao dịch qua VSD.",
+            "B": "Hoán đổi lãi suất trao đổi các dòng tiền lãi trên CÙNG một đồng tiền (cố định đổi thả nổi), còn hoán đổi tiền tệ thực hiện hoán đổi cả dòng vốn gốc và lãi giữa HAI đồng tiền khác nhau.",
+            "C": "Hoán đổi tiền tệ chỉ dành cho cá nhân vay tiêu dùng, còn hoán đổi lãi suất chỉ dùng để mua vàng.",
+            "D": "Hoán đổi lãi suất không giúp phòng ngừa rủi ro biến động lãi suất."
           },
           "answer": "B",
-          "explanation": "CW mua chỉ được nhận tiền chênh lệch khi Giá thanh toán > Giá thực hiện. Khi giá thanh toán 17.000đ ≤ 19.000đ, quyền mua bị bỏ (không thực hiện), NĐT nhận 0 đồng và mất tối đa chi phí mua CW ban đầu.",
+          "explanation": "Cả hai đều là hợp đồng OTC trao đổi dòng tiền tương lai nhằm phòng ngừa rủi ro, nhưng IRS chỉ đổi nghĩa vụ trả lãi (cố định ↔ thả nổi) trên cùng 1 đồng tiền (không cần trao đổi vốn gốc), trong khi Currency Swap trao đổi giữa hai đồng tiền khác nhau.",
           "optionReasons": {
-            "A": "Chứng quyền mua chỉ nhận tiền chênh lệch khi giá thanh toán lớn hơn giá thực hiện; ở mức 17.000đ (< 19.000đ), thực hiện quyền mua giá cao sẽ bất lợi nên không phát sinh thanh toán.",
-            "B": "Vì giá thanh toán 17.000đ thấp hơn giá thực hiện 19.000đ nên chứng quyền mua hết hạn không có lời, nhà đầu tư nhận 0 đồng và mất tối đa 3.360đ phí mua CW ban đầu.",
-            "C": "Người sở hữu chứng quyền có quyền bỏ quyền chứ không bị bắt buộc thực hiện, nên khoản lỗ tối đa chỉ giới hạn bằng chi phí mua chứng quyền đã trả trước.",
-            "D": "Chi phí 3.360đ là giá mua chứng quyền đã thanh toán trước đó nên không được công ty chứng khoán hoàn trả lại khi quyền hết hiệu lực."
+            "A": "Cả hợp đồng hoán đổi lãi suất và hoán đổi tiền tệ chủ yếu là hợp đồng thỏa thuận song phương trên thị trường phi tập trung (OTC), không niêm yết cổ phiếu trên HOSE.",
+            "B": "IRS chỉ trao đổi các dòng thanh toán lãi suất (ví dụ lãi suất cố định lấy lãi suất thả nổi) cùng một loại tiền tệ trên một giá trị danh nghĩa, còn Currency Swap hoán đổi nghĩa vụ cả gốc và lãi giữa hai đồng tiền khác nhau.",
+            "C": "Cả hai công cụ phái sinh này chủ yếu được doanh nghiệp và định chế tài chính dùng để quản trị rủi ro lãi suất và rủi ro tỷ giá, không phục vụ mua vàng hay cho vay tiêu dùng nhỏ lẻ.",
+            "D": "Chức năng chính của Interest Rate Swap là chuyển đổi cấu trúc lãi suất (từ thả nổi sang cố định hoặc ngược lại) để phòng ngừa rủi ro biến động lãi suất."
           },
-          "legalRef": "Chương 5 – Buổi 7: Thanh toán CW khi không có lời | Quy chế CW",
+          "legalRef": "Chương 5 – Phân biệt Hợp đồng hoán đổi lãi suất (IRS) và Hoán đổi tiền tệ",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
         },
         {
-          "id": "tt_c5_q55",
+          "id": "tt_c5_q61",
           "chapter": 5,
-          "num": 55,
-          "question": "So sánh sự khác biệt giữa 'Quỹ đầu tư dạng công ty' (Công ty đầu tư chứng khoán) và 'Quỹ đầu tư dạng hợp đồng':",
+          "num": 40,
+          "question": "Một nhà đầu tư mua 1 hợp đồng Quyền chọn mua (Call Option) gồm 100 cổ phiếu với Giá thực hiện X = 50.000 đồng/CP và Phí quyền chọn C = 3.000 đồng/CP. Tại ngày đáo hạn, nếu giá thị trường đạt S_T = 58.000 đồng/CP, điểm hòa vốn trên 1 cổ phiếu và tổng LỢI NHUẬN RÒNG của nhà đầu tư là bao nhiêu?",
           "options": {
-            "A": "Quỹ dạng công ty là một pháp nhân có HĐQT do cổ đông bầu và CÓ QUYỀN thay đổi Công ty quản lý quỹ; Quỹ dạng hợp đồng không có tư cách pháp nhân, gắn kết qua Hợp đồng ủy thác đầu tư và quỹ không tự thay đổi CTQLQ.",
-            "B": "Quỹ dạng hợp đồng có Hội đồng quản trị bầu bởi cổ đông còn Quỹ dạng công ty thì không.",
-            "C": "Quỹ dạng công ty không được phép thay đổi CTQLQ.",
-            "D": "Cả hai đều là tên gọi khác của Công ty chứng khoán."
-          },
-          "answer": "A",
-          "explanation": "Quỹ dạng hợp đồng (mô hình phổ biến) không có tư cách pháp nhân, do CTQLQ lập ra và quản lý theo hợp đồng ủy thác. Quỹ dạng công ty (Công ty đầu tư CK) có tư cách pháp nhân như CTCP, cổ đông bầu HĐQT và có thể thuê/thay đổi CTQLQ khác.",
-          "optionReasons": {
-            "A": "Quỹ dạng công ty có tư cách pháp nhân với HĐQT do cổ đông bầu nên có quyền thay đổi CTQLQ, trong khi quỹ dạng hợp đồng không có tư cách pháp nhân và vận hành theo hợp đồng ủy thác nên không tự thay đổi CTQLQ.",
-            "B": "Đặc điểm có Hội đồng quản trị do cổ đông bầu thuộc về quỹ đầu tư dạng công ty (Công ty đầu tư chứng khoán), không phải quỹ dạng hợp đồng.",
-            "C": "Nhờ có tư cách pháp nhân và Hội đồng quản trị đại diện cổ đông, quỹ dạng công ty có quyền giám sát và thay đổi công ty quản lý quỹ nếu quản lý kém hiệu quả.",
-            "D": "Công ty chứng khoán là định chế cung cấp dịch vụ môi giới, tự doanh và bảo lãnh phát hành, hoàn toàn khác với hai hình thức pháp lý của quỹ đầu tư."
-          },
-          "legalRef": "Chương 5 – Buổi 8: Quỹ dạng công ty vs Quỹ dạng hợp đồng | Điều 114 Luật Chứng khoán 2019",
-          "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c5_q56",
-          "chapter": 5,
-          "num": 56,
-          "question": "Khi nhà đầu tư đang nắm giữ Chứng chỉ quỹ ETF và muốn bán thu tiền về, hai lựa chọn hợp lệ mà ETF mang lại nhờ tính chất 'lai' là gì?",
-          "options": {
-            "A": "Chỉ được phép rút tiền mặt tại quầy Ngân hàng Nhà nước.",
-            "B": "Chỉ được đổi lấy bất động sản.",
-            "C": "Bán lẻ theo lô thông thường (100 CCQ/lô) trên thị trường thứ cấp cho NĐT khác (như quỹ đóng); HOẶC bán theo lô đơn vị quỹ lớn (~100.000 CCQ/lô) ngược lại cho chính quỹ ETF qua hoán đổi (như quỹ mở).",
-            "D": "Bắt buộc phải giữ đến 10 năm mới được bán."
-          },
-          "answer": "C",
-          "explanation": "Nhờ cấu trúc lai giữa quỹ đóng và quỹ mở, NĐT lẻ có thể bán CCQ ETF cho NĐT khác trên sàn thứ cấp (lô 100 CCQ), còn thành viên lập quỹ/tổ chức lớn có thể bán lại theo lô lớn (~100.000 CCQ) cho chính quỹ ETF.",
-          "optionReasons": {
-            "A": "Ngân hàng Nhà nước không phải chủ thể mua lại hay chi trả tiền mặt cho chứng chỉ quỹ ETF.",
-            "B": "Quỹ ETF hoán đổi danh mục chứng khoán cơ cấu theo chỉ số chứng khoán, không hoán đổi lấy bất động sản.",
-            "C": "Nhờ tính chất lai, nhà đầu tư có thể bán lẻ theo lô 100 CCQ trên sàn thứ cấp như quỹ đóng hoặc bán lại theo lô đơn vị quỹ lớn (~100.000 CCQ) cho chính quỹ ETF như quỹ mở.",
-            "D": "Chứng chỉ quỹ ETF được niêm yết và giao dịch liên tục hàng ngày trên sở giao dịch chứng khoán, không bắt buộc giữ 10 năm."
-          },
-          "legalRef": "Chương 5 – Buổi 8: Hai cách thoái vốn của CCQ ETF",
-          "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c5_q57",
-          "chapter": 5,
-          "num": 57,
-          "question": "Trong mô hình Quỹ đầu tư tại Việt Nam, những ngân hàng nào thường đóng vai trò là Ngân hàng giám sát/lưu ký bảo quản tiền và tài sản độc lập của quỹ; và quỹ hưu trí bổ sung tự nguyện hiện được triển khai bởi những đơn vị tiêu biểu nào theo bài giảng?",
-          "options": {
-            "A": "Công ty quản lý quỹ tự giữ tiền mặt trong két sắt riêng mà không cần ngân hàng giám sát.",
-            "B": "Ngân hàng giám sát: Sở GDCK Hà Nội; Quỹ hưu trí: FE Credit.",
-            "C": "Ngân hàng giám sát: các công ty bảo hiểm nhân thọ; Quỹ hưu trí: chỉ có Kho bạc Nhà nước.",
-            "D": "Ngân hàng giám sát: Standard Chartered, Vietcombank, BIDV, Shinhan Bank...; Quỹ hưu trí tự nguyện: Dragon Capital và MB."
+            "A": "Điểm hòa vốn 50.000đ/CP; Lợi nhuận ròng 800.000 đồng.",
+            "B": "Điểm hòa vốn 47.000đ/CP; Lợi nhuận ròng 500.000 đồng.",
+            "C": "Điểm hòa vốn 53.000đ/CP; Lỗi hoặc lỗ 300.000 đồng.",
+            "D": "Điểm hòa vốn 53.000đ/CP; Lợi nhuận ròng 500.000 đồng."
           },
           "answer": "D",
-          "explanation": "Theo thực tế giảng trên lớp: Ngân hàng lưu ký, giám sát tại VN gồm Standard Chartered, Vietcombank, BIDV, Shinhan Bank...; Quỹ hưu trí bổ sung tự nguyện có Dragon Capital và MB triển khai.",
+          "explanation": "Với quyền chọn mua (Call), Điểm hòa vốn = X + C = 50.000 + 3.000 = 53.000 đồng/CP. Tại giá 58.000đ > 50.000đ, người mua thực hiện quyền, lãi gộp là (58.000 − 50.000) = 8.000đ/CP; trừ phí 3.000đ còn lãi ròng 5.000đ/CP × 100 CP = 500.000 đồng.",
           "optionReasons": {
-            "A": "Quy định pháp luật bắt buộc tiền và tài sản của quỹ phải tách bạch và lưu giữ tại ngân hàng giám sát độc lập, công ty quản lý quỹ không được tự cất giữ.",
-            "B": "Sở GDCK Hà Nội là sở giao dịch chứng khoán còn FE Credit là công ty tài chính tiêu dùng, không phải ngân hàng giám sát hay đơn vị triển khai quỹ hưu trí bổ sung tự nguyện.",
-            "C": "Công ty bảo hiểm nhân thọ không đóng vai trò ngân hàng giám sát tài sản quỹ và Kho bạc Nhà nước không phải đơn vị cung cấp quỹ hưu trí bổ sung tự nguyện.",
-            "D": "Bài giảng nêu rõ các ngân hàng lưu ký, giám sát tiêu biểu gồm Standard Chartered, Vietcombank, BIDV, Shinhan Bank và quỹ hưu trí tự nguyện có Dragon Capital cùng MB triển khai."
+            "A": "Mức 50.000đ và 800.000đ bỏ quên khoản phí quyền chọn 3.000đ/CP (tổng 300.000đ) mà người mua đã phải trả ngay khi ký hợp đồng.",
+            "B": "Công thức X − C (= 47.000đ) là điểm hòa vốn của Quyền chọn BÁN (Put Option), không phải Quyền chọn MUA (Call Option).",
+            "C": "Tại S_T = 58.000đ cao hơn điểm hòa vốn 53.000đ nên nhà đầu tư chắc chắn có lãi ròng; mức lỗ tối đa 300.000đ tiền phí chỉ xảy ra khi giá thị trường xuống từ 50.000đ trở xuống.",
+            "D": "Điểm hòa vốn Call = Giá thực hiện + Phí = 50.000 + 3.000 = 53.000đ/CP; lợi nhuận ròng cho 100 CP = (58.000 − 50.000 − 3.000) × 100 = 500.000 đồng."
           },
-          "legalRef": "Chương 5 – Buổi 8: Thực tế NH giám sát & Quỹ hưu trí tại VN",
+          "legalRef": "Chương 5 – Bài tập áp dụng: Điểm hòa vốn và Lợi nhuận ròng Quyền chọn mua (Call Option)",
           "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c5_q58",
-          "chapter": 5,
-          "num": 58,
-          "question": "Đọc đúng ý nghĩa mã Chứng quyền có đảm bảo giả định 'PMBB2402':",
-          "options": {
-            "A": "Chứng chỉ quỹ mở MBB năm 2024.",
-            "B": "Chứng quyền Bán (P = Put) cổ phiếu cơ sở MBB (MBBank), phát hành năm 2024, đợt 02.",
-            "C": "Chứng quyền Bán cổ phiếu MBB phát hành năm 2002, đợt 24.",
-            "D": "Chứng quyền Mua cổ phiếu MBB phát hành năm 2024, đợt 02."
-          },
-          "answer": "B",
-          "explanation": "Ký tự đầu P là Put (Chứng quyền bán), MBB là mã chứng khoán cơ sở, 24 là năm 2024, 02 là đợt phát hành thứ 2. (Chú ý tại VN hiện thực tế chỉ giao dịch CW mua bắt đầu bằng chữ C).",
-          "optionReasons": {
-            "A": "Mã 8 ký tự theo cấu trúc PMBB2402 là mã của chứng quyền có bảo đảm, không phải mã chứng chỉ quỹ mở.",
-            "B": "Theo quy tắc đọc mã CW, ký tự đầu biểu thị chứng quyền bán (Put), tiếp theo là cổ phiếu cơ sở MBB, hai số kế tiếp chỉ năm phát hành 2024 và hai số cuối chỉ đợt 02.",
-            "C": "Thứ tự bốn chữ số cuối bị đảo ngược: hai số đầu là năm phát hành (năm 2024) và hai số sau là đợt phát hành (đợt 02).",
-            "D": "Chứng quyền mua bắt đầu bằng ký tự Call, còn ký tự đầu Put của mã này biểu thị chứng quyền bán."
-          },
-          "legalRef": "Chương 5 – Buổi 7: Cách đọc mã CW | Quy chế CW",
-          "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         }
       ]
     },
@@ -5231,35 +4016,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 6 – Buổi 9: Đặc điểm TTCK sơ cấp",
           "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c6_q2",
-          "chapter": 6,
-          "num": 2,
-          "question": "Xét về chủ thể phát hành trên TTCK sơ cấp, khu vực Nhà nước (Chính phủ) khác khu vực tư nhân (Doanh nghiệp) ở điểm nào?",
-          "options": {
-            "A": "Nhà nước được phát hành cả cổ phiếu và trái phiếu; doanh nghiệp chỉ được phát hành trái phiếu.",
-            "B": "Nhà nước phải phát hành cổ phiếu ra công chúng qua sàn HOSE.",
-            "C": "Khu vực tư nhân không được phép phát hành trái phiếu.",
-            "D": "Nhà nước CHỈ phát hành trái phiếu (vốn vay), không phát hành cổ phiếu; khu vực tư nhân (CTCP) có thể phát hành cả trái phiếu và cổ phiếu."
-          },
-          "answer": "D",
-          "explanation": "Khu vực Nhà nước chỉ huy động vốn vay (phát hành trái phiếu/tín phiếu), không phát hành cổ phiếu; khu vực tư nhân có thể huy động cả vốn vay (trái phiếu) và vốn góp (cổ phiếu).",
-          "optionReasons": {
-            "A": "Ngược với quy định thực tế: Nhà nước không có cổ phần nên không phát hành cổ phiếu, còn công ty cổ phần thuộc khu vực tư nhân được phát hành cả cổ phiếu và trái phiếu.",
-            "B": "Nhà nước không phát hành cổ phiếu mà chỉ phát hành công cụ nợ (trái phiếu Chính phủ, tín phiếu kho bạc) để huy động vốn vay.",
-            "C": "Doanh nghiệp thuộc khu vực tư nhân (gồm cả công ty cổ phần và công ty TNHH) hoàn toàn được phép phát hành trái phiếu doanh nghiệp để huy động vốn vay.",
-            "D": "Khu vực Nhà nước chỉ huy động vốn vay qua trái phiếu hoặc tín phiếu, trong khi doanh nghiệp tư nhân (công ty cổ phần) có thể huy động cả vốn vay (trái phiếu) lẫn vốn góp (cổ phiếu)."
-          },
-          "legalRef": "Chương 6 – Buổi 9: Chủ thể phát hành trên TTCK sơ cấp (Luật CK 54/2019/QH14; Luật Quản lý nợ công 2017)",
-          "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c6_q3",
           "chapter": 6,
-          "num": 3,
+          "num": 2,
           "question": "Theo Luật Chứng khoán 2019, trường hợp nào sau đây bị coi là 'Chào bán chứng khoán ra công chúng' (không phải phát hành riêng lẻ)?",
           "options": {
             "A": "Chào bán qua phương tiện thông tin đại chúng; hoặc chào bán cho từ 100 nhà đầu tư trở lên (không kể NĐT CK chuyên nghiệp); hoặc chào bán cho nhà đầu tư không xác định.",
@@ -5277,12 +4040,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 6 – Buổi 9: Phương thức phát hành (Khoản 19, 20 Điều 4 Luật CK 54/2019/QH14)",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c6_q4",
           "chapter": 6,
-          "num": 4,
+          "num": 3,
           "question": "Trường hợp cá nhân nào sau đây được công nhận là 'Nhà đầu tư chứng khoán chuyên nghiệp' theo quy định?",
           "options": {
             "A": "Cá nhân có tổng tài sản bất động sản trị giá 10 tỷ đồng nhưng danh mục chứng khoán bằng 0.",
@@ -5300,12 +4064,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 6 – Buổi 9: 6 nhóm Nhà đầu tư CK chuyên nghiệp (Điều 11 Luật CK 54/2019/QH14, sửa đổi bởi Luật 56/2024/QH15)",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c6_q5",
           "chapter": 6,
-          "num": 5,
+          "num": 4,
           "question": "Theo quy định hiện hành, một công ty (tổ chức) muốn thuộc nhóm Nhà đầu tư chứng khoán chuyên nghiệp phải có vốn điều lệ ở mức nào (nếu chưa niêm yết)?",
           "options": {
             "A": "Từ 30 tỷ đồng trở lên.",
@@ -5323,12 +4088,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 6 – Buổi 9: Chuẩn công ty NĐT CK chuyên nghiệp (Khoản 1 Điều 11 Luật CK 54/2019/QH14, sửa đổi bởi Luật 56/2024/QH15)",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c6_q6",
           "chapter": 6,
-          "num": 6,
+          "num": 5,
           "question": "Nhà đầu tư chứng khoán chuyên nghiệp là CÁ NHÂN chỉ được mua, giao dịch, chuyển nhượng trái phiếu doanh nghiệp phát hành riêng lẻ khi trái phiếu đó đáp ứng điều kiện nào?",
           "options": {
             "A": "Không cần bất kỳ điều kiện nào vì đã là NĐT chuyên nghiệp.",
@@ -5346,12 +4112,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 6 – Buổi 9: Điều kiện cá nhân NĐT chuyên nghiệp mua TPDN riêng lẻ (Khoản 1b Điều 11 Luật CK 54/2019/QH14, bổ sung bởi Luật 56/2024/QH15)",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c6_q7",
           "chapter": 6,
-          "num": 7,
+          "num": 6,
           "question": "Theo quy định giá chào bán chứng khoán ra công chúng tại Việt Nam, khi nào một công ty đại chúng ĐƯỢC PHÉP chào bán cổ phiếu mới với giá THẤP HƠN mệnh giá (10.000 đồng)?",
           "options": {
             "A": "Bất cứ khi nào Đại hội đồng cổ đông thích bán rẻ.",
@@ -5369,12 +4136,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 6 – Buổi 9: Quy tắc giá chào bán ra công chúng (Điều 13 Luật CK 54/2019/QH14; NĐ 155/2020/NĐ-CP)",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c6_q8",
           "chapter": 6,
-          "num": 8,
+          "num": 7,
           "question": "Một công ty cổ phần đang có 1.000.000 cổ phiếu lưu hành. Khi thực hiện IPO ra công chúng, công ty không phát hành thêm cổ phiếu mới mà nhóm cổ đông cũ đem 300.000 cổ phiếu đang sở hữu bán cho ≥ 100 NĐT mới không phải NĐT chuyên nghiệp (tổng CP vẫn giữ nguyên 1.000.000 CP). Hình thức này gọi là gì?",
           "options": {
             "A": "Phát hành trái phiếu chuyển đổi.",
@@ -5392,35 +4160,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 6 – Buổi 9: Các hình thức IPO (Khoản 1 Điều 15 Luật CK 54/2019/QH14; Điều 11 NĐ 155/2020/NĐ-CP)",
           "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c6_q9",
-          "chapter": 6,
-          "num": 9,
-          "question": "Trong hoạt động chào bán thêm chứng chỉ quỹ ra công chúng để tăng vốn điều lệ quỹ, quy định này áp dụng cho loại quỹ nào?",
-          "options": {
-            "A": "Áp dụng cho Quỹ đầu tư BĐS (REIT) giao dịch trên OTC.",
-            "B": "Chỉ áp dụng cho Quỹ mở (Quỹ đóng không được chào bán thêm sau lần phát hành đầu).",
-            "C": "Chỉ áp dụng cho Quỹ đóng.",
-            "D": "Áp dụng cho mọi Quỹ thành viên."
-          },
-          "answer": "B",
-          "explanation": "Bẫy liên chương: Quỹ đóng chỉ phát hành 1 lần duy nhất; chỉ có Quỹ mở mới được Công ty quản lý quỹ chào bán thêm chứng chỉ quỹ ra công chúng để tăng vốn quỹ.",
-          "optionReasons": {
-            "A": "Quỹ đầu tư bất động sản (REIT) có cấu trúc tương tự quỹ đóng và niêm yết trên Sở giao dịch chứng khoán, không chào bán thêm chứng chỉ quỹ liên tục như quỹ mở.",
-            "B": "Theo Luật Chứng khoán 2019, chỉ có Quỹ mở mới được công ty quản lý quỹ chào bán thêm chứng chỉ quỹ ra công chúng để tăng vốn quỹ sau lần phát hành đầu tiên, còn Quỹ đóng chỉ phát hành một lần duy nhất.",
-            "C": "Quỹ đóng có quy mô vốn cố định, chỉ phát hành chứng chỉ quỹ một lần khi thành lập nên không được chào bán thêm ra công chúng.",
-            "D": "Quỹ thành viên huy động vốn bằng phát hành riêng lẻ cho từ 2 đến 99 nhà đầu tư chứng khoán chuyên nghiệp, không thuộc đối tượng chào bán chứng chỉ quỹ ra công chúng."
-          },
-          "legalRef": "Chương 6 – Buổi 9: Chào bán thêm chứng chỉ quỹ (Điều 15, Chương VII Luật CK 54/2019/QH14)",
-          "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c6_q10",
           "chapter": 6,
-          "num": 10,
+          "num": 8,
           "question": "Trong 3 loại trái phiếu doanh nghiệp (Trái phiếu thường, Trái phiếu chuyển đổi, Trái phiếu kèm chứng quyền), loại hình doanh nghiệp nào bị CẤM phát hành trái phiếu chuyển đổi và trái phiếu kèm chứng quyền?",
           "options": {
             "A": "Công ty cổ phần niêm yết trên HOSE.",
@@ -5438,12 +4184,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 6 – Buổi 9: Quyền phát hành 3 loại TPDN (Luật CK 54/2019/QH14; NĐ 153/2020/NĐ-CP sửa đổi bởi NĐ 65/2022/NĐ-CP)",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c6_q11",
           "chapter": 6,
-          "num": 11,
+          "num": 9,
           "question": "Khi phát hành trái phiếu doanh nghiệp riêng lẻ loại 'chuyển đổi' hoặc 'kèm chứng quyền', đối tượng nào được phép tham gia mua?",
           "options": {
             "A": "Nhà đầu tư chứng khoán chuyên nghiệp và Nhà đầu tư chiến lược.",
@@ -5461,12 +4208,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 6 – Buổi 9: Đối tượng mua TPDN riêng lẻ (Điều 31 Luật CK 54/2019/QH14; NĐ 153/2020/NĐ-CP sửa đổi bởi NĐ 65/2022/NĐ-CP)",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
         },
         {
           "id": "tt_c6_q12",
           "chapter": 6,
-          "num": 12,
+          "num": 10,
           "question": "Một doanh nghiệp có Vốn chủ sở hữu là 40 tỷ đồng, hiện đang có Tổng nợ phải trả là 140 tỷ đồng. Nếu muốn phát hành thêm trái phiếu doanh nghiệp ra công chúng (không phải mục đích cơ cấu nợ và không có bảo lãnh toàn bộ của TCTD), giá trị trái phiếu tối đa được phép phát hành thêm trong các đợt là bao nhiêu và giới hạn mỗi đợt là bao nhiêu?",
           "options": {
             "A": "Không bị giới hạn mức nợ phải trả.",
@@ -5484,12 +4232,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 6 – Buổi 9: Giới hạn nợ 5x VCSH & mỗi đợt ≤ VCSH (Điều 19 NĐ 155/2020/NĐ-CP, sửa đổi bổ sung bởi NĐ 245/2025/NĐ-CP)",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c6_q13",
           "chapter": 6,
-          "num": 13,
+          "num": 11,
           "question": "Trong điều kiện phát hành trái phiếu doanh nghiệp ra công chúng, hai trường hợp nào được MIỄN TRỪ điều kiện xếp hạng tín nhiệm và giới hạn nợ 5 lần vốn chủ sở hữu?",
           "options": {
             "A": "Doanh nghiệp mới thành lập dưới 1 năm.",
@@ -5507,35 +4256,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 6 – Buổi 9: Ngoại lệ phát hành TPDN ra công chúng (Điều 19 NĐ 155/2020/NĐ-CP, sửa đổi bổ sung bởi NĐ 245/2025/NĐ-CP)",
           "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c6_q14",
-          "chapter": 6,
-          "num": 14,
-          "question": "Ưu điểm nổi bật của việc huy động vốn bằng phát hành Trái phiếu doanh nghiệp so với phát hành Cổ phiếu thường là gì?",
-          "options": {
-            "A": "Được phép miễn kiểm toán báo cáo tài chính.",
-            "B": "Chi phí phát hành thấp hơn; không phải chia sẻ quyền kiểm soát công ty; không phải chia sẻ lợi nhuận tăng thêm khi làm ăn phát đạt; và tiền lãi được tính vào chi phí hợp lý tạo lá chắn thuế TNDN.",
-            "C": "Không chịu rủi ro khi lãi suất thị trường giảm xuống sâu.",
-            "D": "Không bao giờ phải trả vốn gốc và không cần trả lãi khi công ty lỗ."
-          },
-          "answer": "B",
-          "explanation": "Phát hành TPDN có 4 ưu điểm: chi phí phát hành thấp hơn CP, không pha loãng quyền kiểm soát, chỉ trả lãi cố định không phải chia phần lãi vượt trội, và hưởng lá chắn thuế từ chi phí lãi vay. Nhược điểm là phải trả lãi kể cả khi lỗ, áp lực trả gốc và rủi ro nếu lãi suất thị trường giảm.",
-          "optionReasons": {
-            "A": "Doanh nghiệp phát hành trái phiếu vẫn phải đáp ứng quy định kiểm toán báo cáo tài chính, không được miễn kiểm toán.",
-            "B": "Phát hành trái phiếu giúp tiết kiệm chi phí phát hành hơn cổ phiếu, không làm pha loãng quyền kiểm soát của cổ đông, không phải chia sẻ phần lợi nhuận vượt trội khi kinh doanh phát đạt và lãi trái phiếu được tính vào chi phí hợp lý để tạo lá chắn thuế thu nhập doanh nghiệp.",
-            "C": "Khi lãi suất thị trường giảm xuống sâu, doanh nghiệp phát hành trái phiếu lãi suất cố định thực tế gặp bất lợi vì vẫn phải trả mức lãi suất cao đã cam kết.",
-            "D": "Trái phiếu là chứng khoán nợ có kỳ hạn nên doanh nghiệp bắt buộc phải hoàn trả gốc khi đáo hạn và phải trả lãi định kỳ ngay cả khi kinh doanh thua lỗ."
-          },
-          "legalRef": "Chương 6 – Buổi 9: Ưu nhược điểm phát hành TPDN",
-          "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
         },
         {
           "id": "tt_c6_q15",
           "chapter": 6,
-          "num": 15,
+          "num": 12,
           "question": "Khi một Công ty đại chúng phát hành cổ phiếu RIÊNG LẺ, quy định về đối tượng mua, thời hạn hạn chế chuyển nhượng, khoảng cách giữa các đợt và room ngoại là gì?",
           "options": {
             "A": "Bán tự do cho mọi người; không hạn chế chuyển nhượng; các đợt cách nhau 1 tháng; room ngoại 100%.",
@@ -5553,12 +4280,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 6 – Buổi 9: Điều kiện chào bán CP riêng lẻ Cty đại chúng (Điều 31 Luật CK 54/2019/QH14, sửa đổi bởi Luật 56/2024/QH15)",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c6_q16",
           "chapter": 6,
-          "num": 16,
+          "num": 13,
           "question": "So sánh điều kiện về kết quả kinh doanh có lãi và vốn điều lệ giữa 'IPO cổ phiếu lần đầu ra công chúng' với 'Phát hành trái phiếu doanh nghiệp ra công chúng':",
           "options": {
             "A": "Cả hai đều yêu cầu vốn điều lệ ≥ 30 tỷ đồng và 2 năm liền trước có lãi.",
@@ -5576,12 +4304,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 6 – Buổi 9 & 10: So sánh điều kiện IPO, Chào bán thêm & TP công chúng (Điều 15 Luật CK 54/2019/QH14)",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c6_q17",
           "chapter": 6,
-          "num": 17,
+          "num": 14,
           "question": "Trong điều kiện chào bán cổ phiếu lần đầu ra công chúng (IPO), tỷ lệ cổ phiếu có quyền biểu quyết tối thiểu phải bán cho ít nhất 100 nhà đầu tư nhỏ (không phải cổ đông lớn) và cam kết giữ cổ phần của cổ đông lớn là bao nhiêu?",
           "options": {
             "A": "Bán ≥ 15% CP có quyền biểu quyết cho ≥ 100 NĐT không phải cổ đông lớn; cổ đông lớn cam kết nắm giữ ≥ 20% vốn điều lệ trong tối thiểu 1 năm.",
@@ -5599,12 +4328,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 6 – Buổi 9: Điều kiện IPO cổ phiếu (Khoản 1 Điều 15 Luật CK 54/2019/QH14)",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c6_q18",
           "chapter": 6,
-          "num": 18,
+          "num": 15,
           "question": "Phân biệt nghĩa vụ lên sàn giữa hai trường hợp trở thành Công ty đại chúng theo Điều 32 Luật Chứng khoán 2019 (chưa IPO vs đã IPO):",
           "options": {
             "A": "Trường hợp chưa IPO (điểm a): lên UPCoM trong 30 ngày và phải chờ sau 2 năm giao dịch trên UPCoM mới được nộp hồ sơ niêm yết; Trường hợp đã IPO (điểm b): phải niêm yết ngay trong 30 ngày nếu đủ điều kiện (không đủ mới lên UPCoM).",
@@ -5622,12 +4352,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 6 – Buổi 9: Nghĩa vụ lên sàn sau khi thành đại chúng (Điều 32 Luật CK 54/2019/QH14; NĐ 155/2020/NĐ-CP)",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c6_q19",
           "chapter": 6,
-          "num": 19,
+          "num": 16,
           "question": "Nếu một Công ty TNHH muốn thực hiện chào bán cổ phiếu lần đầu ra công chúng (IPO), công ty đó phải làm gì?",
           "options": {
             "A": "Chỉ cần xin phép Sở Giao dịch Hàng hóa MXV.",
@@ -5645,35 +4376,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 6 – Buổi 9 & 10: Công ty TNHH chào bán cổ phiếu (Điều 15 Luật CK 54/2019/QH14; Điều 11 NĐ 155/2020/NĐ-CP)",
           "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c6_q20",
-          "chapter": 6,
-          "num": 20,
-          "question": "Trong điều kiện Chào bán thêm cổ phiếu ra công chúng của công ty đại chúng, vì sao pháp luật bắt buộc phải có Công ty chứng khoán tư vấn hồ sơ?",
-          "options": {
-            "A": "Vì doanh nghiệp không được phép tự mở tài khoản ngân hàng.",
-            "B": "Vì Công ty chứng khoán là đơn vị phát hành tiền mặt cho doanh nghiệp.",
-            "C": "Vì doanh nghiệp chuyên sản xuất kinh doanh, thỉnh thoảng mới phát hành nên không cập nhật kịp các quy định pháp luật chứng khoán thay đổi liên tục.",
-            "D": "Vì Công ty chứng khoán sẽ mua toàn bộ cổ phiếu ế bằng ngân sách nhà nước."
-          },
-          "answer": "C",
-          "explanation": "Giảng viên giải thích rõ: hoạt động chính của DN là kinh doanh, 6 tháng – 1 năm mới phát hành 1 lần nên khó nắm hết quy định pháp luật liên tục thay đổi, do đó bắt buộc phải thuê CTCK chuyên nghiệp tư vấn hồ sơ (trừ trường hợp tổ chức phát hành chính là CTCK).",
-          "optionReasons": {
-            "A": "Doanh nghiệp sản xuất kinh doanh vẫn được tự mở tài khoản phong tỏa tại ngân hàng thương mại để nhận tiền mua cổ phiếu theo quy định.",
-            "B": "Công ty chứng khoán là tổ chức trung gian tài chính cung cấp dịch vụ tư vấn, môi giới, bảo lãnh phát hành chứ không phải cơ quan phát hành tiền mặt.",
-            "C": "Doanh nghiệp có hoạt động chính là sản xuất kinh doanh và chỉ thỉnh thoảng mới phát hành huy động vốn nên khó theo kịp các quy định chứng khoán thay đổi liên tục; vì vậy luật bắt buộc phải có công ty chứng khoán chuyên nghiệp tư vấn hồ sơ (trừ trường hợp tổ chức phát hành chính là công ty chứng khoán).",
-            "D": "Công ty chứng khoán tư vấn hồ sơ chỉ hỗ trợ hoàn thiện thủ tục pháp lý theo hợp đồng tư vấn, không có nghĩa vụ mua cổ phiếu ế bằng ngân sách nhà nước."
-          },
-          "legalRef": "Chương 6 – Buổi 10: Vai trò CTCK tư vấn hồ sơ (Khoản 1, 2 Điều 15 Luật CK 54/2019/QH14)",
-          "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
         },
         {
           "id": "tt_c6_q21",
           "chapter": 6,
-          "num": 21,
+          "num": 17,
           "question": "Công ty đại chúng chào bán thêm 10 triệu cổ phiếu ra công chúng để huy động vốn thực hiện một dự án đầu tư xây dựng nhà máy (theo phương án dự án đã được phê duyệt). Để đợt chào bán thêm thực hiện dự án được phép thành công, số cổ phiếu bán được tối thiểu phải đạt bao nhiêu và cần thêm điều kiện gì nếu chưa bán hết 100%?",
           "options": {
             "A": "Tối thiểu 30% (3 triệu CP) là đủ khởi công.",
@@ -5691,58 +4400,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 6 – Buổi 10: Điều kiện chào bán thêm cho dự án (Điểm d khoản 2 Điều 15 Luật CK 54/2019/QH14)",
           "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c6_q22",
-          "chapter": 6,
-          "num": 22,
-          "question": "Trong điều kiện Chào bán thêm cổ phiếu ra công chúng, giới hạn quy mô phát hành thêm và tài khoản nhận tiền mua cổ phiếu được quy định như thế nào?",
-          "options": {
-            "A": "Không giới hạn quy mô và không cần mở tài khoản ngân hàng.",
-            "B": "Phải mở tài khoản phong tỏa tại Quỹ đầu tư BĐS.",
-            "C": "Giá trị phát hành thêm theo mệnh giá không lớn hơn tổng giá trị cổ phiếu đang lưu hành theo mệnh giá; tiền mua cổ phiếu phải chuyển vào tài khoản phong tỏa tại ngân hàng.",
-            "D": "Được phát hành thêm gấp 5 lần vốn điều lệ hiện tại; tiền mua nộp thẳng vào quỹ tiền mặt của Giám đốc."
-          },
-          "answer": "C",
-          "explanation": "Khi chào bán thêm cổ phiếu ra công chúng: giá trị phát hành thêm tính theo mệnh giá ≤ tổng giá trị cổ phiếu đang lưu hành theo mệnh giá (≤ vốn điều lệ hiện tại), và phải mở tài khoản phong tỏa tại ngân hàng để nhận tiền mua cổ phiếu.",
-          "optionReasons": {
-            "A": "Pháp luật khống chế chặt quy mô phát hành thêm để tránh pha loãng quá mức và bắt buộc mở tài khoản phong tỏa tại ngân hàng để quản lý dòng tiền của nhà đầu tư.",
-            "B": "Tài khoản phong tỏa nhận tiền mua cổ phiếu phải được mở tại ngân hàng thương mại hoặc chi nhánh ngân hàng nước ngoài, không thể mở tại Quỹ đầu tư bất động sản.",
-            "C": "Theo khoản 2 Điều 15 Luật Chứng khoán 2019, tổng giá trị cổ phiếu chào bán thêm theo mệnh giá không được lớn hơn tổng giá trị cổ phiếu đang lưu hành theo mệnh giá (trừ một số ngoại lệ luật định) và tiền mua cổ phiếu phải chuyển vào tài khoản phong tỏa tại ngân hàng.",
-            "D": "Quy mô phát hành thêm không được phép vượt quá 1 lần vốn điều lệ hiện tại (tổng giá trị cổ phiếu đang lưu hành theo mệnh giá), và tiền mua chứng khoán bị cấm nộp vào quỹ tiền mặt nội bộ của doanh nghiệp."
-          },
-          "legalRef": "Chương 6 – Buổi 10: Giới hạn quy mô chào bán thêm & TK phong tỏa (Khoản 2 Điều 15, Điều 26 Luật CK 54/2019/QH14)",
-          "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c6_q23",
-          "chapter": 6,
-          "num": 23,
-          "question": "Trong hồ sơ đăng ký chào bán cổ phiếu ra công chúng, tài liệu nào đóng vai trò thông báo công khai, minh bạch toàn bộ thông tin chi tiết về đợt phát hành và mục đích sử dụng vốn để nhà đầu tư đọc hiểu trước khi mua?",
-          "options": {
-            "A": "Hợp đồng bảo hiểm nhân thọ.",
-            "B": "Chứng chỉ tiền gửi CDs.",
-            "C": "Sổ hộ khẩu của cổ đông sáng lập.",
-            "D": "Bản cáo bạch."
-          },
-          "answer": "D",
-          "explanation": "Bản cáo bạch là tài liệu bắt buộc trong hồ sơ chào bán công chúng nhằm công khai đầy đủ, minh bạch thông tin về doanh nghiệp, phương án phát hành, mục đích sử dụng vốn và rủi ro để nhà đầu tư tiếp cận trước khi quyết định mua.",
-          "optionReasons": {
-            "A": "Hợp đồng bảo hiểm nhân thọ là thỏa thuận bảo hiểm cá nhân, không thuộc bộ hồ sơ đăng ký chào bán chứng khoán ra công chúng.",
-            "B": "Chứng chỉ tiền gửi (CDs) là công cụ huy động vốn của thị trường tiền tệ do tổ chức tín dụng phát hành, không phải tài liệu công bố thông tin phát hành cổ phiếu.",
-            "C": "Sổ hộ khẩu của cổ đông sáng lập không phải là tài liệu công khai thông tin tài chính và phương án phát hành cho nhà đầu tư.",
-            "D": "Theo Điều 18 và Điều 19 Luật Chứng khoán 2019, Bản cáo bạch là tài liệu bắt buộc dùng để công khai đầy đủ, trung thực, minh bạch thông tin về tổ chức phát hành, mục đích sử dụng vốn và các rủi ro trước khi phân phối chứng khoán."
-          },
-          "legalRef": "Chương 6 – Buổi 10: Hồ sơ chào bán & Bản cáo bạch (Điều 18, 19 Luật CK 54/2019/QH14)",
-          "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c6_q24",
           "chapter": 6,
-          "num": 24,
+          "num": 18,
           "question": "Trong hoạt động phân phối chứng khoán sau khi được UBCKNN cấp phép chào bán ra công chúng, bốn mốc thời gian quan trọng (đăng ký mua, hoàn tất phân phối, báo cáo UBCKNN, chuyển giao chứng khoán) lần lượt là bao nhiêu?",
           "options": {
             "A": "Đăng ký mua ≥ 20 ngày; Hoàn tất phân phối ≤ 90 ngày; Báo cáo UBCKNN trong 10 ngày; Chuyển giao CK trong 30 ngày.",
@@ -5760,12 +4424,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 6 – Buổi 10: Quy định thời hạn phân phối chứng khoán (Điều 26 Luật CK 54/2019/QH14)",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c6_q25",
           "chapter": 6,
-          "num": 25,
+          "num": 19,
           "question": "Một công ty phát hành 100.000 cổ phiếu ra công chúng, nhưng tổng số lượng nhà đầu tư đăng ký mua hợp lệ lên tới 250.000 cổ phiếu. Nhà đầu tư A đăng ký mua 20.000 cổ phiếu sẽ được phân phối thực tế bao nhiêu cổ phiếu theo quy định?",
           "options": {
             "A": "20.000 cổ phiếu.",
@@ -5783,12 +4448,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 6 – Buổi 10: Phân phối khi đăng ký vượt mức (Khoản 5 Điều 26 Luật CK 54/2019/QH14)",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c6_q26",
           "chapter": 6,
-          "num": 26,
+          "num": 20,
           "question": "Trong quá trình cổ phần hóa doanh nghiệp nhà nước (DNNN), ba loại hình doanh nghiệp nào sau đây thuộc diện cổ phần hóa chuyển thành công ty cổ phần đại chúng?",
           "options": {
             "A": "Ngân hàng Trung ương và Bộ Tài chính.",
@@ -5806,12 +4472,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 6 – Buổi 10: 3 loại hình DNNN cổ phần hóa (NĐ 126/2017/NĐ-CP, sửa đổi bởi NĐ 140/2020/NĐ-CP)",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
         },
         {
           "id": "tt_c6_q27",
           "chapter": 6,
-          "num": 27,
+          "num": 21,
           "question": "Một DNNN hiện có 100 cổ phần vốn Nhà nước. Khi cổ phần hóa theo hình thức 'bán một phần vốn Nhà nước kết hợp phát hành thêm cổ phiếu', giả sử Nhà nước bán ra 30 cổ phần hiện có đồng thời doanh nghiệp phát hành thêm 20 cổ phần mới. Sau cổ phần hóa, tổng số cổ phần của công ty và số cổ phần Nhà nước còn nắm giữ là bao nhiêu?",
           "options": {
             "A": "Tổng 150 cổ phần; Nhà nước còn nắm giữ 50 cổ phần.",
@@ -5829,12 +4496,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 6 – Buổi 10: 3 hình thức cổ phần hóa DNNN (NĐ 126/2017/NĐ-CP)",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
         },
         {
           "id": "tt_c6_q28",
           "chapter": 6,
-          "num": 28,
+          "num": 22,
           "question": "Khi cổ phần hóa DNNN, Tổ chức Công đoàn tại doanh nghiệp được mua tối đa bao nhiêu phần trăm vốn điều lệ, với giá bao nhiêu và bị hạn chế chuyển nhượng mấy năm?",
           "options": {
             "A": "Tối đa 3% vốn điều lệ; giá bằng mệnh giá 10.000đ/CP; không được chuyển nhượng trong 3 năm.",
@@ -5852,35 +4520,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 6 – Buổi 10: Quy định mua cổ phần của Công đoàn khi CPH (NĐ 126/2017/NĐ-CP)",
           "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c6_q29",
-          "chapter": 6,
-          "num": 29,
-          "question": "Anh Minh là người lao động bình thường có 10 năm làm việc thực tế tại một DNNN chuẩn bị cổ phần hóa, và anh cam kết làm việc tiếp cho doanh nghiệp thêm 3 năm sau cổ phần hóa. Theo quy định ưu đãi, số cổ phần ưu đãi theo thâm niên (giá 60% mệnh giá = 6.000đ/CP) và số cổ phần được mua thêm theo cam kết (giá bằng giá khởi điểm) của anh Minh tối đa là bao nhiêu?",
-          "options": {
-            "A": "Ưu đãi thâm niên: 2.000 CP; Mua thêm theo cam kết: 1.500 CP.",
-            "B": "Ưu đãi thâm niên: 1.000 CP (giá 6.000đ); Mua thêm theo cam kết: 600 CP (giá khởi điểm).",
-            "C": "Ưu đãi thâm niên: 1.000 CP (giá 10.000đ); Mua thêm: 5.000 CP.",
-            "D": "Ưu đãi thâm niên: 600 CP; Mua thêm theo cam kết: 1.000 CP."
-          },
-          "answer": "B",
-          "explanation": "Người lao động mua ưu đãi thâm niên = 100 CP/năm × 10 năm = 1.000 CP với giá 60% × 10.000 = 6.000đ/CP. Theo cam kết ≥ 3 năm, NLĐ bình thường mua 200 CP/năm × 3 năm = 600 CP (tối đa không quá 2.000 CP) với giá khởi điểm; riêng chuyên gia giỏi được 500 CP/năm cam kết.",
-          "optionReasons": {
-            "A": "Mức ưu đãi thâm niên chỉ tính 100 cổ phần cho mỗi năm làm việc (10 năm bằng 1.000 cổ phần, không phải 2.000) và mức mua thêm theo cam kết cho người lao động bình thường là 200 cổ phần/năm (3 năm bằng 600 cổ phần, không phải 1.500).",
-            "B": "Với 10 năm làm việc thực tế, người lao động được mua 100 nhân 10 bằng 1.000 cổ phần với giá 60% mệnh giá (6.000 đồng/cổ phần); với cam kết làm tiếp 3 năm, người lao động bình thường được mua thêm 200 nhân 3 bằng 600 cổ phần theo giá khởi điểm.",
-            "C": "Giá mua ưu đãi thâm niên là 6.000 đồng/cổ phần chứ không phải 10.000 đồng, và mức mua thêm theo cam kết của người lao động bình thường tối đa không quá 2.000 cổ phần (tính 3 năm là 600 cổ phần, không thể lên tới 5.000 cổ phần).",
-            "D": "Số lượng 1.000 cổ phần ưu đãi thâm niên và 600 cổ phần mua thêm theo cam kết đã bị đảo ngược vị trí cho nhau."
-          },
-          "legalRef": "Chương 6 – Buổi 10: Ưu đãi cho Người lao động khi CPH (NĐ 126/2017/NĐ-CP)",
-          "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
         },
         {
           "id": "tt_c6_q30",
           "chapter": 6,
-          "num": 30,
+          "num": 23,
           "question": "Nhà đầu tư chiến lược tham gia mua cổ phần khi cổ phần hóa DNNN phải đáp ứng điều kiện nào về tài chính, duy trì thương hiệu và hạn chế chuyển nhượng?",
           "options": {
             "A": "Có thể đổi hoàn toàn ngành nghề kinh doanh của DNNN ngay sau khi mua.",
@@ -5898,35 +4544,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 6 – Buổi 10: Điều kiện Nhà đầu tư chiến lược khi CPH (NĐ 126/2017/NĐ-CP)",
           "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c6_q31",
-          "chapter": 6,
-          "num": 31,
-          "question": "Sau khi kết thúc đợt chào bán cổ phần hóa DNNN, trong thời hạn tối đa bao nhiêu ngày doanh nghiệp phải hoàn tất lưu ký tại VSD và đưa cổ phiếu lên sàn UPCoM (hoặc HOSE/HNX)? Và tổ chức tư vấn định giá cổ phần hóa phải có ít nhất bao nhiêu năm kinh nghiệm liên tục?",
-          "options": {
-            "A": "Lưu ký & lên sàn tối đa 180 ngày; Tư vấn có 1 năm kinh nghiệm.",
-            "B": "Lưu ký & lên sàn tối đa 10 ngày; Tư vấn có 10 năm kinh nghiệm.",
-            "C": "Lưu ký & lên sàn tối đa 90 ngày; Tư vấn định giá có ít nhất 5 năm kinh nghiệm hoạt động liên tục.",
-            "D": "Lưu ký & lên sàn tối đa 30 ngày; Tư vấn định giá có ít nhất 2 năm kinh nghiệm."
-          },
-          "answer": "C",
-          "explanation": "Doanh nghiệp cổ phần hóa phải hoàn tất lưu ký tại VSD và đăng ký giao dịch UPCoM (hoặc niêm yết HOSE/HNX nếu đủ điều kiện) trong tối đa 90 ngày. Tổ chức tư vấn xác định giá trị doanh nghiệp phải có ≥ 5 năm kinh nghiệm hoạt động liên tục (tránh thất thoát tài sản công).",
-          "optionReasons": {
-            "A": "Thời hạn hoàn tất lưu ký và đưa cổ phiếu lên giao dịch tối đa là 90 ngày (không phải 180 ngày) và tổ chức tư vấn định giá phải có ít nhất 5 năm kinh nghiệm liên tục (không phải 1 năm).",
-            "B": "Thời hạn 10 ngày là thời hạn báo cáo kết quả chào bán ra công chúng lên UBCKNN, không phải thời hạn lưu ký lên sàn khi cổ phần hóa (tối đa 90 ngày), còn kinh nghiệm tổ chức tư vấn yêu cầu tối thiểu 5 năm chứ không phải 10 năm.",
-            "C": "Doanh nghiệp cổ phần hóa phải hoàn tất lưu ký tại VSD và đăng ký giao dịch UPCoM hoặc niêm yết trong tối đa 90 ngày kể từ ngày kết thúc đợt chào bán, đồng thời tổ chức tư vấn định giá phải có ít nhất 5 năm kinh nghiệm hoạt động liên tục.",
-            "D": "Mốc 30 ngày áp dụng cho nghĩa vụ đưa cổ phiếu lên sàn của công ty đại chúng thông thường theo Điều 32, còn doanh nghiệp cổ phần hóa được tối đa 90 ngày và tổ chức tư vấn cần ít nhất 5 năm kinh nghiệm liên tục thay vì 2 năm."
-          },
-          "legalRef": "Chương 6 – Buổi 10: Thời hạn lên sàn & Tư vấn cổ phần hóa (NĐ 126/2017/NĐ-CP; NĐ 155/2020/NĐ-CP)",
-          "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
         },
         {
           "id": "tt_c6_q32",
           "chapter": 6,
-          "num": 32,
+          "num": 24,
           "question": "Cơ quan nào trực tiếp phát hành Trái phiếu Chính phủ (TPCP) tại Việt Nam, với mệnh giá chuẩn và đồng tiền thanh toán trong nước là gì?",
           "options": {
             "A": "Bộ Tài chính (triển khai qua Kho bạc Nhà nước); mệnh giá 100.000đ; đồng tiền Việt Nam (VND), nếu phát hành ra nước ngoài thì bằng ngoại tệ.",
@@ -5944,12 +4568,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 6 – Buổi 10: Phát hành Trái phiếu Chính phủ (Luật Quản lý nợ công 2017; NĐ 95/2018/NĐ-CP)",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c6_q33",
           "chapter": 6,
-          "num": 33,
+          "num": 25,
           "question": "Quy định nào sau đây ĐÚNG về đối tượng được mua Trái phiếu Chính phủ (TPCP)?",
           "options": {
             "A": "Các tổ chức nhà nước nên dùng kinh phí ngân sách nhà nước cấp để mua TPCP cho an toàn.",
@@ -5967,12 +4592,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 6 – Buổi 10: Đối tượng mua Trái phiếu Chính phủ (NĐ 95/2018/NĐ-CP)",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
         },
         {
           "id": "tt_c6_q34",
           "chapter": 6,
-          "num": 34,
+          "num": 26,
           "question": "Trong phiên đấu thầu lãi suất Trái phiếu Chính phủ (ưu tiên lãi suất thấp trúng trước), có 4 tổ chức đặt thầu ở các mức lãi suất: 3,9%; 4,0%; 4,1%; 4,2%. Giả sử mức lãi suất trúng thầu cuối cùng xác định được là 4,1%. Nếu áp dụng phương thức ĐẤU THẦU ĐƠN GIÁ, người đặt thầu ở mức 3,9% sẽ được hưởng mức lãi suất nào?",
           "options": {
             "A": "4,1% (tất cả người trúng thầu đều hưởng chung một mức lãi suất trúng thầu cuối cùng là 4,1%).",
@@ -5990,13 +4616,14 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 6 – Buổi 10: Đấu thầu đơn giá vs Đấu thầu đa giá TPCP (NĐ 95/2018/NĐ-CP)",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c6_q35",
           "chapter": 6,
-          "num": 35,
-          "question": "Cảnh báo bẫy về thuật ngữ 'Phát hành riêng lẻ' đối với Trái phiếu Chính phủ (TPCP): Bản chất phát hành riêng lẻ TPCP là gì?",
+          "num": 27,
+          "question": "Lưu ý thuật ngữ 'Phát hành riêng lẻ' đối với Trái phiếu Chính phủ (TPCP): Bản chất phát hành riêng lẻ TPCP là gì?",
           "options": {
             "A": "Là chỉ bán cho cá nhân NĐT chứng khoán chuyên nghiệp có danh mục ≥ 2 tỷ đồng như trái phiếu doanh nghiệp.",
             "B": "KHÔNG áp dụng tiêu chí NĐT chuyên nghiệp của TPDN; thực chất là bán trực tiếp TPCP cho đối tượng mua đã xác định/chỉ định trước hoặc lựa chọn NHTM/chi nhánh NH nước ngoài làm đại lý phân phối thanh toán.",
@@ -6013,127 +4640,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 6 – Buổi 10: Bẫy Phát hành riêng lẻ TPCP (NĐ 95/2018/NĐ-CP)",
           "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c6_q36",
-          "chapter": 6,
-          "num": 36,
-          "question": "Khi phát hành cổ phiếu mới ra công chúng với tổng lượng chào bán dự kiến 1.000.000 CP (không phải chào bán thực hiện dự án), tổ chức phát hành bán hết 100% thành công. Tuy nhiên trong hồ sơ chào bán THÊM cổ phiếu ra công chúng (khi huy động vốn thực hiện dự án và bán đạt 75%), doanh nghiệp phải bổ sung tài liệu riêng nào?",
-          "options": {
-            "A": "Chỉ cần giấy phép lái xe của Giám đốc.",
-            "B": "Biên bản họp của Ngân hàng Nhà nước về điều hành OMO.",
-            "C": "Hợp đồng mua lại cổ phiếu quỹ trong 5 năm tới.",
-            "D": "Quyết định của cơ quan có thẩm quyền phê duyệt dự án, phương án bù đắp thiếu hụt vốn (25% còn thiếu), và báo cáo sử dụng vốn thu được từ đợt chào bán gần nhất được kiểm toán trong 2 năm."
-          },
-          "answer": "D",
-          "explanation": "Hồ sơ riêng của chào bán thêm (khác IPO) gồm: Giấy ĐK chào bán thêm, Quyết định phê duyệt dự án (nếu làm dự án), Phương án bù đắp thiếu hụt vốn (khi bán đạt từ 70% đến dưới 100%), và Báo cáo sử dụng vốn đợt gần nhất được kiểm toán trong 2 năm.",
-          "optionReasons": {
-            "A": "Giấy phép lái xe của Giám đốc là giấy tờ cá nhân không liên quan đến hồ sơ pháp lý đăng ký chào bán chứng khoán ra công chúng.",
-            "B": "Nghiệp vụ thị trường mở (OMO) thuộc thẩm quyền điều hành chính sách tiền tệ của Ngân hàng Nhà nước, không liên quan đến hồ sơ chào bán thêm cổ phiếu của công ty đại chúng.",
-            "C": "Doanh nghiệp đang huy động vốn để thực hiện dự án đầu tư chứ không phải thực hiện giao dịch mua lại cổ phiếu quỹ.",
-            "D": "Theo Điều 18 Luật Chứng khoán 2019 và Nghị định 155/2020/NĐ-CP, hồ sơ riêng chào bán thêm cổ phiếu thực hiện dự án khi bán từ 70% đến dưới 100% phải có quyết định phê duyệt dự án, phương án bù đắp phần vốn thiếu hụt (25%) và báo cáo sử dụng vốn đợt gần nhất đã được kiểm toán trong 2 năm."
-          },
-          "legalRef": "Chương 6 – Buổi 10: Hồ sơ riêng Chào bán thêm (Điều 18 Luật CK 54/2019/QH14; NĐ 155/2020/NĐ-CP)",
-          "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c6_q37",
-          "chapter": 6,
-          "num": 37,
-          "question": "Theo quy định phân phối chứng khoán, sau khi nhận được chứng khoán/quyền sở hữu điện tử trong thời hạn 30 ngày, nhà đầu tư có thể bán ngay lập tức trên sàn chứng khoán vào ngày thứ 31 không?",
-          "options": {
-            "A": "Không bao giờ được bán lại chứng khoán đã mua ở thị trường sơ cấp.",
-            "B": "Chưa chắc chắn: 30 ngày là thời hạn chuyển giao quyền sở hữu cho NĐT, nhưng chứng khoán phải đợi hoàn tất phân phối và đưa lên sàn (trong hạn tối đa 90 ngày) mới giao dịch bán được trên thị trường tập trung.",
-            "C": "Phải đợi đúng 10 năm mới được bán.",
-            "D": "Chắc chắn bán được ngay vào ngày thứ 31 trong mọi trường hợp."
-          },
-          "answer": "B",
-          "explanation": "Điểm dễ nhầm giảng viên lưu ý: 30 ngày là thời hạn chuyển giao quyền sở hữu (bút toán điện tử), còn việc đưa cổ phiếu lên sàn giao dịch hoàn tất có thể mất tới trong vòng 90 ngày hoàn thành đợt chào bán.",
-          "optionReasons": {
-            "A": "Chứng khoán mua trên thị trường sơ cấp hoàn toàn được phép mua bán lại trên thị trường thứ cấp sau khi hoàn tất thủ tục niêm yết hoặc đăng ký giao dịch (trừ trường hợp bị hạn chế chuyển nhượng).",
-            "B": "Theo Điều 26 Luật Chứng khoán 2019, mốc 30 ngày chỉ là thời hạn chuyển giao chứng khoán hoặc quyền sở hữu cho người mua, còn việc đưa cổ phiếu lên giao dịch trên sàn phụ thuộc vào tiến độ hoàn tất đợt phân phối tối đa 90 ngày nên chưa chắc bán được ngay ở ngày thứ 31.",
-            "C": "Pháp luật không quy định thời gian chờ tới 10 năm đối với chứng khoán chào bán ra công chúng mới được phép giao dịch lại.",
-            "D": "Nếu đến ngày thứ 31 tổ chức phát hành vẫn đang trong thời hạn phân phối (tối đa 90 ngày) và chưa hoàn tất thủ tục đưa cổ phiếu lên sàn giao dịch thì nhà đầu tư chưa thể bán khớp lệnh trên thị trường tập trung."
-          },
-          "legalRef": "Chương 6 – Buổi 10: Phân biệt mốc 30 ngày và 90 ngày (Điều 26 Luật CK 54/2019/QH14)",
-          "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c6_q38",
-          "chapter": 6,
-          "num": 38,
-          "question": "Trong cổ phần hóa DNNN, người lao động là 'chuyên gia giỏi' (có trình độ chuyên môn nghiệp vụ cao) khi cam kết làm việc lâu dài ít nhất 3 năm cho doanh nghiệp sau cổ phần hóa thì được mua thêm tối đa bao nhiêu cổ phần cho mỗi năm cam kết?",
-          "options": {
-            "A": "100 cổ phần/năm cam kết.",
-            "B": "1.000 cổ phần/năm cam kết với giá 0 đồng.",
-            "C": "500 cổ phần/năm cam kết với giá bằng giá khởi điểm (VD cam kết 10 năm được mua 5.000 CP).",
-            "D": "200 cổ phần/năm cam kết (tối đa 2.000 CP)."
-          },
-          "answer": "C",
-          "explanation": "Theo cam kết làm việc ≥ 3 năm sau cổ phần hóa: NLĐ bình thường được mua thêm 200 CP/năm cam kết (tổng tối đa 2.000 CP), còn chuyên gia giỏi được mua thêm 500 CP/năm cam kết (tại giá khởi điểm).",
-          "optionReasons": {
-            "A": "Mức 100 cổ phần cho mỗi năm thực tế làm việc là chính sách mua ưu đãi theo thâm niên đã qua (với giá 60% mệnh giá), không phải phần mua thêm theo cam kết làm việc tương lai.",
-            "B": "Không có chính sách tặng cổ phần với giá 0 đồng; phần mua thêm theo cam kết của chuyên gia giỏi là 500 cổ phần mỗi năm với giá bán bằng mức giá khởi điểm.",
-            "C": "Theo Nghị định 126/2017/NĐ-CP, người lao động là chuyên gia giỏi khi cam kết làm việc lâu dài ít nhất 3 năm sau cổ phần hóa được mua thêm tối đa 500 cổ phần cho mỗi năm cam kết với giá bằng giá khởi điểm.",
-            "D": "Mức 200 cổ phần cho mỗi năm cam kết (tổng tối đa 2.000 cổ phần) là định mức áp dụng cho người lao động bình thường, thấp hơn mức ưu đãi dành cho chuyên gia giỏi."
-          },
-          "legalRef": "Chương 6 – Buổi 10: Quyền mua thêm của Chuyên gia giỏi khi CPH (NĐ 126/2017/NĐ-CP)",
-          "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c6_q39",
-          "chapter": 6,
-          "num": 39,
-          "question": "Khi phân tích ý nghĩa chức năng của TTCK sơ cấp đối với nền kinh tế quốc dân, điểm khác biệt giữa việc người dân đầu tư vào cổ phiếu/trái phiếu mới phát hành so với việc chỉ mua vàng hay bất động sản trao tay là gì?",
-          "options": {
-            "A": "TTCK sơ cấp giúp giá đất tăng phi mã.",
-            "B": "Mua vàng giúp doanh nghiệp xây thêm nhà xưởng trực tiếp.",
-            "C": "Hai hoạt động hoàn toàn giống nhau về tác động tạo việc làm.",
-            "D": "TTCK sơ cấp đưa vốn vào sản xuất kinh doanh (xây nhà xưởng, máy móc, tạo việc làm, tạo ra của cải vật chất thực và thanh lọc doanh nghiệp), trong khi găm giữ vàng/đất chỉ làm tăng giá tài sản cũ mà không tạo thêm của cải thực."
-          },
-          "answer": "D",
-          "explanation": "TTCK sơ cấp tạo kênh phân bổ vốn vào các dự án sản xuất kinh doanh hiệu quả, mở rộng năng lực sản xuất, tạo việc làm và của cải thực cho xã hội (cũng như giúp Chính phủ xây hạ tầng như sân bay Long Thành, cao tốc).",
-          "optionReasons": {
-            "A": "Mục tiêu chức năng của TTCK sơ cấp là huy động vốn cho sản xuất kinh doanh và đầu tư hạ tầng quốc gia, không phải để đẩy giá đất tăng cao.",
-            "B": "Việc người dân mua găm giữ vàng chỉ chuyển tiền qua lại hoặc nằm đọng trong kim loại quý chứ không trực tiếp bơm vốn cho doanh nghiệp xây dựng nhà xưởng.",
-            "C": "Hai kênh đầu tư này có tác động hoàn toàn khác nhau đến tăng trưởng kinh tế thực, tạo việc làm và phân bổ nguồn lực sản xuất.",
-            "D": "TTCK sơ cấp chuyển vốn trực tiếp vào doanh nghiệp và Chính phủ để đầu tư nhà xưởng, máy móc, hạ tầng, tạo việc làm và của cải vật chất thực cho xã hội, trong khi mua vàng hay bất động sản trao tay chủ yếu làm tăng giá tài sản hiện hữu mà không tạo thêm của cải thực."
-          },
-          "legalRef": "Chương 6 – Buổi 9: Chức năng TTCK sơ cấp",
-          "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c6_q40",
-          "chapter": 6,
-          "num": 40,
-          "question": "Theo ví dụ thực tế thương vụ phát hành cổ phiếu riêng lẻ của VPBank cho ngân hàng SMBC (Nhật Bản) năm 2023, vì sao VPBank đàm phán yêu cầu SMBC cam kết hạn chế chuyển nhượng tới 5 năm thay vì chỉ 3 năm như mức tối thiểu của luật?",
-          "options": {
-            "A": "Để tránh việc cổ đông chiến lược bán tháo khối lượng cổ phần khổng lồ (1,19 tỷ CP) chỉ sau vài tháng gây sụp đổ giá cổ phiếu và bảo đảm gắn bó chuyển giao công nghệ, quản trị lâu dài.",
-            "B": "Vì SMBC là công ty TNHH Việt Nam.",
-            "C": "Vì VPBank chưa đủ điều kiện thành công ty đại chúng.",
-            "D": "Vì luật bắt buộc mọi cổ đông nước ngoài giữ cổ phiếu tối thiểu 20 năm."
-          },
-          "answer": "A",
-          "explanation": "Luật quy định NĐT chiến lược hạn chế chuyển nhượng tối thiểu 3 năm, hai bên có thể thỏa thuận cao hơn (VPBank và SMBC cam kết 5 năm cho lô 15% = 1,19 tỷ CP trị giá 35,9 nghìn tỷ đồng) nhằm ổn định cổ phiếu và hợp tác chiến lược bền vững.",
-          "optionReasons": {
-            "A": "Việc nâng cam kết hạn chế chuyển nhượng từ mức tối thiểu 3 năm theo Điều 31 Luật Chứng khoán 2019 lên 5 năm giúp ngăn chặn nguy cơ cổ đông chiến lược bán tháo lượng cổ phiếu khổng lồ (1,19 tỷ cổ phiếu) gây sụt giảm thị giá và đảm bảo sự gắn bó chuyển giao công nghệ, quản trị bền vững.",
-            "B": "SMBC là ngân hàng nước ngoài có trụ sở tại Nhật Bản, không phải công ty TNHH Việt Nam.",
-            "C": "VPBank đã là công ty cổ phần đại chúng niêm yết trên sàn HOSE với quy mô vốn rất lớn từ trước khi thực hiện thương vụ chào bán riêng lẻ năm 2023.",
-            "D": "Luật Chứng khoán chỉ quy định thời hạn hạn chế chuyển nhượng tối thiểu 3 năm đối với nhà đầu tư chiến lược (và 1 năm với nhà đầu tư chứng khoán chuyên nghiệp), hoàn toàn không có quy định bắt buộc 20 năm."
-          },
-          "legalRef": "Chương 6 – Buổi 9: Ví dụ thực tế VPBank – SMBC (Điều 31 Luật CK 54/2019/QH14)",
-          "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c6_q41",
           "chapter": 6,
-          "num": 41,
+          "num": 28,
           "question": "Một công ty cổ phần chưa đại chúng đang có 1.000.000 cổ phiếu. Khi thực hiện IPO ra công chúng theo hình thức KẾT HỢP (vừa IPO sơ cấp vừa IPO thứ cấp), công ty phát hành thêm 100.000 cổ phiếu mới đồng thời nhóm cổ đông cũ đem bán 300.000 cổ phiếu cũ ra công chúng. Sau đợt IPO, tổng số cổ phiếu lưu hành của công ty và số cổ phiếu nhóm cổ đông cũ còn nắm giữ lần lượt là bao nhiêu?",
           "options": {
             "A": "Tổng 1.100.000 CP; nhóm cổ đông cũ còn 1.000.000 CP.",
@@ -6151,35 +4664,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 6 – Buổi 9: Ví dụ IPO kết hợp",
           "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c6_q42",
-          "chapter": 6,
-          "num": 42,
-          "question": "Khi phát hành Trái phiếu doanh nghiệp RA CÔNG CHÚNG, Công ty TNHH và Công ty cổ phần CHƯA đại chúng bị giới hạn chỉ được phát hành loại trái phiếu nào?",
-          "options": {
-            "A": "Được phát hành cả 3 loại gồm chuyển đổi, kèm chứng quyền và trái phiếu thường.",
-            "B": "Chỉ được phát hành duy nhất Trái phiếu thường (không chuyển đổi, không kèm chứng quyền).",
-            "C": "Chỉ được phát hành trái phiếu chuyển đổi thành cổ phần ưu đãi.",
-            "D": "Bị cấm phát hành mọi loại trái phiếu ra công chúng."
-          },
-          "answer": "B",
-          "explanation": "Khi phát hành TPDN ra công chúng, chỉ Công ty cổ phần đại chúng mới được phát hành cả 3 loại; còn Công ty TNHH và CTCP chưa đại chúng chỉ được phát hành duy nhất trái phiếu thường (không chuyển đổi, không kèm chứng quyền).",
-          "optionReasons": {
-            "A": "Chỉ công ty cổ phần đại chúng mới được phép phát hành đầy đủ cả 3 loại trái phiếu (thường, chuyển đổi và kèm chứng quyền) ra công chúng.",
-            "B": "Theo Luật Chứng khoán 2019 và Nghị định 155/2020/NĐ-CP, khi phát hành trái phiếu doanh nghiệp ra công chúng, công ty TNHH và công ty cổ phần chưa đại chúng chỉ được phát hành duy nhất trái phiếu thường (không chuyển đổi, không kèm chứng quyền).",
-            "C": "Công ty TNHH không có cổ phiếu và công ty cổ phần chưa đại chúng cũng bị giới hạn không được chào bán trái phiếu chuyển đổi ra công chúng.",
-            "D": "Công ty TNHH và công ty cổ phần chưa đại chúng vẫn được phép phát hành trái phiếu thường ra công chúng nếu đáp ứng đủ các điều kiện tại Điều 15 Luật Chứng khoán 2019."
-          },
-          "legalRef": "Chương 6 – Buổi 9: Quyền phát hành TPDN ra công chúng (Điều 15 Luật CK 54/2019/QH14; NĐ 155/2020/NĐ-CP)",
-          "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
         },
         {
           "id": "tt_c6_q43",
           "chapter": 6,
-          "num": 43,
+          "num": 29,
           "question": "Trong hồ sơ đăng ký chào bán cổ phiếu ra công chúng (áp dụng chung cho cả IPO và chào bán thêm), báo cáo tài chính phải đáp ứng yêu cầu tối thiểu trong bao nhiêu năm gần nhất và báo cáo vốn điều lệ tại thời điểm đăng ký phải được xử lý thế nào?",
           "options": {
             "A": "Không cần báo cáo tài chính nếu có hợp đồng bảo lãnh.",
@@ -6197,35 +4688,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 6 – Buổi 10: Hồ sơ chung chào bán ra công chúng (Điều 18, 20 Luật CK 54/2019/QH14)",
           "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c6_q44",
-          "chapter": 6,
-          "num": 44,
-          "question": "Trong cổ phần hóa doanh nghiệp nhà nước (DNNN), ba hình thức cổ phần hóa gồm những hình thức nào?",
-          "options": {
-            "A": "1) Giữ nguyên vốn Nhà nước, phát hành thêm cổ phiếu tăng vốn điều lệ; 2) Bán một phần vốn Nhà nước (hoặc kết hợp vừa bán một phần vừa phát hành thêm); 3) Bán toàn bộ vốn Nhà nước hiện có.",
-            "B": "Chỉ bán toàn bộ cho ngân hàng nước ngoài.",
-            "C": "1) Giải thể công ty; 2) Chia cổ tức bằng trái phiếu; 3) Chuyển sang hợp tác xã.",
-            "D": "Chỉ duy nhất hình thức Nhà nước giữ nguyên 100% vốn."
-          },
-          "answer": "A",
-          "explanation": "3 hình thức CPH DNNN: (1) Giữ nguyên vốn NN hiện có và phát hành thêm CP tăng VĐL; (2) Bán 1 phần vốn NN (kèm hoặc không kèm phát hành thêm); (3) Bán toàn bộ 100% vốn NN hiện có.",
-          "optionReasons": {
-            "A": "Theo Nghị định 126/2017/NĐ-CP, doanh nghiệp nhà nước cổ phần hóa theo một trong ba hình thức: giữ nguyên vốn Nhà nước hiện có và phát hành thêm cổ phiếu tăng vốn; bán một phần vốn Nhà nước (hoặc kết hợp phát hành thêm); hoặc bán toàn bộ vốn Nhà nước hiện có.",
-            "B": "Cổ phần hóa mở rộng cho nhiều đối tượng mua trong nước và nước ngoài (nhà đầu tư đại chúng, chiến lược, công đoàn, người lao động), không chỉ bán riêng cho ngân hàng nước ngoài.",
-            "C": "Giải thể doanh nghiệp, chia cổ tức bằng trái phiếu hay chuyển sang hợp tác xã đều không phải là các hình thức cổ phần hóa doanh nghiệp nhà nước.",
-            "D": "Nếu Nhà nước giữ nguyên 100% vốn mà không phát hành thêm hay bán bớt cổ phần cho nhà đầu tư khác thì không thể chuyển đổi thành công ty cổ phần đại chúng."
-          },
-          "legalRef": "Chương 6 – Buổi 10: 3 hình thức cổ phần hóa (NĐ 126/2017/NĐ-CP)",
-          "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
         },
         {
           "id": "tt_c6_q45",
           "chapter": 6,
-          "num": 45,
+          "num": 30,
           "question": "Trong phiên đấu thầu Trái phiếu Chính phủ có các tổ chức đặt thầu ở mức lãi suất: 3,9%; 4,0%; 4,1%; 4,2% (mức trúng thầu cuối cùng là 4,1%). Nếu áp dụng phương thức ĐẤU THẦU ĐA GIÁ, tổ chức bỏ thầu mức 3,9% và tổ chức bỏ thầu 4,0% sẽ trúng thầu với mức lãi suất thực tế nào?",
           "options": {
             "A": "Cả hai cùng được hưởng mức chung 4,1%.",
@@ -6243,12 +4712,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 6 – Buổi 10: Đấu thầu đa giá TPCP (NĐ 95/2018/NĐ-CP)",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c6_q46",
           "chapter": 6,
-          "num": 46,
+          "num": 31,
           "question": "Về kỳ hạn, lãi suất và phương thức phát hành của Trái phiếu Chính phủ (TPCP) tại Việt Nam, nhận định nào sau đây là ĐÚNG?",
           "options": {
             "A": "Chỉ có duy nhất kỳ hạn 6 tháng và chỉ phát hành qua sàn OTC.",
@@ -6266,7 +4736,56 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 6 – Buổi 10: Kỳ hạn, lãi suất & phương thức phát hành TPCP (NĐ 95/2018/NĐ-CP)",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
+        },
+        {
+          "id": "tt_c6_q47",
+          "chapter": 6,
+          "num": 32,
+          "question": "Tại Việt Nam hiện nay, phân biệt chuẩn xác giữa thị trường cổ phiếu NIÊM YẾT và thị trường ĐĂNG KÝ GIAO DỊCH đối với ba bảng giao dịch HOSE, HNX và UPCoM như thế nào?",
+          "options": {
+            "A": "Cả HOSE, HNX và UPCoM đều là thị trường niêm yết chứng khoán chính thức.",
+            "B": "Chỉ HOSE và HNX là thị trường NIÊM YẾT; còn UPCoM là thị trường ĐĂNG KÝ GIAO DỊCH dành cho cổ phiếu của công ty đại chúng chưa niêm yết.",
+            "C": "UPCoM là thị trường sơ cấp nơi công ty phát hành IPO trực tiếp lần đầu.",
+            "D": "HOSE chỉ giao dịch trái phiếu, còn HNX chỉ giao dịch chứng chỉ quỹ ETF."
+          },
+          "answer": "B",
+          "explanation": "Khắc phục lỗi nhầm lẫn phổ biến trong tài liệu mạng: UPCoM không phải sàn niêm yết! Công ty đại chúng đáp ứng chuẩn niêm yết cao hơn sẽ niêm yết trên HOSE hoặc HNX; các công ty đại chúng chưa đủ điều kiện hoặc chưa niêm yết sẽ đăng ký giao dịch trên UPCoM (thuộc hệ thống HNX).",
+          "optionReasons": {
+            "A": "Coi UPCoM là sàn niêm yết là sai quy định Luật Chứng khoán; doanh nghiệp trên UPCoM chỉ ở diện 'đăng ký giao dịch' với chuẩn điều kiện và nghĩa vụ thấp hơn sàn niêm yết.",
+            "B": "Theo Luật Chứng khoán 2019 và Nghị định 155/2020/NĐ-CP, HOSE và HNX tổ chức thị trường chứng khoán niêm yết, còn UPCoM là thị trường đăng ký giao dịch chứng khoán của công ty đại chúng chưa niêm yết.",
+            "C": "UPCoM thuộc thị trường thứ cấp có tổ chức (nơi nhà đầu tư mua bán lại cổ phiếu đã phát hành), không phải thị trường sơ cấp IPO.",
+            "D": "Cổ phiếu các doanh nghiệp quy mô lớn hàng đầu (như rổ VN30) niêm yết chủ yếu trên HOSE, còn HNX niêm yết cổ phiếu quy mô vừa/nhỏ và tổ chức giao dịch trái phiếu Chính phủ, phái sinh."
+          },
+          "legalRef": "Chương 6 & 7 – Luật Chứng khoán 54/2019/QH14 & NĐ 155/2020/NĐ-CP: Phân biệt Niêm yết (HOSE/HNX) vs Đăng ký giao dịch (UPCoM)",
+          "lawUpdated": false,
+          "lawNote": "",
+          "isCore": true
+        },
+        {
+          "id": "tt_c6_q48",
+          "chapter": 6,
+          "num": 33,
+          "question": "Theo Điều 25 và Điều 26 Luật Chứng khoán 2019, sau khi Giấy chứng nhận đăng ký chào bán chứng khoán ra công chúng có hiệu lực, tổ chức phát hành phải công bố Bản thông báo phát hành trong thời hạn tối đa bao lâu và quản lý tiền thu từ đợt chào bán như thế nào?",
+          "options": {
+            "A": "Công bố trong vòng 7 ngày làm việc; tiền mua chứng khoán phải chuyển vào tài khoản phong tỏa mở tại ngân hàng cho đến khi hoàn tất đợt chào bán và báo cáo UBCKNN.",
+            "B": "Công bố trong vòng 30 ngày; công ty được rút tiền mặt về chi tiêu ngay khi có người đặt mua đầu tiên.",
+            "C": "Không cần công bố thông báo phát hành nếu đã gửi email cho cổ đông sáng lập.",
+            "D": "Công bố trong vòng 60 ngày; tiền mua chứng khoán nộp trực tiếp vào tài khoản cá nhân của Chủ tịch HĐQT."
+          },
+          "answer": "A",
+          "explanation": "Để bảo vệ nhà đầu tư trên thị trường sơ cấp, tổ chức phát hành phải công bố Bản thông báo phát hành trong 07 ngày làm việc và toàn bộ tiền mua chứng khoán phải đưa vào tài khoản phong tỏa tại ngân hàng/chi nhánh ngân hàng nước ngoài (không được sử dụng trước khi hoàn tất đợt chào bán).",
+          "optionReasons": {
+            "A": "Theo khoản 3 Điều 25 và khoản 3 Điều 26 Luật Chứng khoán 2019, tổ chức phát hành phải công bố Bản thông báo phát hành trên phương tiện thông tin đại chúng trong 07 ngày làm việc kể từ ngày Giấy chứng nhận có hiệu lực, đồng thời giữ tiền mua trong tài khoản phong tỏa.",
+            "B": "Thời hạn công bố chỉ là 07 ngày làm việc (không phải 30 ngày) và doanh nghiệp bị cấm sử dụng tiền trong tài khoản phong tỏa trước khi UBCKNN có văn bản thông báo kết quả đợt chào bán.",
+            "C": "Chào bán ra công chúng bắt buộc phải công bố công khai Bản thông báo phát hành và Bản cáo bạch trên phương tiện đại chúng theo quy định, không thể chỉ gửi nội bộ.",
+            "D": "Tiền bán chứng khoán tuyệt đối phải chuyển vào tài khoản phong tỏa đứng tên tổ chức phát hành mở tại ngân hàng thương mại/chi nhánh ngân hàng nước ngoài, không bao giờ nộp vào tài khoản cá nhân."
+          },
+          "legalRef": "Chương 6 – Điều 25 & Điều 26 Luật Chứng khoán 54/2019/QH14: Công bố phát hành & Tài khoản phong tỏa",
+          "lawUpdated": false,
+          "lawNote": "",
+          "isCore": false
         }
       ]
     },
@@ -6296,7 +4815,8 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 7 – Buổi 11: 4 đặc điểm TTCK thứ cấp",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c7_q2",
@@ -6319,7 +4839,8 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 7 – Buổi 11: Chức năng TTCK thứ cấp",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c7_q3",
@@ -6342,35 +4863,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 7 – Buổi 11: Sơ đồ tổ chức TTCK Việt Nam (Điều 42 Luật CK 2019 & mô hình VSD)",
           "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c7_q4",
-          "chapter": 7,
-          "num": 4,
-          "question": "Tổng công ty Lưu ký và Bù trừ Chứng khoán Việt Nam (VSD) có tính chất sở hữu vốn như thế nào?",
-          "options": {
-            "A": "Liên doanh 50% vốn của nhà đầu tư nước ngoài.",
-            "B": "Công ty cổ phần tư nhân niêm yết trên sàn HOSE.",
-            "C": "Quỹ đầu tư đóng do VinaCapital quản lý.",
-            "D": "Công ty 100% vốn nhà nước."
-          },
-          "answer": "D",
-          "explanation": "VSD (vsd.vn) là tổ chức 100% vốn nhà nước chịu trách nhiệm bảo đảm hoạt động đăng ký, lưu ký, bù trừ, thanh toán chứng khoán và bảo vệ quyền, lợi ích hợp pháp của nhà đầu tư.",
-          "optionReasons": {
-            "A": "VSD là tổ chức hạ tầng chứng khoán trọng yếu quốc gia thuộc sở hữu hoàn toàn của Nhà nước, không phải liên doanh có vốn góp của nhà đầu tư nước ngoài.",
-            "B": "VSD không phải công ty cổ phần tư nhân và cũng không niêm yết cổ phiếu trên sàn HOSE.",
-            "C": "VSD là tổng công ty thực hiện đăng ký, lưu ký, bù trừ và thanh toán chứng khoán, không phải quỹ đầu tư đóng do công ty quản lý quỹ vận hành.",
-            "D": "Theo quy định hiện hành, VSD là công ty 100% vốn nhà nước nhằm bảo đảm an toàn hoạt động đăng ký, lưu ký, bù trừ, thanh toán và bảo vệ quyền lợi hợp pháp của nhà đầu tư."
-          },
-          "legalRef": "Chương 7 – Buổi 11: Khái quát về VSD (Quy chế tổ chức VSD)",
-          "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c7_q5",
           "chapter": 7,
-          "num": 5,
+          "num": 4,
           "question": "Phân biệt đúng hai khái niệm 'Đăng ký chứng khoán' và 'Lưu ký chứng khoán' tại VSD:",
           "options": {
             "A": "Đăng ký chứng khoán là việc ghi nhận thông tin về tổ chức phát hành, chứng khoán và người sở hữu; Lưu ký chứng khoán là việc ký gửi, bảo quản, chuyển giao chứng khoán (dạng dữ liệu điện tử) và thực hiện quyền cho khách hàng.",
@@ -6388,35 +4887,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 7 – Buổi 11: Đăng ký vs Lưu ký chứng khoán (Quy chế VSD)",
           "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c7_q6",
-          "chapter": 7,
-          "num": 6,
-          "question": "Chứng khoán của công ty đại chúng và chứng khoán đăng ký giao dịch trên hệ thống giao dịch tập trung có bắt buộc phải đăng ký và lưu ký tập trung tại VSD trước khi giao dịch hay không?",
-          "options": {
-            "A": "Không bắt buộc, công ty có thể tự giữ sổ giấy ở nhà.",
-            "B": "Bắt buộc phải đăng ký và lưu ký tập trung tại VSD trước khi thực hiện giao dịch.",
-            "C": "Chỉ bắt buộc đối với trái phiếu Chính phủ, không áp dụng cho cổ phiếu.",
-            "D": "Chỉ bắt buộc nếu có nhà đầu tư nước ngoài mua trên 50%."
-          },
-          "answer": "B",
-          "explanation": "Theo quy định pháp luật, chứng khoán của công ty đại chúng và chứng khoán niêm yết/đăng ký giao dịch trên Sở GDCK bắt buộc phải đăng ký và lưu ký tập trung tại VSD trước khi giao dịch.",
-          "optionReasons": {
-            "A": "Việc tự giữ sổ cổ đông giấy chỉ áp dụng cho công ty cổ phần chưa đại chúng giao dịch trên OTC; công ty đại chúng không được tự giữ sổ để giao dịch tập trung.",
-            "B": "Pháp luật chứng khoán bắt buộc chứng khoán của công ty đại chúng và chứng khoán niêm yết hoặc đăng ký giao dịch trên Sở GDCK phải đăng ký và lưu ký tập trung tại VSD trước khi giao dịch.",
-            "C": "Nghĩa vụ đăng ký và lưu ký tập trung tại VSD áp dụng cho cả cổ phiếu, trái phiếu và các loại chứng khoán khác của công ty đại chúng, không chỉ riêng Trái phiếu Chính phủ.",
-            "D": "Nghĩa vụ đăng ký, lưu ký tập trung tại VSD áp dụng cho mọi công ty đại chúng và chứng khoán lên sàn, không phụ thuộc vào tỷ lệ sở hữu của nhà đầu tư nước ngoài."
-          },
-          "legalRef": "Chương 7 – Buổi 11: Nghĩa vụ đăng ký, lưu ký tại VSD (Quy chế VSD & Luật CK 2019)",
-          "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c7_q7",
           "chapter": 7,
-          "num": 7,
+          "num": 5,
           "question": "Tổ chức nào chịu trách nhiệm cấp và quản lý mã chứng khoán (ví dụ VCB, HPG, ACB) cho các chứng khoán đăng ký tập trung tại Việt Nam, đồng thời giám sát tỷ lệ sở hữu tối đa của nhà đầu tư nước ngoài (hiện tối đa 50%)?",
           "options": {
             "A": "Tổng công ty Lưu ký và Bù trừ Chứng khoán Việt Nam (VSD).",
@@ -6434,12 +4911,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 7 – Buổi 11: 5 chức năng của VSD (Quy chế VSD)",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c7_q8",
           "chapter": 7,
-          "num": 8,
+          "num": 6,
           "question": "Hai loại định chế nào được làm thành viên (thành viên lưu ký / thành viên bù trừ) của VSD và cũng là thành viên của Sở Giao dịch Chứng khoán?",
           "options": {
             "A": "Công ty bảo hiểm và Công ty tài chính tiêu dùng.",
@@ -6457,12 +4935,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 7 – Buổi 11: Thành viên của VSD và Sở GDCK (Quy chế VSD & VNX)",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
         },
         {
           "id": "tt_c7_q9",
           "chapter": 7,
-          "num": 9,
+          "num": 7,
           "question": "Theo nguyên tắc lưu ký 2 cấp tại VSD, nhà đầu tư cá nhân mở tài khoản và lưu ký chứng khoán ở đâu?",
           "options": {
             "A": "Nhà đầu tư gửi trực tiếp lên Bộ Tài chính.",
@@ -6480,12 +4959,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 7 – Buổi 11: Nguyên tắc lưu ký 2 cấp tại VSD (Quy chế VSD)",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c7_q10",
           "chapter": 7,
-          "num": 10,
+          "num": 8,
           "question": "Điểm khác biệt pháp lý cực kỳ quan trọng giữa Công ty chứng khoán (thành viên lưu ký) đối với chứng khoán của khách hàng và Ngân hàng thương mại đối với tiền gửi của khách hàng là gì?",
           "options": {
             "A": "Công ty chứng khoán được phép tự ý lấy cổ phiếu trong tài khoản lưu ký của khách hàng đem đi đầu tư riêng.",
@@ -6503,12 +4983,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 7 – Buổi 11: 4 nguyên tắc lưu ký tại VSD (Quy chế VSD)",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c7_q11",
           "chapter": 7,
-          "num": 11,
+          "num": 9,
           "question": "Hiện nay tại Việt Nam, ngân hàng nào thực hiện chức năng 'Ngân hàng thanh toán' tiền cho toàn bộ giao dịch trên Thị trường chứng khoán Việt Nam?",
           "options": {
             "A": "Ngân hàng TMCP Ngoại thương Việt Nam (Vietcombank).",
@@ -6526,12 +5007,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 7 – Buổi 11: Ngân hàng thanh toán TTCK VN (BIDV – Quy chế VSD)",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c7_q12",
           "chapter": 7,
-          "num": 12,
+          "num": 10,
           "question": "Nguyên tắc DVP (Delivery Versus Payment) trong thanh toán bù trừ chứng khoán tại VSD có ý nghĩa là gì?",
           "options": {
             "A": "Chuyển giao chứng khoán tại VSD diễn ra chắc chắn và ĐỒNG THỜI với việc chuyển giao thanh toán tiền ('tiền trao cháo múc'), giúp loại bỏ hoàn toàn rủi ro thanh toán.",
@@ -6549,12 +5031,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 7 – Buổi 11: Nguyên tắc thanh toán DVP (Quy chế VSD & BIDV)",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c7_q13",
           "chapter": 7,
-          "num": 13,
+          "num": 11,
           "question": "Cơ chế 'bù trừ chung (bù trừ chênh lệch)' cuối ngày tại VSD giữa các thành viên lưu ký (ví dụ giữa CTCK A và CTCK B) hoạt động như thế nào?",
           "options": {
             "A": "Chuyển tiền riêng lẻ cho từng giao dịch nhỏ hàng trăm nghìn lần trong ngày.",
@@ -6572,35 +5055,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 7 – Buổi 11: Cơ chế bù trừ chung tại VSD (Quy chế VSD & BIDV)",
           "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c7_q14",
-          "chapter": 7,
-          "num": 14,
-          "question": "Cổ phiếu CHƯA lưu ký (của công ty cổ phần chưa đại chúng, chưa đăng ký tại VSD) tồn tại dưới hình thức nào và do đơn vị nào quản lý?",
-          "options": {
-            "A": "Tồn tại dạng dữ liệu điện tử có mã chứng khoán, do VSD quản lý.",
-            "B": "Do Ngân hàng Nhà nước quản lý tập trung.",
-            "C": "Không có bất kỳ giấy tờ hay sổ sách nào ghi nhận.",
-            "D": "Tồn tại dạng vật chất là sổ cổ đông hoặc giấy chứng nhận sở hữu cổ phần, chưa có mã chứng khoán, do phòng hành chính của chính công ty phát hành quản lý (hoặc ủy quyền cho một CTCK quản lý hộ sổ cổ đông)."
-          },
-          "answer": "D",
-          "explanation": "Khác với CK đã lưu ký (dữ liệu điện tử, có mã CK, VSD quản lý), cổ phiếu chưa lưu ký tồn tại dạng sổ cổ đông/GCN sở hữu cổ phần, chưa có mã CK và do chính công ty phát hành (hoặc CTCK được ủy quyền) quản lý sổ cổ đông.",
-          "optionReasons": {
-            "A": "Hình thức dữ liệu điện tử có mã chứng khoán và do VSD quản lý là đặc điểm của chứng khoán đã đăng ký, lưu ký tập trung, không phải cổ phiếu chưa lưu ký.",
-            "B": "Ngân hàng Nhà nước không quản lý sổ cổ đông của các công ty cổ phần chưa đại chúng.",
-            "C": "Quyền sở hữu cổ phần chưa lưu ký vẫn phải được ghi nhận chính thức bằng sổ cổ đông hoặc giấy chứng nhận sở hữu cổ phần để làm căn cứ pháp lý.",
-            "D": "Cổ phiếu chưa lưu ký tồn tại dưới dạng vật chất là sổ cổ đông hoặc giấy chứng nhận sở hữu cổ phần, chưa có mã chứng khoán và do phòng hành chính công ty phát hành (hoặc CTCK được ủy quyền) quản lý."
-          },
-          "legalRef": "Chương 7 – Buổi 11: Chứng khoán đã lưu ký vs chưa lưu ký",
-          "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
         },
         {
           "id": "tt_c7_q15",
           "chapter": 7,
-          "num": 15,
+          "num": 12,
           "question": "Thị trường phi tập trung (OTC – Over-The-Counter) dùng để giao dịch loại cổ phiếu nào?",
           "options": {
             "A": "Chỉ giao dịch chứng quyền có đảm bảo.",
@@ -6618,12 +5079,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 7 – Buổi 11: Khái niệm thị trường OTC",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
         },
         {
           "id": "tt_c7_q16",
           "chapter": 7,
-          "num": 16,
+          "num": 13,
           "question": "Đặc điểm nào sau đây ĐÚNG về Thị trường phi tập trung (OTC)?",
           "options": {
             "A": "Không có địa điểm giao dịch cố định; giá do bên mua và bán trực tiếp thương lượng trả giá (không qua bảng điện tử); sử dụng mạng máy tính/liên lạc từ xa để thỏa thuận; hoạt động theo cơ chế tự quản lý tuân thủ pháp luật chung.",
@@ -6641,12 +5103,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 7 – Buổi 11: 5 đặc điểm thị trường OTC",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c7_q17",
           "chapter": 7,
-          "num": 17,
+          "num": 14,
           "question": "Trong quy trình chuyển nhượng cổ phiếu chưa niêm yết trên thị trường OTC, hai bên mua và bán cần mang theo những gì đến trụ sở công ty phát hành (hoặc CTCK được ủy quyền)?",
           "options": {
             "A": "Chỉ cần nhắn tin qua điện thoại, không cần giấy tờ tùy thân.",
@@ -6664,35 +5127,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 7 – Buổi 11: Quy trình giao dịch trên OTC",
           "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c7_q18",
-          "chapter": 7,
-          "num": 18,
-          "question": "Căn cứ Điều 42 Luật Chứng khoán 2019, tổ chức nào được phép tổ chức và vận hành thị trường giao dịch chứng khoán tập trung tại Việt Nam?",
-          "options": {
-            "A": "Bất kỳ cá nhân hoặc công ty công nghệ nào cũng có thể tự mở sàn giao dịch chứng khoán quốc tế tại Việt Nam.",
-            "B": "Mỗi ngân hàng thương mại được tự lập một Sở Giao dịch Chứng khoán riêng.",
-            "C": "Sở Giao dịch Hàng hóa MXV được phép tổ chức niêm yết cổ phiếu.",
-            "D": "Chỉ Sở Giao dịch Chứng khoán Việt Nam (VNX) và các công ty con của VNX (HOSE, HNX); ngoài ra không tổ chức, cá nhân nào được phép tổ chức và vận hành thị trường giao dịch chứng khoán."
-          },
-          "answer": "D",
-          "explanation": "Điều 42 Luật CK 2019 quy định: Ngoài VNX và công ty con (HOSE, HNX), không tổ chức, cá nhân nào được phép tổ chức và vận hành thị trường giao dịch chứng khoán (các sàn tự phát mời chào chứng khoán quốc tế đều trái phép và tiềm ẩn lừa đảo như vụ Mr. Pips).",
-          "optionReasons": {
-            "A": "Bất kỳ cá nhân hoặc công ty công nghệ nào tự mở sàn giao dịch chứng khoán tại Việt Nam đều vi phạm Điều 42 Luật Chứng khoán 2019 và tiềm ẩn rủi ro lừa đảo.",
-            "B": "Ngân hàng thương mại chỉ có thể làm thành viên lưu ký/thanh toán chứ không có thẩm quyền tự lập Sở Giao dịch Chứng khoán riêng.",
-            "C": "Sở Giao dịch Hàng hóa MXV chỉ tổ chức giao dịch hàng hóa phái sinh, không được phép tổ chức niêm yết hay vận hành thị trường chứng khoán.",
-            "D": "Theo Điều 42 Luật Chứng khoán 2019, ngoài Sở Giao dịch Chứng khoán Việt Nam (VNX) và các công ty con (HOSE, HNX), không tổ chức hay cá nhân nào được phép tổ chức và vận hành thị trường giao dịch chứng khoán."
-          },
-          "legalRef": "Chương 7 – Buổi 11: Điều 42 Luật Chứng khoán 2019",
-          "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
         },
         {
           "id": "tt_c7_q19",
           "chapter": 7,
-          "num": 19,
+          "num": 15,
           "question": "Sở Giao dịch Chứng khoán (VNX / HOSE / HNX) có vai trò như thế nào đối với giá cả cổ phiếu đang giao dịch trên sàn?",
           "options": {
             "A": "Cam kết mua lại toàn bộ cổ phiếu nếu giá giảm sâu.",
@@ -6710,12 +5151,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 7 – Buổi 11: Quyền và nghĩa vụ của VNX (Điều 42 Luật CK 2019)",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
         },
         {
           "id": "tt_c7_q20",
           "chapter": 7,
-          "num": 20,
+          "num": 16,
           "question": "Khi một doanh nghiệp đã được niêm yết cổ phiếu trên sàn HOSE hoặc HNX, doanh nghiệp đó có được đảm bảo niêm yết vĩnh viễn không?",
           "options": {
             "A": "Tự động hết hạn niêm yết sau mỗi 3 tháng.",
@@ -6733,12 +5175,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 7 – Buổi 11: Quyền của Sở GDCK (VNX)",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
         },
         {
           "id": "tt_c7_q21",
           "chapter": 7,
-          "num": 21,
+          "num": 17,
           "question": "Bốn (04) nghiệp vụ kinh doanh chứng khoán của Công ty Chứng khoán (CTCK) bao gồm những nghiệp vụ nào?",
           "options": {
             "A": "Môi giới chứng khoán, Tự doanh chứng khoán, Bảo lãnh phát hành chứng khoán và Tư vấn đầu tư chứng khoán.",
@@ -6756,12 +5199,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 7 – Buổi 11: 4 nghiệp vụ của Công ty chứng khoán (Luật CK 2019)",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c7_q22",
           "chapter": 7,
-          "num": 22,
+          "num": 18,
           "question": "Trong bốn nghiệp vụ của Công ty chứng khoán, nghiệp vụ nào là hoạt động CTCK tự dùng nguồn vốn của chính mình để mua bán chứng khoán kiếm lời?",
           "options": {
             "A": "Lưu ký chứng khoán hộ khách hàng.",
@@ -6779,35 +5223,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 7 – Buổi 11: Nghiệp vụ Tự doanh của CTCK",
           "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c7_q23",
-          "chapter": 7,
-          "num": 23,
-          "question": "Nghiệp vụ nào của Công ty chứng khoán tập trung vào việc phân tích kinh tế vĩ mô, ngành nghề, doanh nghiệp để viết báo cáo phân tích và đưa ra khuyến nghị đầu tư cho khách hàng (thường không chịu áp lực KPI tìm khách mở tài khoản như môi giới)?",
-          "options": {
-            "A": "Tư vấn đầu tư chứng khoán.",
-            "B": "Tự doanh chứng khoán.",
-            "C": "Môi giới chứng khoán.",
-            "D": "Bảo lãnh phát hành."
-          },
-          "answer": "A",
-          "explanation": "Theo chia sẻ thực tế nghề nghiệp của giảng viên: Bộ phận Tư vấn đầu tư / Phân tích chứng khoán chuyên phân tích kinh tế vĩ mô, ngành, từng mã cổ phiếu để ra báo cáo và khuyến nghị; khác với nhân viên môi giới có KPI mở tài khoản và doanh số giao dịch.",
-          "optionReasons": {
-            "A": "Tư vấn đầu tư chứng khoán tập trung vào phân tích kinh tế vĩ mô, ngành và từng doanh nghiệp để lập báo cáo phân tích cùng khuyến nghị đầu tư cho khách hàng.",
-            "B": "Tự doanh chứng khoán là hoạt động dùng vốn riêng của CTCK để tự mua bán cổ phiếu, trái phiếu kiếm lời trực tiếp cho công ty.",
-            "C": "Nhân viên môi giới chứng khoán làm trung gian tìm khách hàng mở tài khoản và giao dịch nên thường chịu áp lực KPI về tài khoản và doanh số giao dịch.",
-            "D": "Bảo lãnh phát hành là nghiệp vụ hỗ trợ tổ chức phát hành trên thị trường sơ cấp bằng cách cam kết nhận mua một phần hoặc toàn bộ chứng khoán để bán lại."
-          },
-          "legalRef": "Chương 7 – Buổi 11: Nghiệp vụ Tư vấn đầu tư chứng khoán",
-          "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
         },
         {
           "id": "tt_c7_q24",
           "chapter": 7,
-          "num": 24,
+          "num": 19,
           "question": "Trên Sở Giao dịch Chứng khoán tập trung, nguyên tắc 'Đấu giá (khớp lệnh)' ưu tiên thứ tự xếp hàng của bên MUA và bên BÁN như thế nào?",
           "options": {
             "A": "Ai đặt lệnh trước thì luôn khớp trước bất kể giá.",
@@ -6825,12 +5247,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 7 – Buổi 11: Nguyên tắc đấu giá khớp lệnh",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c7_q25",
           "chapter": 7,
-          "num": 25,
+          "num": 20,
           "question": "Trên bảng điện tử của cổ phiếu ACB đang có các lệnh chờ BÁN ở các mức giá: 19.550đ (bên Bán 1), 19.600đ (bên Bán 2), 19.650đ (bên Bán 3) và các lệnh chờ MUA: 19.500đ (bên Mua 1), 19.450đ (bên Mua 2). Nếu một nhà đầu tư mới đặt lệnh MUA ngay tại mức giá 19.550đ (bằng giá chào bán thấp nhất hiện tại) thì điều gì xảy ra?",
           "options": {
             "A": "Lệnh phải xếp hàng chờ sau mức giá 19.500đ.",
@@ -6848,12 +5271,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 7 – Buổi 11: Ví dụ bảng giá ACB",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c7_q26",
           "chapter": 7,
-          "num": 26,
+          "num": 21,
           "question": "Ba nguyên tắc giao dịch cốt lõi trên Sở Giao dịch Chứng khoán tập trung là gì?",
           "options": {
             "A": "Nguyên tắc tự thỏa thuận kín ngoài quầy, Nguyên tắc tiền mặt trao tay tại quán cà phê, và Nguyên tắc không công bố báo cáo tài chính.",
@@ -6871,12 +5295,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 7 – Buổi 11: 3 nguyên tắc giao dịch trên Sở GDCK",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
           "id": "tt_c7_q27",
           "chapter": 7,
-          "num": 27,
+          "num": 22,
           "question": "Trong quy trình 5 bước giao dịch chứng khoán trên thị trường tập trung tại Việt Nam, khi lệnh mua và bán đã khớp trên Sở GDCK trong ngày, việc bù trừ và chuyển quyền sở hữu diễn ra như thế nào?",
           "options": {
             "A": "Sở GDCK tự in cổ phiếu giấy gửi bưu điện về nhà người mua.",
@@ -6894,12 +5319,13 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 7 – Buổi 11: Quy trình giao dịch trên TTCK tập trung (Quy chế VSD & BIDV/DVP)",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
         },
         {
           "id": "tt_c7_q28",
           "chapter": 7,
-          "num": 28,
+          "num": 23,
           "question": "Rổ chỉ số 'VN30' được giảng viên giới thiệu trên bảng điện tử chứng khoán Việt Nam đại diện cho nhóm cổ phiếu nào?",
           "options": {
             "A": "30 loại trái phiếu Chính phủ kỳ hạn 30 năm.",
@@ -6917,168 +5343,80 @@ window.TTTC_QUIZ_DATA = {
           },
           "legalRef": "Chương 7 – Buổi 11: Minh họa bảng điện tử VN30",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": false
         },
         {
-          "id": "tt_c7_q29",
+          "id": "tt_c7_q36",
           "chapter": 7,
-          "num": 29,
-          "question": "Phân biệt chuẩn xác giữa hai khái niệm 'Tài sản tài chính' và 'Chứng khoán' (theo Điều 4 Luật Chứng khoán 2019 được nhắc lại ở Chương 7):",
+          "num": 24,
+          "question": "Tại Thị trường chứng khoán Việt Nam hiện nay, biên độ dao động giá cổ phiếu trong ngày giao dịch THÔNG THƯỜNG (và ngày giao dịch ĐẦU TIÊN) trên ba bảng HOSE, HNX, UPCoM lần lượt là bao nhiêu?",
           "options": {
-            "A": "Tài sản tài chính có phạm vi rộng hơn (gồm cả hợp đồng bảo hiểm, chứng chỉ tiền gửi, hợp đồng tín dụng, thương phiếu, Repo, cổ phiếu, trái phiếu...); Chứng khoán là một tập con gồm cổ phiếu, trái phiếu, chứng chỉ quỹ, chứng quyền có đảm bảo, CK phái sinh...",
-            "B": "Chứng khoán có phạm vi rộng hơn Tài sản tài chính.",
-            "C": "Thương phiếu giao dịch tự do giữa hai công ty là chứng chỉ quỹ.",
-            "D": "Sổ tiết kiệm và hợp đồng tín dụng ngân hàng đều được xếp là chứng khoán niêm yết trên HOSE."
-          },
-          "answer": "A",
-          "explanation": "Tài sản tài chính bao trùm rộng hơn (gồm cả hợp đồng bảo hiểm, CDs, hợp đồng tín dụng, thương phiếu, Repo, chứng khoán), còn Chứng khoán theo Điều 4 Luật CK 2019 là nhóm cụ thể gồm cổ phiếu, trái phiếu, chứng chỉ quỹ, CW, chứng khoán phái sinh...",
-          "optionReasons": {
-            "A": "Tài sản tài chính có phạm vi rộng hơn (gồm cả hợp đồng bảo hiểm, chứng chỉ tiền gửi, hợp đồng tín dụng, thương phiếu, Repo...), còn chứng khoán theo Điều 4 Luật CK 2019 là một tập con gồm cổ phiếu, trái phiếu, chứng chỉ quỹ, chứng quyền có đảm bảo và chứng khoán phái sinh.",
-            "B": "Mọi chứng khoán đều là tài sản tài chính, nhưng nhiều tài sản tài chính (như hợp đồng tín dụng, hợp đồng bảo hiểm) không phải là chứng khoán nên chứng khoán có phạm vi hẹp hơn.",
-            "C": "Thương phiếu là một dạng tài sản tài chính trên thị trường tiền tệ, không phải chứng chỉ quỹ (chứng chỉ quỹ là chứng khoán do quỹ đầu tư chứng khoán phát hành).",
-            "D": "Sổ tiết kiệm và hợp đồng tín dụng ngân hàng là tài sản tài chính thuộc lĩnh vực ngân hàng, không thuộc nhóm chứng khoán niêm yết trên sàn HOSE."
-          },
-          "legalRef": "Chương 7 – Buổi 11: Điều 4 Luật Chứng khoán 2019 – Phân biệt TSTC và Chứng khoán",
-          "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c7_q30",
-          "chapter": 7,
-          "num": 30,
-          "question": "Khi giao dịch trên thị trường chứng khoán, nếu nhà đầu tư tự quyết định mua cổ phiếu của một công ty làm ăn thua lỗ dẫn đến hủy niêm yết hoặc phá sản gây mất vốn, ai là người chịu trách nhiệm về khoản thua lỗ đó?",
-          "options": {
-            "A": "Sở Giao dịch Chứng khoán Việt Nam (VNX) bồi thường 100%.",
-            "B": "Nhà đầu tư phải tự chịu trách nhiệm về rủi ro đối với quyết định đầu tư của mình.",
-            "C": "Ngân hàng thanh toán BIDV hoàn trả tiền mua cổ phiếu.",
-            "D": "Trung tâm lưu ký VSD trích ngân sách nhà nước bù lỗ."
-          },
-          "answer": "B",
-          "explanation": "Một nguyên tắc xuyên suốt của thị trường chứng khoán là nhà đầu tư có quyền tự do đầu tư và phải hiểu rõ, tự chịu trách nhiệm về rủi ro thị trường/rủi ro doanh nghiệp (cơ quan quản lý chỉ bảo vệ khỏi hành vi gian lận, lừa đảo vi phạm pháp luật).",
-          "optionReasons": {
-            "A": "Sở Giao dịch Chứng khoán Việt Nam (VNX) chỉ tổ chức vận hành sàn và giám sát tuân thủ, không bồi thường thiệt hại đầu tư phát sinh từ thua lỗ kinh doanh của doanh nghiệp.",
-            "B": "Theo nguyên tắc tự chịu trách nhiệm rủi ro trên TTCK, nhà đầu tư có quyền tự do quyết định và phải tự gánh chịu khoản thua lỗ phát sinh từ quyết định đầu tư của mình.",
-            "C": "BIDV chỉ làm nhiệm vụ ngân hàng thanh toán tiền cho các giao dịch khớp lệnh theo cơ chế DVP, không bảo hiểm hay hoàn trả tiền mua cổ phiếu khi thua lỗ.",
-            "D": "VSD chịu trách nhiệm lưu ký, bù trừ và bảo vệ quyền sở hữu hợp pháp chứ không trích ngân sách nhà nước để bù lỗ cho rủi ro đầu tư."
-          },
-          "legalRef": "Chương 7 – Buổi 11: Nguyên tắc tự chịu trách nhiệm rủi ro",
-          "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c7_q31",
-          "chapter": 7,
-          "num": 31,
-          "question": "So sánh quy mô số lượng doanh nghiệp có cổ phiếu giao dịch trên Thị trường tập trung (HOSE, HNX) và Thị trường phi tập trung (OTC) tại Việt Nam:",
-          "options": {
-            "A": "Số lượng doanh nghiệp niêm yết trên HOSE và HNX lớn hơn nhiều so với trên OTC.",
-            "B": "Hai thị trường có số lượng doanh nghiệp luôn bằng nhau.",
-            "C": "Trên OTC hiện không còn bất kỳ cổ phiếu nào giao dịch.",
-            "D": "Số lượng cổ phiếu doanh nghiệp giao dịch trên thị trường OTC lớn hơn rất nhiều so với cổ phiếu niêm yết (vì VN có hơn 1 triệu DN nhưng tổng số DN niêm yết mới chưa tới 1.000)."
-          },
-          "answer": "D",
-          "explanation": "Với hơn 1 triệu doanh nghiệp đang hoạt động nhưng chưa tới 1.000 doanh nghiệp niêm yết trên HOSE và HNX, phần lớn cổ phiếu của các CTCP chưa niêm yết/chưa đại chúng nằm ngoài thị trường tập trung (OTC).",
-          "optionReasons": {
-            "A": "Số lượng doanh nghiệp niêm yết trên HOSE và HNX mới chưa tới 1.000 doanh nghiệp, nhỏ hơn rất nhiều so với lượng doanh nghiệp cổ phần chưa niêm yết ngoài sàn tập trung.",
-            "B": "Quy mô số lượng doanh nghiệp giữa thị trường tập trung và thị trường OTC chênh lệch rất lớn, không hề bằng nhau.",
-            "C": "Thị trường OTC vẫn có rất nhiều cổ phiếu của các công ty cổ phần chưa niêm yết và chưa đại chúng giao dịch chuyển nhượng theo sổ cổ đông.",
-            "D": "Việt Nam có hơn 1 triệu doanh nghiệp nhưng tổng số doanh nghiệp niêm yết trên sàn tập trung chưa tới 1.000, nên số lượng cổ phiếu doanh nghiệp giao dịch trên thị trường OTC lớn hơn rất nhiều."
-          },
-          "legalRef": "Chương 7 – Buổi 11: Quy mô thị trường OTC tại VN",
-          "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c7_q32",
-          "chapter": 7,
-          "num": 32,
-          "question": "Trong bốn nguyên tắc lưu ký tại VSD, nguyên tắc 'Khớp số dư tuyệt đối' và 'Quản lý tách biệt' yêu cầu Công ty chứng khoán (thành viên lưu ký) phải làm gì?",
-          "options": {
-            "A": "Chỉ cần khớp số dư một lần vào cuối mỗi 5 năm.",
-            "B": "Tổng số dư trên các tài khoản lưu ký khách hàng tại CTCK phải luôn khớp đúng với số dư tại VSD (và khớp chi tiết từng khách hàng); đồng thời phải quản lý tách biệt tài sản giữa các khách hàng với nhau và tách biệt với tài sản của chính CTCK.",
-            "C": "Được phép báo cáo số dư tại CTCK cao gấp đôi số dư tại VSD.",
-            "D": "Gộp chung toàn bộ cổ phiếu của mọi khách hàng vào chung tài khoản tự doanh của CTCK cho tiện quản lý."
-          },
-          "answer": "B",
-          "explanation": "4 nguyên tắc lưu ký tại VSD gồm: (1) Lưu ký 2 cấp, (2) Khớp số dư tuyệt đối giữa CTCK và VSD cho từng khách hàng, (3) Quản lý tách biệt tài sản từng KH và tách biệt với CTCK, (4) Cấm CTCK sử dụng CK của KH cho lợi ích riêng.",
-          "optionReasons": {
-            "A": "Việc đối chiếu và bảo đảm khớp số dư giữa thành viên lưu ký với VSD phải duy trì thường xuyên và tuyệt đối hàng ngày, không phải 5 năm một lần.",
-            "B": "Tổng số dư và số dư chi tiết từng khách hàng tại CTCK phải luôn khớp chính xác với số dư tại VSD, đồng thời tài sản từng khách hàng phải được quản lý tách biệt với nhau và tách biệt với tài sản của CTCK.",
-            "C": "Nguyên tắc khớp số dư tuyệt đối cấm mọi sự sai lệch số lượng chứng khoán giữa sổ sách tại CTCK và hệ thống VSD, không được phép báo cáo chênh lệch.",
-            "D": "Việc gộp chung cổ phiếu của khách hàng vào tài khoản tự doanh của CTCK vi phạm nghiêm trọng nguyên tắc quản lý tách biệt tài sản tại VSD."
-          },
-          "legalRef": "Chương 7 – Buổi 11: Nguyên tắc khớp số dư & tách biệt tại VSD (Quy chế VSD)",
-          "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c7_q33",
-          "chapter": 7,
-          "num": 33,
-          "question": "Nghiệp vụ 'Bảo lãnh phát hành' trong bốn nghiệp vụ của Công ty chứng khoán là gì?",
-          "options": {
-            "A": "Tự động chuyển tiền từ tài khoản ngân hàng của khách hàng sang mua Bitcoin.",
-            "B": "Quản lý tỷ lệ sở hữu nước ngoài tối đa 50% tại VSD.",
-            "C": "Cam kết với tổ chức phát hành về việc nhận mua một phần hoặc toàn bộ chứng khoán của tổ chức phát hành để bán lại.",
-            "D": "Đứng ra trả cổ tức cố định 20%/năm thay cho công ty cổ phần mãi mãi."
+            "A": "Thông thường đồng loạt ±10%; ngày đầu tiên đồng loạt ±30% trên cả ba sàn.",
+            "B": "HOSE: ±5% (ngày đầu ±15%); HNX: ±7% (ngày đầu ±20%); UPCoM: ±10% (ngày đầu ±30%).",
+            "C": "HOSE: ±7% (ngày đầu ±20%); HNX: ±10% (ngày đầu ±30%); UPCoM: ±15% (ngày đầu ±40%).",
+            "D": "Không giới hạn biên độ dao động giá hàng ngày trên cả ba sàn như thị trường Mỹ."
           },
           "answer": "C",
-          "explanation": "Bảo lãnh phát hành là nghiệp vụ CTCK cam kết với tổ chức phát hành về việc nhận mua một phần hoặc toàn bộ chứng khoán phát hành để bán lại (hoặc mua nốt phần chưa phân phối hết theo thỏa thuận), giúp đợt phát hành trên sơ cấp thành công.",
+          "explanation": "Đây là cặp mốc số thực tế rất hay hỏi nhầm giữa 3 bảng giao dịch: hàng ngày HOSE ±7%, HNX ±10%, UPCoM ±15%; riêng phiên giao dịch đầu tiên (hoặc giao dịch lại sau tạm ngừng > 25 phiên) mở rộng lên ±20%, ±30% và ±40%.",
           "optionReasons": {
-            "A": "Chuyển tiền mua tiền mã hóa không phải là nghiệp vụ kinh doanh chứng khoán được pháp luật Việt Nam cấp phép cho CTCK.",
-            "B": "Việc theo dõi và quản lý tỷ lệ sở hữu tối đa của nhà đầu tư nước ngoài (50%) là chức năng của VSD, không phải nghiệp vụ bảo lãnh phát hành của CTCK.",
-            "C": "Bảo lãnh phát hành là việc CTCK cam kết với tổ chức phát hành sẽ nhận mua một phần hoặc toàn bộ chứng khoán của tổ chức phát hành để bán lại, giúp đợt phát hành trên sơ cấp thành công.",
-            "D": "CTCK không cam kết trả cổ tức cố định vĩnh viễn thay cho doanh nghiệp cổ phần; cổ tức phụ thuộc vào lợi nhuận thực tế của tổ chức phát hành."
+            "A": "Mỗi sàn tại Việt Nam áp dụng biên độ khác nhau theo mức độ tập trung thanh khoản và rủi ro, không đồng nhất một mức chung.",
+            "B": "Các mức ±5% / ±7% / ±10% là nhầm lẫn với giai đoạn lịch sử trước đây; hiện biên độ hàng ngày đã nới rộng hơn.",
+            "C": "Theo Quy chế giao dịch hiện hành của VNX/HOSE/HNX, biên độ dao động giá cổ phiếu thường ngày là HOSE ±7%, HNX ±10%, UPCoM ±15%; riêng ngày đầu tiên lần lượt là ±20%, ±30% và ±40%.",
+            "D": "Việt Nam áp dụng cơ chế giới hạn biên độ giá trần/sàn hàng ngày để kiểm soát biến động quá mức cho nhà đầu tư cá nhân, khác với cơ chế ngắt mạch diện rộng không biên độ theo mã của thị trường Mỹ."
           },
-          "legalRef": "Chương 7 – Buổi 11: Nghiệp vụ Bảo lãnh phát hành (Luật CK 2019)",
+          "legalRef": "Chương 7 – Quy chế giao dịch cổ phiếu tại HOSE, HNX và UPCoM",
           "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         },
         {
-          "id": "tt_c7_q34",
+          "id": "tt_c7_q37",
           "chapter": 7,
-          "num": 34,
-          "question": "Tính đến năm 2026, Thị trường chứng khoán Việt Nam (từ khi đi vào vận hành sàn giao dịch đầu tiên năm 2000) đã có lịch sử hoạt động bao nhiêu năm?",
+          "num": 25,
+          "question": "Quy định về đơn vị giao dịch LÔ CHẴN / LÔ LẺ đối với cổ phiếu trên HOSE, HNX và chu kỳ thanh toán bù trừ giao dịch cổ phiếu tại Việt Nam hiện nay là gì?",
           "options": {
-            "A": "26 năm (từ năm 2000 đến năm 2026).",
-            "B": "10 năm.",
-            "C": "50 năm.",
-            "D": "7 năm (từ Luật Chứng khoán 2019)."
+            "A": "Lô chẵn là bội số của 10 cổ phiếu; chu kỳ thanh toán là T+3.",
+            "B": "Lô chẵn là bội số của 100 cổ phiếu (từ 1–99 CP giao dịch ở bảng lô lẻ); chu kỳ thanh toán là T+2 (tiền và chứng khoán về tài khoản vào đầu giờ chiều ngày T+2, thường gọi T+2,5).",
+            "C": "Lô chẵn là bội số của 1.000 cổ phiếu; tiền và chứng khoán thanh toán ngay lập tức tại thời điểm T+0.",
+            "D": "Không cho phép nhà đầu tư bán các khối lượng cổ phiếu lẻ dưới 100 đơn vị."
+          },
+          "answer": "B",
+          "explanation": "Từ năm 2021 HOSE đồng bộ lô chẵn 100 CP với HNX/UPCoM và triển khai bảng giao dịch lô lẻ (1–99 CP) từ 09/2022; đồng thời VSDC áp dụng rút ngắn thời gian hoàn tất thanh toán T+2 sang trưa ngày T+2 (giúp NĐT bán được ngay chiều T+2, thường gọi T+2,5).",
+          "optionReasons": {
+            "A": "Đơn vị lô chẵn 10 cổ phiếu (tại HOSE cũ) và chu kỳ T+3 đã bãi bỏ từ nhiều năm trước và không còn áp dụng.",
+            "B": "Theo quy chế hiện hành, lô chẵn trên HOSE, HNX và UPCoM là bội số của 100 cổ phiếu (lô lẻ 1–99 CP khớp trên bảng riêng), và chu kỳ thanh toán là T+2 (hoàn tất đầu giờ chiều T+2).",
+            "C": "Thị trường cơ sở Việt Nam hiện vẫn vận hành thanh toán T+2 (buổi trưa T+2,5) chờ hệ thống KRX hoàn thiện hạ tầng mới xem xét rút ngắn thêm, chưa thanh toán T+0 đối với cổ phiếu cơ sở.",
+            "D": "Nhà đầu tư hoàn toàn có thể đặt lệnh bán/mua cổ phiếu lô lẻ từ 1 đến 99 cổ phiếu trực tiếp trên bảng lô lẻ của sàn giao dịch."
+          },
+          "legalRef": "Chương 7 – Quy chế giao dịch HOSE/HNX & Quy chế thanh toán bù trừ VSDC (chu kỳ T+2 / lô 100 CP)",
+          "lawUpdated": false,
+          "lawNote": "",
+          "isCore": true
+        },
+        {
+          "id": "tt_c7_q38",
+          "chapter": 7,
+          "num": 26,
+          "question": "Trong cụm từ 'Thị trường chứng khoán TẬP TRUNG' (Sở Giao dịch Chứng khoán), chữ 'tập trung' có bản chất đúng là gì và cơ cấu sở hữu vốn của Sở Giao dịch Chứng khoán Việt Nam (VNX) hiện nay ra sao?",
+          "options": {
+            "A": "Tập trung nghĩa là toàn bộ lệnh mua/bán quy tụ về một địa điểm hoặc hệ thống khớp lệnh thống nhất, công khai và minh bạch; Nhà nước nắm 100% vốn điều lệ VNX (và VNX sở hữu 100% vốn của HOSE và HNX).",
+            "B": "Tập trung nghĩa là mọi nhà đầu tư cá nhân phải đến ngồi trực tiếp tại một hội trường chung để mặc cả bằng tay với nhau.",
+            "C": "Tập trung nghĩa là chỉ vì chứng khoán lưu ký tại VSDC; Nhà nước nắm 51% vốn VNX và tư nhân nắm 49%.",
+            "D": "VNX là công ty cổ phần niêm yết trên HOSE với cổ đông lớn là các ngân hàng thương mại nước ngoài."
           },
           "answer": "A",
-          "explanation": "Thị trường chứng khoán Việt Nam chính thức đi vào hoạt động từ tháng 7 năm 2000; tính đến năm 2026 đã vận hành được 26 năm.",
+          "explanation": "Khắc phục nhầm lẫn từ tài liệu mạng: bản chất 'tập trung' là tập trung giao dịch khớp lệnh qua một hệ thống thống nhất của Sở GDCK (khác OTC phân tán qua môi giới/mạng lưới). Theo QĐ 37/2020/QĐ-TTg, VNX là công ty TNHH MTV do Nhà nước nắm 100% vốn điều lệ và sở hữu 100% vốn điều lệ của HOSE lẫn HNX.",
           "optionReasons": {
-            "A": "Sàn giao dịch chứng khoán đầu tiên tại Việt Nam chính thức đi vào hoạt động từ tháng 7 năm 2000, nên tính đến năm 2026 đã có 26 năm lịch sử vận hành.",
-            "B": "Mốc 10 năm tương ứng với năm 2010, không đúng với thời điểm năm 2026.",
-            "C": "Mốc 50 năm là quá dài so với thực tế TTCK Việt Nam mới bắt đầu vận hành từ năm 2000.",
-            "D": "Năm 2019 là năm ban hành Luật Chứng khoán hiện hành chứ không phải năm khởi đầu vận hành thị trường chứng khoán Việt Nam."
+            "A": "Khẳng định đúng cả hai ý: thị trường tập trung tập hợp lệnh mua bán vào hệ thống đấu giá thống nhất của Sở GDCK; đồng thời theo Quyết định 37/2020/QĐ-TTg, Nhà nước nắm 100% vốn VNX và VNX nắm 100% vốn HOSE và HNX.",
+            "B": "Giao dịch tập trung hiện nay vận hành hoàn toàn bằng hệ thống khớp lệnh điện tử qua công ty chứng khoán thành viên, không bắt buộc nhà đầu tư đến hội trường giao dịch thủ công.",
+            "C": "Lưu ký tập trung là nghiệp vụ bảo quản và ghi nhận sở hữu tại VSDC, còn 'thị trường tập trung' nói đến cơ chế tổ chức giao dịch tại Sở GDCK; ngoài ra VNX có 100% vốn Nhà nước chứ không phải 51%.",
+            "D": "Theo Luật Chứng khoán 2019 và QĐ 37/2020/QĐ-TTg, VNX tổ chức theo mô hình Công ty TNHH MTV do Nhà nước nắm giữ 100% vốn điều lệ, không bán cổ phần cho tư nhân hay nước ngoài."
           },
-          "legalRef": "Chương 7 – Buổi 11: Lịch sử vận hành TTCK Việt Nam",
+          "legalRef": "Chương 7 – Điều 42 Luật CK 2019 & Quyết định 37/2020/QĐ-TTg (Thành lập Sở GDCK Việt Nam - VNX)",
           "lawUpdated": false,
-          "lawNote": ""
-        },
-        {
-          "id": "tt_c7_q35",
-          "chapter": 7,
-          "num": 35,
-          "question": "Khi mở tài khoản chứng khoán tại Công ty chứng khoán hiện nay để tham gia giao dịch trên thị trường tập trung, nhà đầu tư có thể thực hiện xác thực danh tính trực tuyến bằng công nghệ nào được nêu trong bài giảng?",
-          "options": {
-            "A": "Đặt lệnh trực tiếp qua tin nhắn SMS ẩn danh.",
-            "B": "Đến trực tiếp trụ sở VSD ký giấy.",
-            "C": "eKYC (định danh điện tử trực tuyến).",
-            "D": "Gửi thư tay không cần CCCD."
-          },
-          "answer": "C",
-          "explanation": "Theo nguyên tắc trung gian, nhà đầu tư muốn giao dịch chứng khoán tập trung phải mở tài khoản tại CTCK (hiện rất thuận tiện bằng định danh điện tử eKYC trực tuyến hoặc ký hợp đồng tại quầy) để nhận user/password đặt lệnh.",
-          "optionReasons": {
-            "A": "Theo quy định định danh khách hàng khi mở tài khoản chứng khoán, nhà đầu tư không thể đặt lệnh giao dịch ẩn danh qua tin nhắn SMS.",
-            "B": "Nhà đầu tư cá nhân mở tài khoản và lưu ký tại CTCK theo cơ chế 2 cấp, không đến trực tiếp trụ sở VSD để ký giấy mở tài khoản giao dịch.",
-            "C": "Hiện nay các CTCK hỗ trợ mở tài khoản trực tuyến thuận tiện qua công nghệ định danh điện tử eKYC trước khi cấp tài khoản và mật khẩu đặt lệnh.",
-            "D": "Mở tài khoản chứng khoán bắt buộc phải xác minh danh tính bằng CCCD hợp lệ qua eKYC hoặc trực tiếp tại quầy, không chấp nhận thư tay thiếu giấy tờ tùy thân."
-          },
-          "legalRef": "Chương 7 – Buổi 11: Mở tài khoản eKYC tại CTCK",
-          "lawUpdated": false,
-          "lawNote": ""
+          "lawNote": "",
+          "isCore": true
         }
       ]
     }

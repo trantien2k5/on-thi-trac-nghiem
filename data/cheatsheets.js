@@ -5,7 +5,7 @@ window.SUBJECT_CHEATSHEETS = {
       {
         id: 'formulas',
         title: '🧮 Toàn bộ Công thức tính nhanh (TTTC)',
-        badge: '16 công thức',
+        badge: '18 công thức',
         items: [
           {
             name: 'Giá trị tài sản ròng Quỹ (NAV)',
@@ -73,6 +73,26 @@ window.SUBJECT_CHEATSHEETS = {
             note: 'Ch.5 • VD CHPG2301 (2:1, giá 1.680đ, X=19k): Chi phí 3.360đ; HPG=25k → nhận 6.000đ (lãi ròng 2.640đ).'
           },
           {
+            name: 'Lãi suất đơn, Lãi suất kép & Lãi suất thực (Fisher)',
+            formula: 'Lãi đơn: V_n = V_0 × (1 + n × i) | Lãi kép: V_n = V_0 × (1 + i)^n\nLãi suất thực: r ≈ i − π  (chính xác: r = [(1 + i) ÷ (1 + π)] − 1)',
+            note: 'Ch.1 & Ch.2 • BẪY: Lãi thực phải TRỪ lạm phát π (không cộng!). VD i=7%, π=3% → r ≈ 4%.'
+          },
+          {
+            name: 'Lãi suất hiện hành Trái phiếu (Current Yield)',
+            formula: 'Current Yield = Trái tức hàng năm ÷ Thị giá hiện tại',
+            note: 'Ch.3 • Nếu Thị giá < Mệnh giá thì Current Yield > Lãi suất danh nghĩa (coupon).'
+          },
+          {
+            name: 'Thuế TNCN chuyển nhượng chứng khoán & Giá điều chỉnh ngày GDKHQ',
+            formula: 'Thuế TNCN = 0,1% × Giá chuyển nhượng từng lần (kể cả khi lỗ)\nGiá tham chiếu GDKHQ: P_tc = (P_trước − Cổ tức tiền mặt) ÷ (1 + Tỷ lệ thưởng CP)',
+            note: 'Ch.4 & Ch.7 • Cổ tức bằng CP không đổi tổng VCSH và không đổi tỷ lệ sở hữu của từng cổ đông.'
+          },
+          {
+            name: 'Điểm hòa vốn & Lợi nhuận Quyền chọn Mua (Call Option)',
+            formula: 'Điểm hòa vốn Call = Giá thực hiện (X) + Phí (C)\nLợi nhuận ròng = max(0, S_T − X) − C',
+            note: 'Ch.5 • Với Quyền chọn Bán (Put): Điểm hòa vốn = X − P.'
+          },
+          {
             name: 'Giới hạn nợ & Phân phối khi đăng ký vượt mức (Ch.6)',
             formula: 'Tổng nợ phải trả (gồm TP) ≤ 5 × Vốn chủ sở hữu\nMỗi đợt chào bán TP công chúng ≤ Vốn chủ sở hữu\nSLCP được mua = (Lượng phát hành ÷ Tổng đăng ký) × Lượng đặt mua',
             note: 'Ch.6 • Áp dụng cho phát hành TPDN; miễn trừ trần 5× nếu TCTD bảo lãnh toàn bộ gốc & lãi.'
@@ -82,7 +102,7 @@ window.SUBJECT_CHEATSHEETS = {
       {
         id: 'numbers',
         title: '🔢 Bảng Con số vàng & Mốc Luật CK 2019',
-        badge: '16 mốc số',
+        badge: '18 mốc số',
         items: [
           {
             name: '10.000đ / 100.000đ / 100 triệu đồng',
@@ -143,6 +163,11 @@ window.SUBJECT_CHEATSHEETS = {
             name: '10 / 20 / 30 / 90 ngày (Phân phối & Lên sàn)',
             formula: 'Đăng ký mua ≥ 20 ngày | Hoàn tất ≤ 90 ngày | Báo cáo UBCKNN: 10 ngày | Giao CK: 30 ngày',
             note: 'Đại chúng điểm a lên UPCoM trong 30 ngày và chờ 2 năm mới được niêm yết; IPO niêm yết ngay trong 30 ngày.'
+          },
+          {
+            name: '±7% / ±10% / ±15% & Lô 100 / T+2,5 (Giao dịch 3 sàn)',
+            formula: 'Biên độ thường: HOSE ±7% | HNX ±10% | UPCoM ±15% (Ngày đầu: ±20% / ±30% / ±40%)\nLô chẵn: bội số 100 CP (lô lẻ 1–99) | Chu kỳ thanh toán: T+2 (nhận tiền/CK trưa T+2)',
+            note: 'Ch.7 • HOSE & HNX là sàn NIÊM YẾT; UPCoM là sàn ĐĂNG KÝ GIAO DỊCH. VNX giữ 100% vốn HOSE & HNX.'
           },
           {
             name: 'Ưu đãi Cổ phần hóa DNNN (3% / 100 / 200 / 500 / 5 năm)',

@@ -1,14 +1,14 @@
-const CACHE_NAME = 'on-thi-pro-v20261208-9';
+const CACHE_NAME = 'on-thi-pro-v20261208-12';
 const CORE_ASSETS = [
   './',
   './index.html',
-  './css/style.css?v=20261208-9',
-  './js/app.js?v=20261208-9',
-  './data/questions.js?v=20261208-9',
-  './data/cnxhkh.js?v=20261208-9',
-  './data/tttc.js?v=20261208-9',
-  './data/cheatsheets.js?v=20261208-9',
-  './manifest.json?v=20261208-9',
+  './css/style.css?v=20261208-12',
+  './js/app.js?v=20261208-12',
+  './data/questions.js?v=20261208-12',
+  './data/cnxhkh.js?v=20261208-12',
+  './data/tttc.js?v=20261208-12',
+  './data/cheatsheets.js?v=20261208-12',
+  './manifest.json?v=20261208-12',
   './icon.svg',
 ];
 

@@ -36,10 +36,10 @@
       icon: '💹',
       label: 'Thị trường tài chính',
       headerTitle: 'Ôn Thi Thị Trường Tài Chính',
-      headerBadge: '305 câu • 7 chương',
-      heroPill: '💹 Phủ 100% 7 Chương • 11 Buổi giảng & Đề cương',
+      headerBadge: '223 câu tinh gọn • 7 chương',
+      heroPill: '🎯 135 câu trọng tâm 9+ • Tổng 223 câu tinh gọn',
       heroTitle: 'Luyện Thi Trắc Nghiệm Thị Trường Tài Chính',
-      heroSub: '305 câu hỏi bao phủ 100% kiến thức, công thức tính nhanh & bẫy thi Luật CK 2019',
+      heroSub: 'Bộ 223 câu tinh gọn (lọc trùng) gồm 135 câu trọng tâm 9+, công thức & bẫy thi Luật CK 2019',
       legalTitle: 'Nguồn tài liệu & văn bản đối chiếu',
       storageKey: 'tttc_quiz_vn_2026_v1',
       data: window.TTTC_QUIZ_DATA,
@@ -157,6 +157,10 @@
     chapters: DATA.chapters.map((c) => c.chapter),
     shuffleOptions: true,
   };
+
+  function subjectHasCore() {
+    return ALL_QUESTIONS.some((q) => q.isCore);
+  }
 
   function getQuestionCategory(q) {
     const qLow = (q.question || '').toLowerCase();
@@ -305,6 +309,8 @@
     qChapterLabel: $('qChapterLabel'),
     qText: $('qText'),
     optionsList: $('optionsList'),
+    pcExpPlaceholder: $('pcExpPlaceholder'),
+    pcExpPhText: $('pcExpPhText'),
     explanationBox: $('explanationBox'),
     expHeader: $('expHeader'),
     expBadge: $('expBadge'),
@@ -684,11 +690,19 @@
 
     // Quick cards counts
     const hasLawUpdated = (DATA.meta.lawUpdatedCount || 0) > 0;
+    const hasCore = subjectHasCore();
+    const coreCount = hasCore ? ALL_QUESTIONS.filter((q) => q.isCore).length : 0;
     els.qaLawUpdated.classList.toggle('hidden', !hasLawUpdated);
     els.qaPracticeAllQuick.classList.toggle('hidden', hasLawUpdated);
     if (hasLawUpdated) {
       els.qaLawCount.textContent = `${DATA.meta.lawUpdatedCount} câu đổi theo luật mới`;
+    } else if (hasCore) {
+      els.qaPracticeAllQuick.querySelector('.quick-icon').textContent = '🎯';
+      els.qaPracticeAllQuick.querySelector('strong').textContent = 'Trọng tâm 9+';
+      els.qaPracticeAllCount.textContent = `${coreCount} câu cốt lõi hay thi`;
     } else {
+      els.qaPracticeAllQuick.querySelector('.quick-icon').textContent = '📚';
+      els.qaPracticeAllQuick.querySelector('strong').textContent = 'Ôn toàn bộ đề';
       els.qaPracticeAllCount.textContent = `Làm toàn bộ ${total} câu`;
     }
     els.qaWrongCount.textContent = store.wrongIds.length
@@ -717,6 +731,7 @@
           (q) => store.progress[q.id] && store.progress[q.id].last === 'correct'
         ).length;
         const chLaw = ch.questions.filter((q) => q.lawUpdated).length;
+        const chCore = ch.questions.filter((q) => q.isCore).length;
         const chPct = qCount ? Math.round((chDone / qCount) * 100) : 0;
 
         return `
@@ -730,6 +745,7 @@
                   <span>•</span>
                   <span>Đã làm ${chDone}/${qCount}${chDone ? ` (${chRight} đúng)` : ''}</span>
                   ${chLaw ? `<span class="ch-law-pill">⚡ ${chLaw} luật mới</span>` : ''}
+                  ${chCore ? `<span class="ch-core-pill">🎯 ${chCore} trọng tâm</span>` : ''}
                 </div>
               </div>
             </div>
@@ -826,6 +842,19 @@
 
   // ---- EXAM SETUP RENDERING ----
   function renderExamSetup() {
+    const hasCore = subjectHasCore();
+    const coreChip = $('examCoreChip');
+    if (coreChip && els.examTagGroup) {
+      coreChip.classList.toggle('hidden', !hasCore);
+      els.examTagGroup.classList.toggle('chip-group-4', hasCore);
+      els.examTagGroup.classList.toggle('chip-group-3', !hasCore);
+      if (!hasCore && examConfig.tag === 'core') {
+        examConfig.tag = 'all';
+      }
+      els.examTagGroup.querySelectorAll('.chip').forEach((c) => {
+        c.classList.toggle('active', c.dataset.value === examConfig.tag);
+      });
+    }
     els.examChapterChecks.innerHTML = DATA.chapters
       .map((ch) => {
         const checked = examConfig.chapters.includes(ch.chapter) ? 'checked' : '';
@@ -1020,6 +1049,9 @@
     // Tags
     const tags = [];
     const cat = getQuestionCategory(q);
+    if (q.isCore) {
+      tags.push('<span class="q-tag q-tag-core">🎯 Trọng tâm 9+</span>');
+    }
     if (q.lawUpdated) {
       tags.push('<span class="q-tag q-tag-law">⚡ Cập nhật luật mới</span>');
     }
@@ -1073,6 +1105,7 @@
       const correctDispIdx = item.optOrder.indexOf(q.answer);
       const correctDispLetter = displayLetters[correctDispIdx] || q.answer;
 
+      if (els.pcExpPlaceholder) els.pcExpPlaceholder.classList.add('hidden');
       els.explanationBox.classList.remove('hidden');
       if (!userAns) {
         els.expBadge.textContent = 'Chưa trả lời';
@@ -1103,6 +1136,15 @@
       }
     } else {
       els.explanationBox.classList.add('hidden');
+      if (els.pcExpPlaceholder) {
+        els.pcExpPlaceholder.classList.remove('hidden');
+        if (els.pcExpPhText) {
+          els.pcExpPhText.textContent =
+            session.mode === 'exam'
+              ? 'Chế độ Thi thử: đáp án đúng, phân tích từng phương án và dẫn chứng sẽ hiển thị sau khi bạn nộp bài.'
+              : 'Chọn một phương án bên trái để xem phân tích đúng/sai từng lựa chọn và dẫn chứng.';
+        }
+      }
     }
 
     // Bottom bar states
@@ -1148,7 +1190,12 @@
     saveStore();
     renderCurrentQuestion();
 
-    if (session.mode === 'practice' && store.settings.instantFeedback && store.settings.autoScrollExp) {
+    if (
+      window.innerWidth < 960 &&
+      session.mode === 'practice' &&
+      store.settings.instantFeedback &&
+      store.settings.autoScrollExp
+    ) {
       setTimeout(() => {
         els.explanationBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }, 60);
@@ -1192,7 +1239,13 @@
       saveStore();
     }
     renderCurrentQuestion();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    const mainCol = els.questionCard && els.questionCard.closest('.quiz-pc-main');
+    if (mainCol) mainCol.scrollTop = 0;
+    const expCol = els.explanationBox && els.explanationBox.closest('.quiz-pc-exp-col');
+    if (expCol) expCol.scrollTop = 0;
+    if (window.innerWidth < 960) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   }
 
   function handleNextClick() {
@@ -1413,8 +1466,11 @@
   function renderBankFilters() {
     const total = ALL_QUESTIONS.length;
     const hasLaw = (DATA.meta.lawUpdatedCount || 0) > 0;
+    const hasCore = subjectHasCore();
+    const coreCount = hasCore ? ALL_QUESTIONS.filter((q) => q.isCore).length : 0;
     const pills = [
       { key: 'all', label: `Tất cả (${total})` },
+      ...(hasCore ? [{ key: 'core', label: `🎯 Trọng tâm (${coreCount})` }] : []),
       ...(hasLaw ? [{ key: 'law', label: `⚡ Luật mới (${DATA.meta.lawUpdatedCount})` }] : []),
       { key: 'formula', label: '🧮 Tính toán' },
       { key: 'trap', label: '⚠️ Bẫy & So sánh' },
@@ -1441,6 +1497,7 @@
   function getFilteredBankQuestions() {
     const qNorm = removeDiacritics(bankQuery.trim());
     return ALL_QUESTIONS.filter((q) => {
+      if (bankFilter === 'core' && !q.isCore) return false;
       if (bankFilter === 'law' && !q.lawUpdated) return false;
       if (bankFilter === 'formula' && !getQuestionCategory(q).isFormula) return false;
       if (bankFilter === 'trap' && !getQuestionCategory(q).isTrap) return false;
@@ -1485,6 +1542,7 @@
           <article class="bank-card" data-qid="${q.id}">
             <div class="bank-card-head">
               <span>Ch.${q.chapter}: ${escapeHtml(ch.shortTitle)} • Câu ${q.num}</span>
+              ${q.isCore ? '<span class="ch-core-pill">🎯 Trọng tâm</span>' : ''}
               ${q.lawUpdated ? '<span class="ch-law-pill">⚡ Luật mới</span>' : ''}
             </div>
             <p class="bank-q-text">${escapeHtml(q.question)}</p>
@@ -1603,6 +1661,10 @@
       opts.push({ value: 'cheatsheet', label: '📖 Sổ tay: Công thức, Mốc số & Bẫy' });
     }
     opts.push({ value: 'all', label: `📚 Toàn bộ câu hỏi (${ALL_QUESTIONS.length} thẻ)` });
+    if (subjectHasCore()) {
+      const coreCount = ALL_QUESTIONS.filter((q) => q.isCore).length;
+      opts.push({ value: 'core', label: `🎯 Trọng tâm 9+ (${coreCount} thẻ)` });
+    }
     opts.push({ value: 'formula', label: '🧮 Câu tính toán / công thức' });
     opts.push({ value: 'trap', label: '⚠️ Câu bẫy & so sánh' });
     opts.push({ value: 'wrong', label: `🔁 Câu làm sai (${store.wrongIds.length})` });
@@ -1641,7 +1703,8 @@
       }
     } else {
       let pool = ALL_QUESTIONS;
-      if (fcSource === 'formula') pool = pool.filter((q) => getQuestionCategory(q).isFormula);
+      if (fcSource === 'core') pool = pool.filter((q) => q.isCore);
+      else if (fcSource === 'formula') pool = pool.filter((q) => getQuestionCategory(q).isFormula);
       else if (fcSource === 'trap') pool = pool.filter((q) => getQuestionCategory(q).isTrap);
       else if (fcSource === 'wrong') pool = store.wrongIds.map((id) => QUESTION_MAP[id]).filter(Boolean);
       else if (fcSource === 'saved') pool = store.bookmarks.map((id) => QUESTION_MAP[id]).filter(Boolean);
@@ -2002,10 +2065,12 @@
       });
     });
     els.qaPracticeAllQuick.addEventListener('click', () => {
+      const hasCore = subjectHasCore();
+      const qs = hasCore ? ALL_QUESTIONS.filter((q) => q.isCore) : ALL_QUESTIONS;
       startSession({
         mode: 'practice',
-        title: `Ôn tập toàn bộ ${ALL_QUESTIONS.length} câu`,
-        questions: ALL_QUESTIONS,
+        title: hasCore ? `Ôn Trọng tâm 9+ (${qs.length} câu)` : `Ôn tập toàn bộ ${qs.length} câu`,
+        questions: qs,
       });
     });
     els.qaWrong.addEventListener('click', () => {
@@ -2153,7 +2218,9 @@
         return;
       }
       let pool = ALL_QUESTIONS.filter((q) => examConfig.chapters.includes(q.chapter));
-      if (examConfig.tag === 'formula') {
+      if (examConfig.tag === 'core') {
+        pool = pool.filter((q) => q.isCore);
+      } else if (examConfig.tag === 'formula') {
         pool = pool.filter((q) => getQuestionCategory(q).isFormula);
       } else if (examConfig.tag === 'trap') {
         pool = pool.filter((q) => getQuestionCategory(q).isTrap);

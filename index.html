@@ -13,9 +13,9 @@
   <meta http-equiv="Expires" content="0" />
   <title>Ôn Thi Trắc Nghiệm — Thuế, TTTC &amp; CNXHKH</title>
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
-  <link rel="manifest" href="./manifest.json?v=20261208-9" />
-  <link rel="stylesheet" href="./css/style.css?v=20261208-9" />
-  <script>window.APP_VERSION = '20261208-9';</script>
+  <link rel="manifest" href="./manifest.json?v=20261208-12" />
+  <link rel="stylesheet" href="./css/style.css?v=20261208-12" />
+  <script>window.APP_VERSION = '20261208-12';</script>
 </head>
 <body>
   <div id="app" class="app-shell">
@@ -281,6 +281,7 @@
             <label class="form-label">Dạng câu hỏi</label>
             <div class="chip-group chip-group-3" id="examTagGroup">
               <button class="chip active" data-value="all">Tất cả</button>
+              <button class="chip hidden" id="examCoreChip" data-value="core">🎯 Trọng tâm 9+</button>
               <button class="chip" data-value="formula">🧮 Tính toán</button>
               <button class="chip" data-value="trap">⚠️ Bẫy &amp; So sánh</button>
             </div>
@@ -337,27 +338,34 @@
                 <div class="options-list" id="optionsList" role="radiogroup">
                   <!-- Options A B C D -->
                 </div>
-
-                <!-- Explanation Box -->
-                <div class="explanation-box hidden" id="explanationBox">
-                  <div class="exp-header" id="expHeader">
-                    <span class="exp-badge" id="expBadge">Chính xác</span>
-                    <span class="exp-correct-ans" id="expCorrectAns"></span>
-                  </div>
-                  <div class="law-update-alert hidden" id="lawUpdateAlert">
-                    <div class="law-alert-title">⚡ Lưu ý cập nhật Luật Thuế mới 2025–2026</div>
-                    <p id="lawUpdateText"></p>
-                  </div>
-                  <div class="exp-body" id="expBody"></div>
-                  <div class="exp-ref hidden" id="expRef">
-                    <strong>Dẫn chứng / Căn cứ:</strong> <span id="expRefText"></span>
-                  </div>
-                </div>
               </article>
             </div>
 
             <p class="swipe-hint" id="swipeHint">👆 Vuốt trái / phải để chuyển câu nhanh</p>
           </div>
+
+          <!-- Explanation & Citations Block (Sibling Block 2 on PC, right below card on Mobile) -->
+          <aside class="quiz-pc-exp-col" id="pcExpCol" aria-label="Giải thích và dẫn chứng">
+            <div class="pc-exp-placeholder" id="pcExpPlaceholder">
+              <div class="pc-exp-ph-icon">💡</div>
+              <strong id="pcExpPhTitle">Giải thích &amp; Dẫn chứng</strong>
+              <p id="pcExpPhText">Chọn một phương án bên trái để xem phân tích đúng/sai từng lựa chọn và dẫn chứng.</p>
+            </div>
+            <div class="explanation-box hidden" id="explanationBox">
+              <div class="exp-header" id="expHeader">
+                <span class="exp-badge" id="expBadge">Chính xác</span>
+                <span class="exp-correct-ans" id="expCorrectAns"></span>
+              </div>
+              <div class="law-update-alert hidden" id="lawUpdateAlert">
+                <div class="law-alert-title">⚡ Lưu ý cập nhật Luật Thuế mới 2025–2026</div>
+                <p id="lawUpdateText"></p>
+              </div>
+              <div class="exp-body" id="expBody"></div>
+              <div class="exp-ref hidden" id="expRef">
+                <strong>Dẫn chứng / Căn cứ:</strong> <span id="expRefText"></span>
+              </div>
+            </div>
+          </aside>
 
           <!-- PC Live Question Navigator Side Panel -->
           <aside class="quiz-pc-side" id="pcQuizSide" aria-label="Bảng câu hỏi trực tiếp">
@@ -692,10 +700,10 @@
     <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
   </div>
 
-  <script src="./data/questions.js?v=20261208-9"></script>
-  <script src="./data/cnxhkh.js?v=20261208-9"></script>
-  <script src="./data/tttc.js?v=20261208-9"></script>
-  <script src="./data/cheatsheets.js?v=20261208-9"></script>
-  <script src="./js/app.js?v=20261208-9"></script>
+  <script src="./data/questions.js?v=20261208-12"></script>
+  <script src="./data/cnxhkh.js?v=20261208-12"></script>
+  <script src="./data/tttc.js?v=20261208-12"></script>
+  <script src="./data/cheatsheets.js?v=20261208-12"></script>
+  <script src="./js/app.js?v=20261208-12"></script>
 </body>
 </html>
