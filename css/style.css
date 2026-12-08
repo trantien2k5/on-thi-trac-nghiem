@@ -1090,6 +1090,122 @@ img, svg {
   overflow-wrap: anywhere;
 }
 
+.exp-summary {
+  margin-bottom: 10px;
+}
+
+.exp-reasons-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 4px;
+}
+
+.exp-reason-item {
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+}
+
+.exp-reason-item.is-right {
+  background: var(--success-soft);
+  border-color: rgba(22, 163, 74, 0.35);
+}
+
+.exp-reason-item.is-wrong.is-user-pick {
+  background: var(--danger-soft);
+  border-color: rgba(220, 38, 38, 0.35);
+}
+
+.exp-reason-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+
+.exp-reason-letter {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 800;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+}
+
+.exp-reason-item.is-right .exp-reason-letter {
+  background: var(--success);
+  border-color: var(--success);
+  color: #fff;
+}
+
+.exp-reason-item.is-wrong.is-user-pick .exp-reason-letter {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: #fff;
+}
+
+.exp-reason-badge {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--text-secondary);
+}
+
+.exp-reason-item.is-right .exp-reason-badge {
+  color: var(--success);
+}
+
+.exp-reason-item.is-wrong .exp-reason-badge {
+  color: var(--danger);
+}
+
+.exp-reason-pick {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+}
+
+.exp-reason-pick.is-right {
+  color: var(--success);
+  border-color: rgba(22, 163, 74, 0.35);
+}
+
+.exp-reason-pick.is-wrong {
+  color: var(--danger);
+  border-color: rgba(220, 38, 38, 0.35);
+}
+
+.exp-reason-text {
+  margin: 0;
+  font-size: 0.84em;
+  line-height: 1.48;
+  color: var(--text);
+}
+
+.app-shell.in-quiz .exp-reason-item {
+  background: var(--surface);
+  padding: 7px 9px;
+}
+
+.app-shell.in-quiz .exp-reason-item.is-right {
+  background: var(--success-soft);
+}
+
+.app-shell.in-quiz .exp-reason-item.is-wrong.is-user-pick {
+  background: var(--danger-soft);
+}
+
 .exp-ref {
   margin-top: 10px;
   padding: 9px 10px;

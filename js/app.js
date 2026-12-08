@@ -960,6 +960,46 @@
     els.examTimer.classList.toggle('urgent', session.remainingSec <= 120);
   }
 
+  function renderOptionReasonsHtml(q, optOrder, userAns) {
+    const reasons = q && q.optionReasons;
+    if (!reasons || typeof reasons !== 'object') {
+      return escapeHtml((q && q.explanation) || '');
+    }
+    const displayLetters = ['A', 'B', 'C', 'D'];
+    const order = Array.isArray(optOrder) && optOrder.length ? optOrder : displayLetters;
+    const summaryHtml = q.explanation
+      ? `<div class="exp-summary">${escapeHtml(q.explanation)}</div>`
+      : '';
+
+    const itemsHtml = order
+      .map((origLetter, idx) => {
+        const dispLetter = displayLetters[idx] || origLetter;
+        const isCorrect = origLetter === q.answer;
+        const isUserPick = Boolean(userAns) && origLetter === userAns;
+        const reasonText = reasons[origLetter] || '';
+        if (!reasonText) return '';
+        const pickTag = isUserPick
+          ? `<span class="exp-reason-pick ${isCorrect ? 'is-right' : 'is-wrong'}">${isCorrect ? 'Bạn chọn' : 'Bạn chọn (sai)'}</span>`
+          : '';
+        return `
+          <div class="exp-reason-item ${isCorrect ? 'is-right' : 'is-wrong'}${isUserPick && !isCorrect ? ' is-user-pick' : ''}">
+            <div class="exp-reason-top">
+              <span class="exp-reason-letter">${dispLetter}</span>
+              <span class="exp-reason-badge">${isCorrect ? '✓ Đúng' : '✕ Sai'}</span>
+              ${pickTag}
+            </div>
+            <p class="exp-reason-text">${escapeHtml(reasonText)}</p>
+          </div>
+        `;
+      })
+      .join('');
+
+    if (!itemsHtml) {
+      return escapeHtml(q.explanation || '');
+    }
+    return `${summaryHtml}<div class="exp-reasons-list">${itemsHtml}</div>`;
+  }
+
   function renderCurrentQuestion() {
     if (!session) return;
     const item = session.items[session.index];
@@ -1053,7 +1093,7 @@
         els.lawUpdateAlert.classList.add('hidden');
       }
 
-      els.expBody.textContent = q.explanation;
+      els.expBody.innerHTML = renderOptionReasonsHtml(q, item.optOrder, userAns);
 
       if (q.legalRef) {
         els.expRef.classList.remove('hidden');
@@ -1459,10 +1499,10 @@
                   ? `<div class="law-update-alert"><div class="law-alert-title">⚡ Cập nhật Luật 2025–2026</div><p>${escapeHtml(q.lawNote)}</p></div>`
                   : ''
               }
-              <div>${escapeHtml(q.explanation)}</div>
+              <div>${renderOptionReasonsHtml(q, ['A', 'B', 'C', 'D'], null)}</div>
               ${
                 q.legalRef
-                  ? `<div class="exp-ref"><strong>Căn cứ:</strong> ${escapeHtml(q.legalRef)}</div>`
+                  ? `<div class="exp-ref"><strong>Dẫn chứng / Căn cứ:</strong> ${escapeHtml(q.legalRef)}</div>`
                   : ''
               }
             </div>
