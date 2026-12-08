@@ -31,6 +31,19 @@
       storageKey: 'cnxhkh_quiz_vn_2026_v1',
       data: window.CNXHKH_QUIZ_DATA,
     },
+    {
+      id: 'tttc',
+      icon: '💹',
+      label: 'Thị trường tài chính',
+      headerTitle: 'Ôn Thi Thị Trường Tài Chính',
+      headerBadge: '305 câu • 7 chương',
+      heroPill: '💹 Phủ 100% 7 Chương • 11 Buổi giảng & Đề cương',
+      heroTitle: 'Luyện Thi Trắc Nghiệm Thị Trường Tài Chính',
+      heroSub: '305 câu hỏi bao phủ 100% kiến thức, công thức tính nhanh & bẫy thi Luật CK 2019',
+      legalTitle: 'Nguồn tài liệu & văn bản đối chiếu',
+      storageKey: 'tttc_quiz_vn_2026_v1',
+      data: window.TTTC_QUIZ_DATA,
+    },
   ].filter((s) => s.data && s.data.chapters);
 
   if (!SUBJECTS.length) {
@@ -70,6 +83,7 @@
     progress: {},       // qid -> { correct: number, wrong: number, last: 'correct'|'wrong' }
     wrongIds: [],       // active wrong-review pool
     bookmarks: [],      // saved qids
+    fcKnown: [],        // mastered flashcard ids
     examHistory: [],    // recent exam results
     activeSession: null,// saved unfinished session
     settings: {
@@ -77,6 +91,9 @@
       font: 'md',
       instantFeedback: true,
       autoScrollExp: true,
+      autoAdvance: false,
+      practiceShuffle: false,
+      practiceUnseen: false,
       haptic: true,
     },
   };
@@ -111,9 +128,10 @@
   }
 
   // ---- Runtime State ----
-  let currentView = 'subjects'; // subjects | home | examSetup | quiz | result | bank
+  let currentView = 'subjects'; // subjects | home | examSetup | quiz | result | bank | handbook
   let session = null;       // current quiz/exam session
   let examTimerInterval = null;
+  let autoAdvanceTimer = null;
   let lastResultData = null;
 
   // Bank view state
@@ -122,13 +140,40 @@
   let bankShowAllAns = false;
   let bankLimit = 40;
 
+  // Handbook & Flashcard state
+  let handbookMode = 'handbook'; // handbook | flashcard
+  let handbookSectionFilter = 'all';
+  let handbookQuery = '';
+  let fcSource = 'cheatsheet';
+  let fcCards = [];
+  let fcIndex = 0;
+
   // Exam setup state
   let examConfig = {
     count: 40,
     minutes: 30,
+    mode: 'random', // random | smart
+    tag: 'all',     // all | formula | trap
     chapters: DATA.chapters.map((c) => c.chapter),
     shuffleOptions: true,
   };
+
+  function getQuestionCategory(q) {
+    const qLow = (q.question || '').toLowerCase();
+    const expLow = (q.explanation || '').toLowerCase();
+    const refLow = (q.legalRef || '').toLowerCase();
+    const hasNum = /\d/.test(q.question || '') || /=|×|÷/.test(expLow);
+    const isFormula =
+      hasNum &&
+      /(tính|bao nhiêu|công thức|nav|eps|bv|vốn hóa|chiết khấu|ký quỹ|trái tức|tỷ lệ|chênh lệch|lần|giá trị|lãi suất thực|thuế phải nộp|giá tính thuế)/i.test(
+        `${qLow} ${expLow}`
+      );
+    const isTrap =
+      /(bẫy|dễ nhầm|không được|cấm|ngược chiều|ngoại trừ|khác biệt|phân biệt|so sánh|không có khái niệm|không đúng|sai)/i.test(
+        `${qLow} ${refLow} ${expLow}`
+      );
+    return { isFormula, isTrap };
+  }
 
   function selectSubject(subjectId) {
     const target = SUBJECTS.find((s) => s.id === subjectId);
@@ -151,9 +196,16 @@
       bankFilter = 'all';
       bankQuery = '';
       bankLimit = 40;
+      handbookSectionFilter = 'all';
+      handbookQuery = '';
+      fcSource = window.SUBJECT_CHEATSHEETS && window.SUBJECT_CHEATSHEETS[currentSubject.id] ? 'cheatsheet' : 'all';
       if (els.bankSearchInput) {
         els.bankSearchInput.value = '';
         els.btnClearSearch.classList.add('hidden');
+      }
+      if (els.handbookSearchInput) {
+        els.handbookSearchInput.value = '';
+        els.btnClearHandbookSearch.classList.add('hidden');
       }
 
       examConfig.chapters = DATA.chapters.map((c) => c.chapter);
@@ -168,17 +220,28 @@
   const $ = (id) => document.getElementById(id);
 
   const els = {
+    appShell: $('app'),
     metaThemeColor: $('metaThemeColor'),
     btnBack: $('btnBack'),
     topBarTitle: $('topBarTitle'),
     examTimer: $('examTimer'),
     examTimerText: $('examTimerText'),
+    btnQuizCalc: $('btnQuizCalc'),
     btnTheme: $('btnTheme'),
     btnSettings: $('btnSettings'),
     quizProgressTrack: $('quizProgressTrack'),
     quizProgressFill: $('quizProgressFill'),
     bottomNav: $('bottomNav'),
     quizBottomBar: $('quizBottomBar'),
+    pcSidebar: $('pcSidebar'),
+    pcSideSubjectTitle: $('pcSideSubjectTitle'),
+    btnPcAllSubjects: $('btnPcAllSubjects'),
+    pcNav: $('pcNav'),
+    pcQuickSubjects: $('pcQuickSubjects'),
+    pcMapTitle: $('pcMapTitle'),
+    pcMapGrid: $('pcMapGrid'),
+    btnPcSubmitExam: $('btnPcSubmitExam'),
+    btnPcOpenCalc: $('btnPcOpenCalc'),
 
     // Views
     viewSubjects: $('viewSubjects'),
@@ -187,6 +250,7 @@
     viewQuiz: $('viewQuiz'),
     viewResult: $('viewResult'),
     viewBank: $('viewBank'),
+    viewHandbook: $('viewHandbook'),
 
     // Subjects Landing
     subjectsHeroSub: $('subjectsHeroSub'),
@@ -204,6 +268,9 @@
     statSaved: $('statSaved'),
     btnResumeSession: $('btnResumeSession'),
     resumeText: $('resumeText'),
+    weaknessCard: $('weaknessCard'),
+    weaknessSub: $('weaknessSub'),
+    weaknessActions: $('weaknessActions'),
     qaExam: $('qaExam'),
     qaLawUpdated: $('qaLawUpdated'),
     qaLawCount: $('qaLawCount'),
@@ -214,6 +281,8 @@
     qaBookmark: $('qaBookmark'),
     qaBookmarkCount: $('qaBookmarkCount'),
     btnPracticeAll: $('btnPracticeAll'),
+    togglePracticeShuffle: $('togglePracticeShuffle'),
+    togglePracticeUnseen: $('togglePracticeUnseen'),
     chapterList: $('chapterList'),
     legalCardTitle: $('legalCardTitle'),
     legalList: $('legalList'),
@@ -221,6 +290,8 @@
     // Exam setup
     examCountGroup: $('examCountGroup'),
     examTimeGroup: $('examTimeGroup'),
+    examModeGroup: $('examModeGroup'),
+    examTagGroup: $('examTagGroup'),
     examChapterChecks: $('examChapterChecks'),
     chkShuffleOptions: $('chkShuffleOptions'),
     btnStartExam: $('btnStartExam'),
@@ -271,7 +342,31 @@
     btnToggleShowAllAns: $('btnToggleShowAllAns'),
     bankList: $('bankList'),
 
-    // Sheets
+    // Handbook & Flashcard
+    handbookModeSeg: $('handbookModeSeg'),
+    handbookPane: $('handbookPane'),
+    flashcardPane: $('flashcardPane'),
+    handbookSearchInput: $('handbookSearchInput'),
+    btnClearHandbookSearch: $('btnClearHandbookSearch'),
+    handbookFilterBar: $('handbookFilterBar'),
+    handbookContent: $('handbookContent'),
+    fcSourceSelect: $('fcSourceSelect'),
+    btnFcShuffle: $('btnFcShuffle'),
+    fcCounter: $('fcCounter'),
+    fcMasteredStats: $('fcMasteredStats'),
+    fcStage: $('fcStage'),
+    fcCard: $('fcCard'),
+    fcFrontTag: $('fcFrontTag'),
+    fcFrontText: $('fcFrontText'),
+    fcBackLabel: $('fcBackLabel'),
+    fcBackAnswer: $('fcBackAnswer'),
+    fcBackNote: $('fcBackNote'),
+    btnFcPrev: $('btnFcPrev'),
+    btnFcUnknown: $('btnFcUnknown'),
+    btnFcKnown: $('btnFcKnown'),
+    btnFcNext: $('btnFcNext'),
+
+    // Sheets & Calc
     sheetBackdrop: $('sheetBackdrop'),
     sheetMap: $('sheetMap'),
     mapSheetTitle: $('mapSheetTitle'),
@@ -282,8 +377,18 @@
     fontSizeSeg: $('fontSizeSeg'),
     setInstantFeedback: $('setInstantFeedback'),
     setAutoScrollExp: $('setAutoScrollExp'),
+    setAutoAdvance: $('setAutoAdvance'),
     setHaptic: $('setHaptic'),
+    btnExportBackup: $('btnExportBackup'),
+    btnImportBackup: $('btnImportBackup'),
+    importFileInput: $('importFileInput'),
+    pwaStatusLine: $('pwaStatusLine'),
     btnResetProgress: $('btnResetProgress'),
+    sheetCalc: $('sheetCalc'),
+    btnCloseCalc: $('btnCloseCalc'),
+    calcExpr: $('calcExpr'),
+    calcRes: $('calcRes'),
+    calcGrid: $('calcGrid'),
     toast: $('toast'),
   };
 
@@ -360,7 +465,16 @@
 
   // ---- Apply Settings ----
   function applySettings() {
-    const { theme, font, instantFeedback, autoScrollExp, haptic: useHaptic } = store.settings;
+    const {
+      theme,
+      font,
+      instantFeedback,
+      autoScrollExp,
+      autoAdvance,
+      practiceShuffle,
+      practiceUnseen,
+      haptic: useHaptic,
+    } = store.settings;
     document.documentElement.setAttribute('data-theme', theme);
     document.documentElement.setAttribute('data-font', font);
     els.metaThemeColor.setAttribute('content', theme === 'dark' ? '#0b1120' : '#1d4ed8');
@@ -370,27 +484,52 @@
     });
     els.setInstantFeedback.checked = instantFeedback;
     els.setAutoScrollExp.checked = autoScrollExp;
+    if (els.setAutoAdvance) els.setAutoAdvance.checked = Boolean(autoAdvance);
     els.setHaptic.checked = useHaptic;
+    if (els.togglePracticeShuffle) {
+      els.togglePracticeShuffle.setAttribute('aria-pressed', String(Boolean(practiceShuffle)));
+    }
+    if (els.togglePracticeUnseen) {
+      els.togglePracticeUnseen.setAttribute('aria-pressed', String(Boolean(practiceUnseen)));
+    }
   }
 
   // ---- Navigation ----
   function switchView(viewName) {
     currentView = viewName;
-    [els.viewSubjects, els.viewHome, els.viewExamSetup, els.viewQuiz, els.viewResult, els.viewBank].forEach((v) =>
-      v.classList.remove('active')
-    );
+    [
+      els.viewSubjects,
+      els.viewHome,
+      els.viewExamSetup,
+      els.viewQuiz,
+      els.viewResult,
+      els.viewBank,
+      els.viewHandbook,
+    ].forEach((v) => v && v.classList.remove('active'));
 
     const isSubjects = viewName === 'subjects';
     const isQuiz = viewName === 'quiz';
     const isResult = viewName === 'result';
 
-    els.btnBack.classList.toggle('hidden', isSubjects || viewName === 'examSetup' || viewName === 'bank');
-    els.bottomNav.classList.toggle('hidden', isSubjects || isQuiz || isResult);
+    if (els.appShell) {
+      els.appShell.classList.toggle('in-quiz', isQuiz);
+    }
+
+    els.btnBack.classList.toggle(
+      'hidden',
+      isSubjects || viewName === 'examSetup' || viewName === 'bank' || viewName === 'handbook'
+    );
+    els.bottomNav.classList.toggle('hidden', isQuiz || isResult);
+    if (els.pcSidebar) {
+      els.pcSidebar.classList.toggle('hidden', isQuiz || isResult);
+    }
     els.quizBottomBar.classList.toggle('hidden', !isQuiz);
     els.quizProgressTrack.classList.toggle('hidden', !isQuiz);
+    if (els.btnQuizCalc) els.btnQuizCalc.classList.toggle('hidden', !isQuiz);
     if (!isQuiz) {
       els.examTimer.classList.add('hidden');
       stopExamTimer();
+      clearTimeout(autoAdvanceTimer);
     }
 
     if (viewName === 'subjects') {
@@ -415,16 +554,35 @@
       setHeaderTitle('Tra Cứu Câu Hỏi', `${ALL_QUESTIONS.length} câu`);
       renderBankFilters();
       renderBank();
+    } else if (viewName === 'handbook') {
+      els.viewHandbook.classList.add('active');
+      setHeaderTitle('Sổ Tay & Flashcard', currentSubject.label);
+      renderHandbookView();
     }
 
     els.bottomNav.querySelectorAll('.nav-item').forEach((item) => {
       const tab = item.dataset.tab;
       const active =
+        (tab === 'subjects' && viewName === 'subjects') ||
         (tab === 'home' && viewName === 'home') ||
         (tab === 'exam' && viewName === 'examSetup') ||
+        (tab === 'handbook' && viewName === 'handbook') ||
         (tab === 'bank' && viewName === 'bank');
       item.classList.toggle('active', active);
     });
+    if (els.pcNav) {
+      els.pcNav.querySelectorAll('.pc-nav-item').forEach((item) => {
+        const tab = item.dataset.tab;
+        const active =
+          (tab === 'subjects' && viewName === 'subjects') ||
+          (tab === 'home' && viewName === 'home') ||
+          (tab === 'exam' && viewName === 'examSetup') ||
+          (tab === 'handbook' && viewName === 'handbook') ||
+          (tab === 'bank' && viewName === 'bank');
+        item.classList.toggle('active', active);
+      });
+    }
+    renderPcSidebarSubjects();
 
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
@@ -466,7 +624,7 @@
               <div class="subject-card-sub">
                 <span>${qCount} câu</span>
                 <span>•</span>
-                <span>${chCount} ${s.id === 'thue' ? 'chương' : 'phần'}</span>
+                <span>${chCount} ${(s.id === 'thue' || s.id === 'tttc') ? 'chương' : 'phần'}</span>
                 ${hasResume ? '<span class="subject-resume-pill">▶ Đang làm dở</span>' : ''}
               </div>
             </div>
@@ -588,6 +746,82 @@
 
     // Legal list
     els.legalList.innerHTML = DATA.meta.laws.map((l) => `<li>${escapeHtml(l)}</li>`).join('');
+
+    renderWeaknessCard();
+  }
+
+  function renderWeaknessCard() {
+    if (!els.weaknessCard) return;
+    let weakestCh = null;
+    let lowestAcc = 101;
+    let mostWrongCount = 0;
+
+    DATA.chapters.forEach((ch) => {
+      let chCorrect = 0;
+      let chAttempts = 0;
+      let chWrongCurrent = 0;
+      ch.questions.forEach((q) => {
+        const p = store.progress[q.id];
+        if (!p) return;
+        chCorrect += p.correct || 0;
+        chAttempts += (p.correct || 0) + (p.wrong || 0);
+        if (p.last === 'wrong') chWrongCurrent += 1;
+      });
+      if (chAttempts > 0) {
+        const acc = Math.round((chCorrect / chAttempts) * 100);
+        if (acc < lowestAcc || (acc === lowestAcc && chWrongCurrent > mostWrongCount)) {
+          lowestAcc = acc;
+          mostWrongCount = chWrongCurrent;
+          weakestCh = { ch, acc, chWrongCurrent };
+        }
+      }
+    });
+
+    const repeatWrongIds = Object.keys(store.progress).filter(
+      (id) => (store.progress[id].wrong || 0) >= 2 && QUESTION_MAP[id]
+    );
+
+    if ((!weakestCh || (weakestCh.acc === 100 && !repeatWrongIds.length)) && !store.wrongIds.length) {
+      els.weaknessCard.classList.add('hidden');
+      return;
+    }
+
+    const actions = [];
+    if (weakestCh && weakestCh.acc < 100) {
+      actions.push(
+        `<button type="button" class="weak-action-btn" id="btnPracticeWeakCh" data-ch="${weakestCh.ch.chapter}">🎯 Luyện Ch.${weakestCh.ch.chapter}: ${escapeHtml(weakestCh.ch.shortTitle)} (${weakestCh.acc}% đúng)</button>`
+      );
+    }
+    if (repeatWrongIds.length) {
+      actions.push(
+        `<button type="button" class="weak-action-btn danger" id="btnPracticeRepeatWrong">🔥 Top ${repeatWrongIds.length} câu sai nhiều lần</button>`
+      );
+    }
+
+    if (!actions.length) {
+      els.weaknessCard.classList.add('hidden');
+      return;
+    }
+
+    els.weaknessSub.textContent = weakestCh ? `Ch.${weakestCh.ch.chapter} đang cần củng cố` : 'Gợi ý ôn tập';
+    els.weaknessActions.innerHTML = actions.join('');
+    els.weaknessCard.classList.remove('hidden');
+  }
+
+  function preparePracticeQuestions(questions) {
+    let pool = questions.slice();
+    if (store.settings.practiceUnseen) {
+      pool = pool.filter((q) => !(store.progress[q.id] && store.progress[q.id].last === 'correct'));
+      if (!pool.length) {
+        showToast('🎉 Bạn đã trả lời đúng hết các câu trong mục này!');
+        return null;
+      }
+    }
+    const shouldShuffle = Boolean(store.settings.practiceShuffle);
+    if (shouldShuffle) {
+      pool = shuffleArray(pool);
+    }
+    return { questions: pool, shuffleOptions: shouldShuffle };
   }
 
   // ---- EXAM SETUP RENDERING ----
@@ -745,8 +979,15 @@
 
     // Tags
     const tags = [];
+    const cat = getQuestionCategory(q);
     if (q.lawUpdated) {
       tags.push('<span class="q-tag q-tag-law">⚡ Cập nhật luật mới</span>');
+    }
+    if (cat.isFormula) {
+      tags.push('<span class="q-tag q-tag-formula">🧮 Tính toán</span>');
+    }
+    if (cat.isTrap) {
+      tags.push('<span class="q-tag q-tag-trap">⚠️ Bẫy / So sánh</span>');
     }
     if (session.mode === 'review') {
       tags.push('<span class="q-tag q-tag-mode">Chế độ xem lại</span>');
@@ -838,6 +1079,9 @@
     // Bookmark button
     const isSaved = store.bookmarks.includes(q.id);
     els.btnBookmarkQ.classList.toggle('bookmarked', isSaved);
+
+    // Sync PC live side map
+    renderPcLiveMap();
   }
 
   function selectOption(origLetter) {
@@ -869,6 +1113,16 @@
         els.explanationBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }, 60);
     }
+
+    clearTimeout(autoAdvanceTimer);
+    if (store.settings.autoAdvance && session.index < session.items.length - 1) {
+      const shouldInstantExam = session.mode === 'exam' || !store.settings.instantFeedback;
+      if (shouldInstantExam) {
+        autoAdvanceTimer = setTimeout(() => goQuestion(session.index + 1), 320);
+      } else if (isRight) {
+        autoAdvanceTimer = setTimeout(() => goQuestion(session.index + 1), 1150);
+      }
+    }
   }
 
   function recordAnswerProgress(qid, isRight) {
@@ -890,6 +1144,7 @@
 
   function goQuestion(newIdx) {
     if (!session) return;
+    clearTimeout(autoAdvanceTimer);
     if (newIdx < 0 || newIdx >= session.items.length) return;
     session.index = newIdx;
     if (session.mode !== 'review') {
@@ -1047,19 +1302,14 @@
     els.sheetBackdrop.classList.add('hidden');
     els.sheetMap.classList.add('hidden');
     els.sheetSettings.classList.add('hidden');
+    if (els.sheetCalc) els.sheetCalc.classList.add('hidden');
     document.body.style.overflow = '';
   }
 
-  function openQuestionMap() {
-    if (!session) return;
-    const answered = Object.keys(session.answers).length;
-    els.mapSheetTitle.textContent = `Danh sách câu hỏi (${answered}/${session.items.length})`;
-    els.btnSubmitExamMap.classList.toggle('hidden', session.submitted);
-    els.btnSubmitExamMap.textContent = session.mode === 'exam' ? 'Nộp bài' : 'Kết thúc';
-
+  function buildMapGridHtml() {
+    if (!session) return '';
     const showFeedback = session.submitted || (session.mode === 'practice' && store.settings.instantFeedback);
-
-    els.mapGrid.innerHTML = session.items
+    return session.items
       .map((item, idx) => {
         const q = QUESTION_MAP[item.id];
         const ans = session.answers[q.id];
@@ -1076,6 +1326,45 @@
         return `<button class="${cls.join(' ')}" data-idx="${idx}">${idx + 1}</button>`;
       })
       .join('');
+  }
+
+  function renderPcSidebarSubjects() {
+    if (els.pcSideSubjectTitle) {
+      els.pcSideSubjectTitle.textContent = `${currentSubject.icon} ${currentSubject.label}`;
+    }
+    if (els.pcQuickSubjects) {
+      els.pcQuickSubjects.innerHTML = SUBJECTS.map(
+        (s) => `
+          <button type="button" class="pc-qsub-btn ${s.id === currentSubject.id ? 'active' : ''}" data-sub="${s.id}">
+            <span>${s.icon}</span>
+            <span>${escapeHtml(s.label)}</span>
+          </button>
+        `
+      ).join('');
+    }
+  }
+
+  function renderPcLiveMap() {
+    if (!els.pcMapGrid || !session) return;
+    const answered = Object.keys(session.answers).length;
+    if (els.pcMapTitle) {
+      els.pcMapTitle.textContent = `Bảng câu hỏi (${answered}/${session.items.length})`;
+    }
+    if (els.btnPcSubmitExam) {
+      els.btnPcSubmitExam.classList.toggle('hidden', session.submitted);
+      els.btnPcSubmitExam.textContent = session.mode === 'exam' ? 'Nộp bài' : 'Kết thúc';
+    }
+    els.pcMapGrid.innerHTML = buildMapGridHtml();
+  }
+
+  function openQuestionMap() {
+    if (!session) return;
+    const answered = Object.keys(session.answers).length;
+    els.mapSheetTitle.textContent = `Danh sách câu hỏi (${answered}/${session.items.length})`;
+    els.btnSubmitExamMap.classList.toggle('hidden', session.submitted);
+    els.btnSubmitExamMap.textContent = session.mode === 'exam' ? 'Nộp bài' : 'Kết thúc';
+
+    els.mapGrid.innerHTML = buildMapGridHtml();
 
     openSheet(els.sheetMap);
   }
@@ -1087,11 +1376,13 @@
     const pills = [
       { key: 'all', label: `Tất cả (${total})` },
       ...(hasLaw ? [{ key: 'law', label: `⚡ Luật mới (${DATA.meta.lawUpdatedCount})` }] : []),
+      { key: 'formula', label: '🧮 Tính toán' },
+      { key: 'trap', label: '⚠️ Bẫy & So sánh' },
       { key: 'wrong', label: '🔁 Hay sai' },
       { key: 'saved', label: '⭐ Đánh dấu' },
       ...DATA.chapters.map((ch) => ({
         key: `ch${ch.chapter}`,
-        label: currentSubject.id === 'thue' ? `Ch.${ch.chapter}` : ch.shortTitle,
+        label: (currentSubject.id === 'thue' || currentSubject.id === 'tttc') ? `Ch.${ch.chapter}` : ch.shortTitle,
       })),
     ];
 
@@ -1111,6 +1402,8 @@
     const qNorm = removeDiacritics(bankQuery.trim());
     return ALL_QUESTIONS.filter((q) => {
       if (bankFilter === 'law' && !q.lawUpdated) return false;
+      if (bankFilter === 'formula' && !getQuestionCategory(q).isFormula) return false;
+      if (bankFilter === 'trap' && !getQuestionCategory(q).isTrap) return false;
       if (bankFilter === 'wrong' && !store.wrongIds.includes(q.id)) return false;
       if (bankFilter === 'saved' && !store.bookmarks.includes(q.id)) return false;
       if (bankFilter.startsWith('ch')) {
@@ -1185,6 +1478,258 @@
     els.bankList.innerHTML = html;
   }
 
+  // ---- HANDBOOK & FLASHCARD ENGINE ----
+  function renderHandbookView() {
+    if (!els.handbookModeSeg) return;
+    els.handbookModeSeg.querySelectorAll('button').forEach((b) => {
+      b.classList.toggle('active', b.dataset.mode === handbookMode);
+    });
+    els.handbookPane.classList.toggle('hidden', handbookMode !== 'handbook');
+    els.flashcardPane.classList.toggle('hidden', handbookMode !== 'flashcard');
+
+    if (handbookMode === 'handbook') {
+      renderHandbookSections();
+    } else {
+      initFlashcardSources();
+      loadFlashcardDeck(false);
+    }
+  }
+
+  function renderHandbookSections() {
+    const cs = window.SUBJECT_CHEATSHEETS && window.SUBJECT_CHEATSHEETS[currentSubject.id];
+    if (!cs || !cs.sections || !cs.sections.length) {
+      els.handbookFilterBar.innerHTML = '';
+      els.handbookContent.innerHTML =
+        '<div class="empty-state">Môn học này chưa có sổ tay tóm tắt riêng. Bạn có thể chuyển sang tab Flashcard để ôn thẻ câu hỏi!</div>';
+      return;
+    }
+
+    const filterPills = [
+      { key: 'all', label: 'Tất cả' },
+      ...cs.sections.map((s) => ({ key: s.id, label: s.title.replace(/^[^\s]+\s/, '') })),
+    ];
+    if (!filterPills.some((p) => p.key === handbookSectionFilter)) {
+      handbookSectionFilter = 'all';
+    }
+    els.handbookFilterBar.innerHTML = filterPills
+      .map(
+        (p) =>
+          `<button class="filter-pill ${p.key === handbookSectionFilter ? 'active' : ''}" data-hfilter="${p.key}">${escapeHtml(p.label)}</button>`
+      )
+      .join('');
+
+    const qNorm = removeDiacritics(handbookQuery.trim());
+    const rendered = cs.sections
+      .filter((s) => handbookSectionFilter === 'all' || s.id === handbookSectionFilter)
+      .map((s) => {
+        const items = s.items.filter((it) => {
+          if (!qNorm) return true;
+          return removeDiacritics(`${it.name} ${it.formula} ${it.note}`).includes(qNorm);
+        });
+        if (!items.length) return '';
+        return `
+          <div class="hb-section-card">
+            <div class="hb-section-head">
+              <h3>${escapeHtml(s.title)}</h3>
+              <span class="hb-badge">${items.length} mục</span>
+            </div>
+            <div class="hb-items">
+              ${items
+                .map(
+                  (it) => `
+                <div class="hb-item">
+                  <div class="hb-item-name">${escapeHtml(it.name)}</div>
+                  <div class="hb-item-formula">${escapeHtml(it.formula)}</div>
+                  ${it.note ? `<div class="hb-item-note">${escapeHtml(it.note)}</div>` : ''}
+                </div>
+              `
+                )
+                .join('')}
+            </div>
+          </div>
+        `;
+      })
+      .filter(Boolean)
+      .join('');
+
+    els.handbookContent.innerHTML =
+      rendered || '<div class="empty-state">Không tìm thấy nội dung phù hợp trong sổ tay.</div>';
+  }
+
+  function initFlashcardSources() {
+    const cs = window.SUBJECT_CHEATSHEETS && window.SUBJECT_CHEATSHEETS[currentSubject.id];
+    const opts = [];
+    if (cs && cs.sections && cs.sections.length) {
+      opts.push({ value: 'cheatsheet', label: '📖 Sổ tay: Công thức, Mốc số & Bẫy' });
+    }
+    opts.push({ value: 'all', label: `📚 Toàn bộ câu hỏi (${ALL_QUESTIONS.length} thẻ)` });
+    opts.push({ value: 'formula', label: '🧮 Câu tính toán / công thức' });
+    opts.push({ value: 'trap', label: '⚠️ Câu bẫy & so sánh' });
+    opts.push({ value: 'wrong', label: `🔁 Câu làm sai (${store.wrongIds.length})` });
+    opts.push({ value: 'saved', label: `⭐ Câu đã đánh dấu (${store.bookmarks.length})` });
+    DATA.chapters.forEach((ch) => {
+      opts.push({
+        value: `ch_${ch.chapter}`,
+        label: `Ch.${ch.chapter}: ${ch.shortTitle} (${ch.questions.length})`,
+      });
+    });
+
+    if (!opts.some((o) => o.value === fcSource)) {
+      fcSource = opts[0].value;
+    }
+    els.fcSourceSelect.innerHTML = opts
+      .map((o) => `<option value="${o.value}" ${o.value === fcSource ? 'selected' : ''}>${escapeHtml(o.label)}</option>`)
+      .join('');
+  }
+
+  function loadFlashcardDeck(shouldShuffle) {
+    let cards = [];
+    if (fcSource === 'cheatsheet') {
+      const cs = window.SUBJECT_CHEATSHEETS && window.SUBJECT_CHEATSHEETS[currentSubject.id];
+      if (cs && cs.sections) {
+        cs.sections.forEach((sec) => {
+          sec.items.forEach((it, idx) => {
+            cards.push({
+              id: `fc_${currentSubject.id}_${sec.id}_${idx}`,
+              tag: sec.title,
+              front: it.name,
+              answer: it.formula,
+              note: it.note || '',
+            });
+          });
+        });
+      }
+    } else {
+      let pool = ALL_QUESTIONS;
+      if (fcSource === 'formula') pool = pool.filter((q) => getQuestionCategory(q).isFormula);
+      else if (fcSource === 'trap') pool = pool.filter((q) => getQuestionCategory(q).isTrap);
+      else if (fcSource === 'wrong') pool = store.wrongIds.map((id) => QUESTION_MAP[id]).filter(Boolean);
+      else if (fcSource === 'saved') pool = store.bookmarks.map((id) => QUESTION_MAP[id]).filter(Boolean);
+      else if (fcSource.startsWith('ch_')) {
+        const chNum = Number(fcSource.slice(3));
+        pool = (CHAPTER_MAP[chNum] && CHAPTER_MAP[chNum].questions) || [];
+      }
+      cards = pool.map((q) => ({
+        id: `fc_q_${q.id}`,
+        tag: `Chương ${q.chapter} • Câu ${q.num}`,
+        front: q.question,
+        answer: `${q.answer}. ${q.options[q.answer]}`,
+        note: q.explanation,
+      }));
+    }
+
+    if (shouldShuffle) cards = shuffleArray(cards);
+    fcCards = cards;
+    fcIndex = 0;
+    renderFlashcard();
+  }
+
+  function renderFlashcard() {
+    els.fcCard.classList.remove('flipped');
+    const knownSet = new Set(store.fcKnown || []);
+    const masteredInDeck = fcCards.filter((c) => knownSet.has(c.id)).length;
+    els.fcMasteredStats.textContent = `Đã thuộc: ${masteredInDeck}/${fcCards.length}`;
+
+    if (!fcCards.length) {
+      els.fcCounter.textContent = '0 / 0';
+      els.fcFrontTag.innerHTML = '';
+      els.fcFrontText.textContent = 'Chưa có thẻ nào trong bộ lọc này.';
+      els.fcBackAnswer.textContent = '';
+      els.fcBackNote.textContent = '';
+      return;
+    }
+
+    if (fcIndex >= fcCards.length) fcIndex = 0;
+    if (fcIndex < 0) fcIndex = fcCards.length - 1;
+
+    const card = fcCards[fcIndex];
+    const isKnown = knownSet.has(card.id);
+    els.fcCounter.textContent = `Thẻ ${fcIndex + 1} / ${fcCards.length}`;
+    els.fcFrontTag.innerHTML =
+      `<span class="q-tag q-tag-mode">${escapeHtml(card.tag)}</span>` +
+      (isKnown ? '<span class="q-tag q-tag-formula">✅ Đã thuộc</span>' : '');
+    els.fcFrontText.textContent = card.front;
+    els.fcBackAnswer.textContent = card.answer;
+    els.fcBackNote.textContent = card.note;
+  }
+
+  // ---- MINI CALCULATOR (SAFE PARSER, NO EVAL) ----
+  let calcInput = '';
+  let calcLastResult = '0';
+
+  function evalMathExpr(expr) {
+    const clean = expr.replace(/\s+/g, '');
+    if (!clean || !/^[0-9+\-*/().]+$/.test(clean)) throw new Error('Invalid');
+    let pos = 0;
+    function peek() { return clean[pos]; }
+    function parseExpr() {
+      let val = parseTerm();
+      while (peek() === '+' || peek() === '-') {
+        const op = clean[pos++];
+        const r = parseTerm();
+        val = op === '+' ? val + r : val - r;
+      }
+      return val;
+    }
+    function parseTerm() {
+      let val = parseFactor();
+      while (peek() === '*' || peek() === '/') {
+        const op = clean[pos++];
+        const r = parseFactor();
+        if (op === '/') {
+          if (r === 0) throw new Error('Div0');
+          val /= r;
+        } else {
+          val *= r;
+        }
+      }
+      return val;
+    }
+    function parseFactor() {
+      if (peek() === '+' || peek() === '-') {
+        const sign = clean[pos++] === '-' ? -1 : 1;
+        return sign * parseFactor();
+      }
+      if (peek() === '(') {
+        pos++;
+        const v = parseExpr();
+        if (clean[pos++] !== ')') throw new Error('Paren');
+        return v;
+      }
+      const start = pos;
+      while (pos < clean.length && /[0-9.]/.test(clean[pos])) pos++;
+      if (pos === start) throw new Error('Num');
+      const n = Number(clean.slice(start, pos));
+      if (!Number.isFinite(n)) throw new Error('NaN');
+      return n;
+    }
+    const res = parseExpr();
+    if (pos !== clean.length || !Number.isFinite(res)) throw new Error('Trailing');
+    return res;
+  }
+
+  function updateCalcDisplay(evalFinal = false) {
+    els.calcExpr.textContent = calcInput ? calcInput.replace(/\*/g, '×').replace(/\//g, '÷') : '0';
+    if (!calcInput) {
+      els.calcRes.textContent = '= 0';
+      return;
+    }
+    try {
+      const val = evalMathExpr(calcInput);
+      const formatted = Number.isInteger(val) ? val.toLocaleString('vi-VN') : Number(val.toFixed(6)).toLocaleString('vi-VN');
+      els.calcRes.textContent = `= ${formatted}`;
+      calcLastResult = String(Number(val.toFixed(6)));
+      if (evalFinal) {
+        calcInput = calcLastResult;
+        els.calcExpr.textContent = formatted;
+      }
+    } catch (e) {
+      if (evalFinal) {
+        els.calcRes.textContent = 'Lỗi biểu thức';
+      }
+    }
+  }
+
   // ---- SWIPE GESTURES FOR MOBILE ----
   function bindSwipeGestures() {
     let startX = 0;
@@ -1232,15 +1777,18 @@
 
   // ---- EVENT LISTENERS ----
   function bindEvents() {
-    // Bottom nav
-    els.bottomNav.addEventListener('click', (e) => {
-      const btn = e.target.closest('.nav-item');
-      if (!btn) return;
-      const tab = btn.dataset.tab;
-      if (tab === 'home') switchView('home');
-      else if (tab === 'exam') switchView('examSetup');
-      else if (tab === 'bank') switchView('bank');
-    });
+    if (els.bottomNav) {
+      els.bottomNav.addEventListener('click', (e) => {
+        const btn = e.target.closest('.nav-item');
+        if (!btn) return;
+        const tab = btn.dataset.tab;
+        if (tab === 'subjects') switchView('subjects');
+        else if (tab === 'home') switchView('home');
+        else if (tab === 'exam') switchView('examSetup');
+        else if (tab === 'handbook') switchView('handbook');
+        else if (tab === 'bank') switchView('bank');
+      });
+    }
 
     // Top bar Back
     els.btnBack.addEventListener('click', () => {
@@ -1287,10 +1835,100 @@
       store.settings.autoScrollExp = e.target.checked;
       saveStore();
     });
+    if (els.setAutoAdvance) {
+      els.setAutoAdvance.addEventListener('change', (e) => {
+        store.settings.autoAdvance = e.target.checked;
+        saveStore();
+      });
+    }
     els.setHaptic.addEventListener('change', (e) => {
       store.settings.haptic = e.target.checked;
       saveStore();
     });
+
+    // Export / Import Backup
+    if (els.btnExportBackup) {
+      els.btnExportBackup.addEventListener('click', () => {
+        const payload = {
+          app: 'on-thi-trac-nghiem',
+          exportedAt: new Date().toISOString(),
+          activeSubject: currentSubject.id,
+          stores: {},
+        };
+        SUBJECTS.forEach((s) => {
+          payload.stores[s.storageKey] = s.id === currentSubject.id ? store : loadStore(s.storageKey);
+        });
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `backup-on-thi-${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('📤 Đã tải xuống file sao lưu tiến độ!');
+      });
+    }
+    if (els.btnImportBackup && els.importFileInput) {
+      els.btnImportBackup.addEventListener('click', () => els.importFileInput.click());
+      els.importFileInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result || '{}'));
+            if (!parsed || !parsed.stores || typeof parsed.stores !== 'object') {
+              throw new Error('Bad format');
+            }
+            Object.entries(parsed.stores).forEach(([k, val]) => {
+              if (SUBJECTS.some((s) => s.storageKey === k) && val && typeof val === 'object') {
+                localStorage.setItem(k, JSON.stringify(val));
+              }
+            });
+            store = loadStore();
+            applySettings();
+            closeAllSheets();
+            showToast('📥 Đã khôi phục tiến độ thành công!');
+            switchView(currentView === 'subjects' ? 'subjects' : 'home');
+          } catch (err) {
+            showToast('❌ File sao lưu không hợp lệ!');
+          }
+          els.importFileInput.value = '';
+        };
+        reader.readAsText(file);
+      });
+    }
+
+    // Mini Calculator
+    if (els.btnQuizCalc) {
+      els.btnQuizCalc.addEventListener('click', () => {
+        updateCalcDisplay(false);
+        openSheet(els.sheetCalc);
+      });
+    }
+    if (els.btnCloseCalc) {
+      els.btnCloseCalc.addEventListener('click', closeAllSheets);
+    }
+    if (els.calcGrid) {
+      els.calcGrid.addEventListener('click', (e) => {
+        const btn = e.target.closest('.calc-btn');
+        if (!btn) return;
+        const val = btn.dataset.val;
+        haptic(8);
+        if (val === 'C') {
+          calcInput = '';
+          updateCalcDisplay(false);
+        } else if (val === 'DEL') {
+          calcInput = calcInput.slice(0, -1);
+          updateCalcDisplay(false);
+        } else if (val === '=') {
+          updateCalcDisplay(true);
+        } else {
+          calcInput += val;
+          updateCalcDisplay(false);
+        }
+      });
+    }
 
     els.btnResetProgress.addEventListener('click', () => {
       if (!confirm('Bạn có chắc chắn muốn xóa toàn bộ tiến độ, lịch sử thi và câu đã đánh dấu?')) return;
@@ -1355,11 +1993,63 @@
       });
     });
 
+    // Weakness card actions & Practice toggles
+    if (els.weaknessActions) {
+      els.weaknessActions.addEventListener('click', (e) => {
+        const chBtn = e.target.closest('#btnPracticeWeakCh');
+        if (chBtn) {
+          const chNum = Number(chBtn.dataset.ch);
+          const ch = CHAPTER_MAP[chNum];
+          if (!ch) return;
+          const prep = preparePracticeQuestions(ch.questions);
+          if (!prep) return;
+          startSession({
+            mode: 'practice',
+            title: `Củng cố Chương ${ch.chapter}: ${ch.shortTitle}`,
+            questions: prep.questions,
+            shuffleOptions: prep.shuffleOptions,
+          });
+          return;
+        }
+        const repBtn = e.target.closest('#btnPracticeRepeatWrong');
+        if (repBtn) {
+          const qs = Object.keys(store.progress)
+            .filter((id) => (store.progress[id].wrong || 0) >= 2 && QUESTION_MAP[id])
+            .map((id) => QUESTION_MAP[id]);
+          startSession({
+            mode: 'practice',
+            title: 'Ôn câu hay sai nhiều lần',
+            questions: qs,
+          });
+        }
+      });
+    }
+
+    if (els.togglePracticeShuffle) {
+      els.togglePracticeShuffle.addEventListener('click', () => {
+        store.settings.practiceShuffle = !store.settings.practiceShuffle;
+        saveStore();
+        applySettings();
+        showToast(store.settings.practiceShuffle ? '🔀 Đã bật trộn câu & đáp án khi ôn' : 'Đã tắt trộn khi ôn chương', 1500);
+      });
+    }
+    if (els.togglePracticeUnseen) {
+      els.togglePracticeUnseen.addEventListener('click', () => {
+        store.settings.practiceUnseen = !store.settings.practiceUnseen;
+        saveStore();
+        applySettings();
+        showToast(store.settings.practiceUnseen ? '🆕 Chỉ hiện câu chưa làm hoặc làm sai' : 'Hiện toàn bộ câu trong chương', 1500);
+      });
+    }
+
     els.btnPracticeAll.addEventListener('click', () => {
+      const prep = preparePracticeQuestions(ALL_QUESTIONS);
+      if (!prep) return;
       startSession({
         mode: 'practice',
-        title: `Ôn tập toàn bộ ${ALL_QUESTIONS.length} câu`,
-        questions: ALL_QUESTIONS,
+        title: `Ôn tập toàn bộ (${prep.questions.length} câu)`,
+        questions: prep.questions,
+        shuffleOptions: prep.shuffleOptions,
       });
     });
 
@@ -1369,10 +2059,13 @@
       if (!card) return;
       const chNum = Number(card.dataset.chapter);
       const ch = CHAPTER_MAP[chNum];
+      const prep = preparePracticeQuestions(ch.questions);
+      if (!prep) return;
       startSession({
         mode: 'practice',
         title: `Chương ${ch.chapter}: ${ch.shortTitle}`,
-        questions: ch.questions,
+        questions: prep.questions,
+        shuffleOptions: prep.shuffleOptions,
       });
     });
 
@@ -1389,6 +2082,22 @@
       examConfig.minutes = Number(chip.dataset.value);
       els.examTimeGroup.querySelectorAll('.chip').forEach((c) => c.classList.toggle('active', c === chip));
     });
+    if (els.examModeGroup) {
+      els.examModeGroup.addEventListener('click', (e) => {
+        const chip = e.target.closest('.chip');
+        if (!chip) return;
+        examConfig.mode = chip.dataset.value;
+        els.examModeGroup.querySelectorAll('.chip').forEach((c) => c.classList.toggle('active', c === chip));
+      });
+    }
+    if (els.examTagGroup) {
+      els.examTagGroup.addEventListener('click', (e) => {
+        const chip = e.target.closest('.chip');
+        if (!chip) return;
+        examConfig.tag = chip.dataset.value;
+        els.examTagGroup.querySelectorAll('.chip').forEach((c) => c.classList.toggle('active', c === chip));
+      });
+    }
     els.examChapterChecks.addEventListener('change', () => {
       examConfig.chapters = Array.from(
         els.examChapterChecks.querySelectorAll('input:checked')
@@ -1403,8 +2112,34 @@
         showToast('Vui lòng chọn ít nhất 1 chương!');
         return;
       }
-      const pool = ALL_QUESTIONS.filter((q) => examConfig.chapters.includes(q.chapter));
-      const picked = shuffleArray(pool).slice(0, Math.min(examConfig.count, pool.length));
+      let pool = ALL_QUESTIONS.filter((q) => examConfig.chapters.includes(q.chapter));
+      if (examConfig.tag === 'formula') {
+        pool = pool.filter((q) => getQuestionCategory(q).isFormula);
+      } else if (examConfig.tag === 'trap') {
+        pool = pool.filter((q) => getQuestionCategory(q).isTrap);
+      }
+      if (!pool.length) {
+        showToast('Không có câu hỏi nào phù hợp với bộ lọc đã chọn!');
+        return;
+      }
+
+      let picked;
+      if (examConfig.mode === 'smart') {
+        const shuffled = shuffleArray(pool);
+        shuffled.sort((a, b) => {
+          const scorePriority = (q) => {
+            const p = store.progress[q.id];
+            if (!p) return 2; // never done
+            if (p.last === 'wrong' || (p.wrong || 0) > (p.correct || 0)) return 3; // weak/wrong
+            return 1; // already mastered
+          };
+          return scorePriority(b) - scorePriority(a);
+        });
+        picked = shuffled.slice(0, Math.min(examConfig.count, shuffled.length));
+      } else {
+        picked = shuffleArray(pool).slice(0, Math.min(examConfig.count, pool.length));
+      }
+
       startSession({
         mode: 'exam',
         title: `Thi thử ${picked.length} câu`,
@@ -1541,8 +2276,21 @@
 
     // Keyboard shortcuts (desktop convenience)
     document.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT') return;
+
+      if (currentView === 'handbook' && handbookMode === 'flashcard' && fcCards.length) {
+        if (e.key === ' ') {
+          e.preventDefault();
+          els.fcCard.classList.toggle('flipped');
+        } else if (e.key === 'ArrowRight') {
+          els.btnFcNext.click();
+        } else if (e.key === 'ArrowLeft') {
+          els.btnFcPrev.click();
+        }
+        return;
+      }
+
       if (currentView !== 'quiz' || !session) return;
-      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
 
       if (e.key === 'ArrowRight') {
         handleNextClick();
@@ -1555,13 +2303,162 @@
         if (origLetter) selectOption(origLetter);
       } else if (e.key.toLowerCase() === 's') {
         els.btnBookmarkQ.click();
+      } else if (e.key.toLowerCase() === 'c') {
+        if (!els.sheetCalc.classList.contains('hidden')) {
+          closeAllSheets();
+        } else {
+          updateCalcDisplay(false);
+          openSheet(els.sheetCalc);
+        }
+      } else if (e.key === 'Escape') {
+        closeAllSheets();
       }
     });
+
+    // PC Sidebar & Live Map events
+    if (els.pcNav) {
+      els.pcNav.addEventListener('click', (e) => {
+        const btn = e.target.closest('.pc-nav-item');
+        if (!btn) return;
+        const tab = btn.dataset.tab;
+        if (tab === 'subjects') switchView('subjects');
+        else if (tab === 'home') switchView('home');
+        else if (tab === 'exam') switchView('examSetup');
+        else if (tab === 'handbook') switchView('handbook');
+        else if (tab === 'bank') switchView('bank');
+      });
+    }
+    if (els.btnPcAllSubjects) {
+      els.btnPcAllSubjects.addEventListener('click', () => switchView('subjects'));
+    }
+    if (els.pcQuickSubjects) {
+      els.pcQuickSubjects.addEventListener('click', (e) => {
+        const btn = e.target.closest('.pc-qsub-btn');
+        if (!btn) return;
+        selectSubject(btn.dataset.sub);
+      });
+    }
+    if (els.pcMapGrid) {
+      els.pcMapGrid.addEventListener('click', (e) => {
+        const cell = e.target.closest('.map-cell');
+        if (!cell) return;
+        goQuestion(Number(cell.dataset.idx));
+      });
+    }
+    if (els.btnPcSubmitExam) {
+      els.btnPcSubmitExam.addEventListener('click', () => {
+        if (session && session.mode === 'exam') {
+          const unanswered = session.items.length - Object.keys(session.answers).length;
+          if (unanswered > 0 && !confirm(`Còn ${unanswered} câu chưa trả lời. Xác nhận nộp bài?`)) return;
+        }
+        submitSession();
+      });
+    }
+    if (els.btnPcOpenCalc) {
+      els.btnPcOpenCalc.addEventListener('click', () => {
+        updateCalcDisplay(false);
+        openSheet(els.sheetCalc);
+      });
+    }
+
+    // Handbook & Flashcard events
+    if (els.handbookModeSeg) {
+      els.handbookModeSeg.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-mode]');
+        if (!btn) return;
+        handbookMode = btn.dataset.mode;
+        renderHandbookView();
+      });
+    }
+    if (els.handbookSearchInput) {
+      let hbDebounce = null;
+      els.handbookSearchInput.addEventListener('input', (e) => {
+        handbookQuery = e.target.value;
+        els.btnClearHandbookSearch.classList.toggle('hidden', !handbookQuery);
+        clearTimeout(hbDebounce);
+        hbDebounce = setTimeout(renderHandbookSections, 120);
+      });
+      els.btnClearHandbookSearch.addEventListener('click', () => {
+        handbookQuery = '';
+        els.handbookSearchInput.value = '';
+        els.btnClearHandbookSearch.classList.add('hidden');
+        renderHandbookSections();
+      });
+    }
+    if (els.handbookFilterBar) {
+      els.handbookFilterBar.addEventListener('click', (e) => {
+        const pill = e.target.closest('.filter-pill');
+        if (!pill) return;
+        handbookSectionFilter = pill.dataset.hfilter;
+        renderHandbookSections();
+      });
+    }
+    if (els.fcSourceSelect) {
+      els.fcSourceSelect.addEventListener('change', (e) => {
+        fcSource = e.target.value;
+        loadFlashcardDeck(false);
+      });
+      els.btnFcShuffle.addEventListener('click', () => {
+        loadFlashcardDeck(true);
+        showToast('🔀 Đã trộn ngẫu nhiên bộ thẻ!', 1400);
+      });
+      els.fcCard.addEventListener('click', () => {
+        els.fcCard.classList.toggle('flipped');
+        haptic(8);
+      });
+      els.btnFcPrev.addEventListener('click', () => {
+        if (!fcCards.length) return;
+        fcIndex = (fcIndex - 1 + fcCards.length) % fcCards.length;
+        renderFlashcard();
+      });
+      els.btnFcNext.addEventListener('click', () => {
+        if (!fcCards.length) return;
+        fcIndex = (fcIndex + 1) % fcCards.length;
+        renderFlashcard();
+      });
+      els.btnFcKnown.addEventListener('click', () => {
+        if (!fcCards.length) return;
+        const id = fcCards[fcIndex].id;
+        if (!store.fcKnown) store.fcKnown = [];
+        if (!store.fcKnown.includes(id)) store.fcKnown.push(id);
+        saveStore();
+        haptic(14);
+        fcIndex = (fcIndex + 1) % fcCards.length;
+        renderFlashcard();
+      });
+      els.btnFcUnknown.addEventListener('click', () => {
+        if (!fcCards.length) return;
+        const id = fcCards[fcIndex].id;
+        store.fcKnown = (store.fcKnown || []).filter((x) => x !== id);
+        saveStore();
+        haptic(10);
+        fcIndex = (fcIndex + 1) % fcCards.length;
+        renderFlashcard();
+      });
+    }
 
     bindSwipeGestures();
   }
 
-  // ---- Auto-Update Checker (Zero-Cache Hassle) ----
+  // ---- PWA Service Worker & Auto-Update Checker ----
+  function registerServiceWorker() {
+    if (!('serviceWorker' in navigator) || !/^https?:$/i.test(location.protocol)) {
+      if (els.pwaStatusLine) {
+        els.pwaStatusLine.textContent = 'ℹ️ Chạy Offline PWA khả dụng khi mở qua HTTP/HTTPS';
+      }
+      return;
+    }
+    navigator.serviceWorker
+      .register('./sw.js')
+      .then((reg) => {
+        if (els.pwaStatusLine) {
+          els.pwaStatusLine.textContent = '✅ Sẵn sàng dùng Offline (PWA đã lưu bộ nhớ đệm)';
+        }
+        reg.update().catch(() => {});
+      })
+      .catch(() => {});
+  }
+
   async function checkLatestVersion() {
     if (!/^https?:$/i.test(location.protocol)) return;
     try {
@@ -1582,7 +2479,7 @@
       }
       if ('serviceWorker' in navigator) {
         const regs = await navigator.serviceWorker.getRegistrations();
-        await Promise.all(regs.map((r) => r.unregister()));
+        await Promise.all(regs.map((r) => r.update()));
       }
 
       const url = new URL(location.href);
@@ -1597,6 +2494,7 @@
   applySettings();
   bindEvents();
   switchView('subjects');
+  registerServiceWorker();
   checkLatestVersion();
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible') checkLatestVersion();
