@@ -489,13 +489,14 @@
     padding: 0 18px;
   }
   .app-shell.in-quiz .app-workspace {
-    flex: 1 1 auto;
+    flex: 1 1 0%;
     min-height: 0;
     padding: 12px 0;
     overflow: hidden;
     display: flex;
-    flex-direction: column;
-    gap: 0;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 14px;
   }
   .app-shell.in-quiz .main-content {
     flex: 1 1 auto;
@@ -520,6 +521,10 @@
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) 264px;
     gap: 14px;
     align-items: stretch;
+  }
+  .app-shell.in-quiz.has-media-dock .quiz-pc-layout {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) 232px;
+    gap: 12px;
   }
 
   /* Block 1: Question + Options (Single clean surface, no nested card box) */
@@ -703,6 +708,10 @@
   }
   .pc-map-head strong {
     font-size: 0.88rem;
+  }
+  #btnPcOpenCalc {
+    white-space: nowrap;
+    flex-shrink: 0;
   }
   .quiz-pc-side .map-legend {
     margin-bottom: 8px;

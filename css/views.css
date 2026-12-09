@@ -1535,21 +1535,53 @@
 
 @media (min-width: 960px) {
   .music-panel.is-open {
-    border: 1px solid var(--border);
-    border-top: none;
-    border-radius: 0 0 14px 14px;
-    padding: 10px 16px;
+    width: 276px;
+    flex-shrink: 0;
+    height: 100%;
     max-height: none;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
   }
-  .music-panel.is-open.has-video {
-    display: grid;
-    grid-template-columns: 248px minmax(0, 1fr);
-    gap: 14px;
-    align-items: start;
+  .music-panel.is-open .music-iframe-wrap {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
   }
-  .music-panel.is-open.has-video .music-iframe-wrap {
-    width: 248px;
-    height: 140px;
+  .music-panel.is-open .music-setup.hidden {
+    display: flex !important;
+  }
+  .music-panel.is-open #btnMusicToggleForm {
+    display: none;
+  }
+  .music-panel.is-open .music-history {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+  .music-panel.is-open .music-hist-chip {
+    max-width: 100%;
+  }
+}
+
+@media (min-width: 1200px) {
+  .music-panel.is-open {
+    width: 308px;
+  }
+}
+
+@media (min-width: 960px) and (max-width: 1199px) {
+  .app-shell.in-quiz.has-media-dock .quiz-pc-layout {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) 210px;
+    gap: 10px;
+  }
+  .app-shell.in-quiz.has-media-dock .pc-map-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 

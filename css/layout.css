@@ -510,6 +510,9 @@
     overflow-y: auto;
     overscroll-behavior: contain;
   }
+  .app-shell.has-media-dock .pc-sidebar:not(.hidden) {
+    width: 214px;
+  }
 
   .pc-side-brand,
   .pc-nav,
