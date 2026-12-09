@@ -1,14 +1,22 @@
-const CACHE_NAME = 'on-thi-pro-v20261208-15';
+const CACHE_NAME = 'on-thi-pro-v20261208-24';
 const CORE_ASSETS = [
   './',
   './index.html',
-  './css/style.css?v=20261208-15',
-  './js/app.js?v=20261208-15',
-  './data/questions.js?v=20261208-15',
-  './data/cnxhkh.js?v=20261208-15',
-  './data/tttc.js?v=20261208-15',
-  './data/cheatsheets.js?v=20261208-15',
-  './manifest.json?v=20261208-15',
+  './css/base.css?v=20261208-24',
+  './css/layout.css?v=20261208-24',
+  './css/views.css?v=20261208-24',
+  './css/quiz.css?v=20261208-24',
+  './data/thue.js?v=20261208-24',
+  './data/cnxhkh.js?v=20261208-24',
+  './data/tttc.js?v=20261208-24',
+  './data/cheatsheets.js?v=20261208-24',
+  './js/config.js?v=20261208-24',
+  './js/utils.js?v=20261208-24',
+  './js/views.js?v=20261208-24',
+  './js/quiz.js?v=20261208-24',
+  './js/music.js?v=20261208-24',
+  './js/main.js?v=20261208-24',
+  './manifest.json?v=20261208-24',
   './icon.svg',
 ];
 
@@ -33,6 +41,9 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
 
+  // Let browser handle HTTP Range streaming natively for MP3 files in music/
+  if (req.headers.has('range') || url.pathname.includes('/music/')) return;
+
   if (url.pathname.endsWith('/version.json') || url.pathname === '/version.json') {
     event.respondWith(fetch(req, { cache: 'no-store' }).catch(() => caches.match(req)));
     return;
@@ -43,7 +54,7 @@ self.addEventListener('fetch', (event) => {
     req.mode === 'navigate' ||
     url.pathname.endsWith('.html') ||
     url.pathname.endsWith('.css') ||
-    url.pathname.endsWith('/app.js')
+    url.pathname.includes('/js/')
   ) {
     event.respondWith(
       fetch(req)

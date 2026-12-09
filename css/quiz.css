@@ -1,0 +1,959 @@
+/* ==========================================================================
+   Quiz Engine UI, Explanation Reasons, Results, PC Exam Desk & Mobile Quiz
+   ========================================================================== */
+/* Quiz View */
+.quiz-meta-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+.quiz-counter {
+  font-size: 0.83rem;
+  font-weight: 800;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+.quiz-tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.q-tag {
+  font-size: 0.71rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.q-tag-law {
+  background: var(--warning-soft);
+  color: var(--warning);
+  border: 1px solid var(--warning-border);
+}
+.q-tag-mode {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.question-stage {
+  width: 100%;
+  touch-action: pan-y;
+}
+
+.question-card {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px 14px;
+  box-shadow: var(--shadow-md);
+  transition: transform 0.18s ease, opacity 0.18s ease;
+  overflow: hidden;
+}
+
+.question-chapter-lbl {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--primary);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  margin-bottom: 8px;
+  overflow-wrap: break-word;
+}
+
+.question-text {
+  margin: 0 0 15px;
+  font-size: var(--q-font);
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--text);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  width: 100%;
+}
+
+.option-btn {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  min-height: 50px;
+  border-radius: 13px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-2);
+  text-align: left;
+  font-size: var(--opt-font);
+  line-height: 1.45;
+  color: var(--text);
+  transition: transform 0.1s, border-color 0.15s, background 0.15s;
+}
+.option-btn:active:not(:disabled) {
+  transform: scale(0.985);
+}
+.option-letter {
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-weight: 800;
+  font-size: 0.82rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: var(--text);
+}
+.option-content {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.option-btn.selected {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+}
+.option-btn.selected .option-letter {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+
+.option-btn.correct {
+  background: var(--success-soft);
+  border-color: var(--success);
+}
+.option-btn.correct .option-letter {
+  background: var(--success);
+  border-color: var(--success);
+  color: #ffffff;
+}
+
+.option-btn.wrong {
+  background: var(--danger-soft);
+  border-color: var(--danger);
+}
+.option-btn.wrong .option-letter {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: #ffffff;
+}
+
+.option-btn.dimmed {
+  opacity: 0.88;
+}
+
+/* Explanation Box */
+.explanation-box {
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px dashed var(--border-strong);
+  animation: fadeIn 0.22s ease;
+}
+
+.exp-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.exp-badge {
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.exp-badge.ok {
+  background: var(--success-soft);
+  color: var(--success);
+}
+.exp-badge.bad {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+.exp-correct-ans {
+  font-size: 0.83rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.law-update-alert {
+  background: var(--warning-soft);
+  border: 1px solid var(--warning-border);
+  border-left: 4px solid var(--warning);
+  border-radius: 11px;
+  padding: 10px 11px;
+  margin-bottom: 11px;
+}
+.law-alert-title {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--warning);
+  margin-bottom: 4px;
+}
+.law-update-alert p {
+  margin: 0;
+  font-size: var(--exp-font);
+  color: var(--text);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.exp-body {
+  font-size: var(--exp-font);
+  color: var(--text);
+  line-height: 1.56;
+  overflow-wrap: anywhere;
+}
+
+.exp-summary {
+  margin-bottom: 10px;
+}
+
+.exp-reasons-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 4px;
+}
+
+.exp-reason-item {
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+}
+
+.exp-reason-item.is-right {
+  background: var(--success-soft);
+  border-color: rgba(22, 163, 74, 0.35);
+}
+
+.exp-reason-item.is-wrong.is-user-pick {
+  background: var(--danger-soft);
+  border-color: rgba(220, 38, 38, 0.35);
+}
+
+.exp-reason-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+
+.exp-reason-letter {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 800;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+}
+
+.exp-reason-item.is-right .exp-reason-letter {
+  background: var(--success);
+  border-color: var(--success);
+  color: #fff;
+}
+
+.exp-reason-item.is-wrong.is-user-pick .exp-reason-letter {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: #fff;
+}
+
+.exp-reason-badge {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--text-secondary);
+}
+
+.exp-reason-item.is-right .exp-reason-badge {
+  color: var(--success);
+}
+
+.exp-reason-item.is-wrong .exp-reason-badge {
+  color: var(--danger);
+}
+
+.exp-reason-pick {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+}
+
+.exp-reason-pick.is-right {
+  color: var(--success);
+  border-color: rgba(22, 163, 74, 0.35);
+}
+
+.exp-reason-pick.is-wrong {
+  color: var(--danger);
+  border-color: rgba(220, 38, 38, 0.35);
+}
+
+.exp-reason-text {
+  margin: 0;
+  font-size: 0.84em;
+  line-height: 1.48;
+  color: var(--text);
+}
+
+.app-shell.in-quiz .exp-reason-item {
+  background: var(--surface);
+  padding: 7px 9px;
+}
+
+.app-shell.in-quiz .exp-reason-item.is-right {
+  background: var(--success-soft);
+}
+
+.app-shell.in-quiz .exp-reason-item.is-wrong.is-user-pick {
+  background: var(--danger-soft);
+}
+
+.exp-ref {
+  margin-top: 10px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  font-size: 0.79rem;
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.swipe-hint {
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin: 12px 0 0;
+}
+
+/* Result View */
+.result-hero {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px 14px;
+  text-align: center;
+  box-shadow: var(--shadow-md);
+  margin-bottom: 14px;
+}
+.result-emoji { font-size: 2.5rem; line-height: 1; margin-bottom: 8px; }
+.result-title { margin: 0 0 6px; font-size: 1.14rem; }
+.result-score-big {
+  font-size: 2.2rem;
+  font-weight: 900;
+  color: var(--primary);
+  line-height: 1.1;
+  margin: 4px 0;
+}
+.result-sub {
+  margin: 0 0 15px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+.result-stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 15px;
+}
+.r-stat {
+  min-width: 0;
+  padding: 10px 6px;
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+.r-stat strong { display: block; font-size: 1.18rem; font-weight: 800; }
+.r-stat span { font-size: 0.73rem; color: var(--text-muted); }
+.r-correct strong { color: var(--success); }
+.r-wrong strong { color: var(--danger); }
+
+.result-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.card-sub-title {
+  margin: 0 0 12px;
+  font-size: 0.93rem;
+}
+
+.breakdown-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.bd-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.bd-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.83rem;
+  font-weight: 600;
+}
+.bd-head span:first-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bd-head span:last-child {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* History List */
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.history-item {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 11px 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.history-item > div:first-child {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.hist-score {
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: var(--primary);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+
+@media (min-width: 960px) {
+  /* ========================================================================
+     Quiz Split-Pane Fixed Exam Desk on PC (Zero-Scroll, Non-Overlapping)
+     3 Fixed Columns (Question | Explanation | Map) + Solid Bottom Action Bar
+     ======================================================================== */
+  .app-shell.in-quiz {
+    max-width: 1420px;
+    height: 100dvh;
+    max-height: 100dvh;
+    overflow: hidden;
+    padding: 0 20px;
+  }
+  .app-shell.in-quiz .top-bar {
+    position: static;
+    flex-shrink: 0;
+    border-radius: 0 0 16px 16px;
+  }
+  .app-shell.in-quiz .top-bar-inner {
+    height: 50px;
+    padding: 0 18px;
+  }
+  .app-shell.in-quiz .app-workspace {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 12px 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .app-shell.in-quiz .main-content {
+    flex: 1 1 auto;
+    min-height: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  .app-shell.in-quiz #viewQuiz.active {
+    flex: 1 1 auto;
+    min-height: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .quiz-pc-layout {
+    flex: 1 1 auto;
+    min-height: 0;
+    height: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) 264px;
+    gap: 14px;
+    align-items: stretch;
+  }
+
+  /* Block 1: Question + Options (Single clean surface, no nested card box) */
+  .quiz-pc-main {
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 16px 20px;
+    box-shadow: var(--shadow-sm);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .app-shell.in-quiz .quiz-meta-bar {
+    margin-bottom: 8px;
+    flex-shrink: 0;
+  }
+  .app-shell.in-quiz .question-stage {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .app-shell.in-quiz .question-card {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    border-radius: 0;
+    padding: 0;
+    overflow: visible;
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+  }
+  .app-shell.in-quiz .question-chapter-lbl {
+    font-size: 0.76rem;
+    margin-bottom: 6px;
+  }
+  .app-shell.in-quiz .question-text {
+    font-size: 1.02rem;
+    line-height: 1.44;
+    margin-bottom: 14px;
+  }
+  .app-shell.in-quiz .options-list {
+    gap: 9px;
+  }
+  .app-shell.in-quiz .option-btn {
+    padding: 10px 14px;
+    min-height: 48px;
+    font-size: 0.92rem;
+    line-height: 1.4;
+    border-radius: 12px;
+  }
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--primary-border);
+    background: var(--surface-hover);
+  }
+  .swipe-hint {
+    display: none;
+  }
+
+  /* Block 2: Fixed Explanation & Citations Column (No shifting on answer click) */
+  .quiz-pc-exp-col {
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+    box-shadow: var(--shadow-sm);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .pc-exp-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    margin: auto;
+    padding: 20px 16px;
+    max-width: 300px;
+    gap: 8px;
+  }
+  .pc-exp-placeholder.hidden {
+    display: none;
+  }
+  .pc-exp-ph-icon {
+    font-size: 1.8rem;
+    line-height: 1;
+  }
+  .pc-exp-placeholder strong {
+    font-size: 0.94rem;
+    color: var(--text);
+  }
+  .pc-exp-placeholder p {
+    margin: 0;
+    font-size: 0.83rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+  .app-shell.in-quiz .explanation-box {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    border-radius: 0;
+    padding: 0;
+    margin-top: 0;
+  }
+  .app-shell.in-quiz .exp-header {
+    margin-bottom: 8px;
+    padding-bottom: 7px;
+  }
+  .app-shell.in-quiz .exp-summary {
+    font-size: 0.83rem;
+    line-height: 1.42;
+    margin-bottom: 7px;
+  }
+  .app-shell.in-quiz .exp-reasons-list {
+    gap: 5px;
+    margin-top: 0;
+  }
+  .app-shell.in-quiz .exp-reason-item {
+    padding: 6px 9px;
+    border-radius: 9px;
+    background: var(--surface-2);
+  }
+  .app-shell.in-quiz .exp-reason-item.is-right {
+    background: var(--success-soft);
+  }
+  .app-shell.in-quiz .exp-reason-item.is-wrong.is-user-pick {
+    background: var(--danger-soft);
+  }
+  .app-shell.in-quiz .exp-reason-top {
+    margin-bottom: 2px;
+  }
+  .app-shell.in-quiz .exp-reason-text {
+    font-size: 0.78rem;
+    line-height: 1.38;
+  }
+  .app-shell.in-quiz .exp-ref {
+    margin-top: 8px;
+    padding: 7px 9px;
+    font-size: 0.74rem;
+    line-height: 1.4;
+  }
+
+  /* Block 3: Live Question Navigator Side Panel */
+  .quiz-pc-side {
+    display: flex;
+    flex-direction: column;
+    position: static;
+    height: 100%;
+    min-height: 0;
+  }
+  .pc-map-card {
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 14px;
+    box-shadow: var(--shadow-sm);
+  }
+  .pc-map-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+    flex-shrink: 0;
+  }
+  .pc-map-head strong {
+    font-size: 0.88rem;
+  }
+  .quiz-pc-side .map-legend {
+    margin-bottom: 8px;
+    gap: 6px 10px;
+    font-size: 0.71rem;
+    flex-shrink: 0;
+  }
+  .pc-map-grid {
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: none;
+    align-content: start;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 5px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .pc-map-grid .map-btn {
+    height: 31px;
+    font-size: 0.78rem;
+    border-radius: 8px;
+  }
+  #btnPcSubmitExam {
+    margin-top: 10px !important;
+    flex-shrink: 0;
+  }
+  .pc-quiz-kbd-tip {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border);
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    line-height: 1.45;
+    flex-shrink: 0;
+  }
+
+  /* Dedicated Non-Overlapping Quiz Footer Bar (Static flex row below 3 blocks) */
+  .quiz-bottom-bar:not(.hidden) {
+    position: static;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: var(--surface);
+    width: 100%;
+    max-width: none;
+    margin: 0 0 10px 0;
+    flex-shrink: 0;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.25fr);
+    gap: 10px;
+    padding: 7px 12px;
+  }
+  .quiz-bottom-bar .qbar-btn {
+    height: 38px;
+    font-size: 0.86rem;
+  }
+  #btnOpenMap {
+    display: none;
+  }
+
+  /* Respect user font-size settings inside fixed PC desk */
+  [data-font="sm"] .app-shell.in-quiz .question-text { font-size: 0.92rem; }
+  [data-font="sm"] .app-shell.in-quiz .option-btn { font-size: 0.84rem; min-height: 42px; }
+  [data-font="lg"] .app-shell.in-quiz .question-text { font-size: 1.12rem; }
+  [data-font="lg"] .app-shell.in-quiz .option-btn { font-size: 0.99rem; }
+
+
+}
+
+/* ==========================================================================
+   Mobile Zero-Scroll Quiz Optimization (< 960px)
+   Fits question + all 4 options A/B/C/D comfortably in 1 mobile viewport.
+   ========================================================================== */
+@media (max-width: 959px) {
+  .app-shell.in-quiz {
+    background: var(--surface);
+  }
+
+  .app-shell.in-quiz .top-bar {
+    background: var(--surface);
+  }
+
+  .app-shell.in-quiz .top-bar-inner {
+    height: 46px;
+  }
+
+  .app-shell.in-quiz .main-content {
+    padding: 8px 14px calc(52px + var(--safe-bottom) + 8px);
+  }
+
+  .app-shell.in-quiz .quiz-meta-bar {
+    margin-bottom: 6px;
+  }
+
+  .app-shell.in-quiz .quiz-counter {
+    font-size: 0.76rem;
+    color: var(--text-muted);
+  }
+
+  .app-shell.in-quiz .q-tag {
+    font-size: 0.66rem;
+    padding: 2px 7px;
+  }
+
+  .app-shell.in-quiz .question-card {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    border-radius: 0;
+    overflow: visible;
+  }
+
+  .app-shell.in-quiz .question-chapter-lbl {
+    font-size: 0.7rem;
+    margin-bottom: 5px;
+  }
+
+  .app-shell.in-quiz .question-text {
+    font-size: 0.97rem;
+    line-height: 1.4;
+    margin-bottom: 12px;
+  }
+
+  .app-shell.in-quiz .options-list {
+    gap: 8px;
+  }
+
+  .app-shell.in-quiz .option-btn {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    box-shadow: none;
+    padding: 10px 12px;
+    min-height: 42px;
+    gap: 10px;
+    border-radius: 12px;
+    font-size: 0.87rem;
+    line-height: 1.35;
+  }
+  .app-shell.in-quiz .option-btn.selected {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+  }
+  .app-shell.in-quiz .option-btn.correct {
+    background: var(--success-soft);
+    border-color: var(--success);
+  }
+  .app-shell.in-quiz .option-btn.wrong {
+    background: var(--danger-soft);
+    border-color: var(--danger);
+  }
+
+  .app-shell.in-quiz .option-letter {
+    width: 24px;
+    height: 24px;
+    font-size: 0.75rem;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    margin-top: 1px;
+  }
+  .app-shell.in-quiz .option-btn.selected .option-letter {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #ffffff;
+  }
+  .app-shell.in-quiz .option-btn.correct .option-letter {
+    background: var(--success);
+    border-color: var(--success);
+    color: #ffffff;
+  }
+  .app-shell.in-quiz .option-btn.wrong .option-letter {
+    background: var(--danger);
+    border-color: var(--danger);
+    color: #ffffff;
+  }
+
+  .app-shell.in-quiz .explanation-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px;
+    margin-top: 12px;
+    box-shadow: none;
+  }
+
+  .app-shell.in-quiz .swipe-hint {
+    display: none;
+  }
+
+  .app-shell.in-quiz .quiz-bottom-bar {
+    padding: 6px calc(10px + var(--safe-right)) calc(6px + var(--safe-bottom)) calc(10px + var(--safe-left));
+    gap: 6px;
+  }
+
+  .app-shell.in-quiz .qbar-btn {
+    height: 38px;
+    font-size: 0.78rem;
+    border-radius: 10px;
+    border: none;
+    background: transparent;
+  }
+  .app-shell.in-quiz .qbar-grid {
+    background: var(--surface-2);
+  }
+  .app-shell.in-quiz .qbar-next {
+    background: var(--primary);
+  }
+
+  /* Balanced split-screen card look on mobile when YouTube dock is open */
+  .app-shell.has-media-dock.in-quiz {
+    background: var(--bg);
+  }
+  .app-shell.has-media-dock.in-quiz .main-content {
+    padding: 10px 12px calc(52px + var(--safe-bottom) + 10px);
+  }
+  .app-shell.has-media-dock.in-quiz .quiz-meta-bar {
+    margin-bottom: 8px;
+    padding: 0 2px;
+  }
+  .app-shell.has-media-dock.in-quiz .question-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px 13px;
+    box-shadow: var(--shadow-sm);
+  }
+  .app-shell.has-media-dock.in-quiz .question-chapter-lbl {
+    font-size: 0.7rem;
+    margin-bottom: 5px;
+  }
+  .app-shell.has-media-dock.in-quiz .question-text {
+    font-size: 0.95rem;
+    line-height: 1.4;
+    margin-bottom: 12px;
+  }
+  .app-shell.has-media-dock.in-quiz .options-list {
+    gap: 8px;
+  }
+  .app-shell.has-media-dock.in-quiz .option-btn {
+    padding: 10px 11px;
+    min-height: 44px;
+    font-size: 0.86rem;
+    line-height: 1.36;
+  }
+
+  /* Respect user font-size overrides in Settings */
+  [data-font="sm"] .app-shell.in-quiz .question-text { font-size: 0.85rem; }
+  [data-font="sm"] .app-shell.in-quiz .option-btn { font-size: 0.77rem; }
+  [data-font="lg"] .app-shell.in-quiz .question-text { font-size: 1.06rem; }
+  [data-font="lg"] .app-shell.in-quiz .option-btn { font-size: 0.96rem; }
+}

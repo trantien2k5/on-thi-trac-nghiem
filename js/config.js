@@ -1,0 +1,432 @@
+/* ==========================================================================
+   App Config, Subject Registry, Store & Shared State
+   ========================================================================== */
+(function (App) {
+  'use strict';
+
+  const SUBJECTS = [
+    {
+      id: 'thue',
+      icon: '🏛️',
+      label: 'Môn Thuế',
+      headerTitle: 'Ôn Thi Thuế',
+      headerBadge: 'Luật 2025–2026',
+      heroPill: '⚡ Đã đối chiếu luật 2025–2026',
+      heroTitle: 'Luyện Thi Trắc Nghiệm Môn Thuế',
+      heroSub: '231 câu hỏi chuẩn đề cương • Kèm giải thích & căn cứ pháp lý mới nhất',
+      legalTitle: 'Hệ thống văn bản luật đã đối chiếu',
+      storageKey: 'tax_quiz_vn_2026_v1',
+      data: window.TAX_QUIZ_DATA,
+    },
+    {
+      id: 'cnxhkh',
+      icon: '📘',
+      label: 'CNXHKH',
+      headerTitle: 'Ôn Thi CNXHKH',
+      headerBadge: '94 câu ôn tập',
+      heroPill: '📘 Đề cương ôn tập có đáp án',
+      heroTitle: 'Luyện Thi Trắc Nghiệm CNXHKH',
+      heroSub: '94 câu hỏi Chủ nghĩa xã hội khoa học • Kèm đáp án chuẩn đề cương',
+      legalTitle: 'Nguồn tài liệu & cấu trúc đề',
+      storageKey: 'cnxhkh_quiz_vn_2026_v1',
+      data: window.CNXHKH_QUIZ_DATA,
+    },
+    {
+      id: 'tttc',
+      icon: '💹',
+      label: 'Thị trường tài chính',
+      headerTitle: 'Ôn Thi Thị Trường Tài Chính',
+      headerBadge: '223 câu tinh gọn • 7 chương',
+      heroPill: '🎯 135 câu trọng tâm 9+ • Tổng 223 câu tinh gọn',
+      heroTitle: 'Luyện Thi Trắc Nghiệm Thị Trường Tài Chính',
+      heroSub: 'Bộ 223 câu tinh gọn (lọc trùng) gồm 135 câu trọng tâm 9+, công thức & bẫy thi Luật CK 2019',
+      legalTitle: 'Nguồn tài liệu & văn bản đối chiếu',
+      storageKey: 'tttc_quiz_vn_2026_v1',
+      data: window.TTTC_QUIZ_DATA,
+    },
+  ].filter((s) => s.data && s.data.chapters);
+
+  if (!SUBJECTS.length) {
+    alert('Không tải được dữ liệu câu hỏi. Vui lòng kiểm tra thư mục data/');
+    return;
+  }
+
+  const ACTIVE_SUBJECT_KEY = 'quiz_active_subject_v1';
+  const defaultStore = {
+    progress: {},
+    wrongIds: [],
+    bookmarks: [],
+    fcKnown: [],
+    examHistory: [],
+    activeSession: null,
+    settings: {
+      theme: 'light',
+      font: 'md',
+      instantFeedback: true,
+      autoScrollExp: true,
+      autoAdvance: false,
+      practiceShuffle: false,
+      practiceUnseen: false,
+      haptic: true,
+    },
+  };
+
+  function structuredCloneSafe(obj) {
+    return JSON.parse(JSON.stringify(obj));
+  }
+
+  const $ = (id) => document.getElementById(id);
+
+  const els = {
+    appShell: $('app'),
+    metaThemeColor: $('metaThemeColor'),
+    btnBack: $('btnBack'),
+    topBarTitle: $('topBarTitle'),
+    examTimer: $('examTimer'),
+    examTimerText: $('examTimerText'),
+    btnMusic: $('btnMusic'),
+    btnMusicMute: $('btnMusicMute'),
+    musicPanel: $('musicPanel'),
+    musicHeadTitle: $('musicHeadTitle'),
+    localAudioWrap: $('localAudioWrap'),
+    localAudioTitle: $('localAudioTitle'),
+    localAudioPlayer: $('localAudioPlayer'),
+    localTrackList: $('localTrackList'),
+    musicSetup: $('musicSetup'),
+    musicTabLocal: $('musicTabLocal'),
+    musicTabYoutube: $('musicTabYoutube'),
+    musicPaneLocal: $('musicPaneLocal'),
+    musicPaneYoutube: $('musicPaneYoutube'),
+    musicUrlForm: $('musicUrlForm'),
+    musicUrlInput: $('musicUrlInput'),
+    musicHistory: $('musicHistory'),
+    musicControls: $('musicControls'),
+    btnMusicToggleForm: $('btnMusicToggleForm'),
+    btnMusicMinimize: $('btnMusicMinimize'),
+    btnMusicStop: $('btnMusicStop'),
+    btnMusicCloseEmpty: $('btnMusicCloseEmpty'),
+    btnMusicTogglePlay: $('btnMusicTogglePlay'),
+    btnMusicPanelMute: $('btnMusicPanelMute'),
+    btnMusicToggleVideo: $('btnMusicToggleVideo'),
+    musicIframeWrap: $('musicIframeWrap'),
+    btnQuizCalc: $('btnQuizCalc'),
+    btnTheme: $('btnTheme'),
+    btnSettings: $('btnSettings'),
+    quizProgressTrack: $('quizProgressTrack'),
+    quizProgressFill: $('quizProgressFill'),
+    bottomNav: $('bottomNav'),
+    quizBottomBar: $('quizBottomBar'),
+    pcSidebar: $('pcSidebar'),
+    mainContent: $('mainContent'),
+    pcSideSubjectTitle: $('pcSideSubjectTitle'),
+    btnPcAllSubjects: $('btnPcAllSubjects'),
+    pcNav: $('pcNav'),
+    pcQuickSubjects: $('pcQuickSubjects'),
+    pcMapTitle: $('pcMapTitle'),
+    pcMapGrid: $('pcMapGrid'),
+    btnPcSubmitExam: $('btnPcSubmitExam'),
+    btnPcOpenCalc: $('btnPcOpenCalc'),
+
+    viewSubjects: $('viewSubjects'),
+    viewHome: $('viewHome'),
+    viewExamSetup: $('viewExamSetup'),
+    viewQuiz: $('viewQuiz'),
+    viewResult: $('viewResult'),
+    viewBank: $('viewBank'),
+    viewHandbook: $('viewHandbook'),
+
+    subjectsHeroSub: $('subjectsHeroSub'),
+    subjectList: $('subjectList'),
+
+    heroPill: $('heroPill'),
+    heroTitle: $('heroTitle'),
+    heroSub: $('heroSub'),
+    homeRingFill: $('homeRingFill'),
+    homePercent: $('homePercent'),
+    statDone: $('statDone'),
+    statAccuracy: $('statAccuracy'),
+    statWrong: $('statWrong'),
+    statSaved: $('statSaved'),
+    btnResumeSession: $('btnResumeSession'),
+    resumeText: $('resumeText'),
+    weaknessCard: $('weaknessCard'),
+    weaknessSub: $('weaknessSub'),
+    weaknessActions: $('weaknessActions'),
+    qaExam: $('qaExam'),
+    qaLawUpdated: $('qaLawUpdated'),
+    qaLawCount: $('qaLawCount'),
+    qaPracticeAllQuick: $('qaPracticeAllQuick'),
+    qaPracticeAllCount: $('qaPracticeAllCount'),
+    qaWrong: $('qaWrong'),
+    qaWrongCount: $('qaWrongCount'),
+    qaBookmark: $('qaBookmark'),
+    qaBookmarkCount: $('qaBookmarkCount'),
+    btnPracticeAll: $('btnPracticeAll'),
+    togglePracticeShuffle: $('togglePracticeShuffle'),
+    togglePracticeUnseen: $('togglePracticeUnseen'),
+    chapterList: $('chapterList'),
+    legalCardTitle: $('legalCardTitle'),
+    legalList: $('legalList'),
+
+    examCountGroup: $('examCountGroup'),
+    examTimeGroup: $('examTimeGroup'),
+    examModeGroup: $('examModeGroup'),
+    examTagGroup: $('examTagGroup'),
+    examChapterChecks: $('examChapterChecks'),
+    chkShuffleOptions: $('chkShuffleOptions'),
+    btnStartExam: $('btnStartExam'),
+    examHistoryList: $('examHistoryList'),
+
+    quizCounter: $('quizCounter'),
+    quizTags: $('quizTags'),
+    questionStage: $('questionStage'),
+    questionCard: $('questionCard'),
+    qChapterLabel: $('qChapterLabel'),
+    qText: $('qText'),
+    optionsList: $('optionsList'),
+    pcExpPlaceholder: $('pcExpPlaceholder'),
+    pcExpPhText: $('pcExpPhText'),
+    explanationBox: $('explanationBox'),
+    expHeader: $('expHeader'),
+    expBadge: $('expBadge'),
+    expCorrectAns: $('expCorrectAns'),
+    lawUpdateAlert: $('lawUpdateAlert'),
+    lawUpdateText: $('lawUpdateText'),
+    expBody: $('expBody'),
+    expRef: $('expRef'),
+    expRefText: $('expRefText'),
+    btnPrevQ: $('btnPrevQ'),
+    btnOpenMap: $('btnOpenMap'),
+    qbarMapLabel: $('qbarMapLabel'),
+    btnBookmarkQ: $('btnBookmarkQ'),
+    btnNextQ: $('btnNextQ'),
+    btnNextLabel: $('btnNextLabel'),
+
+    resultEmoji: $('resultEmoji'),
+    resultTitle: $('resultTitle'),
+    resultScoreBig: $('resultScoreBig'),
+    resultSub: $('resultSub'),
+    resCorrect: $('resCorrect'),
+    resWrong: $('resWrong'),
+    resSkip: $('resSkip'),
+    resultChapterBreakdown: $('resultChapterBreakdown'),
+    btnReviewWrong: $('btnReviewWrong'),
+    btnReviewAll: $('btnReviewAll'),
+    btnBackHomeResult: $('btnBackHomeResult'),
+
+    bankSearchInput: $('bankSearchInput'),
+    btnClearSearch: $('btnClearSearch'),
+    bankFilterBar: $('bankFilterBar'),
+    bankResultCount: $('bankResultCount'),
+    btnToggleShowAllAns: $('btnToggleShowAllAns'),
+    bankList: $('bankList'),
+
+    handbookModeSeg: $('handbookModeSeg'),
+    handbookPane: $('handbookPane'),
+    flashcardPane: $('flashcardPane'),
+    handbookSearchInput: $('handbookSearchInput'),
+    btnClearHandbookSearch: $('btnClearHandbookSearch'),
+    handbookFilterBar: $('handbookFilterBar'),
+    handbookContent: $('handbookContent'),
+    fcSourceSelect: $('fcSourceSelect'),
+    btnFcShuffle: $('btnFcShuffle'),
+    fcCounter: $('fcCounter'),
+    fcMasteredStats: $('fcMasteredStats'),
+    fcCard: $('fcCard'),
+    fcFrontTag: $('fcFrontTag'),
+    fcFrontText: $('fcFrontText'),
+    fcBackAnswer: $('fcBackAnswer'),
+    fcBackNote: $('fcBackNote'),
+    btnFcPrev: $('btnFcPrev'),
+    btnFcUnknown: $('btnFcUnknown'),
+    btnFcKnown: $('btnFcKnown'),
+    btnFcNext: $('btnFcNext'),
+
+    sheetBackdrop: $('sheetBackdrop'),
+    sheetMap: $('sheetMap'),
+    mapSheetTitle: $('mapSheetTitle'),
+    btnSubmitExamMap: $('btnSubmitExamMap'),
+    mapGrid: $('mapGrid'),
+    sheetSettings: $('sheetSettings'),
+    btnCloseSettings: $('btnCloseSettings'),
+    fontSizeSeg: $('fontSizeSeg'),
+    setInstantFeedback: $('setInstantFeedback'),
+    setAutoScrollExp: $('setAutoScrollExp'),
+    setAutoAdvance: $('setAutoAdvance'),
+    setHaptic: $('setHaptic'),
+    btnExportBackup: $('btnExportBackup'),
+    btnImportBackup: $('btnImportBackup'),
+    importFileInput: $('importFileInput'),
+    pwaStatusLine: $('pwaStatusLine'),
+    btnResetProgress: $('btnResetProgress'),
+    sheetCalc: $('sheetCalc'),
+    btnCloseCalc: $('btnCloseCalc'),
+    calcExpr: $('calcExpr'),
+    calcRes: $('calcRes'),
+    calcGrid: $('calcGrid'),
+    toast: $('toast'),
+  };
+
+  const initialSub =
+    SUBJECTS.find((s) => s.id === localStorage.getItem(ACTIVE_SUBJECT_KEY)) || SUBJECTS[0];
+
+  const state = {
+    currentSubject: initialSub,
+    DATA: initialSub.data,
+    STORAGE_KEY: initialSub.storageKey,
+    ALL_QUESTIONS: [],
+    QUESTION_MAP: {},
+    CHAPTER_MAP: {},
+    store: null,
+    currentView: 'subjects',
+    session: null,
+    examTimerInterval: null,
+    autoAdvanceTimer: null,
+    lastResultData: null,
+    bankFilter: 'all',
+    bankQuery: '',
+    bankShowAllAns: false,
+    bankLimit: 40,
+    handbookMode: 'handbook',
+    handbookSectionFilter: 'all',
+    handbookQuery: '',
+    fcSource: 'cheatsheet',
+    fcCards: [],
+    fcIndex: 0,
+    calcInput: '',
+    examConfig: {
+      count: 40,
+      minutes: 30,
+      mode: 'random',
+      tag: 'all',
+      chapters: initialSub.data.chapters.map((c) => c.chapter),
+      shuffleOptions: true,
+    },
+  };
+
+  function indexSubjectData() {
+    state.DATA = state.currentSubject.data;
+    state.STORAGE_KEY = state.currentSubject.storageKey;
+    state.ALL_QUESTIONS = [];
+    state.QUESTION_MAP = {};
+    state.CHAPTER_MAP = {};
+    state.DATA.chapters.forEach((ch) => {
+      state.CHAPTER_MAP[ch.chapter] = ch;
+      ch.questions.forEach((q) => {
+        state.ALL_QUESTIONS.push(q);
+        state.QUESTION_MAP[q.id] = q;
+      });
+    });
+  }
+
+  function loadStore(key = state.STORAGE_KEY) {
+    try {
+      const raw = localStorage.getItem(key);
+      if (!raw) return structuredCloneSafe(defaultStore);
+      const parsed = JSON.parse(raw);
+      return {
+        ...structuredCloneSafe(defaultStore),
+        ...parsed,
+        settings: { ...defaultStore.settings, ...(parsed.settings || {}) },
+      };
+    } catch (e) {
+      return structuredCloneSafe(defaultStore);
+    }
+  }
+
+  function saveStore() {
+    try {
+      localStorage.setItem(state.STORAGE_KEY, JSON.stringify(state.store));
+    } catch (e) {}
+  }
+
+  function subjectHasCore() {
+    return state.ALL_QUESTIONS.some((q) => q.isCore);
+  }
+
+  function getQuestionCategory(q) {
+    const qLow = (q.question || '').toLowerCase();
+    const expLow = (q.explanation || '').toLowerCase();
+    const refLow = (q.legalRef || '').toLowerCase();
+    const hasNum = /\d/.test(q.question || '') || /=|×|÷/.test(expLow);
+    const isFormula =
+      hasNum &&
+      /(tính|bao nhiêu|công thức|nav|eps|bv|vốn hóa|chiết khấu|ký quỹ|trái tức|tỷ lệ|chênh lệch|lần|giá trị|lãi suất thực|thuế phải nộp|giá tính thuế)/i.test(
+        `${qLow} ${expLow}`
+      );
+    const isTrap =
+      /(bẫy|dễ nhầm|không được|cấm|ngược chiều|ngoại trừ|khác biệt|phân biệt|so sánh|không có khái niệm|không đúng|sai)/i.test(
+        `${qLow} ${refLow} ${expLow}`
+      );
+    return { isFormula, isTrap };
+  }
+
+  function filterQuestionsByTag(pool, tag) {
+    if (tag === 'core') return pool.filter((q) => q.isCore);
+    if (tag === 'formula') return pool.filter((q) => getQuestionCategory(q).isFormula);
+    if (tag === 'trap') return pool.filter((q) => getQuestionCategory(q).isTrap);
+    return pool;
+  }
+
+  function selectSubject(subjectId) {
+    const target = SUBJECTS.find((s) => s.id === subjectId);
+    if (!target) return;
+
+    if (target.id !== state.currentSubject.id) {
+      const sharedSettings = { ...state.store.settings };
+      state.currentSubject = target;
+      try {
+        localStorage.setItem(ACTIVE_SUBJECT_KEY, state.currentSubject.id);
+      } catch (e) {}
+
+      indexSubjectData();
+      state.store = loadStore();
+      state.store.settings = { ...state.store.settings, ...sharedSettings };
+      saveStore();
+
+      state.session = null;
+      state.lastResultData = null;
+      state.bankFilter = 'all';
+      state.bankQuery = '';
+      state.bankLimit = 40;
+      state.handbookSectionFilter = 'all';
+      state.handbookQuery = '';
+      state.fcSource =
+        window.SUBJECT_CHEATSHEETS && window.SUBJECT_CHEATSHEETS[state.currentSubject.id]
+          ? 'cheatsheet'
+          : 'all';
+      if (els.bankSearchInput) {
+        els.bankSearchInput.value = '';
+        els.btnClearSearch.classList.add('hidden');
+      }
+      if (els.handbookSearchInput) {
+        els.handbookSearchInput.value = '';
+        els.btnClearHandbookSearch.classList.add('hidden');
+      }
+
+      state.examConfig.chapters = state.DATA.chapters.map((c) => c.chapter);
+      state.examConfig.count = Math.min(40, state.ALL_QUESTIONS.length);
+      App.fn.applySettings();
+    }
+
+    App.fn.switchView('home');
+  }
+
+  indexSubjectData();
+  state.store = loadStore();
+
+  App.SUBJECTS = SUBJECTS;
+  App.ACTIVE_SUBJECT_KEY = ACTIVE_SUBJECT_KEY;
+  App.defaultStore = defaultStore;
+  App.els = els;
+  App.state = state;
+  App.$ = $;
+  App.structuredCloneSafe = structuredCloneSafe;
+  App.indexSubjectData = indexSubjectData;
+  App.loadStore = loadStore;
+  App.saveStore = saveStore;
+  App.subjectHasCore = subjectHasCore;
+  App.getQuestionCategory = getQuestionCategory;
+  App.filterQuestionsByTag = filterQuestionsByTag;
+  App.selectSubject = selectSubject;
+})((window.QuizApp = window.QuizApp || { fn: {} }));

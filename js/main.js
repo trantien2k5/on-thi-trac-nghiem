@@ -1,0 +1,701 @@
+/* ==========================================================================
+   App Bootstrap, Calculator, Event Bindings & PWA Update Manager
+   ========================================================================== */
+(function (App) {
+  'use strict';
+
+  const { SUBJECTS, els, state, utils, fn } = App;
+
+  function updateCalcDisplay(evalFinal = false) {
+    if (!els.calcExpr || !els.calcRes) return;
+    const pretty = state.calcInput.replace(/\*/g, '×').replace(/\//g, '÷') || '0';
+    els.calcExpr.textContent = pretty;
+    if (!state.calcInput) {
+      els.calcRes.textContent = '= 0';
+      return;
+    }
+    const val = utils.evalMathExpr(state.calcInput);
+    if (val === null) {
+      els.calcRes.textContent = evalFinal ? 'Lỗi cú pháp' : '...';
+    } else {
+      const formatted = Number.isInteger(val)
+        ? val.toLocaleString('vi-VN')
+        : Number(val.toFixed(6)).toLocaleString('vi-VN', { maximumFractionDigits: 6 });
+      els.calcRes.textContent = `= ${formatted}`;
+      if (evalFinal) state.calcInput = String(Number(val.toFixed(8)));
+    }
+  }
+
+  function handleTabNavClick(tab) {
+    const viewByTab = {
+      subjects: 'subjects',
+      home: 'home',
+      exam: 'examSetup',
+      handbook: 'handbook',
+      bank: 'bank',
+    };
+    if (viewByTab[tab]) fn.switchView(viewByTab[tab]);
+  }
+
+  function bindEvents() {
+    if (els.bottomNav) {
+      els.bottomNav.addEventListener('click', (e) => {
+        const btn = e.target.closest('.nav-item');
+        if (btn) handleTabNavClick(btn.dataset.tab);
+      });
+    }
+
+    els.btnBack.addEventListener('click', () => {
+      if (state.currentView === 'home') {
+        fn.switchView('subjects');
+        return;
+      }
+      if (state.currentView === 'quiz' && state.session && state.session.mode === 'exam' && !state.session.submitted) {
+        if (!confirm('Thoát khỏi bài thi thử? Tiến độ hiện tại sẽ được lưu để tiếp tục sau.')) return;
+        state.store.activeSession = state.session;
+        App.saveStore();
+      }
+      fn.stopExamTimer();
+      fn.switchView('home');
+    });
+
+    els.btnTheme.addEventListener('click', () => {
+      state.store.settings.theme = state.store.settings.theme === 'dark' ? 'light' : 'dark';
+      App.saveStore();
+      fn.applySettings();
+      utils.haptic(10);
+    });
+
+    els.btnSettings.addEventListener('click', () => fn.openSheet(els.sheetSettings));
+    els.btnCloseSettings.addEventListener('click', fn.closeAllSheets);
+    els.sheetBackdrop.addEventListener('click', fn.closeAllSheets);
+
+    els.fontSizeSeg.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-font]');
+      if (!btn) return;
+      state.store.settings.font = btn.dataset.font;
+      App.saveStore();
+      fn.applySettings();
+    });
+
+    els.setInstantFeedback.addEventListener('change', (e) => {
+      state.store.settings.instantFeedback = e.target.checked;
+      App.saveStore();
+      if (state.currentView === 'quiz') fn.renderCurrentQuestion();
+    });
+    els.setAutoScrollExp.addEventListener('change', (e) => {
+      state.store.settings.autoScrollExp = e.target.checked;
+      App.saveStore();
+    });
+    if (els.setAutoAdvance) {
+      els.setAutoAdvance.addEventListener('change', (e) => {
+        state.store.settings.autoAdvance = e.target.checked;
+        App.saveStore();
+      });
+    }
+    els.setHaptic.addEventListener('change', (e) => {
+      state.store.settings.haptic = e.target.checked;
+      App.saveStore();
+    });
+
+    if (els.btnExportBackup) {
+      els.btnExportBackup.addEventListener('click', () => {
+        const payload = {
+          app: 'on-thi-trac-nghiem',
+          exportedAt: new Date().toISOString(),
+          activeSubject: state.currentSubject.id,
+          stores: {},
+        };
+        SUBJECTS.forEach((s) => {
+          payload.stores[s.storageKey] = s.id === state.currentSubject.id ? state.store : App.loadStore(s.storageKey);
+        });
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `backup-on-thi-${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        utils.showToast('📤 Đã tải xuống file sao lưu tiến độ!');
+      });
+    }
+    if (els.btnImportBackup && els.importFileInput) {
+      els.btnImportBackup.addEventListener('click', () => els.importFileInput.click());
+      els.importFileInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result || '{}'));
+            if (!parsed || !parsed.stores || typeof parsed.stores !== 'object') {
+              throw new Error('Bad format');
+            }
+            Object.entries(parsed.stores).forEach(([k, val]) => {
+              if (SUBJECTS.some((s) => s.storageKey === k) && val && typeof val === 'object') {
+                localStorage.setItem(k, JSON.stringify(val));
+              }
+            });
+            state.store = App.loadStore();
+            fn.applySettings();
+            fn.closeAllSheets();
+            utils.showToast('📥 Đã khôi phục tiến độ thành công!');
+            fn.switchView(state.currentView === 'subjects' ? 'subjects' : 'home');
+          } catch (err) {
+            utils.showToast('❌ File sao lưu không hợp lệ!');
+          }
+          els.importFileInput.value = '';
+        };
+        reader.readAsText(file);
+      });
+    }
+
+    if (els.btnQuizCalc) {
+      els.btnQuizCalc.addEventListener('click', () => {
+        updateCalcDisplay(false);
+        fn.openSheet(els.sheetCalc);
+      });
+    }
+    if (els.btnCloseCalc) els.btnCloseCalc.addEventListener('click', fn.closeAllSheets);
+    if (els.calcGrid) {
+      els.calcGrid.addEventListener('click', (e) => {
+        const btn = e.target.closest('.calc-btn');
+        if (!btn) return;
+        const val = btn.dataset.val;
+        utils.haptic(8);
+        if (val === 'C') {
+          state.calcInput = '';
+          updateCalcDisplay(false);
+        } else if (val === 'DEL') {
+          state.calcInput = state.calcInput.slice(0, -1);
+          updateCalcDisplay(false);
+        } else if (val === '=') {
+          updateCalcDisplay(true);
+        } else {
+          state.calcInput += val;
+          updateCalcDisplay(false);
+        }
+      });
+    }
+
+    els.btnResetProgress.addEventListener('click', () => {
+      if (!confirm('Bạn có chắc chắn muốn xóa toàn bộ tiến độ, lịch sử thi và câu đã đánh dấu?')) return;
+      const keepSettings = { ...state.store.settings };
+      state.store = App.structuredCloneSafe(App.defaultStore);
+      state.store.settings = keepSettings;
+      App.saveStore();
+      fn.closeAllSheets();
+      utils.showToast('Đã xóa toàn bộ tiến độ học tập.');
+      fn.switchView('home');
+    });
+
+    if (els.subjectList) {
+      els.subjectList.addEventListener('click', (e) => {
+        const card = e.target.closest('.subject-card');
+        if (card) App.selectSubject(card.dataset.subject);
+      });
+    }
+
+    els.btnResumeSession.addEventListener('click', fn.resumeSavedSession);
+    els.qaExam.addEventListener('click', () => fn.switchView('examSetup'));
+    els.qaLawUpdated.addEventListener('click', () => {
+      fn.startSession({
+        mode: 'practice',
+        title: 'Điểm mới Luật Thuế 2025–2026',
+        questions: state.ALL_QUESTIONS.filter((q) => q.lawUpdated),
+      });
+    });
+    els.qaPracticeAllQuick.addEventListener('click', () => {
+      const hasCore = App.subjectHasCore();
+      const qs = hasCore ? state.ALL_QUESTIONS.filter((q) => q.isCore) : state.ALL_QUESTIONS;
+      fn.startSession({
+        mode: 'practice',
+        title: hasCore ? `Ôn Trọng tâm 9+ (${qs.length} câu)` : `Ôn tập toàn bộ ${qs.length} câu`,
+        questions: qs,
+      });
+    });
+    els.qaWrong.addEventListener('click', () => {
+      const qs = state.store.wrongIds.map((id) => state.QUESTION_MAP[id]).filter(Boolean);
+      if (!qs.length) {
+        utils.showToast('Tuyệt vời! Bạn chưa có câu làm sai nào.');
+        return;
+      }
+      fn.startSession({ mode: 'practice', title: 'Ôn tập câu làm sai', questions: qs });
+    });
+    els.qaBookmark.addEventListener('click', () => {
+      const qs = state.store.bookmarks.map((id) => state.QUESTION_MAP[id]).filter(Boolean);
+      if (!qs.length) {
+        utils.showToast('Bạn chưa đánh dấu câu hỏi nào. Nhấn nút ⭐ khi làm bài nhé!');
+        return;
+      }
+      fn.startSession({ mode: 'practice', title: 'Câu hỏi đã đánh dấu', questions: qs });
+    });
+
+    if (els.weaknessActions) {
+      els.weaknessActions.addEventListener('click', (e) => {
+        const chBtn = e.target.closest('#btnPracticeWeakCh');
+        if (chBtn) {
+          const ch = state.CHAPTER_MAP[Number(chBtn.dataset.ch)];
+          if (!ch) return;
+          const prep = fn.preparePracticeQuestions(ch.questions);
+          if (prep) {
+            fn.startSession({
+              mode: 'practice',
+              title: `Củng cố Chương ${ch.chapter}: ${ch.shortTitle}`,
+              questions: prep.questions,
+              shuffleOptions: prep.shuffleOptions,
+            });
+          }
+          return;
+        }
+        if (e.target.closest('#btnPracticeRepeatWrong')) {
+          const qs = Object.keys(state.store.progress)
+            .filter((id) => (state.store.progress[id].wrong || 0) >= 2 && state.QUESTION_MAP[id])
+            .map((id) => state.QUESTION_MAP[id]);
+          fn.startSession({ mode: 'practice', title: 'Ôn câu hay sai nhiều lần', questions: qs });
+        }
+      });
+    }
+
+    if (els.togglePracticeShuffle) {
+      els.togglePracticeShuffle.addEventListener('click', () => {
+        state.store.settings.practiceShuffle = !state.store.settings.practiceShuffle;
+        App.saveStore();
+        fn.applySettings();
+        utils.showToast(
+          state.store.settings.practiceShuffle ? '🔀 Đã bật trộn câu & đáp án khi ôn' : 'Đã tắt trộn khi ôn chương',
+          1500
+        );
+      });
+    }
+    if (els.togglePracticeUnseen) {
+      els.togglePracticeUnseen.addEventListener('click', () => {
+        state.store.settings.practiceUnseen = !state.store.settings.practiceUnseen;
+        App.saveStore();
+        fn.applySettings();
+        utils.showToast(
+          state.store.settings.practiceUnseen ? '🆕 Chỉ hiện câu chưa làm hoặc làm sai' : 'Hiện toàn bộ câu trong chương',
+          1500
+        );
+      });
+    }
+
+    els.btnPracticeAll.addEventListener('click', () => {
+      const prep = fn.preparePracticeQuestions(state.ALL_QUESTIONS);
+      if (prep) {
+        fn.startSession({
+          mode: 'practice',
+          title: `Ôn tập toàn bộ (${prep.questions.length} câu)`,
+          questions: prep.questions,
+          shuffleOptions: prep.shuffleOptions,
+        });
+      }
+    });
+
+    els.chapterList.addEventListener('click', (e) => {
+      const card = e.target.closest('.chapter-card');
+      if (!card) return;
+      const ch = state.CHAPTER_MAP[Number(card.dataset.chapter)];
+      const prep = fn.preparePracticeQuestions(ch.questions);
+      if (prep) {
+        fn.startSession({
+          mode: 'practice',
+          title: `Chương ${ch.chapter}: ${ch.shortTitle}`,
+          questions: prep.questions,
+          shuffleOptions: prep.shuffleOptions,
+        });
+      }
+    });
+
+    // Exam setup controls
+    const bindChipGroup = (groupEl, onPick) => {
+      if (!groupEl) return;
+      groupEl.addEventListener('click', (e) => {
+        const chip = e.target.closest('.chip');
+        if (!chip) return;
+        onPick(chip.dataset.value);
+        groupEl.querySelectorAll('.chip').forEach((c) => c.classList.toggle('active', c === chip));
+      });
+    };
+    bindChipGroup(els.examCountGroup, (v) => (state.examConfig.count = Number(v)));
+    bindChipGroup(els.examTimeGroup, (v) => (state.examConfig.minutes = Number(v)));
+    bindChipGroup(els.examModeGroup, (v) => (state.examConfig.mode = v));
+    bindChipGroup(els.examTagGroup, (v) => (state.examConfig.tag = v));
+
+    els.examChapterChecks.addEventListener('change', () => {
+      state.examConfig.chapters = Array.from(
+        els.examChapterChecks.querySelectorAll('input:checked')
+      ).map((inp) => Number(inp.value));
+    });
+    els.chkShuffleOptions.addEventListener('change', (e) => {
+      state.examConfig.shuffleOptions = e.target.checked;
+    });
+
+    els.btnStartExam.addEventListener('click', () => {
+      const cfg = state.examConfig;
+      if (!cfg.chapters.length) {
+        utils.showToast('Vui lòng chọn ít nhất 1 chương!');
+        return;
+      }
+      let pool = state.ALL_QUESTIONS.filter((q) => cfg.chapters.includes(q.chapter));
+      pool = App.filterQuestionsByTag(pool, cfg.tag);
+      if (!pool.length) {
+        utils.showToast('Không có câu hỏi nào phù hợp với bộ lọc đã chọn!');
+        return;
+      }
+
+      let picked;
+      if (cfg.mode === 'smart') {
+        const shuffled = utils.shuffleArray(pool);
+        shuffled.sort((a, b) => {
+          const priority = (q) => {
+            const p = state.store.progress[q.id];
+            if (!p) return 2;
+            if (p.last === 'wrong' || (p.wrong || 0) > (p.correct || 0)) return 3;
+            return 1;
+          };
+          return priority(b) - priority(a);
+        });
+        picked = shuffled.slice(0, Math.min(cfg.count, shuffled.length));
+      } else {
+        picked = utils.shuffleArray(pool).slice(0, Math.min(cfg.count, pool.length));
+      }
+
+      fn.startSession({
+        mode: 'exam',
+        title: `Thi thử ${picked.length} câu`,
+        questions: picked,
+        durationSec: cfg.minutes * 60,
+        shuffleOptions: cfg.shuffleOptions,
+      });
+    });
+
+    els.optionsList.addEventListener('click', (e) => {
+      const btn = e.target.closest('.option-btn');
+      if (btn && !btn.disabled) fn.selectOption(btn.dataset.orig);
+    });
+
+    els.btnPrevQ.addEventListener('click', () => fn.goQuestion(state.session.index - 1));
+    els.btnNextQ.addEventListener('click', fn.handleNextClick);
+    els.btnOpenMap.addEventListener('click', fn.openQuestionMap);
+
+    els.btnBookmarkQ.addEventListener('click', () => {
+      if (!state.session) return;
+      const qid = state.session.items[state.session.index].id;
+      const idx = state.store.bookmarks.indexOf(qid);
+      if (idx >= 0) {
+        state.store.bookmarks.splice(idx, 1);
+        utils.showToast('Đã bỏ đánh dấu câu hỏi', 1400);
+      } else {
+        state.store.bookmarks.push(qid);
+        utils.showToast('⭐ Đã lưu câu hỏi vào danh sách đánh dấu', 1500);
+      }
+      App.saveStore();
+      utils.haptic(12);
+      fn.renderCurrentQuestion();
+    });
+
+    els.mapGrid.addEventListener('click', (e) => {
+      const cell = e.target.closest('.map-cell');
+      if (!cell) return;
+      fn.closeAllSheets();
+      fn.goQuestion(Number(cell.dataset.idx));
+    });
+
+    els.btnSubmitExamMap.addEventListener('click', () => {
+      fn.closeAllSheets();
+      if (fn.confirmSubmitIfNeeded()) fn.submitSession();
+    });
+
+    els.btnReviewAll.addEventListener('click', () => {
+      if (!state.lastResultData) return;
+      state.session = {
+        ...state.lastResultData.sessionSnapshot,
+        mode: 'review',
+        submitted: true,
+        index: 0,
+      };
+      fn.enterQuizView();
+    });
+
+    els.btnReviewWrong.addEventListener('click', () => {
+      if (!state.lastResultData) return;
+      const snap = state.lastResultData.sessionSnapshot;
+      const wrongItems = snap.items.filter((it) => {
+        const q = state.QUESTION_MAP[it.id];
+        return snap.answers[q.id] !== q.answer;
+      });
+      if (!wrongItems.length) return;
+      state.session = {
+        ...snap,
+        title: 'Xem lại câu sai / bỏ trống',
+        items: wrongItems,
+        mode: 'review',
+        submitted: true,
+        index: 0,
+      };
+      fn.enterQuizView();
+    });
+
+    els.btnBackHomeResult.addEventListener('click', () => fn.switchView('home'));
+
+    let searchDebounce = null;
+    els.bankSearchInput.addEventListener('input', (e) => {
+      state.bankQuery = e.target.value;
+      els.btnClearSearch.classList.toggle('hidden', !state.bankQuery);
+      state.bankLimit = 40;
+      clearTimeout(searchDebounce);
+      searchDebounce = setTimeout(fn.renderBank, 140);
+    });
+
+    els.btnClearSearch.addEventListener('click', () => {
+      state.bankQuery = '';
+      els.bankSearchInput.value = '';
+      els.btnClearSearch.classList.add('hidden');
+      state.bankLimit = 40;
+      fn.renderBank();
+    });
+
+    els.bankFilterBar.addEventListener('click', (e) => {
+      const pill = e.target.closest('.filter-pill');
+      if (!pill) return;
+      state.bankFilter = pill.dataset.filter;
+      state.bankLimit = 40;
+      els.bankFilterBar.querySelectorAll('.filter-pill').forEach((p) => p.classList.toggle('active', p === pill));
+      fn.renderBank();
+    });
+
+    els.btnToggleShowAllAns.addEventListener('click', () => {
+      state.bankShowAllAns = !state.bankShowAllAns;
+      fn.renderBank();
+    });
+
+    els.bankList.addEventListener('click', (e) => {
+      if (e.target.closest('#btnLoadMoreBank')) {
+        state.bankLimit += 50;
+        fn.renderBank();
+        return;
+      }
+      const toggleBtn = e.target.closest('.bank-toggle-btn');
+      if (toggleBtn) {
+        const box = document.getElementById(`bexp_${toggleBtn.dataset.toggleQid}`);
+        if (!box) return;
+        const hidden = box.classList.toggle('hidden');
+        toggleBtn.textContent = hidden ? '▼ Xem đáp án & giải thích' : '▲ Ẩn giải thích';
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT') return;
+
+      if (e.key.toLowerCase() === 'm' && App.musicState.loaded) {
+        fn.toggleMusicMute();
+        return;
+      }
+
+      if (state.currentView === 'handbook' && state.handbookMode === 'flashcard' && state.fcCards.length) {
+        if (e.key === ' ') {
+          e.preventDefault();
+          els.fcCard.classList.toggle('flipped');
+        } else if (e.key === 'ArrowRight') {
+          els.btnFcNext.click();
+        } else if (e.key === 'ArrowLeft') {
+          els.btnFcPrev.click();
+        }
+        return;
+      }
+
+      if (state.currentView !== 'quiz' || !state.session) return;
+
+      if (e.key === 'ArrowRight') {
+        fn.handleNextClick();
+      } else if (e.key === 'ArrowLeft') {
+        fn.goQuestion(state.session.index - 1);
+      } else if (['1', '2', '3', '4', 'a', 'b', 'c', 'd', 'A', 'B', 'C', 'D'].includes(e.key)) {
+        const mapIdx = { '1': 0, '2': 1, '3': 2, '4': 3, a: 0, b: 1, c: 2, d: 3 };
+        const idx = mapIdx[e.key.toLowerCase()];
+        const origLetter = state.session.items[state.session.index].optOrder[idx];
+        if (origLetter) fn.selectOption(origLetter);
+      } else if (e.key.toLowerCase() === 's') {
+        els.btnBookmarkQ.click();
+      } else if (e.key.toLowerCase() === 'c') {
+        if (!els.sheetCalc.classList.contains('hidden')) {
+          fn.closeAllSheets();
+        } else {
+          updateCalcDisplay(false);
+          fn.openSheet(els.sheetCalc);
+        }
+      } else if (e.key === 'Escape') {
+        fn.closeAllSheets();
+        if (App.musicState.open) fn.setMusicPanelOpen(false);
+      }
+    });
+
+    if (els.pcNav) {
+      els.pcNav.addEventListener('click', (e) => {
+        const btn = e.target.closest('.pc-nav-item');
+        if (btn) handleTabNavClick(btn.dataset.tab);
+      });
+    }
+    if (els.btnPcAllSubjects) {
+      els.btnPcAllSubjects.addEventListener('click', () => fn.switchView('subjects'));
+    }
+    if (els.pcQuickSubjects) {
+      els.pcQuickSubjects.addEventListener('click', (e) => {
+        const btn = e.target.closest('.pc-qsub-btn');
+        if (btn) App.selectSubject(btn.dataset.sub);
+      });
+    }
+    if (els.pcMapGrid) {
+      els.pcMapGrid.addEventListener('click', (e) => {
+        const cell = e.target.closest('.map-cell');
+        if (cell) fn.goQuestion(Number(cell.dataset.idx));
+      });
+    }
+    if (els.btnPcSubmitExam) {
+      els.btnPcSubmitExam.addEventListener('click', () => {
+        if (fn.confirmSubmitIfNeeded()) fn.submitSession();
+      });
+    }
+    if (els.btnPcOpenCalc) {
+      els.btnPcOpenCalc.addEventListener('click', () => {
+        updateCalcDisplay(false);
+        fn.openSheet(els.sheetCalc);
+      });
+    }
+
+    if (els.handbookModeSeg) {
+      els.handbookModeSeg.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-mode]');
+        if (!btn) return;
+        state.handbookMode = btn.dataset.mode;
+        fn.renderHandbookView();
+      });
+    }
+    if (els.handbookSearchInput) {
+      let hbDebounce = null;
+      els.handbookSearchInput.addEventListener('input', (e) => {
+        state.handbookQuery = e.target.value;
+        els.btnClearHandbookSearch.classList.toggle('hidden', !state.handbookQuery);
+        clearTimeout(hbDebounce);
+        hbDebounce = setTimeout(fn.renderHandbookSections, 120);
+      });
+      els.btnClearHandbookSearch.addEventListener('click', () => {
+        state.handbookQuery = '';
+        els.handbookSearchInput.value = '';
+        els.btnClearHandbookSearch.classList.add('hidden');
+        fn.renderHandbookSections();
+      });
+    }
+    if (els.handbookFilterBar) {
+      els.handbookFilterBar.addEventListener('click', (e) => {
+        const pill = e.target.closest('.filter-pill');
+        if (!pill) return;
+        state.handbookSectionFilter = pill.dataset.hfilter;
+        fn.renderHandbookSections();
+      });
+    }
+    if (els.fcSourceSelect) {
+      els.fcSourceSelect.addEventListener('change', (e) => {
+        state.fcSource = e.target.value;
+        fn.loadFlashcardDeck(false);
+      });
+      els.btnFcShuffle.addEventListener('click', () => {
+        fn.loadFlashcardDeck(true);
+        utils.showToast('🔀 Đã trộn ngẫu nhiên bộ thẻ!', 1400);
+      });
+      els.fcCard.addEventListener('click', () => {
+        els.fcCard.classList.toggle('flipped');
+        utils.haptic(8);
+      });
+      els.btnFcPrev.addEventListener('click', () => {
+        if (!state.fcCards.length) return;
+        state.fcIndex = (state.fcIndex - 1 + state.fcCards.length) % state.fcCards.length;
+        fn.renderFlashcard();
+      });
+      els.btnFcNext.addEventListener('click', () => {
+        if (!state.fcCards.length) return;
+        state.fcIndex = (state.fcIndex + 1) % state.fcCards.length;
+        fn.renderFlashcard();
+      });
+      els.btnFcKnown.addEventListener('click', () => {
+        if (!state.fcCards.length) return;
+        const id = state.fcCards[state.fcIndex].id;
+        if (!state.store.fcKnown) state.store.fcKnown = [];
+        if (!state.store.fcKnown.includes(id)) state.store.fcKnown.push(id);
+        App.saveStore();
+        utils.haptic(14);
+        state.fcIndex = (state.fcIndex + 1) % state.fcCards.length;
+        fn.renderFlashcard();
+      });
+      els.btnFcUnknown.addEventListener('click', () => {
+        if (!state.fcCards.length) return;
+        const id = state.fcCards[state.fcIndex].id;
+        state.store.fcKnown = (state.store.fcKnown || []).filter((x) => x !== id);
+        App.saveStore();
+        utils.haptic(10);
+        state.fcIndex = (state.fcIndex + 1) % state.fcCards.length;
+        fn.renderFlashcard();
+      });
+    }
+
+    fn.bindMusicPlayer();
+    fn.bindSwipeGestures();
+  }
+
+  function registerServiceWorker() {
+    if (!('serviceWorker' in navigator) || !/^https?:$/i.test(location.protocol)) {
+      if (els.pwaStatusLine) {
+        els.pwaStatusLine.textContent = 'ℹ️ Chạy Offline PWA khả dụng khi mở qua HTTP/HTTPS';
+      }
+      return;
+    }
+    navigator.serviceWorker
+      .register('./sw.js')
+      .then((reg) => {
+        if (els.pwaStatusLine) {
+          els.pwaStatusLine.textContent = '✅ Sẵn sàng dùng Offline (PWA đã lưu bộ nhớ đệm)';
+        }
+        reg.update().catch(() => {});
+      })
+      .catch(() => {});
+  }
+
+  async function checkLatestVersion() {
+    if (!/^https?:$/i.test(location.protocol)) return;
+    try {
+      const res = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
+      if (!res.ok) return;
+      const info = await res.json();
+      const latest = info && info.version;
+      const current = window.APP_VERSION || '';
+      if (!latest || latest === current) return;
+
+      const guardKey = 'tax_quiz_reloaded_v';
+      if (sessionStorage.getItem(guardKey) === latest) return;
+      sessionStorage.setItem(guardKey, latest);
+
+      if ('caches' in window) {
+        const keys = await caches.keys();
+        await Promise.all(keys.map((k) => caches.delete(k)));
+      }
+      if ('serviceWorker' in navigator) {
+        const regs = await navigator.serviceWorker.getRegistrations();
+        await Promise.all(regs.map((r) => r.update()));
+      }
+
+      const url = new URL(location.href);
+      url.searchParams.set('v', latest);
+      location.replace(url.toString());
+    } catch (e) {}
+  }
+
+  fn.applySettings();
+  bindEvents();
+  fn.switchView('subjects');
+  registerServiceWorker();
+  checkLatestVersion();
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') checkLatestVersion();
+  });
+})(window.QuizApp);

@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#1d4ed8" id="metaThemeColor" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Ôn Thi Pro" />
@@ -13,9 +14,12 @@
   <meta http-equiv="Expires" content="0" />
   <title>Ôn Thi Trắc Nghiệm — Thuế, TTTC &amp; CNXHKH</title>
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
-  <link rel="manifest" href="./manifest.json?v=20261208-15" />
-  <link rel="stylesheet" href="./css/style.css?v=20261208-15" />
-  <script>window.APP_VERSION = '20261208-15';</script>
+  <link rel="manifest" href="./manifest.json?v=20261208-24" />
+  <link rel="stylesheet" href="./css/base.css?v=20261208-24" />
+  <link rel="stylesheet" href="./css/layout.css?v=20261208-24" />
+  <link rel="stylesheet" href="./css/views.css?v=20261208-24" />
+  <link rel="stylesheet" href="./css/quiz.css?v=20261208-24" />
+  <script>window.APP_VERSION = '20261208-24';</script>
 </head>
 <body>
   <div id="app" class="app-shell">
@@ -38,7 +42,7 @@
             <svg class="icon-vol-on" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
             <svg class="icon-vol-off hidden" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
           </button>
-          <button class="icon-btn" id="btnMusic" aria-label="Nghe nhạc nền YouTube" title="Nghe nhạc nền YouTube">
+          <button class="icon-btn" id="btnMusic" aria-label="Mở nhạc và phim YouTube" title="Vừa học vừa xem nhạc/phim YouTube">
             <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
           </button>
           <button class="icon-btn hidden" id="btnQuizCalc" aria-label="Máy tính bỏ túi" title="Máy tính bỏ túi">
@@ -58,6 +62,57 @@
         <div class="quiz-progress-fill" id="quizProgressFill" style="width:0%"></div>
       </div>
     </header>
+
+    <!-- Split-Screen Top Media Dock (YouTube Nhạc & Phim) -->
+    <section class="music-panel is-unloaded" id="musicPanel" aria-label="Trình phát nhạc và video YouTube">
+      <div class="music-iframe-wrap hidden" id="musicIframeWrap"></div>
+
+      <div class="music-panel-body">
+        <div class="music-panel-head">
+          <strong id="musicHeadTitle">🎵 Nhạc &amp; Phim</strong>
+          <div class="music-head-actions">
+            <button type="button" class="music-mini-btn hidden" id="btnMusicToggleForm" title="Chọn bài khác hoặc đổi link">🔄 Đổi bài</button>
+            <button type="button" class="music-mini-btn hidden" id="btnMusicMinimize" title="Thu gọn phát nền (ẩn khung, vẫn phát)">🎧 Nền</button>
+            <button type="button" class="music-mini-btn danger hidden" id="btnMusicStop" title="Dừng và tắt trình phát">⏹ Tắt</button>
+            <button type="button" class="music-mini-btn" id="btnMusicCloseEmpty" title="Đóng">✕ Đóng</button>
+          </div>
+        </div>
+
+        <div class="local-audio-wrap hidden" id="localAudioWrap">
+          <div class="local-audio-meta">
+            <span class="local-audio-title" id="localAudioTitle">🎵 Đang phát nhạc</span>
+            <span class="local-audio-badge">Không QC • Lặp</span>
+          </div>
+          <audio id="localAudioPlayer" controls loop preload="metadata"></audio>
+        </div>
+
+        <div class="music-controls hidden" id="musicControls">
+          <button type="button" class="opt-pill music-ctrl-play" id="btnMusicTogglePlay">⏸ Tạm dừng</button>
+          <button type="button" class="opt-pill music-ctrl-mute" id="btnMusicPanelMute">🔇 Tắt tiếng</button>
+          <button type="button" class="opt-pill music-ctrl-video" id="btnMusicToggleVideo">👁️ Ẩn hình</button>
+        </div>
+
+        <div class="music-setup" id="musicSetup">
+          <div class="music-source-tabs" role="tablist" aria-label="Chọn nguồn phát">
+            <button type="button" class="music-tab-btn active" id="musicTabLocal" role="tab" aria-selected="true">🎧 Nhạc có sẵn</button>
+            <button type="button" class="music-tab-btn" id="musicTabYoutube" role="tab" aria-selected="false">🎬 Phim / YouTube</button>
+          </div>
+
+          <div class="music-tab-pane" id="musicPaneLocal" role="tabpanel">
+            <div class="local-track-list" id="localTrackList"></div>
+          </div>
+
+          <div class="music-tab-pane hidden" id="musicPaneYoutube" role="tabpanel">
+            <form class="music-url-form" id="musicUrlForm">
+              <input type="url" id="musicUrlInput" placeholder="Dán link nhạc / phim YouTube (tự phát ngay)..." autocomplete="off" />
+              <button type="submit" class="btn-ytb-play" id="btnMusicPlayUrl">▶ Xem</button>
+            </form>
+            <div class="music-history hidden" id="musicHistory"></div>
+            <p class="music-tip">Dán link là phát ngay ở nửa trên • Phím <kbd>M</kbd> tắt tiếng nhanh khi có quảng cáo.</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- Workspace (Sidebar + Main on PC) -->
     <div class="app-workspace" id="appWorkspace">
@@ -697,42 +752,20 @@
 
     <!-- Toast Notification -->
     <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
-
-    <!-- Floating YouTube Mini Player -->
-    <section class="music-panel is-unloaded" id="musicPanel" aria-label="Trình phát nhạc YouTube">
-      <div class="music-panel-head">
-        <strong>🎵 Nhạc nền YouTube</strong>
-        <div class="music-head-actions">
-          <button type="button" class="music-mini-btn" id="btnMusicMinimize" title="Thu gọn (vẫn phát nền)">— Thu gọn</button>
-          <button type="button" class="music-mini-btn danger hidden" id="btnMusicStop" title="Dừng và tắt trình phát">⏹ Tắt</button>
-        </div>
-      </div>
-
-      <form class="music-url-form" id="musicUrlForm">
-        <input type="url" id="musicUrlInput" placeholder="Dán link YouTube (video hoặc playlist)..." autocomplete="off" />
-        <button type="submit" class="btn-primary btn-sm" id="btnMusicPlayUrl">Phát</button>
-      </form>
-
-      <div class="music-history hidden" id="musicHistory"></div>
-
-      <div class="music-controls hidden" id="musicControls">
-        <button type="button" class="opt-pill" id="btnMusicTogglePlay">⏸ Tạm dừng</button>
-        <button type="button" class="opt-pill" id="btnMusicPanelMute">🔇 Tắt tiếng</button>
-        <button type="button" class="opt-pill" id="btnMusicToggleVideo">👁️ Ẩn hình</button>
-      </div>
-
-      <div class="music-iframe-wrap hidden" id="musicIframeWrap"></div>
-
-      <p class="music-tip">
-        Mẹo gặp quảng cáo: bấm nút <strong>loa trên thanh đầu</strong> (hoặc phím <kbd>M</kbd>) để tắt tiếng ngay; bật lại khung hình nếu muốn bấm <em>Bỏ qua quảng cáo</em>.
-      </p>
-    </section>
   </div>
 
-  <script src="./data/questions.js?v=20261208-15"></script>
-  <script src="./data/cnxhkh.js?v=20261208-15"></script>
-  <script src="./data/tttc.js?v=20261208-15"></script>
-  <script src="./data/cheatsheets.js?v=20261208-15"></script>
-  <script src="./js/app.js?v=20261208-15"></script>
+  <!-- Datasets -->
+  <script src="./data/thue.js?v=20261208-24"></script>
+  <script src="./data/cnxhkh.js?v=20261208-24"></script>
+  <script src="./data/tttc.js?v=20261208-24"></script>
+  <script src="./data/cheatsheets.js?v=20261208-24"></script>
+
+  <!-- Modular App Logic -->
+  <script src="./js/config.js?v=20261208-24"></script>
+  <script src="./js/utils.js?v=20261208-24"></script>
+  <script src="./js/views.js?v=20261208-24"></script>
+  <script src="./js/quiz.js?v=20261208-24"></script>
+  <script src="./js/music.js?v=20261208-24"></script>
+  <script src="./js/main.js?v=20261208-24"></script>
 </body>
 </html>
