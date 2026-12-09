@@ -300,11 +300,10 @@
       window.innerWidth < 960 &&
       s.mode === 'practice' &&
       state.store.settings.instantFeedback &&
-      state.store.settings.autoScrollExp
+      state.store.settings.autoScrollExp &&
+      els.explanationBox
     ) {
-      setTimeout(() => {
-        els.explanationBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      }, 60);
+      els.explanationBox.scrollIntoView({ behavior: 'instant', block: 'nearest' });
     }
 
     clearTimeout(state.autoAdvanceTimer);
@@ -334,7 +333,8 @@
     const expCol = els.explanationBox && els.explanationBox.closest('.quiz-pc-exp-col');
     if (expCol) expCol.scrollTop = 0;
     if (window.innerWidth < 960) {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (els.mainContent) els.mainContent.scrollTop = 0;
+      window.scrollTo({ top: 0, behavior: 'instant' });
     }
   }
 
