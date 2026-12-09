@@ -44,6 +44,19 @@
       storageKey: 'tttc_quiz_vn_2026_v1',
       data: window.TTTC_QUIZ_DATA,
     },
+    {
+      id: 'qtnhtm',
+      icon: '🏦',
+      label: 'Quản trị NHTM',
+      headerTitle: 'Ôn Thi Quản Trị NHTM',
+      headerBadge: '81 câu bản chất • Tự luận',
+      heroPill: '✍️ Sổ tay Tự luận 9 Chương + 81 câu bản chất',
+      heroTitle: 'Ôn Thi Bản Chất & Tự Luận Quản Trị NHTM',
+      heroSub: 'Chắt lọc Slide HK1 2026–2027 (Ch.1–Ch.9): bản chất đánh đổi, công thức bài tập & dàn ý tự luận điểm cao',
+      legalTitle: 'Nguồn Slide, Giáo trình & Chuẩn quốc tế',
+      storageKey: 'qtnhtm_quiz_vn_2026_v1',
+      data: window.QTNHTM_QUIZ_DATA,
+    },
   ].filter((s) => s.data && s.data.chapters);
 
   if (!SUBJECTS.length) {

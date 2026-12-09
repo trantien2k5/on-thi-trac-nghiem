@@ -333,5 +333,131 @@ window.SUBJECT_CHEATSHEETS = {
         ]
       }
     ]
+  },
+
+  qtnhtm: {
+    sections: [
+      {
+        id: 'essence',
+        title: '🧠 Bản chất cốt lõi 9 Chương (Tự luận)',
+        badge: '9 chương',
+        items: [
+          {
+            name: 'Ch.1: Bản chất NHTM & Khác biệt với DN thường',
+            formula: 'Đòn bẩy cực cao (VTC 8–10%, nợ huy động ~90%) • TS tài chính • Rủi ro dây chuyền hệ thống',
+            note: 'NHTM làm đủ 3 nghiệp vụ NH (nhận TG, cấp TD, TT qua TK) vì lợi nhuận. Quản trị xoay quanh 4 trụ cột: Thanh khoản, TS Có, TS Nợ, VCSH.'
+          },
+          {
+            name: 'Ch.2 & Ch.9: Bản chất Vốn tự có (VTC)',
+            formula: 'VTC = VTC Cấp 1 + VTC Cấp 2 − Khoản phải trừ (Lợi thế TM, lỗ KD, CP quỹ, góp vốn chéo TCTD)',
+            note: 'Tuy nhỏ (8–10%) nhưng là tấm đệm chịu lỗ trước để bảo vệ người gửi tiền, kích hoạt niềm tin & quyết định trần huy động/cấp TD.'
+          },
+          {
+            name: 'Ch.3: Quản trị TS Nợ & Đánh đổi Rủi ro ↔ Chi phí',
+            formula: 'Vốn rẻ (TG KKH, vay qua đêm) → RRTK & RRLS cao | Vốn đắt (kỳ hạn dài) → Ổn định, rủi ro thấp',
+            note: 'Lập KH nguồn vốn phải xuất phát từ quy mô & cơ cấu TS Có. Trần dùng vốn ngắn hạn cho vay TDH: NHTM ≤ 40%, TCTD khác ≤ 30%.'
+          },
+          {
+            name: 'Ch.4: Phân tầng TS Có theo thanh khoản & ghép nguồn',
+            formula: 'Dự trữ sơ cấp (lỏng 100%, lãi ~0) → Thứ cấp → Tín dụng (lãi chính) → Đầu tư dài hạn → TSCĐ',
+            note: 'Ghép nguồn: KKH → ngắn hạn; Có kỳ hạn → dài hạn; Vốn tự có → TSCĐ (≤ 50% VĐL), liên doanh, đầu tư TC.'
+          },
+          {
+            name: 'Ch.5: Quản trị RRTD & Basel I–II–III',
+            formula: 'Basel II (3 trụ cột): Vốn tối thiểu (RRTD + RRHĐ + RRTT) • Thanh tra giám sát • Kỷ luật thị trường',
+            note: 'Không triệt tiêu RR về 0 mà giữ trong phạm vi chấp nhận được để tối đa hóa lợi nhuận điều chỉnh rủi ro. Nợ có vấn đề (phục hồi) vs Nợ xấu (xử lý TSĐB).'
+          },
+          {
+            name: 'Ch.6: RRTK (Hệ quả tổng hợp) & Rủi ro tỷ giá',
+            formula: 'RRTK = Thiếu tiền mặt ngay HOẶC phải vay/bán TS chi phí quá cao\nFEP > 0: sợ tỷ giá GIẢM | FEP < 0: sợ tỷ giá TĂNG',
+            note: 'RRTD, RRLS, tin đồn đều dồn về RRTK (NLPt < 0). Phòng RRTG bằng phái sinh (Forward/Swap/Option), đa dạng rổ ngoại tệ, dự báo & bảo hiểm.'
+          },
+          {
+            name: 'Ch.7: Rủi ro Lãi suất & 3 Mô hình đo lường',
+            formula: 'Huy động Thả nổi – Cho vay Cố định → Rủi ro khi LS TĂNG\nHuy động Cố định – Cho vay Thả nổi → Rủi ro khi LS GIẢM',
+            note: '3 mô hình đo: Định giá lại (Repricing GAP), Kỳ hạn đến hạn (Maturity), Thời lượng (Duration). Che chắn bằng Swap, FRA, Option, Futures.'
+          },
+          {
+            name: 'Ch.8: Hệ thống 2 cấp & Khung pháp lý NHTM',
+            formula: 'Cấp 1: NHNN | Cấp 2: Các TCTD • Chịu 3 luật: Luật NHNN, Luật TCTD, Luật DN',
+            note: 'Kiểm soát mạng lưới theo VĐL/chất lượng TS; cấm cho vay ưu đãi/tín chấp người nội bộ & người liên quan; Bảo hiểm TG bảo vệ cá nhân chống rút ồ ạt.'
+          }
+        ]
+      },
+      {
+        id: 'formulas',
+        title: '🧮 Công thức & Bài tập mẫu Tự luận',
+        badge: '9 công thức',
+        items: [
+          {
+            name: 'ROA, ROE & Tỷ suất doanh lợi P\' (Ch.1)',
+            formula: 'ROA = LN thuần ÷ Tổng TS Có BQ | ROE = LN thuần ÷ VTC BQ\nP\' = LN thuần ÷ TS Có sinh lời (càng gần ROA → TS không sinh lời càng ít)',
+            note: 'Mẹo nhận xét: ROE = ROA × (Tổng TS / VCSH). ROA thấp mà ROE cao là dấu hiệu đòn bẩy nợ quá cao (vốn mỏng, rủi ro).'
+          },
+          {
+            name: 'CAR & Hệ số H1, H2 (Ch.2 & Ch.9)',
+            formula: 'CAR = (Vốn Cấp 1 + Vốn Cấp 2) ÷ ∑RWA ≥ 8% (Cấp 1 ≥ 4%; Cấp 2 ≤ Cấp 1)\nH1 = VTC ÷ Tổng vốn huy động | H2 = VTC ÷ Tổng TS',
+            note: 'VD Slide 21: TS sổ sách 200tr quy đổi RWA = 108tr; VTC = 20tr → CAR = 20/108 = 18,52% > 8% (Đạt).'
+          },
+          {
+            name: 'Chi phí huy động bình quân & TSSLTT (Ch.3)',
+            formula: 'LS đầu vào = (∑CP lãi + ∑CP phi lãi) ÷ Vốn khả dụng\nTSSLTT = LS đầu vào + [ROE_sau thuế ÷ (1 − t)] × (VCSH ÷ TS sinh lời)',
+            note: 'VD Slide 26–27: (72 + 18) ÷ (80% × 1.700) = 6,62%; TSSLTT = 6,62% + [15% ÷ (1−28%)] × (300 ÷ 1.300) = 11,43%.'
+          },
+          {
+            name: 'Chi phí vốn cận biên & Hỗn hợp (Ch.3)',
+            formula: '%CP cận biên = (LS_mới × Vốn_mới − LS_cũ × Vốn_cũ) ÷ Vốn tăng thêm\nLS hòa vốn hỗn hợp = %CP chung ÷ %Vốn khả dụng',
+            note: 'VD cận biên Slide 27: (50×7,5% − 25×7%) ÷ 25 = 8,0% (> 7,5%). Hỗn hợp Slide 28: 8,77% ÷ 69,66% = 12,58%/năm.'
+          },
+          {
+            name: 'Tỷ lệ khả năng chi trả & Trạng thái TK ròng (Ch.3 & Ch.6)',
+            formula: 'Tỷ lệ KNCT = TS Có thanh toán ngay ÷ TS Nợ phải thanh toán ngay\nNLPt = (S1+S2+S3+S4+S5) − (D1+D2+D3+D4+D5)',
+            note: 'NLPt > 0: Thặng dư (đem đầu tư ngắn hạn); NLPt < 0: Thâm hụt (bán dự trữ thứ cấp S4 hoặc vay TTTT S5).'
+          },
+          {
+            name: 'Nợ quá hạn, Nợ xấu (NPL) & Trích lập dự phòng (Ch.5)',
+            formula: '% Nợ xấu = (Dư nợ Nhóm 3 + Nhóm 4 + Nhóm 5) ÷ ∑Dư nợ × 100%\nDự phòng 5 nhóm: N1(<10d)=0% | N2(10-90d)=5% | N3(90-180d)=20% | N4(180-360d)=50% | N5(>360d)=100%',
+            note: 'Nợ quá hạn tính từ Nhóm 2 trở đi; Nợ xấu chỉ tính Nhóm 3, 4, 5.'
+          },
+          {
+            name: 'Trạng thái ngoại hối (FEP & NFEP) + Bài NH X (Ch.6)',
+            formula: 'FEP = TS Có ngoại tệ − TS Nợ ngoại tệ | NFEP = ∑TTNH dương − |∑TTNH âm|',
+            note: 'Slide 56 NH X: Vào (Cho vay 70k + Mua 120k = 190k) − Ra (Nhận gửi 50k + Bán 250k = 300k) = −110.000 USD (Âm → Lỗ nếu tỷ giá USD TĂNG).'
+          }
+        ]
+      },
+      {
+        id: 'essays',
+        title: '✍️ Dàn ý Tự luận khó & BTVN Slide 66',
+        badge: '5 đề tủ',
+        items: [
+          {
+            name: 'BTVN Slide 66: LS bình quân liên NH tăng → TPCP & USD thế nào?',
+            formula: '① LS TPCP TĂNG (chi phí vốn NHTM tăng → đòi lợi suất đấu thầu TPCP cao hơn)\n② Tỷ giá USD/VND GIẢM (chênh lệch i_VND − i_USD nới rộng → hút vốn giữ VND, giảm găm USD)',
+            note: 'Điểm cộng 10đ: Nêu thêm điều kiện ceteris paribus (nếu LS tăng do lạm phát mất kiểm soát/kỳ vọng phá giá quá mạnh thì tỷ giá vẫn có thể chịu áp lực tăng).'
+          },
+          {
+            name: 'Tình huống: Tăng trưởng nóng + hạ chuẩn + cho vay tập trung BĐS',
+            formula: 'Vi phạm 25% nhóm KH & 40% vốn NH→TDH → Nợ xấu (Ch.5) → Mất dòng thu nợ S3 + rút gửi D1 → RRTK (Ch.6) → Ăn mòn VTC → CAR < 8%',
+            note: 'Cách viết ăn điểm: Kết nối chuỗi rủi ro dây chuyền qua đủ Chương 2–3–5–6–7–8.'
+          },
+          {
+            name: 'Vì sao phải chia cho Vốn khả dụng khi tính chi phí đầu vào?',
+            formula: 'Phần dự trữ bắt buộc & thanh toán không sinh lời → Phần vốn thực sự cho vay phải gánh đủ chi phí lãi + chi phí hoạt động',
+            note: 'Nhờ đó định giá lãi suất cho vay đầu ra mới chính xác điểm hòa vốn, tránh lỗ thực tế.'
+          },
+          {
+            name: 'VTC Cấp 1 vs Cấp 2 & Giới hạn cấp tín dụng tập trung',
+            formula: 'Cấp 1 (VĐL, quỹ, LN để lại − lợi thế TM/góp vốn chéo) | Cấp 2 (50% ΔTSCĐ, 40% ΔCK, TP chuyển đổi, DP chung ≤ 100% Cấp 1)',
+            note: 'Giới hạn Ch.2/Ch.4: 1 KH ≤ 15% VTC (gồm BL ≤ 25%; cho thuê TC ≤ 30%); Nhóm KH liên quan ≤ 25% VTC (NHTM) / ≤ 50% (TCTD phi NH).'
+          },
+          {
+            name: 'Khung viết mọi câu Tự luận QTr NHTM (4 bước)',
+            formula: '1. Định nghĩa & Công thức (25%) → 2. Cơ chế đánh đổi/truyền dẫn (45%) → 3. Ý nghĩa hệ thống → 4. Giải pháp quản trị & Giới hạn pháp lý (30%)',
+            note: 'Đọc kỹ file tài liệu tóm tắt đầy đủ tại docs/qtnhtm/tai-lieu-on-tu-luan-qtnhtm.md để ôn trước khi thi.'
+          }
+        ]
+      }
+    ]
   }
 };

@@ -183,7 +183,7 @@
               <div class="subject-card-sub">
                 <span>${qCount} câu</span>
                 <span>•</span>
-                <span>${chCount} ${s.id === 'thue' || s.id === 'tttc' ? 'chương' : 'phần'}</span>
+                <span>${chCount} ${s.id === 'cnxhkh' ? 'phần' : 'chương'}</span>
                 ${hasResume ? '<span class="subject-resume-pill">▶ Đang làm dở</span>' : ''}
               </div>
             </div>
@@ -465,7 +465,7 @@
       { key: 'saved', label: '⭐ Đánh dấu' },
       ...DATA.chapters.map((ch) => ({
         key: `ch${ch.chapter}`,
-        label: currentSubject.id === 'thue' || currentSubject.id === 'tttc' ? `Ch.${ch.chapter}` : ch.shortTitle,
+        label: currentSubject.id === 'cnxhkh' ? ch.shortTitle : `Ch.${ch.chapter}`,
       })),
     ];
 
