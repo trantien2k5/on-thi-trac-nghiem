@@ -14,12 +14,12 @@
   <meta http-equiv="Expires" content="0" />
   <title>Ôn Thi Trắc Nghiệm &amp; Tự Luận — Thuế, TTTC, CNXHKH &amp; QTr NHTM</title>
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
-  <link rel="manifest" href="./manifest.json?v=20261208-27" />
-  <link rel="stylesheet" href="./css/base.css?v=20261208-27" />
-  <link rel="stylesheet" href="./css/layout.css?v=20261208-27" />
-  <link rel="stylesheet" href="./css/views.css?v=20261208-27" />
-  <link rel="stylesheet" href="./css/quiz.css?v=20261208-27" />
-  <script>window.APP_VERSION = '20261208-27';</script>
+  <link rel="manifest" href="./manifest.json?v=20261208-31" />
+  <link rel="stylesheet" href="./css/base.css?v=20261208-31" />
+  <link rel="stylesheet" href="./css/layout.css?v=20261208-31" />
+  <link rel="stylesheet" href="./css/views.css?v=20261208-31" />
+  <link rel="stylesheet" href="./css/quiz.css?v=20261208-31" />
+  <script>window.APP_VERSION = '20261208-31';</script>
 </head>
 <body>
   <div id="app" class="app-shell">
@@ -409,12 +409,14 @@
               <div class="exp-header" id="expHeader">
                 <span class="exp-badge" id="expBadge">Chính xác</span>
                 <span class="exp-correct-ans" id="expCorrectAns"></span>
+                <button type="button" class="exp-opts-toggle" id="btnToggleOptsFeedback">📋 Đề A–D</button>
               </div>
               <div class="law-update-alert hidden" id="lawUpdateAlert">
                 <div class="law-alert-title">⚡ Lưu ý cập nhật Luật Thuế mới 2025–2026</div>
                 <p id="lawUpdateText"></p>
               </div>
               <div class="exp-body" id="expBody"></div>
+              <button type="button" class="exp-more-btn hidden" id="btnToggleExpMore">▾ Xem phân tích cả 4 đáp án</button>
               <div class="exp-ref hidden" id="expRef">
                 <strong>Dẫn chứng / Căn cứ:</strong> <span id="expRefText"></span>
               </div>
@@ -755,18 +757,18 @@
   </div>
 
   <!-- Datasets -->
-  <script src="./data/thue.js?v=20261208-27"></script>
-  <script src="./data/cnxhkh.js?v=20261208-27"></script>
-  <script src="./data/tttc.js?v=20261208-27"></script>
-  <script src="./data/qtnhtm.js?v=20261208-27"></script>
-  <script src="./data/cheatsheets.js?v=20261208-27"></script>
+  <script src="./data/thue.js?v=20261208-31"></script>
+  <script src="./data/cnxhkh.js?v=20261208-31"></script>
+  <script src="./data/tttc.js?v=20261208-31"></script>
+  <script src="./data/qtnhtm.js?v=20261208-31"></script>
+  <script src="./data/cheatsheets.js?v=20261208-31"></script>
 
   <!-- Modular App Logic -->
-  <script src="./js/config.js?v=20261208-27"></script>
-  <script src="./js/utils.js?v=20261208-27"></script>
-  <script src="./js/views.js?v=20261208-27"></script>
-  <script src="./js/quiz.js?v=20261208-27"></script>
-  <script src="./js/music.js?v=20261208-27"></script>
-  <script src="./js/main.js?v=20261208-27"></script>
+  <script src="./js/config.js?v=20261208-31"></script>
+  <script src="./js/utils.js?v=20261208-31"></script>
+  <script src="./js/views.js?v=20261208-31"></script>
+  <script src="./js/quiz.js?v=20261208-31"></script>
+  <script src="./js/music.js?v=20261208-31"></script>
+  <script src="./js/main.js?v=20261208-31"></script>
 </body>
 </html>

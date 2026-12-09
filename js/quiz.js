@@ -49,6 +49,8 @@
   }
 
   function enterQuizView() {
+    state.mobileShowOptions = false;
+    state.expExpanded = false;
     App.fn.switchView('quiz');
     const s = state.session;
     App.fn.setHeaderTitle(s.title, s.mode === 'exam' && !s.submitted ? 'Thi thử' : '');
@@ -148,6 +150,14 @@
     const showFeedback =
       s.submitted || (s.mode === 'practice' && state.store.settings.instantFeedback && Boolean(userAns));
 
+    if (els.appShell) {
+      els.appShell.classList.toggle('has-feedback', showFeedback);
+      els.appShell.classList.toggle('show-opts-feedback', showFeedback && Boolean(state.mobileShowOptions));
+    }
+    if (els.btnToggleOptsFeedback) {
+      els.btnToggleOptsFeedback.textContent = state.mobileShowOptions ? '📖 Ẩn A–D' : '📋 Đề A–D';
+    }
+
     const pct = ((s.index + 1) / total) * 100;
     els.quizProgressFill.style.width = `${pct}%`;
     els.quizCounter.textContent = `Câu ${s.index + 1} / ${total}`;
@@ -220,6 +230,19 @@
       }
 
       els.expBody.innerHTML = renderOptionReasonsHtml(q, item.optOrder, userAns);
+
+      const hasReasonsList = Boolean(q && q.optionReasons && typeof q.optionReasons === 'object');
+      const hasSummary = Boolean(q && q.explanation);
+      els.explanationBox.classList.toggle('is-right-pick', Boolean(userAns && isRight));
+      els.explanationBox.classList.toggle('is-wrong-pick', Boolean(userAns && !isRight));
+      els.explanationBox.classList.toggle('has-summary', hasSummary);
+      els.explanationBox.classList.toggle('exp-expanded', Boolean(state.expExpanded));
+      if (els.btnToggleExpMore) {
+        els.btnToggleExpMore.classList.toggle('hidden', !hasReasonsList);
+        els.btnToggleExpMore.textContent = state.expExpanded
+          ? '▴ Thu gọn phân tích 4 đáp án'
+          : '▾ Xem phân tích cả 4 đáp án';
+      }
 
       if (q.legalRef) {
         els.expRef.classList.remove('hidden');
@@ -303,7 +326,8 @@
       state.store.settings.autoScrollExp &&
       els.explanationBox
     ) {
-      els.explanationBox.scrollIntoView({ behavior: 'instant', block: 'nearest' });
+      if (els.mainContent) els.mainContent.scrollTop = 0;
+      window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
     clearTimeout(state.autoAdvanceTimer);
@@ -322,6 +346,8 @@
     if (!s) return;
     clearTimeout(state.autoAdvanceTimer);
     if (newIdx < 0 || newIdx >= s.items.length) return;
+    state.mobileShowOptions = false;
+    state.expExpanded = false;
     s.index = newIdx;
     if (s.mode !== 'review') {
       state.store.activeSession = s;

@@ -374,6 +374,18 @@
       const btn = e.target.closest('.option-btn');
       if (btn && !btn.disabled) fn.selectOption(btn.dataset.orig);
     });
+    if (els.btnToggleOptsFeedback) {
+      els.btnToggleOptsFeedback.addEventListener('click', () => {
+        state.mobileShowOptions = !state.mobileShowOptions;
+        fn.renderCurrentQuestion();
+      });
+    }
+    if (els.btnToggleExpMore) {
+      els.btnToggleExpMore.addEventListener('click', () => {
+        state.expExpanded = !state.expExpanded;
+        fn.renderCurrentQuestion();
+      });
+    }
 
     els.btnPrevQ.addEventListener('click', () => fn.goQuestion(state.session.index - 1));
     els.btnNextQ.addEventListener('click', fn.handleNextClick);
