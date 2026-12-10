@@ -160,7 +160,10 @@
     try {
       const raw = localStorage.getItem(MUSIC_HIST_KEY);
       const arr = raw ? JSON.parse(raw) : [];
-      return Array.isArray(arr) ? arr.slice(0, 4) : [];
+      if (!Array.isArray(arr)) return [];
+      return arr
+        .filter((it) => it && typeof it.url === 'string' && typeof it.label === 'string')
+        .slice(0, 4);
     } catch (e) {
       return [];
     }

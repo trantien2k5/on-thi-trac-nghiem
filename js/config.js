@@ -336,25 +336,100 @@
     });
   }
 
+  function normalizeStore(parsed) {
+    const base = structuredCloneSafe(defaultStore);
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+      return base;
+    }
+
+    const progress = {};
+    if (parsed.progress && typeof parsed.progress === 'object' && !Array.isArray(parsed.progress)) {
+      Object.entries(parsed.progress).forEach(([qid, rec]) => {
+        if (!rec || typeof rec !== 'object') return;
+        progress[qid] = {
+          correct: Math.max(0, Number(rec.correct) || 0),
+          wrong: Math.max(0, Number(rec.wrong) || 0),
+          last: rec.last === 'correct' || rec.last === 'wrong' ? rec.last : '',
+        };
+      });
+    }
+
+    const cleanIdList = (arr) =>
+      Array.isArray(arr) ? Array.from(new Set(arr.filter((x) => typeof x === 'string' && x))) : [];
+
+    let activeSession = null;
+    if (
+      parsed.activeSession &&
+      typeof parsed.activeSession === 'object' &&
+      !parsed.activeSession.submitted &&
+      Array.isArray(parsed.activeSession.items) &&
+      parsed.activeSession.items.length
+    ) {
+      const s = parsed.activeSession;
+      activeSession = {
+        mode: s.mode === 'exam' ? 'exam' : 'practice',
+        title: typeof s.title === 'string' ? s.title : 'Bài ôn tập',
+        items: s.items.filter((it) => it && typeof it.id === 'string' && Array.isArray(it.optOrder)),
+        index: Math.max(0, Number(s.index) || 0),
+        answers: s.answers && typeof s.answers === 'object' && !Array.isArray(s.answers) ? s.answers : {},
+        recorded: s.recorded && typeof s.recorded === 'object' && !Array.isArray(s.recorded) ? s.recorded : {},
+        startedAt: Number(s.startedAt) || Date.now(),
+        durationSec: Math.max(0, Number(s.durationSec) || 0),
+        remainingSec: Math.max(0, Number(s.remainingSec) || 0),
+        submitted: false,
+      };
+      if (!activeSession.items.length) activeSession = null;
+      else if (activeSession.index >= activeSession.items.length) {
+        activeSession.index = activeSession.items.length - 1;
+      }
+    }
+
+    return {
+      progress,
+      wrongIds: cleanIdList(parsed.wrongIds),
+      bookmarks: cleanIdList(parsed.bookmarks),
+      fcKnown: cleanIdList(parsed.fcKnown),
+      examHistory: Array.isArray(parsed.examHistory)
+        ? parsed.examHistory.filter((h) => h && typeof h === 'object').slice(0, 20)
+        : [],
+      activeSession,
+      settings: {
+        ...base.settings,
+        ...(parsed.settings && typeof parsed.settings === 'object' ? parsed.settings : {}),
+      },
+    };
+  }
+
   function loadStore(key = state.STORAGE_KEY) {
     try {
       const raw = localStorage.getItem(key);
       if (!raw) return structuredCloneSafe(defaultStore);
-      const parsed = JSON.parse(raw);
-      return {
-        ...structuredCloneSafe(defaultStore),
-        ...parsed,
-        settings: { ...defaultStore.settings, ...(parsed.settings || {}) },
-      };
+      return normalizeStore(JSON.parse(raw));
     } catch (e) {
       return structuredCloneSafe(defaultStore);
     }
   }
 
+  let storageWarned = false;
   function saveStore() {
     try {
       localStorage.setItem(state.STORAGE_KEY, JSON.stringify(state.store));
-    } catch (e) {}
+      return true;
+    } catch (e) {
+      try {
+        if (state.store && Array.isArray(state.store.examHistory) && state.store.examHistory.length > 5) {
+          state.store.examHistory = state.store.examHistory.slice(0, 5);
+        }
+        localStorage.setItem(state.STORAGE_KEY, JSON.stringify(state.store));
+        return true;
+      } catch (err2) {
+        if (!storageWarned && App.utils && typeof App.utils.showToast === 'function') {
+          storageWarned = true;
+          App.utils.showToast('⚠️ Bộ nhớ trình duyệt bị đầy hoặc đang bị chặn, dữ liệu có thể không lưu được!', 3500);
+        }
+        return false;
+      }
+    }
   }
 
   function subjectHasCore() {
@@ -440,6 +515,7 @@
   App.$ = $;
   App.structuredCloneSafe = structuredCloneSafe;
   App.indexSubjectData = indexSubjectData;
+  App.normalizeStore = normalizeStore;
   App.loadStore = loadStore;
   App.saveStore = saveStore;
   App.subjectHasCore = subjectHasCore;

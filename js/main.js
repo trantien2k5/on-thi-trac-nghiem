@@ -133,9 +133,20 @@
             }
             Object.entries(parsed.stores).forEach(([k, val]) => {
               if (SUBJECTS.some((s) => s.storageKey === k) && val && typeof val === 'object') {
-                localStorage.setItem(k, JSON.stringify(val));
+                localStorage.setItem(k, JSON.stringify(App.normalizeStore(val)));
               }
             });
+            fn.stopExamTimer();
+            clearTimeout(state.autoAdvanceTimer);
+            state.session = null;
+            state.lastResultData = null;
+            if (parsed.activeSubject && SUBJECTS.some((s) => s.id === parsed.activeSubject)) {
+              state.currentSubject = SUBJECTS.find((s) => s.id === parsed.activeSubject);
+              try {
+                localStorage.setItem(App.ACTIVE_SUBJECT_KEY, state.currentSubject.id);
+              } catch (e) {}
+              App.indexSubjectData();
+            }
             state.store = App.loadStore();
             fn.applySettings();
             fn.closeAllSheets();
@@ -179,14 +190,18 @@
     }
 
     els.btnResetProgress.addEventListener('click', () => {
-      if (!confirm('Bạn có chắc chắn muốn xóa toàn bộ tiến độ, lịch sử thi và câu đã đánh dấu?')) return;
+      if (!confirm(`Xóa toàn bộ tiến độ, lịch sử thi và câu đã đánh dấu của ${state.currentSubject.label}?`)) return;
+      fn.stopExamTimer();
+      clearTimeout(state.autoAdvanceTimer);
+      state.session = null;
+      state.lastResultData = null;
       const keepSettings = { ...state.store.settings };
       state.store = App.structuredCloneSafe(App.defaultStore);
       state.store.settings = keepSettings;
       App.saveStore();
       fn.closeAllSheets();
-      utils.showToast('Đã xóa toàn bộ tiến độ học tập.');
-      fn.switchView('home');
+      utils.showToast(`Đã xóa tiến độ môn ${state.currentSubject.label}.`);
+      fn.switchView(state.currentView === 'subjects' ? 'subjects' : 'home');
     });
 
     if (els.subjectList) {
@@ -434,8 +449,8 @@
       if (!state.lastResultData) return;
       const snap = state.lastResultData.sessionSnapshot;
       const wrongItems = snap.items.filter((it) => {
-        const q = state.QUESTION_MAP[it.id];
-        return snap.answers[q.id] !== q.answer;
+        const q = it && state.QUESTION_MAP[it.id];
+        return q && snap.answers[q.id] !== q.answer;
       });
       if (!wrongItems.length) return;
       state.session = {
@@ -675,6 +690,7 @@
 
   async function checkLatestVersion() {
     if (!/^https?:$/i.test(location.protocol)) return;
+    if (state.currentView === 'quiz' && state.session && !state.session.submitted) return;
     try {
       const res = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
       if (!res.ok) return;
@@ -702,12 +718,25 @@
     } catch (e) {}
   }
 
+  function flushQuizProgress() {
+    if (state.session && !state.session.submitted && state.session.mode !== 'review') {
+      state.store.activeSession = state.session;
+      App.saveStore();
+    }
+  }
+
   fn.applySettings();
   bindEvents();
   fn.switchView('subjects');
   registerServiceWorker();
   checkLatestVersion();
+  window.addEventListener('pagehide', flushQuizProgress);
+  window.addEventListener('beforeunload', flushQuizProgress);
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'visible') checkLatestVersion();
+    if (document.visibilityState === 'hidden') {
+      flushQuizProgress();
+    } else if (document.visibilityState === 'visible') {
+      checkLatestVersion();
+    }
   });
 })(window.QuizApp);

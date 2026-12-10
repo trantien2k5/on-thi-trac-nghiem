@@ -161,9 +161,11 @@
 
     els.subjectList.innerHTML = SUBJECTS.map((s) => {
       const chCount = s.data.chapters.length;
-      const qCount = s.data.chapters.reduce((sum, c) => sum + c.questions.length, 0);
+      const qIdSet = new Set();
+      s.data.chapters.forEach((c) => c.questions.forEach((q) => qIdSet.add(q.id)));
+      const qCount = qIdSet.size;
       const sStore = s.id === state.currentSubject.id ? state.store : App.loadStore(s.storageKey);
-      const doneIds = Object.keys(sStore.progress || {});
+      const doneIds = Object.keys(sStore.progress || {}).filter((id) => qIdSet.has(id));
       const doneCount = doneIds.length;
 
       let totalCorrect = 0;
@@ -175,7 +177,12 @@
 
       const pct = qCount ? Math.round((doneCount / qCount) * 100) : 0;
       const acc = totalAttempts ? Math.round((totalCorrect / totalAttempts) * 100) : 0;
-      const hasResume = Boolean(sStore.activeSession && sStore.activeSession.items && sStore.activeSession.items.length);
+      const hasResume = Boolean(
+        sStore.activeSession &&
+          !sStore.activeSession.submitted &&
+          Array.isArray(sStore.activeSession.items) &&
+          sStore.activeSession.items.some((it) => it && qIdSet.has(it.id))
+      );
 
       return `
         <button class="subject-card" data-subject="${s.id}">
@@ -226,13 +233,21 @@
     const acc = totalAttempts ? Math.round((totalCorrectAttempts / totalAttempts) * 100) : 0;
     const pct = total ? Math.round((doneCount / total) * 100) : 0;
 
+    const validWrongIds = (store.wrongIds || []).filter((id) => state.QUESTION_MAP[id]);
+    const validBookmarks = (store.bookmarks || []).filter((id) => state.QUESTION_MAP[id]);
+    if (validWrongIds.length !== (store.wrongIds || []).length || validBookmarks.length !== (store.bookmarks || []).length) {
+      store.wrongIds = validWrongIds;
+      store.bookmarks = validBookmarks;
+      App.saveStore();
+    }
+
     const circumference = 207.35;
     els.homeRingFill.style.strokeDashoffset = String(circumference * (1 - pct / 100));
     els.homePercent.textContent = `${pct}%`;
     els.statDone.textContent = `${doneCount}/${total}`;
     els.statAccuracy.textContent = `${acc}%`;
-    els.statWrong.textContent = `${store.wrongIds.length}`;
-    els.statSaved.textContent = `${store.bookmarks.length}`;
+    els.statWrong.textContent = `${validWrongIds.length}`;
+    els.statSaved.textContent = `${validBookmarks.length}`;
 
     const hasLawUpdated = (DATA.meta.lawUpdatedCount || 0) > 0;
     const hasCore = App.subjectHasCore();
@@ -250,19 +265,29 @@
       els.qaPracticeAllQuick.querySelector('strong').textContent = 'Ôn toàn bộ đề';
       els.qaPracticeAllCount.textContent = `Làm toàn bộ ${total} câu`;
     }
-    els.qaWrongCount.textContent = store.wrongIds.length
-      ? `${store.wrongIds.length} câu cần ôn lại`
+    els.qaWrongCount.textContent = validWrongIds.length
+      ? `${validWrongIds.length} câu cần ôn lại`
       : 'Chưa có câu sai nào';
-    els.qaBookmarkCount.textContent = store.bookmarks.length
-      ? `${store.bookmarks.length} câu đã lưu`
+    els.qaBookmarkCount.textContent = validBookmarks.length
+      ? `${validBookmarks.length} câu đã lưu`
       : 'Chưa đánh dấu câu nào';
 
-    if (store.activeSession && store.activeSession.items && store.activeSession.items.length) {
+    if (
+      store.activeSession &&
+      !store.activeSession.submitted &&
+      Array.isArray(store.activeSession.items) &&
+      store.activeSession.items.some((it) => it && state.QUESTION_MAP[it.id])
+    ) {
       const s = store.activeSession;
-      const answeredCount = Object.keys(s.answers || {}).length;
-      els.resumeText.textContent = `Tiếp tục: ${s.title} (${answeredCount}/${s.items.length} câu)`;
+      const validItems = s.items.filter((it) => it && state.QUESTION_MAP[it.id]);
+      const answeredCount = validItems.filter((it) => Boolean(s.answers && s.answers[it.id])).length;
+      els.resumeText.textContent = `Tiếp tục: ${s.title} (${answeredCount}/${validItems.length} câu)`;
       els.btnResumeSession.classList.remove('hidden');
     } else {
+      if (store.activeSession) {
+        store.activeSession = null;
+        App.saveStore();
+      }
       els.btnResumeSession.classList.add('hidden');
     }
 

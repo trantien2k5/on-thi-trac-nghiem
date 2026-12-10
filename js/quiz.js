@@ -16,10 +16,35 @@
     });
   }
 
+  function commitSessionProgress(sessionObj) {
+    if (!sessionObj || !Array.isArray(sessionObj.items) || !sessionObj.answers) return;
+    if (!sessionObj.recorded || typeof sessionObj.recorded !== 'object') {
+      sessionObj.recorded = {};
+    }
+    sessionObj.items.forEach((item) => {
+      const q = item && state.QUESTION_MAP[item.id];
+      if (!q) return;
+      const ans = sessionObj.answers[q.id];
+      if (ans && !sessionObj.recorded[q.id]) {
+        recordAnswerProgress(q.id, ans === q.answer);
+        sessionObj.recorded[q.id] = true;
+      }
+    });
+  }
+
   function startSession({ mode, title, questions, durationSec = 0, shuffleOptions = false, reviewOnly = false }) {
     if (!questions.length) {
       utils.showToast('Không có câu hỏi nào trong danh sách này!');
       return;
+    }
+
+    if (
+      mode !== 'review' &&
+      state.store.activeSession &&
+      state.store.activeSession.mode === 'practice' &&
+      !state.store.activeSession.submitted
+    ) {
+      commitSessionProgress(state.store.activeSession);
     }
 
     state.session = {
@@ -28,6 +53,7 @@
       items: buildSessionItems(questions, shuffleOptions),
       index: 0,
       answers: {},
+      recorded: {},
       startedAt: Date.now(),
       durationSec,
       remainingSec: durationSec,
@@ -43,8 +69,24 @@
   }
 
   function resumeSavedSession() {
-    if (!state.store.activeSession) return;
-    state.session = state.store.activeSession;
+    const saved = state.store.activeSession;
+    if (!saved || !Array.isArray(saved.items)) return;
+
+    const validItems = saved.items.filter((it) => it && state.QUESTION_MAP[it.id]);
+    if (!validItems.length) {
+      state.store.activeSession = null;
+      App.saveStore();
+      utils.showToast('Bài làm cũ không còn câu hỏi hợp lệ — hãy chọn bài mới nhé!');
+      App.fn.renderHome();
+      return;
+    }
+
+    saved.items = validItems;
+    saved.answers = saved.answers && typeof saved.answers === 'object' ? saved.answers : {};
+    saved.recorded = saved.recorded && typeof saved.recorded === 'object' ? saved.recorded : {};
+    saved.index = Math.max(0, Math.min(Number(saved.index) || 0, validItems.length - 1));
+    state.session = saved;
+    App.saveStore();
     enterQuizView();
   }
 
@@ -142,9 +184,11 @@
 
   function renderCurrentQuestion() {
     const s = state.session;
-    if (!s) return;
+    if (!s || !Array.isArray(s.items) || !s.items.length) return;
+    if (s.index < 0 || s.index >= s.items.length) s.index = 0;
     const item = s.items[s.index];
-    const q = state.QUESTION_MAP[item.id];
+    const q = item && state.QUESTION_MAP[item.id];
+    if (!q) return;
     const total = s.items.length;
     const userAns = s.answers[q.id];
     const showFeedback =
@@ -305,18 +349,26 @@
       return;
     }
 
+    if (!s.recorded || typeof s.recorded !== 'object') {
+      s.recorded = {};
+    }
     s.answers[q.id] = origLetter;
     const isRight = origLetter === q.answer;
 
     if (s.mode === 'practice' && state.store.settings.instantFeedback) {
-      recordAnswerProgress(q.id, isRight);
+      if (!s.recorded[q.id]) {
+        recordAnswerProgress(q.id, isRight);
+        s.recorded[q.id] = true;
+      }
       utils.haptic(isRight ? 18 : [35, 35, 35]);
     } else {
       utils.haptic(12);
     }
 
-    state.store.activeSession = s;
-    App.saveStore();
+    if (s.mode !== 'review') {
+      state.store.activeSession = s;
+      App.saveStore();
+    }
     renderCurrentQuestion();
 
     if (
@@ -408,7 +460,8 @@
     const chStats = {};
 
     s.items.forEach((item) => {
-      const q = state.QUESTION_MAP[item.id];
+      const q = item && state.QUESTION_MAP[item.id];
+      if (!q) return;
       const ans = s.answers[q.id];
       if (!chStats[q.chapter]) {
         chStats[q.chapter] = { chapter: q.chapter, total: 0, correct: 0 };
@@ -420,18 +473,14 @@
       } else if (ans === q.answer) {
         correct += 1;
         chStats[q.chapter].correct += 1;
-        if (s.mode === 'exam' || !state.store.settings.instantFeedback) {
-          recordAnswerProgress(q.id, true);
-        }
       } else {
         wrong += 1;
-        if (s.mode === 'exam' || !state.store.settings.instantFeedback) {
-          recordAnswerProgress(q.id, false);
-        }
       }
     });
 
-    const total = s.items.length;
+    commitSessionProgress(s);
+
+    const total = Math.max(1, correct + wrong + skip);
     const score10 = ((correct / total) * 10).toFixed(2).replace(/\.00$/, '');
 
     if (s.mode === 'exam') {
@@ -514,7 +563,8 @@
     const showFeedback = s.submitted || (s.mode === 'practice' && state.store.settings.instantFeedback);
     return s.items
       .map((item, idx) => {
-        const q = state.QUESTION_MAP[item.id];
+        const q = item && state.QUESTION_MAP[item.id];
+        if (!q) return '';
         const ans = s.answers[q.id];
         const cls = ['map-cell'];
         if (idx === s.index) cls.push('current');
@@ -595,6 +645,7 @@
   }
 
   Object.assign(App.fn, {
+    commitSessionProgress,
     startSession,
     resumeSavedSession,
     enterQuizView,
