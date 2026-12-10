@@ -14,12 +14,12 @@
   <meta http-equiv="Expires" content="0" />
   <title>Ôn Thi Trắc Nghiệm &amp; Tự Luận — Thuế, TTTC, CNXHKH &amp; QTr NHTM</title>
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
-  <link rel="manifest" href="./manifest.json?v=20261208-32" />
-  <link rel="stylesheet" href="./css/base.css?v=20261208-32" />
-  <link rel="stylesheet" href="./css/layout.css?v=20261208-32" />
-  <link rel="stylesheet" href="./css/views.css?v=20261208-32" />
-  <link rel="stylesheet" href="./css/quiz.css?v=20261208-32" />
-  <script>window.APP_VERSION = '20261208-32';</script>
+  <link rel="manifest" href="./manifest.json?v=20261208-33" />
+  <link rel="stylesheet" href="./css/base.css?v=20261208-33" />
+  <link rel="stylesheet" href="./css/layout.css?v=20261208-33" />
+  <link rel="stylesheet" href="./css/views.css?v=20261208-33" />
+  <link rel="stylesheet" href="./css/quiz.css?v=20261208-33" />
+  <script>window.APP_VERSION = '20261208-33';</script>
 </head>
 <body>
   <div id="app" class="app-shell">
@@ -392,6 +392,14 @@
                 <div class="options-list" id="optionsList" role="radiogroup">
                   <!-- Options A B C D -->
                 </div>
+
+                <div class="quiz-quick-result hidden" id="quizQuickResult">
+                  <div class="quiz-quick-status">
+                    <span class="exp-badge ok" id="quizQuickBadge">✓ Chính xác</span>
+                    <span class="quiz-quick-ans" id="quizQuickAns"></span>
+                  </div>
+                  <button type="button" class="btn-exp-pill" id="btnToggleExpBox">💡 Giải thích</button>
+                </div>
               </article>
             </div>
 
@@ -403,13 +411,14 @@
             <div class="pc-exp-placeholder" id="pcExpPlaceholder">
               <div class="pc-exp-ph-icon">💡</div>
               <strong id="pcExpPhTitle">Giải thích &amp; Dẫn chứng</strong>
-              <p id="pcExpPhText">Chọn một phương án bên trái để xem phân tích đúng/sai từng lựa chọn và dẫn chứng.</p>
+              <p id="pcExpPhText">Chọn một phương án bên trái để biết đúng/sai ngay.</p>
+              <button type="button" class="btn-exp-pill hidden" id="btnPcShowExp">💡 Xem giải thích</button>
             </div>
             <div class="explanation-box hidden" id="explanationBox">
               <div class="exp-header" id="expHeader">
                 <span class="exp-badge" id="expBadge">Chính xác</span>
                 <span class="exp-correct-ans" id="expCorrectAns"></span>
-                <button type="button" class="exp-opts-toggle" id="btnToggleOptsFeedback">📋 Đề A–D</button>
+                <button type="button" class="exp-close-pill" id="btnCloseExpBox">▴ Ẩn giải thích</button>
               </div>
               <div class="law-update-alert hidden" id="lawUpdateAlert">
                 <div class="law-alert-title">⚡ Lưu ý cập nhật Luật Thuế mới 2025–2026</div>
@@ -757,18 +766,18 @@
   </div>
 
   <!-- Datasets -->
-  <script src="./data/thue.js?v=20261208-32"></script>
-  <script src="./data/cnxhkh.js?v=20261208-32"></script>
-  <script src="./data/tttc.js?v=20261208-32"></script>
-  <script src="./data/qtnhtm.js?v=20261208-32"></script>
-  <script src="./data/cheatsheets.js?v=20261208-32"></script>
+  <script src="./data/thue.js?v=20261208-33"></script>
+  <script src="./data/cnxhkh.js?v=20261208-33"></script>
+  <script src="./data/tttc.js?v=20261208-33"></script>
+  <script src="./data/qtnhtm.js?v=20261208-33"></script>
+  <script src="./data/cheatsheets.js?v=20261208-33"></script>
 
   <!-- Modular App Logic -->
-  <script src="./js/config.js?v=20261208-32"></script>
-  <script src="./js/utils.js?v=20261208-32"></script>
-  <script src="./js/views.js?v=20261208-32"></script>
-  <script src="./js/quiz.js?v=20261208-32"></script>
-  <script src="./js/music.js?v=20261208-32"></script>
-  <script src="./js/main.js?v=20261208-32"></script>
+  <script src="./js/config.js?v=20261208-33"></script>
+  <script src="./js/utils.js?v=20261208-33"></script>
+  <script src="./js/views.js?v=20261208-33"></script>
+  <script src="./js/quiz.js?v=20261208-33"></script>
+  <script src="./js/music.js?v=20261208-33"></script>
+  <script src="./js/main.js?v=20261208-33"></script>
 </body>
 </html>

@@ -192,8 +192,64 @@
   font-weight: 700;
   color: var(--text-secondary);
 }
-.exp-opts-toggle,
 .exp-more-btn {
+  display: none;
+}
+
+.quiz-quick-result {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border-strong);
+}
+.quiz-quick-result.hidden {
+  display: none;
+}
+.quiz-quick-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.quiz-quick-ans {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+.btn-exp-pill,
+.exp-close-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--primary-border);
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 0.76rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.12s ease, background-color 0.15s ease;
+}
+.btn-exp-pill.active,
+.exp-close-pill {
+  background: var(--surface-2);
+  border-color: var(--border-strong);
+  color: var(--text-secondary);
+}
+.btn-exp-pill:active,
+.exp-close-pill:active {
+  transform: scale(0.96);
+}
+.btn-exp-pill.hidden {
   display: none;
 }
 
@@ -637,6 +693,14 @@
     color: var(--text-muted);
     line-height: 1.5;
   }
+  .pc-exp-placeholder .btn-exp-pill {
+    margin-top: 6px;
+    padding: 7px 14px;
+    font-size: 0.8rem;
+  }
+  .exp-close-pill {
+    margin-left: auto;
+  }
   .app-shell.in-quiz .explanation-box {
     background: transparent;
     border: none;
@@ -926,19 +990,8 @@
     margin-bottom: 7px;
     gap: 6px;
   }
-  .app-shell.in-quiz .exp-opts-toggle {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
+  .app-shell.in-quiz .exp-close-pill {
     margin-left: auto;
-    padding: 4px 9px;
-    border-radius: 999px;
-    border: 1px solid var(--border);
-    background: var(--surface-2);
-    color: var(--primary);
-    font-size: 0.72rem;
-    font-weight: 700;
-    white-space: nowrap;
   }
   .app-shell.in-quiz .exp-summary {
     font-size: 0.87rem;
@@ -1007,40 +1060,6 @@
     display: none;
   }
 
-  /* In-place swap: hide A/B/C/D options and merge explanation seamlessly underneath question */
-  .app-shell.in-quiz.has-feedback:not(.show-opts-feedback) .options-list,
-  .app-shell.in-quiz.has-feedback:not(.show-opts-feedback) .swipe-hint {
-    display: none;
-  }
-  .app-shell.in-quiz.has-feedback:not(.show-opts-feedback) .question-card {
-    border-bottom: none;
-    border-radius: 18px 18px 0 0;
-    padding: 14px 14px 10px;
-    box-shadow: none;
-  }
-  .app-shell.in-quiz.has-feedback:not(.show-opts-feedback) .question-text {
-    font-size: 0.96rem;
-    line-height: 1.4;
-    margin-bottom: 0;
-  }
-  .app-shell.in-quiz.has-feedback:not(.show-opts-feedback) .explanation-box {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-top: 1px dashed var(--border-strong);
-    border-radius: 0 0 18px 18px;
-    padding: 10px 14px 13px;
-    margin-top: 0;
-    box-shadow: none;
-  }
-  .app-shell.has-media-dock.in-quiz.has-feedback:not(.show-opts-feedback) .question-card {
-    border-radius: 16px 16px 0 0;
-    padding: 11px 13px 9px;
-  }
-  .app-shell.has-media-dock.in-quiz.has-feedback:not(.show-opts-feedback) .explanation-box {
-    border-radius: 0 0 16px 16px;
-    padding: 9px 13px 11px;
-  }
-
   .app-shell.in-quiz .swipe-hint {
     display: block;
     margin-top: 12px;
@@ -1104,6 +1123,14 @@
     width: 24px;
     height: 24px;
     font-size: 0.75rem;
+  }
+  .app-shell.has-media-dock.in-quiz .quiz-quick-result {
+    margin-top: 8px;
+    padding-top: 8px;
+  }
+  .app-shell.has-media-dock.in-quiz .btn-exp-pill {
+    padding: 4px 9px;
+    font-size: 0.73rem;
   }
 
   /* Respect user font-size overrides in Settings */

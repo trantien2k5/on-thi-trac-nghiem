@@ -93,7 +93,7 @@
     if (els.appShell) {
       els.appShell.classList.toggle('in-quiz', isQuiz);
       if (!isQuiz) {
-        els.appShell.classList.remove('has-feedback', 'show-opts-feedback');
+        els.appShell.classList.remove('has-feedback');
       }
     }
 

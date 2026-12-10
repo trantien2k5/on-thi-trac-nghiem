@@ -389,11 +389,26 @@
       const btn = e.target.closest('.option-btn');
       if (btn && !btn.disabled) fn.selectOption(btn.dataset.orig);
     });
-    if (els.btnToggleOptsFeedback) {
-      els.btnToggleOptsFeedback.addEventListener('click', () => {
-        state.mobileShowOptions = !state.mobileShowOptions;
-        fn.renderCurrentQuestion();
-      });
+    const toggleExpDetail = (forceVal) => {
+      state.showExpDetail = typeof forceVal === 'boolean' ? forceVal : !state.showExpDetail;
+      fn.renderCurrentQuestion();
+      if (
+        state.showExpDetail &&
+        window.innerWidth < 960 &&
+        state.store.settings.autoScrollExp &&
+        els.explanationBox
+      ) {
+        els.explanationBox.scrollIntoView({ behavior: 'instant', block: 'nearest' });
+      }
+    };
+    if (els.btnToggleExpBox) {
+      els.btnToggleExpBox.addEventListener('click', () => toggleExpDetail());
+    }
+    if (els.btnPcShowExp) {
+      els.btnPcShowExp.addEventListener('click', () => toggleExpDetail(true));
+    }
+    if (els.btnCloseExpBox) {
+      els.btnCloseExpBox.addEventListener('click', () => toggleExpDetail(false));
     }
     if (els.btnToggleExpMore) {
       els.btnToggleExpMore.addEventListener('click', () => {

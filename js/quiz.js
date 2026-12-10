@@ -91,7 +91,7 @@
   }
 
   function enterQuizView() {
-    state.mobileShowOptions = false;
+    state.showExpDetail = false;
     state.expExpanded = false;
     App.fn.switchView('quiz');
     const s = state.session;
@@ -193,13 +193,10 @@
     const userAns = s.answers[q.id];
     const showFeedback =
       s.submitted || (s.mode === 'practice' && state.store.settings.instantFeedback && Boolean(userAns));
+    const showExp = showFeedback && Boolean(state.showExpDetail);
 
     if (els.appShell) {
-      els.appShell.classList.toggle('has-feedback', showFeedback);
-      els.appShell.classList.toggle('show-opts-feedback', showFeedback && Boolean(state.mobileShowOptions));
-    }
-    if (els.btnToggleOptsFeedback) {
-      els.btnToggleOptsFeedback.textContent = state.mobileShowOptions ? '📖 Ẩn A–D' : '📋 Đề A–D';
+      els.appShell.classList.toggle('has-feedback', showExp);
     }
 
     const pct = ((s.index + 1) / total) * 100;
@@ -251,58 +248,88 @@
       const isRight = userAns === q.answer;
       const correctDispIdx = item.optOrder.indexOf(q.answer);
       const correctDispLetter = displayLetters[correctDispIdx] || q.answer;
+      const statusText = !userAns ? 'Chưa trả lời' : isRight ? '✓ Chính xác' : '✕ Chưa chính xác';
+      const statusCls = isRight ? 'exp-badge ok' : 'exp-badge bad';
 
-      if (els.pcExpPlaceholder) els.pcExpPlaceholder.classList.add('hidden');
-      els.explanationBox.classList.remove('hidden');
-      if (!userAns) {
-        els.expBadge.textContent = 'Chưa trả lời';
-        els.expBadge.className = 'exp-badge bad';
-      } else if (isRight) {
-        els.expBadge.textContent = '✓ Chính xác';
-        els.expBadge.className = 'exp-badge ok';
-      } else {
-        els.expBadge.textContent = '✕ Chưa chính xác';
-        els.expBadge.className = 'exp-badge bad';
-      }
-      els.expCorrectAns.textContent = `Đáp án đúng: ${correctDispLetter}`;
-
-      if (q.lawUpdated && q.lawNote) {
-        els.lawUpdateAlert.classList.remove('hidden');
-        els.lawUpdateText.textContent = q.lawNote;
-      } else {
-        els.lawUpdateAlert.classList.add('hidden');
+      if (els.quizQuickResult) {
+        els.quizQuickResult.classList.remove('hidden');
+        if (els.quizQuickBadge) {
+          els.quizQuickBadge.textContent = statusText;
+          els.quizQuickBadge.className = statusCls;
+        }
+        if (els.quizQuickAns) {
+          els.quizQuickAns.textContent = isRight ? '' : `Đáp án đúng: ${correctDispLetter}`;
+        }
+        if (els.btnToggleExpBox) {
+          els.btnToggleExpBox.textContent = showExp ? '▴ Ẩn giải thích' : '💡 Giải thích';
+          els.btnToggleExpBox.classList.toggle('active', showExp);
+        }
       }
 
-      els.expBody.innerHTML = renderOptionReasonsHtml(q, item.optOrder, userAns);
+      if (showExp) {
+        if (els.pcExpPlaceholder) els.pcExpPlaceholder.classList.add('hidden');
+        els.explanationBox.classList.remove('hidden');
+        els.expBadge.textContent = statusText;
+        els.expBadge.className = statusCls;
+        els.expCorrectAns.textContent = `Đáp án đúng: ${correctDispLetter}`;
 
-      const hasReasonsList = Boolean(q && q.optionReasons && typeof q.optionReasons === 'object');
-      const hasSummary = Boolean(q && q.explanation);
-      els.explanationBox.classList.toggle('is-right-pick', Boolean(userAns && isRight));
-      els.explanationBox.classList.toggle('is-wrong-pick', Boolean(userAns && !isRight));
-      els.explanationBox.classList.toggle('has-summary', hasSummary);
-      els.explanationBox.classList.toggle('exp-expanded', Boolean(state.expExpanded));
-      if (els.btnToggleExpMore) {
-        els.btnToggleExpMore.classList.toggle('hidden', !hasReasonsList);
-        els.btnToggleExpMore.textContent = state.expExpanded
-          ? '▴ Thu gọn phân tích 4 đáp án'
-          : '▾ Xem phân tích cả 4 đáp án';
-      }
+        if (q.lawUpdated && q.lawNote) {
+          els.lawUpdateAlert.classList.remove('hidden');
+          els.lawUpdateText.textContent = q.lawNote;
+        } else {
+          els.lawUpdateAlert.classList.add('hidden');
+        }
 
-      if (q.legalRef) {
-        els.expRef.classList.remove('hidden');
-        els.expRefText.textContent = q.legalRef;
+        els.expBody.innerHTML = renderOptionReasonsHtml(q, item.optOrder, userAns);
+
+        const hasReasonsList = Boolean(q && q.optionReasons && typeof q.optionReasons === 'object');
+        const hasSummary = Boolean(q && q.explanation);
+        els.explanationBox.classList.toggle('is-right-pick', Boolean(userAns && isRight));
+        els.explanationBox.classList.toggle('is-wrong-pick', Boolean(userAns && !isRight));
+        els.explanationBox.classList.toggle('has-summary', hasSummary);
+        els.explanationBox.classList.toggle('exp-expanded', Boolean(state.expExpanded));
+        if (els.btnToggleExpMore) {
+          els.btnToggleExpMore.classList.toggle('hidden', !hasReasonsList);
+          els.btnToggleExpMore.textContent = state.expExpanded
+            ? '▴ Thu gọn phân tích 4 đáp án'
+            : '▾ Xem phân tích cả 4 đáp án';
+        }
+
+        if (q.legalRef) {
+          els.expRef.classList.remove('hidden');
+          els.expRefText.textContent = q.legalRef;
+        } else {
+          els.expRef.classList.add('hidden');
+        }
       } else {
-        els.expRef.classList.add('hidden');
+        els.explanationBox.classList.add('hidden');
+        if (els.pcExpPlaceholder) {
+          els.pcExpPlaceholder.classList.remove('hidden');
+          if (els.pcExpPhTitle) {
+            els.pcExpPhTitle.textContent = `${statusText}${isRight ? '' : ` • Đáp án đúng: ${correctDispLetter}`}`;
+          }
+          if (els.pcExpPhText) {
+            els.pcExpPhText.textContent = 'Bấm nút bên dưới nếu bạn muốn xem phân tích và dẫn chứng chi tiết.';
+          }
+          if (els.btnPcShowExp) {
+            els.btnPcShowExp.classList.remove('hidden');
+          }
+        }
       }
     } else {
+      if (els.quizQuickResult) els.quizQuickResult.classList.add('hidden');
       els.explanationBox.classList.add('hidden');
       if (els.pcExpPlaceholder) {
         els.pcExpPlaceholder.classList.remove('hidden');
+        if (els.pcExpPhTitle) els.pcExpPhTitle.textContent = 'Giải thích & Dẫn chứng';
         if (els.pcExpPhText) {
           els.pcExpPhText.textContent =
             s.mode === 'exam'
-              ? 'Chế độ Thi thử: đáp án đúng, phân tích từng phương án và dẫn chứng sẽ hiển thị sau khi bạn nộp bài.'
-              : 'Chọn một phương án bên trái để xem phân tích đúng/sai từng lựa chọn và dẫn chứng.';
+              ? 'Chế độ Thi thử: đáp án đúng và giải thích sẽ sẵn sàng sau khi bạn nộp bài.'
+              : 'Chọn một phương án bên trái để biết đúng/sai ngay.';
+        }
+        if (els.btnPcShowExp) {
+          els.btnPcShowExp.classList.add('hidden');
         }
       }
     }
@@ -371,17 +398,6 @@
     }
     renderCurrentQuestion();
 
-    if (
-      window.innerWidth < 960 &&
-      s.mode === 'practice' &&
-      state.store.settings.instantFeedback &&
-      state.store.settings.autoScrollExp &&
-      els.explanationBox
-    ) {
-      if (els.mainContent) els.mainContent.scrollTop = 0;
-      window.scrollTo({ top: 0, behavior: 'instant' });
-    }
-
     clearTimeout(state.autoAdvanceTimer);
     if (state.store.settings.autoAdvance && s.index < s.items.length - 1) {
       const shouldInstantExam = s.mode === 'exam' || !state.store.settings.instantFeedback;
@@ -398,7 +414,7 @@
     if (!s) return;
     clearTimeout(state.autoAdvanceTimer);
     if (newIdx < 0 || newIdx >= s.items.length) return;
-    state.mobileShowOptions = false;
+    state.showExpDetail = false;
     state.expExpanded = false;
     s.index = newIdx;
     if (s.mode !== 'review') {
