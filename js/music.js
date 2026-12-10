@@ -158,7 +158,7 @@
 
   function loadMusicHistory() {
     try {
-      const raw = localStorage.getItem(MUSIC_HIST_KEY);
+      const raw = App.storage.get(MUSIC_HIST_KEY);
       const arr = raw ? JSON.parse(raw) : [];
       if (!Array.isArray(arr)) return [];
       return arr
@@ -170,9 +170,7 @@
   }
 
   function saveMusicHistory(list) {
-    try {
-      localStorage.setItem(MUSIC_HIST_KEY, JSON.stringify(list.slice(0, 4)));
-    } catch (e) {}
+    App.storage.set(MUSIC_HIST_KEY, JSON.stringify(list.slice(0, 4)));
   }
 
   function sendYouTubeCmd(func) {

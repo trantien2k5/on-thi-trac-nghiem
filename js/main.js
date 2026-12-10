@@ -133,7 +133,7 @@
             }
             Object.entries(parsed.stores).forEach(([k, val]) => {
               if (SUBJECTS.some((s) => s.storageKey === k) && val && typeof val === 'object') {
-                localStorage.setItem(k, JSON.stringify(App.normalizeStore(val)));
+                App.storage.set(k, JSON.stringify(App.normalizeStore(val)));
               }
             });
             fn.stopExamTimer();
@@ -142,9 +142,7 @@
             state.lastResultData = null;
             if (parsed.activeSubject && SUBJECTS.some((s) => s.id === parsed.activeSubject)) {
               state.currentSubject = SUBJECTS.find((s) => s.id === parsed.activeSubject);
-              try {
-                localStorage.setItem(App.ACTIVE_SUBJECT_KEY, state.currentSubject.id);
-              } catch (e) {}
+              App.storage.set(App.ACTIVE_SUBJECT_KEY, state.currentSubject.id);
               App.indexSubjectData();
             }
             state.store = App.loadStore();

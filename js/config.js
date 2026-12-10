@@ -65,6 +65,108 @@
   }
 
   const ACTIVE_SUBJECT_KEY = 'quiz_active_subject_v1';
+
+  /* ------------------------------------------------------------------
+     Safe storage layer: localStorage -> sessionStorage -> memory.
+     Never throws, frees our own non-essential keys when the quota is full.
+     ------------------------------------------------------------------ */
+  const memoryStorage = {};
+  const FREEABLE_KEYS = ['quiz_yt_music_history_v1'];
+  const storage = {
+    mode: 'local', // 'local' | 'session' | 'memory'
+    lastError: '',
+    area(name) {
+      try {
+        return window[name] || null;
+      } catch (e) {
+        return null;
+      }
+    },
+    get(key) {
+      for (const name of ['localStorage', 'sessionStorage']) {
+        try {
+          const a = this.area(name);
+          const v = a ? a.getItem(key) : null;
+          if (v !== null && v !== undefined) return v;
+        } catch (e) {}
+      }
+      return Object.prototype.hasOwnProperty.call(memoryStorage, key) ? memoryStorage[key] : null;
+    },
+    remove(key) {
+      ['localStorage', 'sessionStorage'].forEach((name) => {
+        try {
+          const a = this.area(name);
+          if (a) a.removeItem(key);
+        } catch (e) {}
+      });
+      delete memoryStorage[key];
+    },
+    isQuotaError(e) {
+      return Boolean(
+        e && (e.name === 'QuotaExceededError' || e.name === 'NS_ERROR_DOM_QUOTA_REACHED' || e.code === 22 || e.code === 1014)
+      );
+    },
+    freeSpace(exceptKey) {
+      FREEABLE_KEYS.forEach((k) => {
+        if (k === exceptKey) return;
+        try {
+          const a = this.area('localStorage');
+          if (a) a.removeItem(k);
+        } catch (e) {}
+      });
+    },
+    /** Returns 'local' | 'session' | 'memory' = where the value finally landed. */
+    set(key, value) {
+      const tryArea = (name) => {
+        const a = this.area(name);
+        if (!a) return false;
+        try {
+          a.setItem(key, value);
+          return true;
+        } catch (e) {
+          this.lastError = this.isQuotaError(e) ? 'full' : 'blocked';
+          return false;
+        }
+      };
+      let where = '';
+      if (tryArea('localStorage')) where = 'local';
+      else {
+        if (this.lastError === 'full') {
+          this.freeSpace(key);
+          if (tryArea('localStorage')) where = 'local';
+        }
+        if (!where && tryArea('sessionStorage')) where = 'session';
+        if (!where) {
+          memoryStorage[key] = value;
+          where = 'memory';
+        }
+      }
+      if (where === 'local') {
+        this.lastError = '';
+        try {
+          const s = this.area('sessionStorage');
+          if (s) s.removeItem(key);
+        } catch (e) {}
+        delete memoryStorage[key];
+      } else {
+        // drop stale copies in higher-priority layers so reads return the newest value
+        try {
+          const l = this.area('localStorage');
+          if (l) l.removeItem(key);
+        } catch (e) {}
+        if (where === 'memory') {
+          try {
+            const s = this.area('sessionStorage');
+            if (s) s.removeItem(key);
+          } catch (e) {}
+        } else {
+          delete memoryStorage[key];
+        }
+      }
+      this.mode = where;
+      return where;
+    },
+  };
   const defaultStore = {
     progress: {},
     wrongIds: [],
@@ -289,7 +391,7 @@
   };
 
   const initialSub =
-    SUBJECTS.find((s) => s.id === localStorage.getItem(ACTIVE_SUBJECT_KEY)) || SUBJECTS[0];
+    SUBJECTS.find((s) => s.id === storage.get(ACTIVE_SUBJECT_KEY)) || SUBJECTS[0];
 
   const state = {
     currentSubject: initialSub,
@@ -408,7 +510,7 @@
 
   function loadStore(key = state.STORAGE_KEY) {
     try {
-      const raw = localStorage.getItem(key);
+      const raw = storage.get(key);
       if (!raw) return structuredCloneSafe(defaultStore);
       return normalizeStore(JSON.parse(raw));
     } catch (e) {
@@ -416,27 +518,37 @@
     }
   }
 
-  let storageWarned = false;
-  function saveStore() {
-    try {
-      localStorage.setItem(state.STORAGE_KEY, JSON.stringify(state.store));
-      return true;
-    } catch (e) {
-      try {
-        if (state.store && Array.isArray(state.store.examHistory) && state.store.examHistory.length > 5) {
-          state.store.examHistory = state.store.examHistory.slice(0, 5);
-        }
-        localStorage.setItem(state.STORAGE_KEY, JSON.stringify(state.store));
-        return true;
-      } catch (err2) {
-        if (!storageWarned && App.utils && typeof App.utils.showToast === 'function') {
-          storageWarned = true;
-          App.utils.showToast('⚠️ Bộ nhớ trình duyệt bị đầy hoặc đang bị chặn, dữ liệu có thể không lưu được!', 3500);
-        }
-        return false;
-      }
-    }
+  let lastWarnedMode = 'local';
+  function warnStorage(where) {
+    if (where === lastWarnedMode) return;
+    lastWarnedMode = where;
+    if (where === 'local' || !App.utils || typeof App.utils.showToast !== 'function') return;
+    const reason = storage.lastError === 'full' ? 'đã đầy' : 'đang bị chặn';
+    const msg =
+      where === 'session'
+        ? `⚠️ Bộ nhớ lâu dài ${reason}: đang lưu tạm, đóng tab sẽ mất. Hãy bấm Xuất file sao lưu!`
+        : `⚠️ Trình duyệt ${reason} lưu trữ: dữ liệu chỉ giữ tới khi tải lại trang. Hãy bật cookie/lưu trữ cho trang này rồi thử lại.`;
+    App.utils.showToast(msg, 4500);
   }
+
+  function saveStore() {
+    if (!state.store) return false;
+    let json;
+    try {
+      json = JSON.stringify(state.store);
+    } catch (e) {
+      return false;
+    }
+    let where = storage.set(state.STORAGE_KEY, json);
+    if (where !== 'local') {
+      const s = state.store;
+      if (Array.isArray(s.examHistory) && s.examHistory.length > 3) s.examHistory = s.examHistory.slice(0, 3);
+      where = storage.set(state.STORAGE_KEY, JSON.stringify(s));
+    }
+    warnStorage(where);
+    return where === 'local';
+  }
+
 
   function subjectHasCore() {
     return state.ALL_QUESTIONS.some((q) => q.isCore);
@@ -473,9 +585,7 @@
     if (target.id !== state.currentSubject.id) {
       const sharedSettings = { ...state.store.settings };
       state.currentSubject = target;
-      try {
-        localStorage.setItem(ACTIVE_SUBJECT_KEY, state.currentSubject.id);
-      } catch (e) {}
+      storage.set(ACTIVE_SUBJECT_KEY, state.currentSubject.id);
 
       indexSubjectData();
       state.store = loadStore();
@@ -524,6 +634,7 @@
   App.normalizeStore = normalizeStore;
   App.loadStore = loadStore;
   App.saveStore = saveStore;
+  App.storage = storage;
   App.subjectHasCore = subjectHasCore;
   App.getQuestionCategory = getQuestionCategory;
   App.filterQuestionsByTag = filterQuestionsByTag;
