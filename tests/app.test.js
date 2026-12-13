@@ -351,6 +351,12 @@ test('All CSS files have balanced braces and quiz.css uses green/red option stat
   assert(tail.includes('var(--success-soft)') && tail.includes('var(--success)'), 'Missing green correct rule');
   assert(tail.includes('var(--danger-soft)') && tail.includes('var(--danger)'), 'Missing red wrong rule');
   assert(!tail.includes('line-through'), 'Found unwanted line-through rule on wrong options');
+
+  // Verify fluid edge-to-edge PC layout (no fixed outer max-width box)
+  const layoutCss = readText('css/layout.css');
+  assert(layoutCss.includes('max-width: none;'), 'layout.css PC .app-shell should remove fixed max-width');
+  assert(quizCss.includes('max-width: none;'), 'quiz.css PC .app-shell.in-quiz should remove fixed max-width');
+  assert(quizCss.includes('clamp('), 'quiz.css PC columns should use fluid clamp() sizing');
 });
 
 test('PWA version & local asset links match across version.json, index.html, sw.js, README.md', () => {

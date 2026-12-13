@@ -533,35 +533,40 @@
      3 Fixed Columns (Question | Explanation | Map) + Solid Bottom Action Bar
      ======================================================================== */
   .app-shell.in-quiz {
-    max-width: 1420px;
+    max-width: none;
+    width: 100%;
     height: 100dvh;
     max-height: 100dvh;
     overflow: hidden;
-    padding: 0 20px;
+    padding: 0;
+    margin: 0;
   }
   .app-shell.in-quiz .top-bar {
     position: static;
     flex-shrink: 0;
-    border-radius: 0 0 16px 16px;
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
   }
   .app-shell.in-quiz .top-bar-inner {
-    height: 50px;
-    padding: 0 18px;
+    height: 52px;
+    padding: 0 clamp(16px, 2.2vw, 32px);
   }
   .app-shell.in-quiz .app-workspace {
     flex: 1 1 0%;
     min-height: 0;
-    padding: 12px 0;
+    padding: clamp(10px, 1.2vw, 18px) clamp(16px, 2.2vw, 32px);
     overflow: hidden;
     display: flex;
     flex-direction: row;
     align-items: stretch;
-    gap: 14px;
+    gap: clamp(12px, 1.4vw, 20px);
   }
   .app-shell.in-quiz .main-content {
     flex: 1 1 auto;
     min-height: 0;
     height: 100%;
+    padding: 0;
     display: flex;
     flex-direction: column;
   }
@@ -578,26 +583,26 @@
     min-height: 0;
     height: 100%;
     display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) 264px;
-    gap: 14px;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) clamp(232px, 20vw, 310px);
+    gap: clamp(12px, 1.4vw, 18px);
     align-items: stretch;
   }
   .app-shell.in-quiz.has-media-dock .quiz-pc-layout {
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) 232px;
-    gap: 12px;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) clamp(210px, 18vw, 270px);
+    gap: clamp(10px, 1.2vw, 16px);
   }
 
-  /* Block 1: Question + Options (Single clean surface, no nested card box) */
+  /* Block 1: Question + Options (Single clean paper surface) */
   .quiz-pc-main {
     min-width: 0;
     min-height: 0;
     height: 100%;
     display: flex;
     flex-direction: column;
-    background: var(--surface);
+    background: var(--paper-bg);
     border: 1px solid var(--border);
     border-radius: var(--radius-md);
-    padding: 16px 20px;
+    padding: clamp(14px, 1.5vw, 22px) clamp(16px, 1.8vw, 26px);
     box-shadow: var(--shadow-sm);
     overflow-y: auto;
     overscroll-behavior: contain;
@@ -792,7 +797,7 @@
     min-height: 0;
     max-height: none;
     align-content: start;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
     gap: 5px;
     overflow-y: auto;
     overscroll-behavior: contain;
@@ -816,15 +821,15 @@
     flex-shrink: 0;
   }
 
-  /* Dedicated Non-Overlapping Quiz Footer Bar (Static flex row below 3 blocks) */
+  /* Dedicated Non-Overlapping Quiz Footer Bar (Static flex row below columns) */
   .quiz-bottom-bar:not(.hidden) {
     position: static;
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
     background: var(--surface);
-    width: 100%;
+    width: auto;
     max-width: none;
-    margin: 0 0 10px 0;
+    margin: 0 clamp(16px, 2.2vw, 32px) clamp(10px, 1.2vw, 14px);
     flex-shrink: 0;
     border-radius: 14px;
     border: 1px solid var(--border);
@@ -1165,7 +1170,12 @@
   --paper-muted: #52525b;
   --paper-line: #d4d4d8;
   --paper-soft: #f4f4f5;
-  background: var(--paper-bg);
+}
+
+@media (max-width: 959px) {
+  .app-shell.in-quiz {
+    background: var(--paper-bg);
+  }
 }
 
 [data-theme="dark"] .app-shell.in-quiz {
@@ -1582,13 +1592,17 @@
     padding: 8px 4px;
   }
   .app-shell.in-exam-a4 .quiz-pc-layout {
-    grid-template-columns: minmax(0, 1fr) 268px;
+    grid-template-columns: minmax(0, 1fr) clamp(232px, 20vw, 300px);
   }
   .app-shell.in-exam-a4 .quiz-pc-main {
     overflow-y: auto;
     padding: 4px 6px 20px;
+    background: transparent;
+    border: none;
+    box-shadow: none;
   }
   .app-shell.in-exam-a4 .a4-paper {
+    max-width: 860px;
     border: 1px solid var(--border);
     border-radius: 12px;
     box-shadow: var(--shadow-md);
@@ -1601,5 +1615,37 @@
   }
   .app-shell.in-exam-a4 .quiz-bottom-bar .qbar-next {
     min-width: 180px;
+  }
+}
+
+@media (min-width: 960px) and (max-width: 1279px) {
+  .app-shell.in-quiz.has-media-dock .quiz-pc-layout {
+    grid-template-columns: minmax(0, 1.15fr) clamp(204px, 22vw, 244px);
+    grid-template-rows: minmax(0, 1.25fr) minmax(0, 0.9fr);
+  }
+  .app-shell.in-quiz.has-media-dock .quiz-pc-main {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .app-shell.in-quiz.has-media-dock .quiz-pc-exp-col {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .app-shell.in-quiz.has-media-dock .quiz-pc-side {
+    grid-column: 2;
+    grid-row: 1 / 3;
+  }
+}
+
+@media (min-width: 1520px) {
+  .app-shell.in-quiz .question-text {
+    font-size: 1.08rem;
+  }
+  .app-shell.in-quiz .option-btn {
+    font-size: 0.96rem;
+    padding: 12px 16px;
+  }
+  .quiz-pc-exp-col {
+    padding: 18px 22px;
   }
 }
