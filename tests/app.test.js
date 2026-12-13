@@ -780,6 +780,16 @@ test('sw.js handles offline fetch errors with valid Response objects (never unde
   assert(r3 instanceof MockResponse && r3.status === 0);
 });
 
+test('PC exam A4 CSS unboxes viewport height/overflow and hides redundant bottom bar', () => {
+  const css = readText('css/quiz.css');
+  const pcMatch = css.match(/@media \(min-width: 960px\) \{[\s\S]*$/);
+  assert(pcMatch, 'Missing PC media query block in css/quiz.css');
+  const pcCss = pcMatch[0];
+  assert(pcCss.includes('.app-shell.in-quiz.in-exam-a4'), 'Missing .app-shell.in-quiz.in-exam-a4 PC overrides');
+  assert(pcCss.includes('max-height: none;'), 'PC exam A4 must uncap max-height to avoid vertical clipping');
+  assert(pcCss.includes('.app-shell.in-exam-a4 .quiz-bottom-bar'), 'PC exam A4 must hide redundant bottom bar');
+});
+
 (async () => {
   await Promise.all(asyncQueue);
   console.log(`\nSummary: ${passed} passed, ${failed} failed (total ${passed + failed})`);
