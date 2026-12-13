@@ -47,6 +47,15 @@
     return /^(YouTube|Video|Playlist)\s+/i.test(String(label || '').trim());
   }
 
+  function getYouTubeKey(urlOrParsed) {
+    const parsed =
+      urlOrParsed && typeof urlOrParsed === 'object'
+        ? urlOrParsed
+        : utils.parseYouTubeUrl(String(urlOrParsed || ''));
+    if (!parsed) return String(urlOrParsed || '').trim();
+    return `${parsed.videoId || ''}|${parsed.listId || ''}`;
+  }
+
   function formatTrackTitleFromFile(filename) {
     return filename
       .replace(AUDIO_EXT_RE, '')
@@ -132,10 +141,11 @@
 
   function updateHistoryLabel(url, title) {
     if (!title) return;
+    const targetKey = getYouTubeKey(url);
     const hist = loadMusicHistory();
     let changed = false;
     hist.forEach((item) => {
-      if (item.url === url && item.label !== title) {
+      if ((item.url === url || (targetKey && getYouTubeKey(item.url) === targetKey)) && item.label !== title) {
         item.label = title;
         changed = true;
       }
@@ -163,9 +173,16 @@
       const raw = App.storage.get(MUSIC_HIST_KEY);
       const arr = raw ? JSON.parse(raw) : [];
       if (!Array.isArray(arr)) return [];
-      return arr
-        .filter((it) => it && typeof it.url === 'string' && typeof it.label === 'string')
-        .slice(0, 4);
+      const seen = new Set();
+      const deduped = [];
+      arr.forEach((it) => {
+        if (!it || typeof it.url !== 'string' || typeof it.label !== 'string') return;
+        const key = getYouTubeKey(it.url);
+        if (seen.has(key)) return;
+        seen.add(key);
+        deduped.push(it);
+      });
+      return deduped.slice(0, 4);
     } catch (e) {
       return [];
     }
@@ -439,13 +456,21 @@
     const iframe = document.createElement('iframe');
     iframe.src = `https://www.youtube-nocookie.com/embed/${embedPath}?${params.toString()}`;
     iframe.title = 'YouTube Player';
+    iframe.referrerPolicy = 'strict-origin-when-cross-origin';
     iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
     iframe.allowFullscreen = true;
+    iframe.addEventListener('load', () => {
+      try {
+        iframe.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 1 }), '*');
+      } catch (e) {}
+    });
 
     els.musicIframeWrap.innerHTML = '';
     els.musicIframeWrap.appendChild(iframe);
 
-    const existing = loadMusicHistory().find((h) => h.url === parsed.url);
+    const targetKey = getYouTubeKey(parsed);
+    const currentHist = loadMusicHistory();
+    const existing = currentHist.find((h) => getYouTubeKey(h.url) === targetKey);
     const initialLabel = existing && !isPlaceholderLabel(existing.label) ? existing.label : parsed.label;
 
     musicState.iframe = iframe;
@@ -460,7 +485,7 @@
     musicState.activeTitle = isPlaceholderLabel(initialLabel) ? '' : initialLabel;
     els.musicUrlInput.value = parsed.url;
 
-    const hist = loadMusicHistory().filter((h) => h.url !== parsed.url);
+    const hist = currentHist.filter((h) => getYouTubeKey(h.url) !== targetKey);
     hist.unshift({ url: parsed.url, label: initialLabel });
     saveMusicHistory(hist);
     renderMusicHistory();
@@ -492,8 +517,24 @@
     syncMusicUi();
   }
 
+  let ytListenerBound = false;
+
   function bindMusicPlayer() {
     if (!els.btnMusic || !els.musicPanel) return;
+    if (!ytListenerBound && typeof window.addEventListener === 'function') {
+      ytListenerBound = true;
+      window.addEventListener('message', (e) => {
+        if (!e || !e.origin || !/youtube(-nocookie)?\.com$/i.test(e.origin) || typeof e.data !== 'string') return;
+        try {
+          const msg = JSON.parse(e.data);
+          if (msg && msg.event === 'onError' && [101, 150, 153].includes(Number(msg.info))) {
+            musicState.playing = false;
+            syncMusicUi();
+            utils.showToast('Chủ kênh đã tắt phát nhúng trên web ngoài — hãy bấm "Xem trên YouTube" hoặc đổi bài/Nhạc có sẵn.', 3500);
+          }
+        } catch (err) {}
+      });
+    }
     renderLocalTracks();
     renderMusicHistory();
     backfillHistoryTitles();
@@ -631,4 +672,6 @@
   App.fn.setMusicPanelOpen = setMusicPanelOpen;
   App.fn.toggleMusicMute = toggleMusicMute;
   App.fn.bindMusicPlayer = bindMusicPlayer;
+  App.fn.loadYouTubeTrack = loadYouTubeTrack;
+  App.fn.loadMusicHistory = loadMusicHistory;
 })(window.QuizApp);

@@ -818,7 +818,7 @@ window.CNXHKH_QUIZ_DATA = {
           "options": {
             "A": "Kinh tế - xã hội",
             "B": "Chính trị - xã hội",
-            "C": "Kinh tế - xã hội",
+            "C": "Tư tưởng - xã hội",
             "D": "Văn hoá - xã hội"
           },
           "answer": "B",
