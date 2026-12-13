@@ -788,7 +788,7 @@
   }
 
   async function checkLatestVersion() {
-    if (!/^https?:$/i.test(location.protocol)) return;
+    if (!/^https?:$/i.test(location.protocol) || navigator.onLine === false) return;
     if (state.currentView === 'quiz' && state.session && !state.session.submitted) return;
     try {
       const res = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });

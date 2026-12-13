@@ -1,24 +1,24 @@
-const CACHE_NAME = 'on-thi-pro-v20261213-54';
+const CACHE_NAME = 'on-thi-pro-v20261213-55';
 const CORE_ASSETS = [
   './',
   './index.html',
-  './css/base.css?v=20261213-54',
-  './css/layout.css?v=20261213-54',
-  './css/views.css?v=20261213-54',
-  './css/quiz.css?v=20261213-54',
-  './data/thue.js?v=20261213-54',
-  './data/cnxhkh.js?v=20261213-54',
-  './data/tttc.js?v=20261213-54',
-  './data/qtnhtm.js?v=20261213-54',
-  './data/ttqt.js?v=20261213-54',
-  './data/cheatsheets.js?v=20261213-54',
-  './js/config.js?v=20261213-54',
-  './js/utils.js?v=20261213-54',
-  './js/views.js?v=20261213-54',
-  './js/quiz.js?v=20261213-54',
-  './js/music.js?v=20261213-54',
-  './js/main.js?v=20261213-54',
-  './manifest.json?v=20261213-54',
+  './css/base.css?v=20261213-55',
+  './css/layout.css?v=20261213-55',
+  './css/views.css?v=20261213-55',
+  './css/quiz.css?v=20261213-55',
+  './data/thue.js?v=20261213-55',
+  './data/cnxhkh.js?v=20261213-55',
+  './data/tttc.js?v=20261213-55',
+  './data/qtnhtm.js?v=20261213-55',
+  './data/ttqt.js?v=20261213-55',
+  './data/cheatsheets.js?v=20261213-55',
+  './js/config.js?v=20261213-55',
+  './js/utils.js?v=20261213-55',
+  './js/views.js?v=20261213-55',
+  './js/quiz.js?v=20261213-55',
+  './js/music.js?v=20261213-55',
+  './js/main.js?v=20261213-55',
+  './manifest.json?v=20261213-55',
   './icon.svg',
 ];
 
@@ -47,7 +47,15 @@ self.addEventListener('fetch', (event) => {
   if (req.headers.has('range') || url.pathname.includes('/music/')) return;
 
   if (url.pathname.endsWith('/version.json') || url.pathname === '/version.json') {
-    event.respondWith(fetch(req, { cache: 'no-store' }).catch(() => caches.match(req)));
+    event.respondWith(
+      fetch(req, { cache: 'no-store' }).catch(
+        () =>
+          new Response(JSON.stringify({ offline: true }), {
+            status: 503,
+            headers: { 'Content-Type': 'application/json' },
+          })
+      )
+    );
     return;
   }
 
@@ -67,7 +75,12 @@ self.addEventListener('fetch', (event) => {
           }
           return res;
         })
-        .catch(() => caches.match(req).then((m) => m || caches.match('./index.html')))
+        .catch(() =>
+          caches
+            .match(req)
+            .then((m) => m || (req.mode === 'navigate' ? caches.match('./index.html') : null))
+            .then((res) => res || Response.error())
+        )
     );
     return;
   }
@@ -76,13 +89,15 @@ self.addEventListener('fetch', (event) => {
   event.respondWith(
     caches.match(req, { ignoreSearch: false }).then((cached) => {
       if (cached) return cached;
-      return fetch(req).then((res) => {
-        if (res && res.status === 200) {
-          const clone = res.clone();
-          caches.open(CACHE_NAME).then((c) => c.put(req, clone)).catch(() => {});
-        }
-        return res;
-      });
+      return fetch(req)
+        .then((res) => {
+          if (res && res.status === 200) {
+            const clone = res.clone();
+            caches.open(CACHE_NAME).then((c) => c.put(req, clone)).catch(() => {});
+          }
+          return res;
+        })
+        .catch(() => Response.error());
     })
   );
 });
