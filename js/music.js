@@ -78,8 +78,10 @@
     try {
       const host = location.hostname;
       if (host.endsWith('github.io')) {
+        const owner = host.split('.')[0] || 'trantien2k5';
+        const repo = location.pathname.split('/').filter(Boolean)[0] || 'on-thi-trac-nghiem';
         const res = await fetch(
-          'https://api.github.com/repos/trantien2k5/on-thi-trac-nghiem-thue/contents/music'
+          `https://api.github.com/repos/${owner}/${repo}/contents/music`
         );
         if (!res.ok) return;
         const items = await res.json();
