@@ -5,15 +5,111 @@
   'use strict';
 
   const { els, state, utils } = App;
+  let smartUidSeq = 0;
+
+  function getItemKey(sessionObj, item) {
+    if (!item) return '';
+    return sessionObj && sessionObj.mode === 'smart' && item.uid ? item.uid : item.id;
+  }
+
+  function makeQuizItem(q, shouldShuffleOpts, smartTag = '', forceUid = false) {
+    let optOrder = ['A', 'B', 'C', 'D'];
+    if (shouldShuffleOpts && utils.canShuffleOptions(q)) {
+      optOrder = utils.shuffleArray(optOrder);
+    }
+    const item = { id: q.id, optOrder };
+    if (forceUid || smartTag) {
+      smartUidSeq += 1;
+      item.uid = `${q.id}#${Date.now().toString(36)}_${smartUidSeq}`;
+    }
+    if (smartTag) item.smartTag = smartTag;
+    return item;
+  }
 
   function buildSessionItems(questions, shouldShuffleOpts) {
-    return questions.map((q) => {
-      let optOrder = ['A', 'B', 'C', 'D'];
-      if (shouldShuffleOpts && utils.canShuffleOptions(q)) {
-        optOrder = utils.shuffleArray(optOrder);
-      }
-      return { id: q.id, optOrder };
+    return questions.map((q) => makeQuizItem(q, shouldShuffleOpts));
+  }
+
+  function buildSmartBatch(questionsPool, count = 15, excludeRecentIds = []) {
+    const pool = Array.isArray(questionsPool) && questionsPool.length ? questionsPool : state.ALL_QUESTIONS;
+    if (!pool.length) return [];
+    const { store, DATA } = state;
+    const progress = store.progress || {};
+    const smartStats = store.smartStats || {};
+    const smartStep = Number(store.smartStep) || 0;
+    const wrongSet = new Set(store.wrongIds || []);
+    const savedSet = new Set(store.bookmarks || []);
+    const excludeSet = new Set(excludeRecentIds || []);
+
+    // Calculate chapter weakness & coverage bonus so struggling/unexplored chapters are surfaced first
+    const chBonusMap = {};
+    (DATA && DATA.chapters ? DATA.chapters : []).forEach((ch) => {
+      const qs = ch.questions || [];
+      let done = 0;
+      let attempts = 0;
+      let wrongs = 0;
+      qs.forEach((cq) => {
+        const p = progress[cq.id];
+        if (p) {
+          done += 1;
+          attempts += (p.correct || 0) + (p.wrong || 0);
+          wrongs += p.wrong || 0;
+        }
+      });
+      const wrongRate = attempts ? wrongs / attempts : 0.25;
+      const unvisitedRate = qs.length ? 1 - done / qs.length : 0;
+      chBonusMap[ch.chapter] = Math.round(wrongRate * 90 + unvisitedRate * 50);
     });
+
+    const scored = pool.map((q) => {
+      const p = progress[q.id];
+      const st = smartStats[q.id];
+      const isWrong = wrongSet.has(q.id) || (p && p.last === 'wrong');
+      const isSaved = savedSet.has(q.id);
+      const streak = st ? Number(st.streak) || 0 : p && p.last === 'correct' ? 1 : 0;
+      const nextDue = st ? Number(st.nextDueStep) || 0 : 0;
+      const chBonus = chBonusMap[q.chapter] || 0;
+      const coreBonus = q.isCore ? 55 : 0;
+      const levelBias = q.level === 'easy' ? 40 : q.level === 'medium' ? 24 : 10;
+
+      let score = 0;
+      let tag = '';
+
+      if (isWrong) {
+        score = 1200 + ((p && p.wrong) || 1) * 140 + (isSaved ? 80 : 0) + chBonus;
+        tag = '↻ Vá câu sai';
+      } else if (streak >= 1 && smartStep >= nextDue) {
+        score = 820 + Math.min(180, (smartStep - nextDue) * 18) + (isSaved ? 90 : 0) + coreBonus;
+        tag = '🔁 Đến hạn ôn';
+      } else if (!p) {
+        score = 600 + chBonus + coreBonus + levelBias;
+        tag = '🆕 Kiến thức mới';
+      } else {
+        const untilDue = Math.max(0, nextDue - smartStep);
+        score = Math.max(10, 180 - streak * 28 - untilDue * 4 + (isSaved ? 45 : 0));
+        tag = '✅ Củng cố';
+      }
+
+      if (excludeSet.has(q.id)) score -= 2000;
+      return { q, score, tag, tie: Math.random() * 8 };
+    });
+
+    scored.sort((a, b) => (b.score - a.score) || (b.tie - a.tie));
+
+    // Lightly interleave adjacent chapters within top candidates so practice stays varied
+    const picked = [];
+    const remaining = scored.slice();
+    while (picked.length < Math.min(count, pool.length) && remaining.length) {
+      const lastCh = picked.length ? picked[picked.length - 1].q.chapter : null;
+      let pickIdx = 0;
+      if (lastCh !== null && remaining.length > 1 && remaining[0].q.chapter === lastCh) {
+        const alt = remaining.findIndex((cand, idx) => idx > 0 && idx <= 4 && cand.q.chapter !== lastCh && (remaining[0].score - cand.score) <= 120);
+        if (alt !== -1) pickIdx = alt;
+      }
+      picked.push(remaining.splice(pickIdx, 1)[0]);
+    }
+
+    return picked.map(({ q, tag }) => makeQuizItem(q, true, tag, true));
   }
 
   function commitSessionProgress(sessionObj) {
@@ -24,10 +120,11 @@
     sessionObj.items.forEach((item) => {
       const q = item && state.QUESTION_MAP[item.id];
       if (!q) return;
-      const ans = sessionObj.answers[q.id];
-      if (ans && !sessionObj.recorded[q.id]) {
+      const ansKey = getItemKey(sessionObj, item);
+      const ans = sessionObj.answers[ansKey];
+      if (ans && !sessionObj.recorded[ansKey]) {
         recordAnswerProgress(q.id, ans === q.answer);
-        sessionObj.recorded[q.id] = true;
+        sessionObj.recorded[ansKey] = true;
       }
     });
   }
@@ -41,7 +138,7 @@
     if (
       mode !== 'review' &&
       state.store.activeSession &&
-      state.store.activeSession.mode === 'practice' &&
+      (state.store.activeSession.mode === 'practice' || state.store.activeSession.mode === 'smart') &&
       !state.store.activeSession.submitted
     ) {
       commitSessionProgress(state.store.activeSession);
@@ -68,6 +165,41 @@
       }
     }
 
+    enterQuizView();
+  }
+
+  function startSmartPractice() {
+    if (!state.ALL_QUESTIONS.length) {
+      utils.showToast('Chưa có câu hỏi trong môn học này!');
+      return;
+    }
+    if (
+      state.store.activeSession &&
+      (state.store.activeSession.mode === 'practice' || state.store.activeSession.mode === 'smart') &&
+      !state.store.activeSession.submitted
+    ) {
+      commitSessionProgress(state.store.activeSession);
+    }
+
+    const items = buildSmartBatch(state.ALL_QUESTIONS, Math.min(15, state.ALL_QUESTIONS.length));
+    state.session = {
+      mode: 'smart',
+      title: 'Luyện tập thông minh',
+      items,
+      index: 0,
+      answers: {},
+      recorded: {},
+      startedAt: Date.now(),
+      durationSec: 0,
+      remainingSec: 0,
+      submitted: false,
+    };
+
+    state.store.activeSession = state.session;
+    App.saveStore();
+    if (typeof App.touchRecentSubject === 'function') {
+      App.touchRecentSubject(state.currentSubject.id);
+    }
     enterQuizView();
   }
 
@@ -347,9 +479,11 @@
       return;
     }
 
-    const userAns = s.answers[q.id];
+    const itemKey = getItemKey(s, item);
+    const userAns = s.answers[itemKey];
+    const isPracticeLike = s.mode === 'practice' || s.mode === 'smart';
     const showFeedback =
-      s.submitted || (s.mode === 'practice' && state.store.settings.instantFeedback && Boolean(userAns));
+      s.submitted || (isPracticeLike && state.store.settings.instantFeedback && Boolean(userAns));
     const showExp = showFeedback && Boolean(state.showExpDetail);
 
     if (els.appShell) {
@@ -363,14 +497,11 @@
     els.qbarMapLabel.textContent = `${s.index + 1}/${total}`;
 
     const tags = [];
-    const cat = App.getQuestionCategory(q);
-    if (q.level === 'easy') tags.push('<span class="q-tag q-tag-easy">Cơ bản</span>');
-    else if (q.level === 'medium') tags.push('<span class="q-tag q-tag-med">Trung bình</span>');
-    else if (q.level === 'hard') tags.push('<span class="q-tag q-tag-hard">Nâng cao</span>');
+    if (s.mode === 'smart') {
+      tags.push(`<span class="q-tag q-tag-mode">${utils.escapeHtml(item.smartTag || '🧠 Tự động')}</span>`);
+    }
     if (q.isCore) tags.push('<span class="q-tag q-tag-core">Trọng tâm</span>');
     if (q.lawUpdated) tags.push('<span class="q-tag q-tag-law">Luật mới</span>');
-    if (cat.isFormula) tags.push('<span class="q-tag q-tag-formula">Tính toán</span>');
-    if (cat.isTrap) tags.push('<span class="q-tag q-tag-trap">So sánh</span>');
     if (s.mode === 'review') tags.push('<span class="q-tag q-tag-mode">Xem lại</span>');
     els.quizTags.innerHTML = tags.join('<span class="q-tag-sep">·</span>');
 
@@ -394,7 +525,7 @@
           cls += ' selected';
         }
 
-        const disabled = s.submitted || (showFeedback && s.mode === 'practice') ? 'disabled' : '';
+        const disabled = s.submitted || (showFeedback && isPracticeLike) ? 'disabled' : '';
         return `
           <button class="${cls}" data-orig="${origLetter}" ${disabled}>
             <span class="option-letter">${dispLetter}.</span>
@@ -496,7 +627,9 @@
 
     els.btnPrevQ.disabled = s.index === 0;
     const isLast = s.index === total - 1;
-    if (isLast && !s.submitted) {
+    if (s.mode === 'smart' && !s.submitted) {
+      els.btnNextLabel.textContent = 'Câu tiếp';
+    } else if (isLast && !s.submitted) {
       els.btnNextLabel.textContent = s.mode === 'exam' ? 'Nộp bài' : 'Kết thúc';
     } else if (isLast && s.submitted) {
       els.btnNextLabel.textContent = 'Kết quả';
@@ -526,6 +659,79 @@
     }
   }
 
+  function updateSmartAfterAnswer(s, q, isRight) {
+    const { store } = state;
+    if (!store.smartStats || typeof store.smartStats !== 'object') store.smartStats = {};
+    store.smartStep = (Number(store.smartStep) || 0) + 1;
+
+    const prev = store.smartStats[q.id] || { streak: 0, ease: 2.0, lastAt: 0, nextDueStep: 0 };
+    if (isRight) {
+      const nextStreak = prev.streak + 1;
+      const nextEase = Math.min(3.0, (prev.ease || 2.0) + 0.15);
+      const gap =
+        nextStreak === 1 ? 4 : nextStreak === 2 ? 10 : Math.round(10 * Math.pow(nextEase, nextStreak - 2));
+      store.smartStats[q.id] = {
+        streak: nextStreak,
+        ease: Number(nextEase.toFixed(2)),
+        lastAt: Date.now(),
+        nextDueStep: store.smartStep + gap,
+      };
+    } else {
+      const nextEase = Math.max(1.3, (prev.ease || 2.0) - 0.3);
+      store.smartStats[q.id] = {
+        streak: 0,
+        ease: Number(nextEase.toFixed(2)),
+        lastAt: Date.now(),
+        nextDueStep: store.smartStep + 3,
+      };
+
+      // Re-insert this missed question after 3 upcoming items with freshly shuffled options
+      const upcoming5 = s.items.slice(s.index + 1, s.index + 6);
+      if (!upcoming5.some((it) => it && it.id === q.id)) {
+        const insertAt = Math.min(s.items.length, s.index + 4);
+        s.items.splice(insertAt, 0, makeQuizItem(q, true, '↻ Lặp lại câu vừa sai', true));
+      }
+
+      // Reinforce with 1 question from the same weak chapter right after if next item is a different chapter
+      const nextItem = s.items[s.index + 1];
+      if (nextItem && state.QUESTION_MAP[nextItem.id] && state.QUESTION_MAP[nextItem.id].chapter !== q.chapter) {
+        const chObj = state.CHAPTER_MAP[q.chapter];
+        const upcomingIds = new Set(s.items.slice(s.index, s.index + 7).map((it) => it.id));
+        const chCandidates = (chObj && chObj.questions ? chObj.questions : []).filter((cq) => !upcomingIds.has(cq.id));
+        if (chCandidates.length) {
+          const picked = buildSmartBatch(chCandidates, 1, [])[0];
+          if (picked) {
+            picked.smartTag = '🎯 Củng cố cùng chương';
+            s.items.splice(Math.min(s.items.length, s.index + 2), 0, picked);
+          }
+        }
+      }
+    }
+
+    // Continuously top up next optimal batch when approaching end of queue
+    if (s.index >= s.items.length - 3) {
+      const recentIds = s.items.slice(Math.max(0, s.index - 4)).map((it) => it.id);
+      const nextBatch = buildSmartBatch(state.ALL_QUESTIONS, 10, recentIds);
+      if (nextBatch.length) {
+        s.items.push(...nextBatch);
+      }
+    }
+
+    // Keep rolling window bounded so activeSession stays compact across marathon sessions
+    if (s.items.length > 90 && s.index > 40) {
+      const dropCount = 35;
+      const dropped = s.items.splice(0, dropCount);
+      s.index -= dropCount;
+      dropped.forEach((d) => {
+        const dk = getItemKey(s, d);
+        if (dk && dk !== d.id) {
+          delete s.answers[dk];
+          delete s.recorded[dk];
+        }
+      });
+    }
+  }
+
   function selectOption(origLetter, targetIdx = null) {
     const s = state.session;
     if (!s || s.submitted) return;
@@ -551,23 +757,33 @@
       return;
     }
 
-    if (s.mode === 'practice' && state.store.settings.instantFeedback && s.answers[q.id]) {
+    const ansKey = getItemKey(s, item);
+    const isPracticeLike = s.mode === 'practice' || s.mode === 'smart';
+    if (isPracticeLike && state.store.settings.instantFeedback && s.answers[ansKey]) {
       return;
     }
 
     if (!s.recorded || typeof s.recorded !== 'object') {
       s.recorded = {};
     }
-    s.answers[q.id] = origLetter;
+    s.answers[ansKey] = origLetter;
     const isRight = origLetter === q.answer;
 
-    if (s.mode === 'practice' && state.store.settings.instantFeedback) {
-      if (!s.recorded[q.id]) {
+    if (isPracticeLike && state.store.settings.instantFeedback) {
+      if (!s.recorded[ansKey]) {
         recordAnswerProgress(q.id, isRight);
-        s.recorded[q.id] = true;
+        s.recorded[ansKey] = true;
+      }
+      if (s.mode === 'smart') {
+        updateSmartAfterAnswer(s, q, isRight);
       }
       utils.haptic(isRight ? 18 : [35, 35, 35]);
     } else {
+      if (s.mode === 'smart' && !s.recorded[ansKey]) {
+        recordAnswerProgress(q.id, isRight);
+        s.recorded[ansKey] = true;
+        updateSmartAfterAnswer(s, q, isRight);
+      }
       utils.haptic(12);
     }
 
@@ -579,7 +795,7 @@
 
     clearTimeout(state.autoAdvanceTimer);
     if (state.store.settings.autoAdvance && s.index < s.items.length - 1) {
-      const shouldInstantExam = !state.store.settings.instantFeedback;
+      const shouldInstantExam = !state.store.settings.instantFeedback && s.mode !== 'smart';
       if (shouldInstantExam) {
         state.autoAdvanceTimer = setTimeout(() => goQuestion(s.index + 1), 320);
       } else if (isRight) {
@@ -649,6 +865,17 @@
       submitSession();
       return;
     }
+    if (s.mode === 'smart' && s.index >= s.items.length - 1 && !s.submitted) {
+      const recentIds = s.items.slice(Math.max(0, s.index - 4)).map((it) => it.id);
+      const more = buildSmartBatch(state.ALL_QUESTIONS, 10, recentIds);
+      if (more.length) {
+        s.items.push(...more);
+        state.store.activeSession = s;
+        App.saveStore();
+        goQuestion(s.index + 1);
+        return;
+      }
+    }
     const isLast = s.index === s.items.length - 1;
     if (!isLast) {
       goQuestion(s.index + 1);
@@ -681,7 +908,7 @@
     s.items.forEach((item) => {
       const q = item && state.QUESTION_MAP[item.id];
       if (!q) return;
-      const ans = s.answers[q.id];
+      const ans = s.answers[getItemKey(s, item)];
       if (!chStats[q.chapter]) {
         chStats[q.chapter] = { chapter: q.chapter, total: 0, correct: 0 };
       }
@@ -782,12 +1009,13 @@
   function buildMapGridHtml() {
     const s = state.session;
     if (!s) return '';
-    const showFeedback = s.submitted || (s.mode === 'practice' && state.store.settings.instantFeedback);
+    const showFeedback =
+      s.submitted || ((s.mode === 'practice' || s.mode === 'smart') && state.store.settings.instantFeedback);
     return s.items
       .map((item, idx) => {
         const q = item && state.QUESTION_MAP[item.id];
         if (!q) return '';
-        const ans = s.answers[q.id];
+        const ans = s.answers[getItemKey(s, item)];
         const cls = ['map-cell'];
         if (idx === s.index) cls.push('current');
         if (ans) {
@@ -870,6 +1098,8 @@
   Object.assign(App.fn, {
     commitSessionProgress,
     startSession,
+    startSmartPractice,
+    buildSmartBatch,
     resumeSavedSession,
     enterQuizView,
     startExamTimer,

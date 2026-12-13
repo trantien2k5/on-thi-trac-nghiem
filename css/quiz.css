@@ -1157,109 +1157,83 @@
 }
 
 /* ==========================================================================
-   Flat Printed Exam Paper Mode (Giấy trắng mực đen) & A4 Exam Sheet
+   Quiz Paper Card (Câu hỏi & Đáp án trắng–đen) + Colorful UI Chrome & Buttons
    ========================================================================== */
 .app-shell.in-quiz {
   --paper-bg: #ffffff;
-  --paper-desk: #f4f4f5;
   --paper-ink: #111111;
   --paper-muted: #52525b;
-  --paper-line: #e4e4e7;
+  --paper-line: #d4d4d8;
   --paper-soft: #f4f4f5;
-  background: var(--paper-bg) !important;
+  background: var(--paper-bg);
 }
 
 [data-theme="dark"] .app-shell.in-quiz {
-  --paper-bg: #141414;
-  --paper-desk: #0a0a0c;
+  --paper-bg: #16181d;
   --paper-ink: #f4f4f5;
   --paper-muted: #a1a1aa;
-  --paper-line: #2e2e32;
-  --paper-soft: #1f1f23;
+  --paper-line: #2e323c;
+  --paper-soft: #222630;
 }
 
-.app-shell.in-quiz .top-bar {
-  background: var(--paper-bg);
-  border-bottom-color: var(--paper-line);
-  color: var(--paper-ink);
+.app-shell.in-quiz .top-bar-inner {
+  gap: 6px;
+  min-height: 48px;
+  height: auto;
+  padding-top: 6px;
+  padding-bottom: 6px;
 }
 .app-shell.in-quiz .brand-title {
-  font-size: 0.87rem;
-  font-weight: 700;
-  line-height: 1.24;
+  font-size: 0.9rem;
+  font-weight: 800;
+  line-height: 1.26;
   white-space: normal;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
 }
 .app-shell.in-quiz .top-bar-actions {
-  gap: 0;
+  gap: 2px;
 }
 .app-shell.in-quiz .top-bar .icon-btn {
-  width: 33px;
-  height: 33px;
-  color: var(--paper-ink);
-}
-.app-shell.in-quiz .quiz-progress-fill {
-  background: var(--paper-ink);
+  width: 34px;
+  height: 34px;
 }
 
-/* Single clean top line: Chapter on left, plain text tags on right */
+/* Colorful chapter label & tag pills above the paper card */
 .app-shell.in-quiz .quiz-meta-bar {
-  margin: 0 0 12px;
-  padding: 0 2px 8px;
-  border-bottom: 1px solid var(--paper-line);
-  gap: 6px;
+  margin: 0 0 10px;
+  padding: 2px 2px 0;
+  gap: 8px;
 }
 .app-shell.in-quiz .quiz-counter {
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: var(--paper-muted);
+  font-size: 0.81rem;
+  font-weight: 800;
+  color: var(--primary);
 }
 .app-shell.in-quiz .quiz-tags {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-size: 0.75rem;
-  color: var(--paper-muted);
+  flex-wrap: wrap;
 }
-.app-shell.in-quiz .q-tag,
-.app-shell.in-quiz .q-tag-easy,
-.app-shell.in-quiz .q-tag-med,
-.app-shell.in-quiz .q-tag-hard,
-.app-shell.in-quiz .q-tag-core,
-.app-shell.in-quiz .q-tag-law,
-.app-shell.in-quiz .q-tag-formula,
-.app-shell.in-quiz .q-tag-trap,
-.app-shell.in-quiz .q-tag-mode {
-  background: transparent;
-  border: none;
-  padding: 0;
-  border-radius: 0;
-  font-size: 0.74rem;
-  font-weight: 600;
-  color: var(--paper-muted);
-}
-.app-shell.in-quiz .q-tag-core {
-  color: var(--paper-ink);
-  font-weight: 800;
+.app-shell.in-quiz .q-tag {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
 }
 .app-shell.in-quiz .q-tag-sep {
-  color: var(--paper-line);
-  font-weight: 700;
+  display: none;
 }
 
-/* Remove floating box & giant gray vertical gap on mobile */
-.app-shell.in-quiz .question-stage {
-  margin-top: 0 !important;
-  margin-bottom: 0 !important;
-}
+/* Unwrapped flat container ONLY for Question + Separated 4 Options */
 .app-shell.in-quiz .question-card {
   background: transparent;
   border: none;
   border-radius: 0;
   box-shadow: none;
-  padding: 4px 2px 10px;
+  padding: 4px 2px 6px;
 }
 .app-shell.in-quiz .question-chapter-lbl:empty,
 .app-shell.in-quiz .question-chapter-lbl {
@@ -1268,184 +1242,164 @@
 .app-shell.in-quiz .question-text {
   color: var(--paper-ink);
   font-weight: 400;
-  font-size: 0.98rem;
-  line-height: 1.58;
-  margin: 0 0 14px;
+  font-size: 1rem;
+  line-height: 1.56;
+  margin: 0 0 16px;
 }
 .app-shell.in-quiz .question-text strong {
   font-weight: 800;
   color: var(--paper-ink);
 }
 
-/* Flat printed A. B. C. D. 1-column rows without inner boxes or circles */
+/* 4 distinctly separated B&W option cards (easy to scan) */
 .app-shell.in-quiz .options-list {
   display: flex;
   flex-direction: column;
-  gap: 0;
-  border-top: 1px solid var(--paper-line);
+  gap: 10px;
+  border-top: none;
 }
 .app-shell.in-quiz .option-btn {
-  background: transparent;
-  border: none;
-  border-bottom: 1px solid var(--paper-line);
-  border-radius: 0;
+  background: var(--paper-bg);
+  border: 1.5px solid var(--paper-line);
+  border-radius: 12px;
   color: var(--paper-ink);
-  padding: 11px 6px;
-  min-height: 44px;
-  gap: 8px;
-  font-size: 0.92rem;
+  padding: 12px 13px;
+  min-height: 48px;
+  gap: 11px;
+  font-size: 0.93rem;
   line-height: 1.48;
   font-weight: 400;
-  transition: background 0.12s;
+  box-shadow: none;
+  transition: background 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
 }
 .app-shell.in-quiz .option-btn:active:not(:disabled) {
-  transform: none;
+  transform: scale(0.99);
   background: var(--paper-soft);
 }
 .app-shell.in-quiz .option-btn .option-letter {
-  width: 24px;
-  height: 22px;
-  border-radius: 3px;
-  background: transparent;
-  border: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: var(--paper-soft);
+  border: 1px solid var(--paper-line);
   color: var(--paper-ink);
-  font-size: 0.9rem;
+  font-size: 0.84rem;
   font-weight: 800;
-  margin-top: 0;
-  justify-content: flex-start;
+  margin-top: 1px;
+  justify-content: center;
 }
 .app-shell.in-quiz .option-btn.selected {
   background: var(--paper-soft);
-  border-bottom-color: var(--paper-line);
-  box-shadow: inset 3px 0 0 var(--paper-ink);
-  padding-left: 10px;
+  border-color: var(--paper-ink);
+  box-shadow: inset 3.5px 0 0 var(--paper-ink);
+  padding: 12px 13px;
   font-weight: 600;
+  color: var(--paper-ink);
 }
 .app-shell.in-quiz .option-btn.selected .option-letter {
   background: var(--paper-ink);
+  border-color: var(--paper-ink);
   color: var(--paper-bg);
-  justify-content: center;
 }
 .app-shell.in-quiz .option-btn.correct {
   background: var(--paper-soft);
-  box-shadow: inset 3px 0 0 var(--paper-ink);
-  padding-left: 10px;
+  border-color: var(--paper-ink);
+  box-shadow: inset 4px 0 0 var(--paper-ink);
+  padding: 12px 13px;
   font-weight: 700;
+  color: var(--paper-ink);
 }
 .app-shell.in-quiz .option-btn.correct .option-letter {
   background: var(--paper-ink);
+  border-color: var(--paper-ink);
   color: var(--paper-bg);
-  justify-content: center;
 }
 .app-shell.in-quiz .option-btn.wrong {
-  background: transparent;
-  box-shadow: inset 3px 0 0 var(--paper-muted);
-  padding-left: 10px;
-  opacity: 0.62;
+  background: var(--paper-bg);
+  border: 1.5px dashed var(--paper-muted);
+  box-shadow: none;
+  padding: 12px 13px;
+  opacity: 0.72;
+  color: var(--paper-ink);
+}
+.app-shell.in-quiz .option-btn.wrong .option-letter {
+  background: var(--paper-bg);
+  border: 1.5px solid var(--paper-muted);
+  color: var(--paper-muted);
+  text-decoration: line-through;
 }
 .app-shell.in-quiz .option-btn.wrong .option-content {
   text-decoration: line-through;
+  color: var(--paper-muted);
+}
+.app-shell.in-quiz .option-btn.dimmed {
+  opacity: 0.65;
+}
+
+@media (max-width: 959px) {
+  .app-shell.in-quiz:not(.in-exam-a4):not(.has-media-dock):not(.has-feedback) .question-stage {
+    margin-top: auto;
+    margin-bottom: auto;
+    padding: 4px 0 12px;
+  }
 }
 
 .app-shell.in-quiz .swipe-hint {
   display: none !important;
 }
 
-/* Monochrome explanation & bottom controls */
+/* Colorful feedback pill, explain button & bottom action bar */
 .app-shell.in-quiz .quiz-quick-result {
-  border-top: none;
   margin-top: 12px;
-  padding-top: 4px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border-strong);
 }
-.app-shell.in-quiz .exp-badge {
-  border-radius: 3px;
+.app-shell.in-quiz .quiz-quick-ans {
+  font-weight: 800;
+  color: var(--primary);
 }
 .app-shell.in-quiz .exp-badge.ok {
-  background: var(--paper-ink);
-  color: var(--paper-bg);
+  border: 1px solid rgba(22, 163, 74, 0.35);
 }
 .app-shell.in-quiz .exp-badge.bad {
-  background: var(--paper-bg);
-  color: var(--paper-ink);
-  border: 1px solid var(--paper-ink);
+  border: 1px solid rgba(220, 38, 38, 0.35);
 }
-.app-shell.in-quiz .btn-exp-pill,
-.app-shell.in-quiz .exp-close-pill,
-.app-shell.in-quiz .exp-more-btn {
-  background: var(--paper-bg);
-  color: var(--paper-ink);
-  border: 1px solid var(--paper-ink);
-  border-radius: 4px;
+.app-shell.in-quiz .btn-exp-pill {
+  background: var(--primary-soft);
+  color: var(--primary);
+  border: 1.5px solid var(--primary-border);
+  box-shadow: var(--shadow-xs);
+  padding: 6px 12px;
 }
-.app-shell.in-quiz .explanation-box {
-  background: var(--paper-soft);
-  border: none;
-  border-left: 3px solid var(--paper-ink);
-  border-radius: 0;
-  padding: 12px 12px;
-  color: var(--paper-ink);
+.app-shell.in-quiz .btn-exp-pill.active {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
 }
-.app-shell.in-quiz .exp-reason-item,
-.app-shell.in-quiz .exp-reason-item.is-right,
-.app-shell.in-quiz .exp-reason-item.is-wrong.is-user-pick {
-  background: var(--paper-bg);
-  border: none;
-  border-bottom: 1px solid var(--paper-line);
-  border-left: 2px solid var(--paper-line);
-  border-radius: 0;
-  padding: 7px 9px;
+.app-shell.in-quiz .qbar-btn {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
 }
-.app-shell.in-quiz .exp-reason-item.is-right {
-  border-left: 3px solid var(--paper-ink);
-}
-.app-shell.in-quiz .exp-reason-item.is-right .exp-reason-letter {
-  background: var(--paper-ink);
-  border-color: var(--paper-ink);
-  color: var(--paper-bg);
-}
-.app-shell.in-quiz .exp-reason-item.is-right .exp-reason-badge {
-  color: var(--paper-ink);
-}
-.app-shell.in-quiz .exp-reason-item.is-wrong .exp-reason-badge {
-  color: var(--paper-muted);
-}
-.app-shell.in-quiz .exp-reason-item.is-wrong.is-user-pick .exp-reason-letter {
-  background: var(--paper-bg);
-  border: 1px dashed var(--paper-ink);
-  color: var(--paper-ink);
-}
-.app-shell.in-quiz .law-update-alert {
-  background: var(--paper-bg);
-  border: 1px solid var(--paper-line);
-  border-left: 3px solid var(--paper-ink);
-  border-radius: 0;
-}
-.app-shell.in-quiz .law-alert-title {
-  color: var(--paper-ink);
-}
-
-.app-shell.in-quiz .quiz-bottom-bar {
-  background: var(--paper-bg);
-  border-top: 1px solid var(--paper-line);
+.app-shell.in-quiz .qbar-btn.bookmarked {
+  background: var(--warning-soft);
+  border-color: var(--warning-border);
+  color: var(--warning);
 }
 .app-shell.in-quiz .qbar-grid {
-  background: var(--paper-soft);
-  color: var(--paper-ink);
-  border-radius: 4px;
+  background: var(--primary-soft);
+  border-color: var(--primary-border);
+  color: var(--primary);
 }
 .app-shell.in-quiz .qbar-next {
-  background: var(--paper-ink);
-  color: var(--paper-bg);
-  border-radius: 4px;
-}
-.app-shell.in-quiz .exam-timer:not(.urgent) {
-  background: var(--paper-soft);
-  color: var(--paper-ink);
-  border-color: var(--paper-line);
+  background: linear-gradient(135deg, var(--primary), #1d4ed8);
+  border-color: var(--primary);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.28);
 }
 
 /* ==========================================================================
-   A4 Exam Paper Layout (Chế độ Thi thử: Tờ giấy thi A4 chuẩn, không bọc khung)
+   A4 Exam Paper Layout (Chế độ Thi thử: Đề thi A4 trắng–đen, nút & chấm điểm có màu)
    ========================================================================== */
 .app-shell.in-exam-a4 .quiz-meta-bar {
   display: none !important;
@@ -1454,8 +1408,11 @@
   width: 100%;
   max-width: 780px;
   margin: 0 auto;
-  background: var(--paper-bg);
+  background: transparent;
   color: var(--paper-ink);
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
   padding: 6px 2px 24px;
 }
 
@@ -1467,9 +1424,9 @@
 }
 .a4-paper-org {
   font-size: 0.72rem;
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: 0.06em;
-  color: var(--paper-muted);
+  color: var(--primary);
   margin-bottom: 3px;
 }
 .a4-paper-title {
@@ -1507,7 +1464,7 @@
   border-bottom: none;
 }
 .a4-q.is-focused {
-  box-shadow: inset 3px 0 0 var(--paper-ink);
+  box-shadow: inset 3px 0 0 var(--primary);
   padding-left: 10px;
 }
 .a4-q-head {
@@ -1532,34 +1489,42 @@
 }
 .a4-q-bm {
   flex-shrink: 0;
-  width: 26px;
-  height: 26px;
-  border-radius: 3px;
-  border: none;
-  background: transparent;
-  color: var(--paper-muted);
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-muted);
   font-size: 0.92rem;
   line-height: 1;
+  transition: transform 0.1s, background 0.15s;
+}
+.a4-q-bm:active {
+  transform: scale(0.92);
 }
 .a4-q-bm.active {
-  color: var(--paper-ink);
+  background: var(--warning-soft);
+  border-color: var(--warning-border);
+  color: var(--warning);
 }
 
 .a4-opts {
+  gap: 5px !important;
   border-top: none !important;
 }
 .a4-opt-btn {
-  padding: 8px 6px !important;
-  min-height: 38px !important;
+  padding: 8px 10px !important;
+  min-height: 40px !important;
   font-size: var(--opt-font, 0.9rem) !important;
-  border-bottom: none !important;
+  border-radius: 8px !important;
 }
 
 .a4-q-graded {
   margin-top: 8px;
-  padding: 8px 10px;
-  border-left: 3px solid var(--paper-ink);
-  background: var(--paper-soft);
+  padding: 9px 11px;
+  border-left: 3.5px solid var(--primary);
+  background: var(--surface-2);
+  border-radius: 0 10px 10px 0;
 }
 .a4-q-graded-head {
   display: flex;
@@ -1570,17 +1535,17 @@
 }
 .a4-q-correct-ans {
   font-size: 0.8rem;
-  color: var(--paper-ink);
+  color: var(--primary);
 }
 .a4-q-exp {
   font-size: 0.82rem;
   line-height: 1.5;
-  color: var(--paper-ink);
+  color: var(--text);
 }
 .a4-q-ref {
   margin-top: 5px;
   font-size: 0.74rem;
-  color: var(--paper-muted);
+  color: var(--text-secondary);
 }
 .a4-paper-end {
   text-align: center;
@@ -1607,35 +1572,14 @@
 .app-shell.in-exam-a4 .quiz-bottom-bar:not(.hidden) {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 }
-.app-shell.in-quiz .map-cell.answered {
-  background: var(--paper-ink);
-  color: var(--paper-bg);
-  border-color: var(--paper-ink);
-}
-.app-shell.in-quiz .map-cell.current {
-  border-color: var(--paper-ink);
-  box-shadow: inset 0 0 0 1.5px var(--paper-ink);
-}
-.app-shell.in-quiz .map-cell.correct {
-  background: var(--paper-soft);
-  color: var(--paper-ink);
-  border-color: var(--paper-ink);
-}
-.app-shell.in-quiz .map-cell.wrong {
-  background: var(--paper-bg);
-  color: var(--paper-muted);
-  border: 1.5px dashed var(--paper-ink);
-}
 
 @media (min-width: 960px) {
-  .app-shell.in-quiz {
-    background: var(--paper-desk) !important;
-  }
   .app-shell.in-quiz .question-card {
-    background: var(--paper-bg);
-    border: 1px solid var(--paper-line);
-    border-radius: 4px;
-    padding: 22px 26px;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 8px 4px;
   }
   .app-shell.in-exam-a4 .quiz-pc-layout {
     grid-template-columns: minmax(0, 1fr) 268px;
@@ -1645,17 +1589,10 @@
     padding: 4px 6px 20px;
   }
   .app-shell.in-exam-a4 .a4-paper {
-    border: 1px solid var(--paper-line);
-    border-radius: 2px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: var(--shadow-md);
     padding: 28px 34px 36px;
-  }
-  .app-shell.in-quiz .quiz-bottom-bar:not(.hidden),
-  .app-shell.in-quiz .pc-map-card,
-  .app-shell.in-quiz .quiz-pc-exp-col {
-    background: var(--paper-bg);
-    border-color: var(--paper-line);
-    border-radius: 4px;
   }
   .app-shell.in-exam-a4 .quiz-bottom-bar:not(.hidden) {
     grid-template-columns: minmax(0, 1fr);

@@ -470,7 +470,7 @@ window.SUBJECT_CHEATSHEETS = {
           {
             name: 'Cấu trúc đề thi cuối kỳ & Giáo trình chính',
             formula: '60% Cuối kỳ: Trắc nghiệm ĐỀ ĐÓNG — 50 câu / 75 phút (40% Quá trình)',
-            note: 'Môn 45 tiết, 6 chương, nặng lý thuyết pháp lý & chứng từ. Giáo trình chính: Trần Hoàng Ngân (thay thế: Nguyễn Văn Tiến). Chương 2 là chương DUY NHẤT có bài tập (tính tỷ giá chéo).'
+            note: 'Môn 45 tiết, 6 chương, nặng lý thuyết pháp lý & chứng từ. Giáo trình chính: Trần Hoàng Ngân (thay thế: Nguyễn Văn Tiến). Chương 2 là trọng tâm bài tập tính toán (tỷ giá chéo, kỳ hạn); Chương 5 có thêm tính chi phí vốn & ngày đáo hạn Nhờ thu/L/C.'
           },
           {
             name: 'Bẫy Ch.1: Biên giới hải quan, Phạm vi môn học & Tiền tệ TTQT',

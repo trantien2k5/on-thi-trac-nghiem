@@ -9,8 +9,8 @@
       id: 'thue',
       icon: '🏛️',
       label: 'Môn Thuế',
-      headerTitle: 'Ôn Thi Thuế',
-      headerBadge: 'Luật 2025–26',
+      headerTitle: 'Môn Thuế',
+      headerBadge: '231 câu',
       heroPill: '⚡ Đã đối chiếu luật 2025–2026',
       heroTitle: 'Luyện Thi Trắc Nghiệm Môn Thuế',
       heroSub: '231 câu hỏi chuẩn đề cương • Kèm giải thích & căn cứ pháp lý mới nhất',
@@ -22,7 +22,7 @@
       id: 'cnxhkh',
       icon: '📘',
       label: 'CNXHKH',
-      headerTitle: 'Ôn Thi CNXHKH',
+      headerTitle: 'CNXHKH',
       headerBadge: '94 câu',
       heroPill: '📘 Đề cương ôn tập có đáp án',
       heroTitle: 'Luyện Thi Trắc Nghiệm CNXHKH',
@@ -35,7 +35,7 @@
       id: 'tttc',
       icon: '💹',
       label: 'Thị trường tài chính',
-      headerTitle: 'Ôn Thi TTTC',
+      headerTitle: 'Thị trường tài chính',
       headerBadge: '223 câu',
       heroPill: '🎯 135 câu trọng tâm 9+ • Tổng 223 câu tinh gọn',
       heroTitle: 'Luyện Thi Trắc Nghiệm Thị Trường Tài Chính',
@@ -48,8 +48,8 @@
       id: 'qtnhtm',
       icon: '🏦',
       label: 'Quản trị NHTM',
-      headerTitle: 'Quản Trị NHTM',
-      headerBadge: '81 câu • Tự luận',
+      headerTitle: 'Quản trị NHTM',
+      headerBadge: '81 câu',
       heroPill: '✍️ Sổ tay Tự luận 9 Chương + 81 câu bản chất',
       heroTitle: 'Ôn Thi Bản Chất & Tự Luận Quản Trị NHTM',
       heroSub: 'Chắt lọc Slide HK1 2026–2027 (Ch.1–Ch.9): bản chất đánh đổi, công thức bài tập & dàn ý tự luận điểm cao',
@@ -61,11 +61,11 @@
       id: 'ttqt',
       icon: '🌐',
       label: 'Thanh toán quốc tế',
-      headerTitle: 'Ôn Thi TTQT',
-      headerBadge: 'Đề đóng 50 câu • 75p',
+      headerTitle: 'Thanh toán quốc tế',
+      headerBadge: '270 câu',
       heroPill: '🎓 Chuẩn bài giảng cô Linh (Buổi 1–11) + ICC',
       heroTitle: 'Ôn Thi Trắc Nghiệm Thanh Toán Quốc Tế',
-      heroSub: 'Học trước kiến thức theo chương/bộ đề • Bộ cơ bản, 4 đề thi thử 50 câu (chuẩn VHU) & bẫy thi 9+',
+      heroSub: '270 câu hỏi • 6 chương • Kèm bài giảng kiến thức từng chương & thi thử 50 câu / 75 phút',
       legalTitle: 'Nguồn bài giảng, giáo trình & tập quán quốc tế',
       storageKey: 'ttqt_quiz_vn_2026_v1',
       data: window.TTQT_QUIZ_DATA,
@@ -81,14 +81,116 @@
   const RECENT_SUBJECTS_KEY = 'quiz_recent_subjects_v1';
 
   /* ------------------------------------------------------------------
-     Safe storage layer: localStorage -> sessionStorage -> memory.
-     Never throws, frees our own non-essential keys when the quota is full.
+     Upgraded Persistent Storage: IndexedDB (durable, large quota) +
+     localStorage (sync fast path) -> sessionStorage -> memory.
+     Never deletes existing localStorage on quota error; always mirrors to IDB.
      ------------------------------------------------------------------ */
+  const IDB_NAME = 'on_thi_trac_nghiem_idb_v1';
+  const IDB_STORE = 'kv';
   const memoryStorage = {};
+  const idbMirror = {};
+  const idbPreferKeys = {};
+  const writtenThisSession = {};
   const FREEABLE_KEYS = ['quiz_yt_music_history_v1'];
+
+  const idb = {
+    supported: typeof window !== 'undefined' && Boolean(window.indexedDB),
+    broken: false,
+    dbPromise: null,
+    open() {
+      if (!this.supported || this.broken) return Promise.resolve(null);
+      if (this.dbPromise) return this.dbPromise;
+      this.dbPromise = new Promise((resolve) => {
+        try {
+          const req = window.indexedDB.open(IDB_NAME, 1);
+          req.onupgradeneeded = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains(IDB_STORE)) {
+              db.createObjectStore(IDB_STORE, { keyPath: 'key' });
+            }
+          };
+          req.onsuccess = () => {
+            const db = req.result;
+            db.onversionchange = () => {
+              try { db.close(); } catch (e) {}
+              this.dbPromise = null;
+            };
+            resolve(db);
+          };
+          req.onerror = () => {
+            this.broken = true;
+            resolve(null);
+          };
+          req.onblocked = () => resolve(null);
+        } catch (e) {
+          this.broken = true;
+          resolve(null);
+        }
+      });
+      return this.dbPromise;
+    },
+    async put(key, val, lsOk) {
+      const db = await this.open();
+      if (!db) return false;
+      return new Promise((resolve) => {
+        try {
+          const tx = db.transaction(IDB_STORE, 'readwrite');
+          tx.objectStore(IDB_STORE).put({ key, val, lsOk: Boolean(lsOk), ts: Date.now() });
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => {
+            this.broken = true;
+            resolve(false);
+          };
+        } catch (e) {
+          this.broken = true;
+          resolve(false);
+        }
+      });
+    },
+    async del(key) {
+      const db = await this.open();
+      if (!db) return false;
+      return new Promise((resolve) => {
+        try {
+          const tx = db.transaction(IDB_STORE, 'readwrite');
+          tx.objectStore(IDB_STORE).delete(key);
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(false);
+        } catch (e) {
+          resolve(false);
+        }
+      });
+    },
+    async getAll() {
+      const db = await this.open();
+      if (!db) return [];
+      return new Promise((resolve) => {
+        try {
+          const tx = db.transaction(IDB_STORE, 'readonly');
+          const req = tx.objectStore(IDB_STORE).getAll();
+          req.onsuccess = () => resolve(Array.isArray(req.result) ? req.result : []);
+          req.onerror = () => resolve([]);
+        } catch (e) {
+          resolve([]);
+        }
+      });
+    },
+  };
+
+  function getUpdatedAtFromRaw(raw) {
+    if (!raw || typeof raw !== 'string' || raw[0] !== '{') return 0;
+    try {
+      const parsed = JSON.parse(raw);
+      return Number(parsed && parsed.updatedAt) || 0;
+    } catch (e) {
+      return 0;
+    }
+  }
+
   const storage = {
-    mode: 'local', // 'local' | 'session' | 'memory'
+    mode: 'local', // 'local' | 'idb' | 'session' | 'memory'
     lastError: '',
+    hydrated: false,
     area(name) {
       try {
         return window[name] || null;
@@ -97,6 +199,9 @@
       }
     },
     get(key) {
+      if (idbPreferKeys[key] && Object.prototype.hasOwnProperty.call(idbMirror, key)) {
+        return idbMirror[key];
+      }
       for (const name of ['localStorage', 'sessionStorage']) {
         try {
           const a = this.area(name);
@@ -104,6 +209,7 @@
           if (v !== null && v !== undefined) return v;
         } catch (e) {}
       }
+      if (Object.prototype.hasOwnProperty.call(idbMirror, key)) return idbMirror[key];
       return Object.prototype.hasOwnProperty.call(memoryStorage, key) ? memoryStorage[key] : null;
     },
     remove(key) {
@@ -114,6 +220,10 @@
         } catch (e) {}
       });
       delete memoryStorage[key];
+      delete idbMirror[key];
+      delete idbPreferKeys[key];
+      writtenThisSession[key] = true;
+      idb.del(key);
     },
     isQuotaError(e) {
       return Boolean(
@@ -121,15 +231,27 @@
       );
     },
     freeSpace(exceptKey) {
+      const a = this.area('localStorage');
+      if (!a) return;
       FREEABLE_KEYS.forEach((k) => {
         if (k === exceptKey) return;
+        try { a.removeItem(k); } catch (e) {}
+      });
+      // Trim only excessive examHistory of inactive subjects to free KB without losing progress
+      SUBJECTS.forEach((sub) => {
+        if (sub.storageKey === exceptKey) return;
         try {
-          const a = this.area('localStorage');
-          if (a) a.removeItem(k);
+          const raw = a.getItem(sub.storageKey);
+          if (!raw) return;
+          const obj = JSON.parse(raw);
+          if (obj && Array.isArray(obj.examHistory) && obj.examHistory.length > 5) {
+            obj.examHistory = obj.examHistory.slice(0, 5);
+            a.setItem(sub.storageKey, JSON.stringify(obj));
+          }
         } catch (e) {}
       });
     },
-    /** Returns 'local' | 'session' | 'memory' = where the value finally landed. */
+    /** Returns 'local' | 'idb' | 'session' | 'memory' = where the value is durably/currently stored. */
     set(key, value) {
       const tryArea = (name) => {
         const a = this.area(name);
@@ -142,50 +264,111 @@
           return false;
         }
       };
-      let where = '';
-      if (tryArea('localStorage')) where = 'local';
-      else {
-        if (this.lastError === 'full') {
-          this.freeSpace(key);
-          if (tryArea('localStorage')) where = 'local';
-        }
-        if (!where && tryArea('sessionStorage')) where = 'session';
-        if (!where) {
-          memoryStorage[key] = value;
-          where = 'memory';
-        }
+
+      let lsOk = tryArea('localStorage');
+      if (!lsOk && this.lastError === 'full') {
+        this.freeSpace(key);
+        lsOk = tryArea('localStorage');
       }
-      if (where === 'local') {
+
+      idbMirror[key] = value;
+      writtenThisSession[key] = true;
+
+      let where = '';
+      if (lsOk) {
+        where = 'local';
         this.lastError = '';
+        delete idbPreferKeys[key];
         try {
           const s = this.area('sessionStorage');
           if (s) s.removeItem(key);
         } catch (e) {}
         delete memoryStorage[key];
       } else {
-        // drop stale copies in higher-priority layers so reads return the newest value
-        try {
-          const l = this.area('localStorage');
-          if (l) l.removeItem(key);
-        } catch (e) {}
-        if (where === 'memory') {
-          try {
-            const s = this.area('sessionStorage');
-            if (s) s.removeItem(key);
-          } catch (e) {}
+        // Keep existing localStorage intact if any; mark IDB/session as authoritative newest value
+        idbPreferKeys[key] = true;
+        memoryStorage[key] = value;
+        const sessOk = tryArea('sessionStorage');
+        if (idb.supported && !idb.broken) {
+          where = 'idb';
         } else {
-          delete memoryStorage[key];
+          where = sessOk ? 'session' : 'memory';
         }
       }
+
+      idb.put(key, value, lsOk).then((ok) => {
+        if (!lsOk && !ok && this.mode === 'idb') {
+          this.mode = tryArea('sessionStorage') ? 'session' : 'memory';
+          warnStorage(this.mode);
+        }
+      });
+
       this.mode = where;
       return where;
     },
+    async hydrateFromIDB() {
+      const rows = await idb.getAll();
+      this.hydrated = true;
+      let restoredCount = 0;
+      const ls = this.area('localStorage');
+
+      rows.forEach((row) => {
+        if (!row || typeof row.key !== 'string' || typeof row.val !== 'string') return;
+        if (writtenThisSession[row.key]) return;
+        let lsVal = null;
+        try {
+          lsVal = ls ? ls.getItem(row.key) : null;
+        } catch (e) {}
+
+        const idbTs = getUpdatedAtFromRaw(row.val);
+        const lsTs = getUpdatedAtFromRaw(lsVal);
+        const shouldPreferIdb =
+          lsVal === null ||
+          row.lsOk === false ||
+          (idbTs > 0 && lsTs > 0 && idbTs > lsTs);
+
+        if (shouldPreferIdb) {
+          idbMirror[row.key] = row.val;
+          idbPreferKeys[row.key] = true;
+          memoryStorage[row.key] = row.val;
+          restoredCount += 1;
+          // Opportunistically seed localStorage if it has space now
+          if (ls && lsVal === null) {
+            try { ls.setItem(row.key, row.val); } catch (e) {}
+          }
+        } else if (!Object.prototype.hasOwnProperty.call(idbMirror, row.key)) {
+          idbMirror[row.key] = lsVal;
+        }
+      });
+
+      if (restoredCount > 0 && this.mode === 'local' && (!ls || this.lastError)) {
+        this.mode = 'idb';
+      }
+      return { supported: idb.supported && !idb.broken, restoredCount };
+    },
+    async clearAllStores() {
+      SUBJECTS.forEach((s) => this.remove(s.storageKey));
+      this.remove(ACTIVE_SUBJECT_KEY);
+      this.remove(RECENT_SUBJECTS_KEY);
+    },
+    getStatusText() {
+      if (idb.supported && !idb.broken) {
+        return this.mode === 'idb'
+          ? '💾 Bộ nhớ mở rộng IndexedDB đang hoạt động (bền vững, không giới hạn 5 MB)'
+          : '💾 Bộ nhớ kép: IndexedDB + localStorage (an toàn, bền vững)';
+      }
+      if (this.mode === 'local') return '💾 Đang lưu bằng localStorage (~5 MB)';
+      return '⚠️ Đang lưu tạm (trình duyệt đang chặn bộ nhớ lâu dài)';
+    },
   };
   const defaultStore = {
+    updatedAt: 0,
     progress: {},
     wrongIds: [],
     bookmarks: [],
     fcKnown: [],
+    smartStep: 0,
+    smartStats: {},
     examHistory: [],
     activeSession: null,
     settings: {
@@ -277,6 +460,8 @@
     statSaved: $('statSaved'),
     btnResumeSession: $('btnResumeSession'),
     resumeText: $('resumeText'),
+    btnSmartPractice: $('btnSmartPractice'),
+    smartPracticeSub: $('smartPracticeSub'),
     weaknessCard: $('weaknessCard'),
     weaknessSub: $('weaknessSub'),
     weaknessActions: $('weaknessActions'),
@@ -498,6 +683,19 @@
     const cleanIdList = (arr) =>
       Array.isArray(arr) ? Array.from(new Set(arr.filter((x) => typeof x === 'string' && x))) : [];
 
+    const smartStats = {};
+    if (parsed.smartStats && typeof parsed.smartStats === 'object' && !Array.isArray(parsed.smartStats)) {
+      Object.entries(parsed.smartStats).forEach(([qid, st]) => {
+        if (!st || typeof st !== 'object') return;
+        smartStats[qid] = {
+          streak: Math.max(0, Number(st.streak) || 0),
+          ease: Math.min(3.0, Math.max(1.3, Number(st.ease) || 2.0)),
+          lastAt: Number(st.lastAt) || 0,
+          nextDueStep: Math.max(0, Number(st.nextDueStep) || 0),
+        };
+      });
+    }
+
     let activeSession = null;
     if (
       parsed.activeSession &&
@@ -508,7 +706,7 @@
     ) {
       const s = parsed.activeSession;
       activeSession = {
-        mode: s.mode === 'exam' ? 'exam' : 'practice',
+        mode: s.mode === 'exam' ? 'exam' : s.mode === 'smart' ? 'smart' : 'practice',
         title: typeof s.title === 'string' ? s.title : 'Bài ôn tập',
         items: s.items.filter((it) => it && typeof it.id === 'string' && Array.isArray(it.optOrder)),
         index: Math.max(0, Number(s.index) || 0),
@@ -526,10 +724,13 @@
     }
 
     return {
+      updatedAt: Number(parsed.updatedAt) || 0,
       progress,
       wrongIds: cleanIdList(parsed.wrongIds),
       bookmarks: cleanIdList(parsed.bookmarks),
       fcKnown: cleanIdList(parsed.fcKnown),
+      smartStep: Math.max(0, Number(parsed.smartStep) || 0),
+      smartStats,
       examHistory: Array.isArray(parsed.examHistory)
         ? parsed.examHistory.filter((h) => h && typeof h === 'object').slice(0, 20)
         : [],
@@ -556,6 +757,10 @@
     if (where === lastWarnedMode) return;
     lastWarnedMode = where;
     if (where === 'local' || !App.utils || typeof App.utils.showToast !== 'function') return;
+    if (where === 'idb') {
+      App.utils.showToast('💾 localStorage đầy: đã tự chuyển sang bộ nhớ lớn IndexedDB (vẫn giữ lâu dài).', 3200);
+      return;
+    }
     const reason = storage.lastError === 'full' ? 'đã đầy' : 'đang bị chặn';
     const msg =
       where === 'session'
@@ -566,6 +771,7 @@
 
   function saveStore() {
     if (!state.store) return false;
+    state.store.updatedAt = Date.now();
     let json;
     try {
       json = JSON.stringify(state.store);
@@ -573,13 +779,13 @@
       return false;
     }
     let where = storage.set(state.STORAGE_KEY, json);
-    if (where !== 'local') {
+    if (where === 'session' || where === 'memory') {
       const s = state.store;
       if (Array.isArray(s.examHistory) && s.examHistory.length > 3) s.examHistory = s.examHistory.slice(0, 3);
       where = storage.set(state.STORAGE_KEY, JSON.stringify(s));
     }
     warnStorage(where);
-    return where === 'local';
+    return where === 'local' || where === 'idb';
   }
 
 

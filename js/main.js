@@ -66,7 +66,14 @@
       utils.haptic(10);
     });
 
-    els.btnSettings.addEventListener('click', () => fn.openSheet(els.sheetSettings));
+    els.btnSettings.addEventListener('click', () => {
+      if (els.pwaStatusLine && App.storage && typeof App.storage.getStatusText === 'function') {
+        const storageTxt = App.storage.getStatusText();
+        const baseTxt = els.pwaStatusLine.dataset.pwaMsg || '⚡ Hỗ trợ lưu đệm Offline PWA';
+        els.pwaStatusLine.textContent = `${baseTxt} • ${storageTxt}`;
+      }
+      fn.openSheet(els.sheetSettings);
+    });
     els.btnCloseSettings.addEventListener('click', fn.closeAllSheets);
     els.sheetBackdrop.addEventListener('click', fn.closeAllSheets);
 
@@ -212,40 +219,51 @@
       });
     }
 
-    els.btnResumeSession.addEventListener('click', fn.resumeSavedSession);
-    els.qaExam.addEventListener('click', () => fn.switchView('examSetup'));
-    els.qaLawUpdated.addEventListener('click', () => {
-      fn.startSession({
-        mode: 'practice',
-        title: 'Điểm mới Luật Thuế 2025–2026',
-        questions: state.ALL_QUESTIONS.filter((q) => q.lawUpdated),
+    if (els.btnResumeSession) els.btnResumeSession.addEventListener('click', fn.resumeSavedSession);
+    if (els.btnSmartPractice && fn.startSmartPractice) {
+      els.btnSmartPractice.addEventListener('click', fn.startSmartPractice);
+    }
+    if (els.qaExam) els.qaExam.addEventListener('click', () => fn.switchView('examSetup'));
+    if (els.qaLawUpdated) {
+      els.qaLawUpdated.addEventListener('click', () => {
+        fn.startSession({
+          mode: 'practice',
+          title: 'Điểm mới Luật Thuế 2025–2026',
+          questions: state.ALL_QUESTIONS.filter((q) => q.lawUpdated),
+        });
       });
-    });
-    els.qaPracticeAllQuick.addEventListener('click', () => {
-      const hasCore = App.subjectHasCore();
-      const qs = hasCore ? state.ALL_QUESTIONS.filter((q) => q.isCore) : state.ALL_QUESTIONS;
-      fn.startSession({
-        mode: 'practice',
-        title: hasCore ? `Ôn Trọng tâm 9+ (${qs.length} câu)` : `Ôn tập toàn bộ ${qs.length} câu`,
-        questions: qs,
+    }
+    if (els.qaPracticeAllQuick) {
+      els.qaPracticeAllQuick.addEventListener('click', () => {
+        const hasCore = App.subjectHasCore();
+        const qs = hasCore ? state.ALL_QUESTIONS.filter((q) => q.isCore) : state.ALL_QUESTIONS;
+        fn.startSession({
+          mode: 'practice',
+          title: hasCore ? `Ôn Trọng tâm 9+ (${qs.length} câu)` : `Ôn tập toàn bộ ${qs.length} câu`,
+          questions: qs,
+        });
       });
-    });
-    els.qaWrong.addEventListener('click', () => {
-      const qs = state.store.wrongIds.map((id) => state.QUESTION_MAP[id]).filter(Boolean);
-      if (!qs.length) {
-        utils.showToast('Tuyệt vời! Bạn chưa có câu làm sai nào.');
-        return;
-      }
-      fn.startSession({ mode: 'practice', title: 'Ôn tập câu làm sai', questions: qs });
-    });
-    els.qaBookmark.addEventListener('click', () => {
-      const qs = state.store.bookmarks.map((id) => state.QUESTION_MAP[id]).filter(Boolean);
-      if (!qs.length) {
-        utils.showToast('Bạn chưa đánh dấu câu hỏi nào. Nhấn nút ⭐ khi làm bài nhé!');
-        return;
-      }
-      fn.startSession({ mode: 'practice', title: 'Câu hỏi đã đánh dấu', questions: qs });
-    });
+    }
+    if (els.qaWrong) {
+      els.qaWrong.addEventListener('click', () => {
+        const qs = state.store.wrongIds.map((id) => state.QUESTION_MAP[id]).filter(Boolean);
+        if (!qs.length) {
+          utils.showToast('Tuyệt vời! Bạn chưa có câu làm sai nào.');
+          return;
+        }
+        fn.startSession({ mode: 'practice', title: 'Ôn tập câu làm sai', questions: qs });
+      });
+    }
+    if (els.qaBookmark) {
+      els.qaBookmark.addEventListener('click', () => {
+        const qs = state.store.bookmarks.map((id) => state.QUESTION_MAP[id]).filter(Boolean);
+        if (!qs.length) {
+          utils.showToast('Bạn chưa đánh dấu câu hỏi nào. Nhấn nút ⭐ khi làm bài nhé!');
+          return;
+        }
+        fn.startSession({ mode: 'practice', title: 'Câu hỏi đã đánh dấu', questions: qs });
+      });
+    }
 
     if (els.weaknessActions) {
       els.weaknessActions.addEventListener('click', (e) => {
@@ -752,7 +770,8 @@
   function registerServiceWorker() {
     if (!('serviceWorker' in navigator) || !/^https?:$/i.test(location.protocol)) {
       if (els.pwaStatusLine) {
-        els.pwaStatusLine.textContent = 'ℹ️ Chạy Offline PWA khả dụng khi mở qua HTTP/HTTPS';
+        els.pwaStatusLine.dataset.pwaMsg = 'ℹ️ Offline PWA khả dụng qua HTTP/HTTPS';
+        els.pwaStatusLine.textContent = els.pwaStatusLine.dataset.pwaMsg;
       }
       return;
     }
@@ -760,7 +779,8 @@
       .register('./sw.js')
       .then((reg) => {
         if (els.pwaStatusLine) {
-          els.pwaStatusLine.textContent = '✅ Sẵn sàng dùng Offline (PWA đã lưu bộ nhớ đệm)';
+          els.pwaStatusLine.dataset.pwaMsg = '✅ Sẵn sàng dùng Offline (PWA)';
+          els.pwaStatusLine.textContent = els.pwaStatusLine.dataset.pwaMsg;
         }
         reg.update().catch(() => {});
       })
@@ -804,9 +824,38 @@
     }
   }
 
+  async function hydrateStorageOnBoot() {
+    if (!App.storage || typeof App.storage.hydrateFromIDB !== 'function') return;
+    try {
+      const res = await App.storage.hydrateFromIDB();
+      if (!res || !res.restoredCount) return;
+      if (state.currentView === 'quiz') return;
+
+      const activeId = App.storage.get(App.ACTIVE_SUBJECT_KEY);
+      if (activeId) {
+        const matched = SUBJECTS.find((s) => s.id === activeId);
+        if (matched && matched.id !== state.currentSubject.id) {
+          state.currentSubject = matched;
+          App.indexSubjectData();
+          state.examConfig.chapters = state.DATA.chapters.map((c) => c.chapter);
+          state.examConfig.count = Math.min(state.currentSubject.id === 'ttqt' ? 50 : 40, state.ALL_QUESTIONS.length);
+          state.examConfig.minutes = state.currentSubject.id === 'ttqt' ? 75 : 30;
+        }
+      }
+      state.store = App.loadStore();
+      fn.applySettings();
+      if (state.currentView === 'subjects') fn.renderSubjects();
+      else if (state.currentView === 'home') fn.renderHome();
+      else if (state.currentView === 'examSetup') fn.renderExamSetup();
+      else if (state.currentView === 'bank') fn.renderBank();
+      else if (state.currentView === 'handbook') fn.renderHandbook();
+    } catch (e) {}
+  }
+
   fn.applySettings();
   bindEvents();
   fn.switchView('subjects');
+  hydrateStorageOnBoot();
   registerServiceWorker();
   checkLatestVersion();
   window.addEventListener('pagehide', flushQuizProgress);

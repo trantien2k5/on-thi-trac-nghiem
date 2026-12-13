@@ -14,12 +14,12 @@
   <meta http-equiv="Expires" content="0" />
   <title>Ôn Thi Trắc Nghiệm &amp; Tự Luận — Thuế, TTTC, CNXHKH, QTr NHTM &amp; TTQT</title>
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
-  <link rel="manifest" href="./manifest.json?v=20261213-42" />
-  <link rel="stylesheet" href="./css/base.css?v=20261213-42" />
-  <link rel="stylesheet" href="./css/layout.css?v=20261213-42" />
-  <link rel="stylesheet" href="./css/views.css?v=20261213-42" />
-  <link rel="stylesheet" href="./css/quiz.css?v=20261213-42" />
-  <script>window.APP_VERSION = '20261213-42';</script>
+  <link rel="manifest" href="./manifest.json?v=20261213-53" />
+  <link rel="stylesheet" href="./css/base.css?v=20261213-53" />
+  <link rel="stylesheet" href="./css/layout.css?v=20261213-53" />
+  <link rel="stylesheet" href="./css/views.css?v=20261213-53" />
+  <link rel="stylesheet" href="./css/quiz.css?v=20261213-53" />
+  <script>window.APP_VERSION = '20261213-53';</script>
 </head>
 <body>
   <div id="app" class="app-shell">
@@ -165,105 +165,24 @@
         </div>
       </section>
 
-      <!-- VIEW 1: SUBJECT DETAIL / MODES -->
+      <!-- VIEW 1: SUBJECT DETAIL / CHAPTER LIST -->
       <section class="view" id="viewHome" aria-label="Chi tiết môn học">
-        <!-- Hero Stats Card -->
-        <div class="hero-card">
-          <div class="hero-top">
-            <div class="hero-info">
-              <div class="hero-pill" id="heroPill">⚡ Đã đối chiếu luật 2025–2026</div>
-              <h1 class="hero-title" id="heroTitle">Luyện Thi Trắc Nghiệm Môn Thuế</h1>
-              <p class="hero-sub" id="heroSub">231 câu hỏi chuẩn đề cương • Kèm giải thích &amp; căn cứ pháp lý mới nhất</p>
-            </div>
-            <div class="progress-ring-wrap" aria-label="Tiến độ tổng">
-              <svg class="progress-ring" viewBox="0 0 80 80">
-                <circle class="ring-bg" cx="40" cy="40" r="33"/>
-                <circle class="ring-fill" id="homeRingFill" cx="40" cy="40" r="33" stroke-dasharray="207.35" stroke-dashoffset="207.35"/>
-              </svg>
-              <div class="ring-label">
-                <strong id="homePercent">0%</strong>
-                <span>đã học</span>
-              </div>
-            </div>
+        <!-- 1-Tap Personalized Adaptive Practice Button -->
+        <button class="smart-cta-card" id="btnSmartPractice" type="button">
+          <div class="smart-cta-icon">🧠</div>
+          <div class="smart-cta-body">
+            <div class="smart-cta-title">Luyện tập thông minh <span class="smart-cta-pill">Tự động</span></div>
+            <div class="smart-cta-sub" id="smartPracticeSub">Tự chọn câu kế tiếp • Ưu tiên câu sai &amp; lặp tối ưu</div>
           </div>
+          <span class="smart-cta-go">Học ngay ›</span>
+        </button>
 
-          <div class="hero-stats-grid">
-            <div class="stat-mini">
-              <span class="stat-val" id="statDone">0/231</span>
-              <span class="stat-lbl">Đã làm</span>
-            </div>
-            <div class="stat-mini">
-              <span class="stat-val stat-green" id="statAccuracy">0%</span>
-              <span class="stat-lbl">Tỷ lệ đúng</span>
-            </div>
-            <div class="stat-mini">
-              <span class="stat-val stat-red" id="statWrong">0</span>
-              <span class="stat-lbl">Câu sai</span>
-            </div>
-            <div class="stat-mini">
-              <span class="stat-val stat-amber" id="statSaved">0</span>
-              <span class="stat-lbl">Đánh dấu</span>
-            </div>
-          </div>
-
-          <!-- Resume Banner if saved session exists -->
-          <button class="resume-banner hidden" id="btnResumeSession">
-            <span class="resume-dot"></span>
-            <span class="resume-text" id="resumeText">Tiếp tục bài đang làm dở</span>
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 18l6-6-6-6"/></svg>
-          </button>
-        </div>
-
-        <!-- Quick Action Modes -->
-        <div class="section-header">
-          <h2>Chế độ luyện nhanh</h2>
-        </div>
-        <div class="quick-grid">
-          <button class="quick-card quick-exam" id="qaExam">
-            <div class="quick-icon">⏱️</div>
-            <div class="quick-body">
-              <strong>Thi thử tính giờ</strong>
-              <span>Đề ngẫu nhiên, chấm điểm</span>
-            </div>
-          </button>
-          <button class="quick-card quick-law" id="qaLawUpdated">
-            <div class="quick-icon">⚡</div>
-            <div class="quick-body">
-              <strong>Điểm mới 2025–2026</strong>
-              <span id="qaLawCount">36 câu đổi theo luật mới</span>
-            </div>
-          </button>
-          <button class="quick-card quick-law hidden" id="qaPracticeAllQuick">
-            <div class="quick-icon">📚</div>
-            <div class="quick-body">
-              <strong>Ôn toàn bộ đề</strong>
-              <span id="qaPracticeAllCount">Làm toàn bộ câu hỏi</span>
-            </div>
-          </button>
-          <button class="quick-card quick-wrong" id="qaWrong">
-            <div class="quick-icon">🔁</div>
-            <div class="quick-body">
-              <strong>Ôn câu làm sai</strong>
-              <span id="qaWrongCount">Chưa có câu sai</span>
-            </div>
-          </button>
-          <button class="quick-card quick-bookmark" id="qaBookmark">
-            <div class="quick-icon">⭐</div>
-            <div class="quick-body">
-              <strong>Câu đã đánh dấu</strong>
-              <span id="qaBookmarkCount">Chưa đánh dấu câu nào</span>
-            </div>
-          </button>
-        </div>
-
-        <!-- Weakness Analytics Card -->
-        <div class="weakness-card hidden" id="weaknessCard">
-          <div class="weakness-head">
-            <span class="weakness-badge">🎯 Phân tích điểm yếu</span>
-            <span class="weakness-sub" id="weaknessSub"></span>
-          </div>
-          <div class="weakness-actions" id="weaknessActions"></div>
-        </div>
+        <!-- Resume Banner (only visible if saved session exists) -->
+        <button class="resume-banner hidden" id="btnResumeSession">
+          <span class="resume-dot"></span>
+          <span class="resume-text" id="resumeText">Tiếp tục bài đang làm dở</span>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
 
         <!-- Preset Decks (Basic / Exam Sets / Advanced) -->
         <div class="hidden" id="deckSection">
@@ -281,6 +200,8 @@
         <div class="practice-opts-bar" id="practiceOptsBar">
           <button class="opt-pill" id="togglePracticeShuffle" type="button" aria-pressed="false">🔀 Trộn câu &amp; đáp án</button>
           <button class="opt-pill" id="togglePracticeUnseen" type="button" aria-pressed="false">🆕 Chỉ câu chưa đúng</button>
+          <button class="opt-pill opt-pill-danger hidden" id="qaWrong" type="button">🔁 <span id="qaWrongCount">0 câu sai</span></button>
+          <button class="opt-pill opt-pill-amber hidden" id="qaBookmark" type="button">⭐ <span id="qaBookmarkCount">0 đã lưu</span></button>
         </div>
         <div class="chapter-list" id="chapterList">
           <!-- Rendered dynamically -->
@@ -798,19 +719,19 @@
   </div>
 
   <!-- Datasets -->
-  <script src="./data/thue.js?v=20261213-42"></script>
-  <script src="./data/cnxhkh.js?v=20261213-42"></script>
-  <script src="./data/tttc.js?v=20261213-42"></script>
-  <script src="./data/qtnhtm.js?v=20261213-42"></script>
-  <script src="./data/ttqt.js?v=20261213-42"></script>
-  <script src="./data/cheatsheets.js?v=20261213-42"></script>
+  <script src="./data/thue.js?v=20261213-53"></script>
+  <script src="./data/cnxhkh.js?v=20261213-53"></script>
+  <script src="./data/tttc.js?v=20261213-53"></script>
+  <script src="./data/qtnhtm.js?v=20261213-53"></script>
+  <script src="./data/ttqt.js?v=20261213-53"></script>
+  <script src="./data/cheatsheets.js?v=20261213-53"></script>
 
   <!-- Modular App Logic -->
-  <script src="./js/config.js?v=20261213-42"></script>
-  <script src="./js/utils.js?v=20261213-42"></script>
-  <script src="./js/views.js?v=20261213-42"></script>
-  <script src="./js/quiz.js?v=20261213-42"></script>
-  <script src="./js/music.js?v=20261213-42"></script>
-  <script src="./js/main.js?v=20261213-42"></script>
+  <script src="./js/config.js?v=20261213-53"></script>
+  <script src="./js/utils.js?v=20261213-53"></script>
+  <script src="./js/views.js?v=20261213-53"></script>
+  <script src="./js/quiz.js?v=20261213-53"></script>
+  <script src="./js/music.js?v=20261213-53"></script>
+  <script src="./js/main.js?v=20261213-53"></script>
 </body>
 </html>

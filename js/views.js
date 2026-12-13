@@ -123,7 +123,7 @@
       renderSubjects();
     } else if (viewName === 'home') {
       els.viewHome.classList.add('active');
-      setHeaderTitle(state.currentSubject.headerTitle, state.currentSubject.headerBadge);
+      setHeaderTitle(state.currentSubject.headerTitle || state.currentSubject.label, `${state.ALL_QUESTIONS.length} câu`);
       renderHome();
     } else if (viewName === 'examSetup') {
       els.viewExamSetup.classList.add('active');
@@ -248,35 +248,46 @@
     }
 
     const circumference = 207.35;
-    els.homeRingFill.style.strokeDashoffset = String(circumference * (1 - pct / 100));
-    els.homePercent.textContent = `${pct}%`;
-    els.statDone.textContent = `${doneCount}/${total}`;
-    els.statAccuracy.textContent = `${acc}%`;
-    els.statWrong.textContent = `${validWrongIds.length}`;
-    els.statSaved.textContent = `${validBookmarks.length}`;
+    if (els.homeRingFill) els.homeRingFill.style.strokeDashoffset = String(circumference * (1 - pct / 100));
+    if (els.homePercent) els.homePercent.textContent = `${pct}%`;
+    if (els.statDone) els.statDone.textContent = `${doneCount}/${total}`;
+    if (els.statAccuracy) els.statAccuracy.textContent = `${acc}%`;
+    if (els.statWrong) els.statWrong.textContent = `${validWrongIds.length}`;
+    if (els.statSaved) els.statSaved.textContent = `${validBookmarks.length}`;
 
-    const hasLawUpdated = (DATA.meta.lawUpdatedCount || 0) > 0;
-    const hasCore = App.subjectHasCore();
-    const coreCount = hasCore ? ALL_QUESTIONS.filter((q) => q.isCore).length : 0;
-    els.qaLawUpdated.classList.toggle('hidden', !hasLawUpdated);
-    els.qaPracticeAllQuick.classList.toggle('hidden', hasLawUpdated);
-    if (hasLawUpdated) {
-      els.qaLawCount.textContent = `${DATA.meta.lawUpdatedCount} câu đổi theo luật mới`;
-    } else if (hasCore) {
-      els.qaPracticeAllQuick.querySelector('.quick-icon').textContent = '🎯';
-      els.qaPracticeAllQuick.querySelector('strong').textContent = 'Trọng tâm 9+';
-      els.qaPracticeAllCount.textContent = `${coreCount} câu cốt lõi hay thi`;
-    } else {
-      els.qaPracticeAllQuick.querySelector('.quick-icon').textContent = '📚';
-      els.qaPracticeAllQuick.querySelector('strong').textContent = 'Ôn toàn bộ đề';
-      els.qaPracticeAllCount.textContent = `Làm toàn bộ ${total} câu`;
+    const hasWrong = validWrongIds.length > 0;
+    const hasBm = validBookmarks.length > 0;
+    if (els.qaWrong) {
+      els.qaWrong.classList.toggle('hidden', !hasWrong);
+      els.qaWrong.classList.toggle('is-wide', hasWrong && !hasBm);
     }
-    els.qaWrongCount.textContent = validWrongIds.length
-      ? `${validWrongIds.length} câu cần ôn lại`
-      : 'Chưa có câu sai nào';
-    els.qaBookmarkCount.textContent = validBookmarks.length
-      ? `${validBookmarks.length} câu đã lưu`
-      : 'Chưa đánh dấu câu nào';
+    if (els.qaWrongCount) {
+      els.qaWrongCount.textContent = `Ôn ${validWrongIds.length} câu sai`;
+    }
+    if (els.qaBookmark) {
+      els.qaBookmark.classList.toggle('hidden', !hasBm);
+      els.qaBookmark.classList.toggle('is-wide', hasBm && !hasWrong);
+    }
+    if (els.qaBookmarkCount) {
+      els.qaBookmarkCount.textContent = `Ôn ${validBookmarks.length} đã lưu`;
+    }
+
+    if (els.smartPracticeSub) {
+      const smartStep = Number(store.smartStep) || 0;
+      const smartStats = store.smartStats || {};
+      const dueCount = ALL_QUESTIONS.filter((q) => {
+        const st = smartStats[q.id];
+        return st && st.streak >= 1 && smartStep >= st.nextDueStep && !validWrongIds.includes(q.id);
+      }).length;
+      const unseenCount = ALL_QUESTIONS.filter((q) => !store.progress[q.id]).length;
+      const parts = [];
+      if (validWrongIds.length) parts.push(`Ưu tiên ${validWrongIds.length} câu sai`);
+      if (dueCount) parts.push(`${dueCount} câu đến hạn ôn`);
+      if (unseenCount) parts.push(`${unseenCount} câu mới`);
+      els.smartPracticeSub.textContent = parts.length
+        ? `${parts.join(' • ')} • Tự chọn câu kế tiếp`
+        : `Đã làm ${doneCount}/${total} câu • Vòng lặp ôn tập giữ trí nhớ`;
+    }
 
     if (
       store.activeSession &&
@@ -286,7 +297,10 @@
     ) {
       const s = store.activeSession;
       const validItems = s.items.filter((it) => it && state.QUESTION_MAP[it.id]);
-      const answeredCount = validItems.filter((it) => Boolean(s.answers && s.answers[it.id])).length;
+      const answeredCount = validItems.filter((it) => {
+        const key = s.mode === 'smart' && it.uid ? it.uid : it.id;
+        return Boolean(s.answers && s.answers[key]);
+      }).length;
       els.resumeText.textContent = `Tiếp tục: ${s.title} (${answeredCount}/${validItems.length} câu)`;
       els.btnResumeSession.classList.remove('hidden');
     } else {
@@ -297,43 +311,8 @@
       els.btnResumeSession.classList.add('hidden');
     }
 
-    if (els.deckSection && els.deckList) {
-      const hasDecks = App.subjectHasDecks();
-      els.deckSection.classList.toggle('hidden', !hasDecks);
-      if (hasDecks) {
-        els.deckList.innerHTML = DATA.decks
-          .map((deck) => {
-            const dQs = App.getDeckQuestions(deck);
-            const dDone = dQs.filter((q) => store.progress[q.id]).length;
-            const dPct = dQs.length ? Math.round((dDone / dQs.length) * 100) : 0;
-            const easyC = dQs.filter((q) => q.level === 'easy').length;
-            const medC = dQs.filter((q) => q.level === 'medium').length;
-            const hardC = dQs.filter((q) => q.level === 'hard').length;
-            const hasStudy = Boolean(DATA.preStudy && DATA.preStudy.byDeck && DATA.preStudy.byDeck[deck.id]);
-            const mixStr = [
-              easyC ? `🟢${easyC}` : '',
-              medC ? `🟡${medC}` : '',
-              hardC ? `🔴${hardC}` : '',
-            ].filter(Boolean).join(' • ');
-
-            return `
-              <div class="deck-card" data-deck="${utils.escapeHtml(deck.id)}">
-                <div class="deck-top">
-                  <span class="deck-badge ${deck.mode === 'exam' ? 'is-exam' : deck.id.includes('adv') ? 'is-hard' : ''}">${utils.escapeHtml(deck.badge || (deck.mode === 'exam' ? 'Đề thi thử' : 'Bộ luyện tập'))}</span>
-                  <span class="deck-count">${dQs.length} câu${deck.durationMin ? ` • ${deck.durationMin}p` : ''}</span>
-                </div>
-                <div class="deck-title">${utils.escapeHtml(deck.title)}</div>
-                ${deck.subtitle ? `<div class="deck-sub">${utils.escapeHtml(deck.subtitle)}</div>` : ''}
-                ${mixStr ? `<div class="deck-mix">${mixStr}${dDone ? ` • Đã làm ${dDone}/${dQs.length} (${dPct}%)` : ''}</div>` : ''}
-                <div class="deck-actions">
-                  ${hasStudy ? `<button type="button" class="btn-prestudy" data-deck-study="${utils.escapeHtml(deck.id)}">📖 Học trước</button>` : ''}
-                  <button type="button" class="btn-deck-start" data-deck-start="${utils.escapeHtml(deck.id)}">${deck.mode === 'exam' ? '⏱️ Thi ngay' : '▶ Làm bài'}</button>
-                </div>
-              </div>
-            `;
-          })
-          .join('');
-      }
+    if (els.deckSection) {
+      els.deckSection.classList.add('hidden');
     }
 
     const hasPreStudyCh = Boolean(DATA.preStudy && DATA.preStudy.byChapter);
@@ -345,7 +324,6 @@
           (q) => store.progress[q.id] && store.progress[q.id].last === 'correct'
         ).length;
         const chLaw = ch.questions.filter((q) => q.lawUpdated).length;
-        const chCore = ch.questions.filter((q) => q.isCore).length;
         const chPct = qCount ? Math.round((chDone / qCount) * 100) : 0;
         const chStudy = hasPreStudyCh && DATA.preStudy.byChapter[ch.chapter];
 
@@ -360,7 +338,6 @@
                   <span>•</span>
                   <span>Đã làm ${chDone}/${qCount}${chDone ? ` (${chRight} đúng)` : ''}</span>
                   ${chLaw ? `<span class="ch-law-pill">⚡ ${chLaw} luật mới</span>` : ''}
-                  ${chCore ? `<span class="ch-core-pill">🎯 ${chCore} trọng tâm</span>` : ''}
                 </div>
               </div>
             </div>
@@ -373,8 +350,8 @@
             ${
               chStudy
                 ? `<div class="ch-actions-row">
-                    <button type="button" class="btn-prestudy" data-ch-study="${ch.chapter}">📖 Học trước kiến thức</button>
-                    <button type="button" class="btn-ch-start" data-ch-start="${ch.chapter}">▶ Làm bài</button>
+                    <button type="button" class="btn-prestudy" data-ch-study="${ch.chapter}">Học kiến thức</button>
+                    <button type="button" class="btn-ch-start" data-ch-start="${ch.chapter}">Làm bài</button>
                   </div>`
                 : ''
             }
@@ -685,13 +662,9 @@
         c.classList.toggle('active', Number(c.dataset.value) === examConfig.minutes);
       });
     }
-    const hasLevels = App.subjectHasLevels();
-    if (els.examLevelBox && els.examLevelGroup) {
-      els.examLevelBox.classList.toggle('hidden', !hasLevels);
-      if (!hasLevels) examConfig.level = 'all';
-      els.examLevelGroup.querySelectorAll('.chip').forEach((c) => {
-        c.classList.toggle('active', c.dataset.value === (examConfig.level || 'all'));
-      });
+    if (els.examLevelBox) {
+      els.examLevelBox.classList.add('hidden');
+      examConfig.level = 'all';
     }
     const hasCore = App.subjectHasCore();
     const coreChip = App.$('examCoreChip');
@@ -766,27 +739,14 @@
     const { ALL_QUESTIONS, DATA, currentSubject } = state;
     const total = ALL_QUESTIONS.length;
     const hasLaw = (DATA.meta.lawUpdatedCount || 0) > 0;
-    const hasCore = App.subjectHasCore();
-    const hasLevels = App.subjectHasLevels();
-    const coreCount = hasCore ? ALL_QUESTIONS.filter((q) => q.isCore).length : 0;
     const pills = [
       { key: 'all', label: `Tất cả (${total})` },
-      ...(hasLevels
-        ? [
-            { key: 'easy', label: `🟢 Cơ bản (${ALL_QUESTIONS.filter((q) => q.level === 'easy').length})` },
-            { key: 'medium', label: `🟡 Trung bình (${ALL_QUESTIONS.filter((q) => q.level === 'medium').length})` },
-            { key: 'hard', label: `🔴 Nâng cao (${ALL_QUESTIONS.filter((q) => q.level === 'hard').length})` },
-          ]
-        : []),
-      ...(hasCore ? [{ key: 'core', label: `🎯 Trọng tâm (${coreCount})` }] : []),
       ...(hasLaw ? [{ key: 'law', label: `⚡ Luật mới (${DATA.meta.lawUpdatedCount})` }] : []),
-      { key: 'formula', label: '🧮 Tính toán' },
-      { key: 'trap', label: '⚠️ Bẫy & So sánh' },
-      { key: 'wrong', label: '🔁 Hay sai' },
-      { key: 'saved', label: '⭐ Đánh dấu' },
+      { key: 'wrong', label: 'Hay sai' },
+      { key: 'saved', label: 'Đánh dấu' },
       ...DATA.chapters.map((ch) => ({
         key: `ch${ch.chapter}`,
-        label: currentSubject.id === 'cnxhkh' ? ch.shortTitle : `Ch.${ch.chapter}`,
+        label: currentSubject.id === 'cnxhkh' ? ch.shortTitle : `Chương ${ch.chapter}`,
       })),
     ];
 
