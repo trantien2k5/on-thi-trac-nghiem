@@ -143,6 +143,9 @@
             if (parsed.activeSubject && SUBJECTS.some((s) => s.id === parsed.activeSubject)) {
               state.currentSubject = SUBJECTS.find((s) => s.id === parsed.activeSubject);
               App.storage.set(App.ACTIVE_SUBJECT_KEY, state.currentSubject.id);
+              if (typeof App.touchRecentSubject === 'function') {
+                App.touchRecentSubject(state.currentSubject.id);
+              }
               App.indexSubjectData();
             }
             state.store = App.loadStore();
@@ -305,7 +308,32 @@
       }
     });
 
+    if (els.deckList) {
+      els.deckList.addEventListener('click', (e) => {
+        const studyBtn = e.target.closest('[data-deck-study]');
+        if (studyBtn) {
+          e.stopPropagation();
+          fn.openPreStudy('deck', studyBtn.dataset.deckStudy);
+          return;
+        }
+        const startBtn = e.target.closest('[data-deck-start]');
+        if (startBtn) {
+          e.stopPropagation();
+          fn.startDeckSession(startBtn.dataset.deckStart);
+          return;
+        }
+        const card = e.target.closest('.deck-card');
+        if (card) fn.startDeckSession(card.dataset.deck);
+      });
+    }
+
     els.chapterList.addEventListener('click', (e) => {
+      const studyBtn = e.target.closest('[data-ch-study]');
+      if (studyBtn) {
+        e.stopPropagation();
+        fn.openPreStudy('chapter', Number(studyBtn.dataset.chStudy));
+        return;
+      }
       const card = e.target.closest('.chapter-card');
       if (!card) return;
       const ch = state.CHAPTER_MAP[Number(card.dataset.chapter)];
@@ -319,6 +347,14 @@
         });
       }
     });
+
+    if (els.btnClosePreStudy) els.btnClosePreStudy.addEventListener('click', fn.closeAllSheets);
+    if (els.btnStartFromPreStudy) {
+      els.btnStartFromPreStudy.addEventListener('click', () => fn.startFromPreStudy(false));
+    }
+    if (els.btnStartShuffledFromPreStudy) {
+      els.btnStartShuffledFromPreStudy.addEventListener('click', () => fn.startFromPreStudy(true));
+    }
 
     // Exam setup controls
     const bindChipGroup = (groupEl, onPick) => {
@@ -334,6 +370,7 @@
     bindChipGroup(els.examTimeGroup, (v) => (state.examConfig.minutes = Number(v)));
     bindChipGroup(els.examModeGroup, (v) => (state.examConfig.mode = v));
     bindChipGroup(els.examTagGroup, (v) => (state.examConfig.tag = v));
+    bindChipGroup(els.examLevelGroup, (v) => (state.examConfig.level = v));
 
     els.examChapterChecks.addEventListener('change', () => {
       state.examConfig.chapters = Array.from(
@@ -352,6 +389,7 @@
       }
       let pool = state.ALL_QUESTIONS.filter((q) => cfg.chapters.includes(q.chapter));
       pool = App.filterQuestionsByTag(pool, cfg.tag);
+      pool = App.filterQuestionsByLevel(pool, cfg.level);
       if (!pool.length) {
         utils.showToast('Không có câu hỏi nào phù hợp với bộ lọc đã chọn!');
         return;
@@ -387,6 +425,32 @@
       const btn = e.target.closest('.option-btn');
       if (btn && !btn.disabled) fn.selectOption(btn.dataset.orig);
     });
+    if (els.examA4Sheet) {
+      els.examA4Sheet.addEventListener('click', (e) => {
+        const bmBtn = e.target.closest('.a4-q-bm');
+        if (bmBtn) {
+          const qid = bmBtn.dataset.qid;
+          if (!qid) return;
+          const idx = state.store.bookmarks.indexOf(qid);
+          if (idx >= 0) {
+            state.store.bookmarks.splice(idx, 1);
+            bmBtn.classList.remove('active');
+            bmBtn.textContent = '☆';
+          } else {
+            state.store.bookmarks.push(qid);
+            bmBtn.classList.add('active');
+            bmBtn.textContent = '★';
+          }
+          App.saveStore();
+          utils.haptic(10);
+          return;
+        }
+        const optBtn = e.target.closest('.a4-opt-btn');
+        if (optBtn && !optBtn.disabled) {
+          fn.selectOption(optBtn.dataset.orig, Number(optBtn.dataset.qidx));
+        }
+      });
+    }
     const toggleExpDetail = (forceVal) => {
       state.showExpDetail = typeof forceVal === 'boolean' ? forceVal : !state.showExpDetail;
       fn.renderCurrentQuestion();
@@ -449,9 +513,10 @@
 
     els.btnReviewAll.addEventListener('click', () => {
       if (!state.lastResultData) return;
+      const snap = state.lastResultData.sessionSnapshot;
       state.session = {
-        ...state.lastResultData.sessionSnapshot,
-        mode: 'review',
+        ...snap,
+        mode: snap.mode === 'exam' ? 'exam' : 'review',
         submitted: true,
         index: 0,
       };
@@ -548,7 +613,8 @@
       if (state.currentView !== 'quiz' || !state.session) return;
 
       if (e.key === 'ArrowRight') {
-        fn.handleNextClick();
+        if (state.session.mode === 'exam') fn.goQuestion(state.session.index + 1);
+        else fn.handleNextClick();
       } else if (e.key === 'ArrowLeft') {
         fn.goQuestion(state.session.index - 1);
       } else if (['1', '2', '3', '4', 'a', 'b', 'c', 'd', 'A', 'B', 'C', 'D'].includes(e.key)) {

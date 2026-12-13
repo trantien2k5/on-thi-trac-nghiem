@@ -459,5 +459,170 @@ window.SUBJECT_CHEATSHEETS = {
         ]
       }
     ]
+  },
+  ttqt: {
+    sections: [
+      {
+        id: 'exam_tips',
+        title: '🎯 Cô dặn thi cuối kỳ & Bẫy hay sai (TTQT)',
+        badge: '10 điểm chốt',
+        items: [
+          {
+            name: 'Cấu trúc đề thi cuối kỳ & Giáo trình chính',
+            formula: '60% Cuối kỳ: Trắc nghiệm ĐỀ ĐÓNG — 50 câu / 75 phút (40% Quá trình)',
+            note: 'Môn 45 tiết, 6 chương, nặng lý thuyết pháp lý & chứng từ. Giáo trình chính: Trần Hoàng Ngân (thay thế: Nguyễn Văn Tiến). Chương 2 là chương DUY NHẤT có bài tập (tính tỷ giá chéo).'
+          },
+          {
+            name: 'Bẫy Ch.1: Biên giới hải quan, Phạm vi môn học & Tiền tệ TTQT',
+            formula: 'XNK = Biên giới lãnh thổ HOẶC biên giới hải quan (Khu chế xuất, Đặc khu KT)\nĐồng tiền TTQT = Ngoại tệ với ÍT NHẤT 1 bên (trừ đồng tiền chung như Euro)',
+            note: 'TTQT gồm Ngoại thương & Phi ngoại thương, nhưng môn học chỉ tập trung vào Ngoại thương. Khi hỏi rủi ro chính trị: cấu trúc "1 đảng hay 2 đảng" KHÔNG phải rủi ro chính trị.'
+          },
+          {
+            name: 'Bẫy Ch.1: Thứ tự ưu tiên nguồn luật & VBPL tùy ý',
+            formula: 'Ưu tiên: Công ước QT > Hiệp định đa/song biên > Luật QG > VBPL tùy ý (tập quán QT)',
+            note: 'Luật mới ra → luật cũ mất hiệu lực; VBPL tùy ý (UCP, URC, Incoterms) thì CÁC PHIÊN BẢN TRƯỚC SAU ĐỀU CÒN HIỆU LỰC, chỉ ràng buộc khi dẫn chiếu vào hợp đồng và không trái luật.'
+          },
+          {
+            name: 'Bẫy Ch.2: Ký hiệu VND/USD vs USD/VND & Rút gọn tỷ giá',
+            formula: 'VND/USD tăng = VND TĂNG giá (NHNN KHÔNG bán USD ra kẻo tăng tiếp!)\nNiêm yết rút gọn 23.407/05 ⇒ Mua = 23.407 | Bán = 23.505 (Mua luôn < Bán)',
+            note: 'Cung ngoại tệ giảm → tỷ giá tăng; Tăng trưởng KT tăng → nhập khẩu tăng → cầu ngoại tệ tăng → tỷ giá tăng. Tỷ giá trung tâm VN hiện theo biên độ ±5%.'
+          },
+          {
+            name: 'Bẫy Ch.3: Forex, OTC tại VN & Thành viên tham gia',
+            formula: 'Forex thực tế = Thị trường liên NH (~85%) | VN rất ít OTC do kiểm soát ngoại hối chặt',
+            note: 'Cấm nộp USD tiền mặt vào TK thanh toán USD (chỉ nhận CK). SSI là CTCK (không phải môi giới Forex), quầy đổi tiền sân bay là đại lý (không phải môi giới). NHTW can thiệp Forex bằng mua/bán ngoại tệ, không gộp điều chỉnh lãi suất vào giao dịch trực tiếp Forex.'
+          },
+          {
+            name: 'Bẫy Ch.4 (TRỌNG TÂM THI): Đọc hiểu & Lập Hối phiếu tiếng Anh',
+            formula: 'The sum of SAY TOTAL ... ONLY | Thiếu ngày & nơi ký phát → Vô hiệu\nLệch số & chữ → Theo CHỮ | Lệch cùng loại → Theo SỐ NHỎ HƠN',
+            note: 'KHÔNG dùng thuật ngữ "người bị kéo" (đúng là Người bị ký phát - Drawee). KHÔNG viết "90 days after acceptance" (phải viết "90 days after sight"). Pay to the order of Chiba Bank (không nhảy cóc ghi Yamaha Motor).'
+          },
+          {
+            name: 'Bẫy Ch.4: Phân biệt kỳ hạn, xuất trình & bảo lãnh Hối phiếu',
+            formula: 'Xuất trình At sight: ULB 1930 = 1 năm | Luật CCCN VN 2005 = 90 ngày\nHối phiếu trả ngay KHÔNG cần ký chấp nhận | Bảo lãnh không ghi tên → Cho Người ký phát',
+            note: 'Hối phiếu (2 tầng đảm bảo) vs Lệnh phiếu (1 tầng đảm bảo). Ký hậu phải vô điều kiện, toàn bộ (một phần là vô giá trị). Séc: xuất trình trong 30 ngày kể từ ngày ký phát.'
+          },
+          {
+            name: 'Bẫy Ch.5: Nostro/Vostro, SWIFT, Chuyển tiền & CAD',
+            formula: 'VCB mở GBP tại HSBC London → VCB gọi Nostro, HSBC gọi Vostro\nTrả trước không giao hàng → NH KHÔNG tự hoàn tiền | Sai điện → Tra soát, không trả ngay',
+            note: 'Chuyển tiền trả ngay nhưng bên mua im lặng → NH KHÔNG tự trích tiền TK. Chi phí vốn trả sau (VD 1.000 USD) bên bán tự chịu, bên mua không trả. CAD mở TK ký thác tại NH phục vụ nhà XK (bất lợi cho nhà NK).'
+          },
+          {
+            name: 'Bẫy Ch.5: 4 quy tắc L/C, 3 tuyến & Lỗi trên mặt chứng từ',
+            formula: 'UCP 600 • ISBP 821 (2023) • eUCP 2.1 • URR 725\nMỗi NH có tối đa 5 ngày làm việc NH kiểm tra chứng từ (Điều 14b UCP 600)',
+            note: '3 tuyến phát hành KHÔNG phải 3 mức bảo đảm tăng dần. Gửi PDF qua email ≠ tự áp dụng eUCP. Sai số học trên L/C (2.000m × 3,4 USD = 6.800 ≠ 9.800 USD) → từ chối ngay. Ký quỹ 20% vẫn phải thanh toán 100% khi chứng từ phù hợp.'
+          },
+          {
+            name: 'Bẫy Ch.6: Vận đơn (B/L), Bảo hiểm & Giao hàng trễ',
+            formula: 'Giao trễ dù đã giao vẫn là SAI BIỆT | Sea Waybill / AWB ≠ chứng từ sở hữu\nIncoterms 2020: CIP = ICC A (110%), CIF = ICC C (110%); DAT đổi thành DPU',
+            note: 'Shipped on board ≠ Received for shipment. To order of Shipper ≠ To order of Issuing Bank. Gặp gian lận L/C trước khi giải ngân: dùng ngoại lệ gian lận xin lệnh tòa phong tỏa hoặc soi sai biệt nhỏ từ chối.'
+          }
+        ]
+      },
+      {
+        id: 'formulas',
+        title: '🧮 Công thức & Bài tập mẫu (Ch.2, Ch.3, Ch.4, Ch.5)',
+        badge: '10 công thức',
+        items: [
+          {
+            name: 'Tỷ giá chéo giản đơn (Phương pháp phân số cô dạy)',
+            formula: 'GBP/USD = (GBP/VND) ÷ (USD/VND) = GBP/VND × VND/USD\nSGD/VND = (USD/VND) ÷ (USD/SGD)',
+            note: 'Đặt cặp A/B như phân số, nhân/chia sao cho đồng tiền chung triệt tiêu tử–mẫu.'
+          },
+          {
+            name: 'Tỷ giá chéo phức hợp (Có Mua & Bán — Hành vi Ngân hàng)',
+            formula: 'A/B_Mua (NH mua A, bán B) = A/C_Mua ÷ B/C_Bán  (hoặc C/B_Mua ÷ C/A_Bán)\nA/B_Bán (NH bán A, mua B) = A/C_Bán ÷ B/C_Mua  (hoặc C/B_Bán ÷ C/A_Mua)',
+            note: 'VD Buổi 4: USD/CHF = 1,1807/74; USD/HKD = 7,7515/85 → HKD/CHF_Mua = 1,1807 ÷ 7,7585 = 0,1521; HKD/CHF_Bán = 1,1874 ÷ 7,7515 = 0,1531. Luôn kiểm tra Mua < Bán!'
+          },
+          {
+            name: 'Đọc niêm yết tỷ giá rút gọn & Biên độ tỷ giá trung tâm',
+            formula: 'USD/VND 23.401/05 → Mua = 23.401 | Bán = 23.405\nUSD/VND 23.407/05 → Mua = 23.407 | Bán = 23.505\nTrần = TGTT × (1 + 5%) | Sàn = TGTT × (1 − 5%)',
+            note: 'Từ 2016 VN công bố Tỷ giá trung tâm hàng ngày; biên độ hiện hành ±5% (trước đây ±3%).'
+          },
+          {
+            name: 'Chi phí vốn tăng thêm khi bán trả sau (Ch.5)',
+            formula: 'Chi phí vốn tăng thêm = Giá trị HĐ × (Lãi suất năm ÷ 360) × Số ngày chậm thêm',
+            note: 'VD Buổi 9: HĐ 100.000 USD trả sau 60 ngày (chậm thêm 30 ngày so với thông lệ 30 ngày), LS 12%/năm → 100.000 × 12%/360 × 30 = 1.000 USD (bên bán tự chịu, bên mua không trả).'
+          },
+          {
+            name: 'Dung sai số tiền & Giá trị hợp lệ trong L/C (Trường 32B)',
+            formula: 'Giới hạn L/C = Giá trị gốc × (1 ± Dung sai %)\nKiểm tra hóa đơn = Số lượng × Đơn giá (phải khớp tổng tiền!)',
+            note: 'VD Buổi 10: L/C 9.800 USD ±5% → 9.310 đến 10.290 USD. Nhưng 2.000m × 3,4 USD = 6.800 USD ≠ 9.800 USD → Lỗi số học từ chối ngay!'
+          },
+          {
+            name: 'Kiểm tra ngày đáo hạn Hối phiếu & L/C (SWIFT YYMMDD)',
+            formula: 'Ngày SWIFT: YYMMDD (VD 070130 = 30/01/2007)\nHối phiếu kỳ hạn: At X days after sight / after B/L date / after signed',
+            note: 'Phúc Sinh D/A 60 ngày (quy ước không tính ngày chấp nhận 10/11/2026): 20 ngày T11 + 31 ngày T12 + 9 ngày T1 = 09/01/2027. Thời hạn chấp nhận/kháng nghị HP: tối đa 2 ngày làm việc.'
+          },
+          {
+            name: 'Cấu trúc mã SWIFT / BIC (8 hoặc 11 ký tự)',
+            formula: '[4 ký tự: Tên NH] + [2 ký tự: Quốc gia] + [2 ký tự: Địa điểm] + [3 ký tự: Chi nhánh]',
+            note: 'Mã 8 ký tự (bỏ 3 ký tự cuối) = Hội sở chính của ngân hàng.'
+          },
+          {
+            name: 'Tỷ lệ bảo hiểm tối thiểu trong CIF và CIP (Incoterms 2020)',
+            formula: 'Giá trị bảo hiểm tối thiểu = 110% Giá trị CIF/CIP\nCIF → Tối thiểu mức C (ICC C) | CIP → Nâng lên mức A (ICC A)',
+            note: 'Incoterms 2020 gồm 11 điều kiện: 4 điều kiện chỉ dùng đường biển/thủy nội địa (FAS, FOB, CFR, CIF) và 7 điều kiện dùng cho mọi phương thức (EXW, FCA, CPT, CIP, DAP, DPU, DDP).'
+          },
+          {
+            name: 'Tỷ giá kỳ hạn (Forward) theo Lãi suất (CIP) & Swap points (VHU / UEH)',
+            formula: 'Swap points: Điểm mua < Điểm bán → CỘNG | Điểm mua > Điểm bán → TRỪ\nF_Bid = S_Bid × (1 + r_Đ,min·t/360) ÷ (1 + r_Y,max·t/360) | F_Ask = S_Ask × (1 + r_Đ,max·t/360) ÷ (1 + r_Y,min·t/360)',
+            note: 'Đồng tiền có lãi suất cao hơn sẽ có điểm kỳ hạn chiết khấu (Forward < Spot). Luôn kiểm tra F_Bid < F_Ask.'
+          },
+          {
+            name: 'Quyền chọn Call / Put Option & Ngày giá trị Spot (Chuẩn VHU)',
+            formula: 'Spot: T+2 (USD/CAD là T+1) | Call: Hòa vốn = K + p, thực hiện khi S > K\nPut: Hòa vốn = K − p, thực hiện khi S < K (Nếu S > K thì HỦY quyền để bán ngoài Spot!)',
+            note: 'Người mua quyền lỗ tối đa bằng phí p; Người bán quyền lời tối đa bằng phí p nhưng chịu nghĩa vụ bắt buộc.'
+          }
+        ]
+      },
+      {
+        id: 'rules_laws',
+        title: '📜 Luật & Tập quán Quốc tế chuẩn (Ch.1–Ch.6)',
+        badge: '8 nhóm văn bản',
+        items: [
+          {
+            name: 'ULB 1930 & Luật Hối phiếu Anh 1882 (BEA 1882)',
+            formula: 'Luật Thống nhất về Hối phiếu (Geneva 1930) & BEA 1882',
+            note: 'Điều chỉnh hối phiếu & lệnh phiếu quốc tế. ULB 1930 quy định xuất trình HP trả ngay trong 1 năm. Công ước LHQ 1988 về hối phiếu/lệnh phiếu QT hiện chưa có hiệu lực.'
+          },
+          {
+            name: 'Công ước Geneva 1931 & Luật CCCN Việt Nam 2005 (49/2005/QH11)',
+            formula: 'Séc QT: Công ước Geneva 1931 | VN: Luật Các công cụ chuyển nhượng 2005',
+            note: 'Tại VN: HP trả ngay xuất trình trong 90 ngày kể từ ngày ký phát (Điều 43/Luật CCCN); Séc xuất trình trong 30 ngày kể từ ngày ký phát (Điều 69).'
+          },
+          {
+            name: 'UCP 600, ISBP 821 (745), eUCP 2.1 & URR 725 (ICC)',
+            formula: 'UCP 600 (L/C) • ISBP 821 (2023, thay 745) • eUCP 2.1 (điện tử) • URR 725 (hoàn trả liên NH)',
+            note: 'UCP 600: L/C mặc nhiên không hủy ngang; Điều 4 (độc lập HĐ), Điều 5 (giao dịch chứng từ), Điều 14b (5 ngày làm việc NH kiểm tra), Điều 16 (từ chối sai biệt), Điều 34 (miễn trách tính xác thực).'
+          },
+          {
+            name: 'URC 522 (ICC — Nhờ thu)',
+            formula: 'Quy tắc thống nhất về Nhờ thu (Uniform Rules for Collections, ấn phẩm 522)',
+            note: 'Nhờ thu trơn (Clean Collection) vs Nhờ thu kèm chứng từ (D/P trả tiền trao CT, D/A chấp nhận trả chậm trao CT). Ngân hàng thu hộ chỉ làm đúng chỉ thị, KHÔNG bảo đảm thanh toán.'
+          },
+          {
+            name: 'Luật Các TCTD 2024 & Thông tư 21/2024/TT-NHNN',
+            formula: 'Từ 01/07/2024: Nghiệp vụ Thư tín dụng (L/C) tại VN là một hình thức CẤP TÍN DỤNG',
+            note: 'Chịu giới hạn và điều kiện cấp tín dụng theo quy định ngân hàng.'
+          },
+          {
+            name: 'Công ước New York 1958 & Incoterms® 2020',
+            formula: 'NY 1958: Công nhận & thi hành phán quyết Trọng tài nước ngoài | Incoterms 2020: 11 điều kiện',
+            note: 'Incoterms 2020 đổi DAT → DPU, nâng bảo hiểm CIP lên mức A; nhóm biển gồm FAS, FOB, CFR, CIF (EXW tối thiểu, DDP tối đa).'
+          },
+          {
+            name: 'ISP 98 (Standby L/C) & L/C Chuyển nhượng / Giáp lưng / Điều khoản đỏ',
+            formula: 'Standby L/C → ISP 98 (bảo đảm nghĩa vụ, ngoài TT 21/2024) | Transferable (Đ.38 UCP 600): 1 L/C, chuyển 1 lần',
+            note: 'Back-to-back dùng 2 L/C độc lập. Red Clause cho ứng tiền trước giao hàng. Revolving L/C tự khôi phục theo chu kỳ. Đ.29 UCP 600: ngày hết hạn lùi sang ngày làm việc NH nhưng ngày giao hàng KHÔNG gia hạn.'
+          },
+          {
+            name: 'Cập nhật ISBP 821 (07/2023) & Dung sai Điều 30 UCP 600',
+            formula: 'Đ.30a ("about"): ±10% | Đ.30b mặc định: ±5% (KHÔNG áp dụng cho hàng đếm bao kiện / chiếc)\nISBP 821: Thiếu/nhầm số L/C ≠ từ chối; Bản sao không cần ký/ngày; "$" = USD trên Invoice',
+            note: 'Đ.18b UCP 600: Có thể nhận Invoice vượt trị giá L/C nhưng trả tối đa bằng L/C. Đ.20c: Hàng container 1 B/L được chuyển tải dù cấm. Đ.28c: Không nhận Cover Note.'
+          }
+        ]
+      }
+    ]
   }
 };

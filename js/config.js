@@ -57,6 +57,19 @@
       storageKey: 'qtnhtm_quiz_vn_2026_v1',
       data: window.QTNHTM_QUIZ_DATA,
     },
+    {
+      id: 'ttqt',
+      icon: '🌐',
+      label: 'Thanh toán quốc tế',
+      headerTitle: 'Ôn Thi TTQT',
+      headerBadge: 'Đề đóng 50 câu • 75p',
+      heroPill: '🎓 Chuẩn bài giảng cô Linh (Buổi 1–11) + ICC',
+      heroTitle: 'Ôn Thi Trắc Nghiệm Thanh Toán Quốc Tế',
+      heroSub: 'Học trước kiến thức theo chương/bộ đề • Bộ cơ bản, 4 đề thi thử 50 câu (chuẩn VHU) & bẫy thi 9+',
+      legalTitle: 'Nguồn bài giảng, giáo trình & tập quán quốc tế',
+      storageKey: 'ttqt_quiz_vn_2026_v1',
+      data: window.TTQT_QUIZ_DATA,
+    },
   ].filter((s) => s.data && s.data.chapters);
 
   if (!SUBJECTS.length) {
@@ -65,6 +78,7 @@
   }
 
   const ACTIVE_SUBJECT_KEY = 'quiz_active_subject_v1';
+  const RECENT_SUBJECTS_KEY = 'quiz_recent_subjects_v1';
 
   /* ------------------------------------------------------------------
      Safe storage layer: localStorage -> sessionStorage -> memory.
@@ -250,7 +264,6 @@
     viewBank: $('viewBank'),
     viewHandbook: $('viewHandbook'),
 
-    subjectsHeroSub: $('subjectsHeroSub'),
     subjectList: $('subjectList'),
 
     heroPill: $('heroPill'),
@@ -279,6 +292,8 @@
     btnPracticeAll: $('btnPracticeAll'),
     togglePracticeShuffle: $('togglePracticeShuffle'),
     togglePracticeUnseen: $('togglePracticeUnseen'),
+    deckSection: $('deckSection'),
+    deckList: $('deckList'),
     chapterList: $('chapterList'),
     legalCardTitle: $('legalCardTitle'),
     legalList: $('legalList'),
@@ -287,6 +302,8 @@
     examTimeGroup: $('examTimeGroup'),
     examModeGroup: $('examModeGroup'),
     examTagGroup: $('examTagGroup'),
+    examLevelBox: $('examLevelBox'),
+    examLevelGroup: $('examLevelGroup'),
     examChapterChecks: $('examChapterChecks'),
     chkShuffleOptions: $('chkShuffleOptions'),
     btnStartExam: $('btnStartExam'),
@@ -295,6 +312,7 @@
     quizCounter: $('quizCounter'),
     quizTags: $('quizTags'),
     questionStage: $('questionStage'),
+    examA4Sheet: $('examA4Sheet'),
     questionCard: $('questionCard'),
     qChapterLabel: $('qChapterLabel'),
     qText: $('qText'),
@@ -387,6 +405,13 @@
     calcExpr: $('calcExpr'),
     calcRes: $('calcRes'),
     calcGrid: $('calcGrid'),
+    sheetPreStudy: $('sheetPreStudy'),
+    preStudyBadge: $('preStudyBadge'),
+    preStudyTitle: $('preStudyTitle'),
+    preStudyBody: $('preStudyBody'),
+    btnClosePreStudy: $('btnClosePreStudy'),
+    btnStartFromPreStudy: $('btnStartFromPreStudy'),
+    btnStartShuffledFromPreStudy: $('btnStartShuffledFromPreStudy'),
     toast: $('toast'),
   };
 
@@ -419,11 +444,13 @@
     fcCards: [],
     fcIndex: 0,
     calcInput: '',
+    preStudyTarget: null,
     examConfig: {
       count: 40,
       minutes: 30,
       mode: 'random',
       tag: 'all',
+      level: 'all',
       chapters: initialSub.data.chapters.map((c) => c.chapter),
       shuffleOptions: true,
     },
@@ -435,6 +462,7 @@
     state.ALL_QUESTIONS = [];
     state.QUESTION_MAP = {};
     state.CHAPTER_MAP = {};
+    state.DECK_MAP = {};
     state.DATA.chapters.forEach((ch) => {
       state.CHAPTER_MAP[ch.chapter] = ch;
       ch.questions.forEach((q) => {
@@ -442,6 +470,11 @@
         state.QUESTION_MAP[q.id] = q;
       });
     });
+    if (Array.isArray(state.DATA.decks)) {
+      state.DATA.decks.forEach((d) => {
+        state.DECK_MAP[d.id] = d;
+      });
+    }
   }
 
   function normalizeStore(parsed) {
@@ -554,6 +587,32 @@
     return state.ALL_QUESTIONS.some((q) => q.isCore);
   }
 
+  function subjectHasLevels() {
+    return state.ALL_QUESTIONS.some((q) => q.level === 'easy' || q.level === 'medium' || q.level === 'hard');
+  }
+
+  function subjectHasDecks() {
+    return Boolean(state.DATA && Array.isArray(state.DATA.decks) && state.DATA.decks.length);
+  }
+
+  function getDeckQuestions(deck) {
+    if (!deck) return [];
+    if (Array.isArray(deck.questionIds) && deck.questionIds.length) {
+      return deck.questionIds.map((id) => state.QUESTION_MAP[id]).filter(Boolean);
+    }
+    return state.ALL_QUESTIONS.filter((q) => {
+      if (Array.isArray(deck.chapters) && deck.chapters.length && !deck.chapters.includes(q.chapter)) return false;
+      if (Array.isArray(deck.levels) && deck.levels.length && !deck.levels.includes(q.level)) return false;
+      if (deck.coreOnly && !q.isCore) return false;
+      return true;
+    });
+  }
+
+  function filterQuestionsByLevel(pool, level) {
+    if (!level || level === 'all') return pool;
+    return pool.filter((q) => q.level === level);
+  }
+
   function getQuestionCategory(q) {
     const qLow = (q.question || '').toLowerCase();
     const expLow = (q.explanation || '').toLowerCase();
@@ -561,11 +620,11 @@
     const hasNum = /\d/.test(q.question || '') || /=|×|÷/.test(expLow);
     const isFormula =
       hasNum &&
-      /(tính|bao nhiêu|công thức|nav|eps|bv|vốn hóa|chiết khấu|ký quỹ|trái tức|tỷ lệ|chênh lệch|lần|giá trị|lãi suất thực|thuế phải nộp|giá tính thuế)/i.test(
+      /(tính|bao nhiêu|công thức|nav|eps|bv|vốn hóa|chiết khấu|ký quỹ|trái tức|tỷ lệ|chênh lệch|lần|giá trị|lãi suất thực|thuế phải nộp|giá tính thuế|tỷ giá chéo|tỷ giá mua|tỷ giá bán|chi phí vốn|dung sai|hối phiếu.*lệch|đáo hạn)/i.test(
         `${qLow} ${expLow}`
       );
     const isTrap =
-      /(bẫy|dễ nhầm|không được|cấm|ngược chiều|ngoại trừ|khác biệt|phân biệt|so sánh|không có khái niệm|không đúng|sai)/i.test(
+      /(bẫy|dễ nhầm|không được|cấm|ngược chiều|ngoại trừ|khác biệt|phân biệt|so sánh|không có khái niệm|không đúng|sai|cô dặn|không mặc nhiên|không tự động)/i.test(
         `${qLow} ${refLow} ${expLow}`
       );
     return { isFormula, isTrap };
@@ -578,9 +637,73 @@
     return pool;
   }
 
+  function getRecentSubjectOrder() {
+    try {
+      const raw = storage.get(RECENT_SUBJECTS_KEY);
+      const parsed = raw ? JSON.parse(raw) : [];
+      if (!Array.isArray(parsed)) return [];
+      const validIds = new Set(SUBJECTS.map((s) => s.id));
+      const seen = new Set();
+      return parsed.filter((id) => {
+        if (!validIds.has(id) || seen.has(id)) return false;
+        seen.add(id);
+        return true;
+      });
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function touchRecentSubject(subjectId) {
+    if (!SUBJECTS.some((s) => s.id === subjectId)) return getRecentSubjectOrder();
+    const next = [subjectId, ...getRecentSubjectOrder().filter((id) => id !== subjectId)];
+    storage.set(RECENT_SUBJECTS_KEY, JSON.stringify(next));
+    return next;
+  }
+
+  function getSubjectLastTimestamp(sub) {
+    const sStore = sub.id === state.currentSubject.id ? state.store : loadStore(sub.storageKey);
+    const activeTs =
+      sStore && sStore.activeSession && Number(sStore.activeSession.startedAt)
+        ? Number(sStore.activeSession.startedAt)
+        : 0;
+    const examTs =
+      sStore && Array.isArray(sStore.examHistory) && sStore.examHistory[0] && Number(sStore.examHistory[0].date)
+        ? Number(sStore.examHistory[0].date)
+        : 0;
+    return Math.max(activeTs, examTs);
+  }
+
+  function getOrderedSubjects() {
+    const recentOrder = getRecentSubjectOrder();
+    const recentRank = new Map(recentOrder.map((id, idx) => [id, idx]));
+    const activeId = storage.get(ACTIVE_SUBJECT_KEY);
+    const baseIndex = new Map(SUBJECTS.map((s, idx) => [s.id, idx]));
+    const tsMap = new Map(SUBJECTS.map((s) => [s.id, getSubjectLastTimestamp(s)]));
+
+    return SUBJECTS.slice().sort((a, b) => {
+      const ra = recentRank.has(a.id) ? recentRank.get(a.id) : Infinity;
+      const rb = recentRank.has(b.id) ? recentRank.get(b.id) : Infinity;
+      if (ra !== rb) return ra - rb;
+
+      const ta = tsMap.get(a.id) || 0;
+      const tb = tsMap.get(b.id) || 0;
+      if (ta !== tb) return tb - ta;
+
+      if (activeId) {
+        if (a.id === activeId && b.id !== activeId) return -1;
+        if (b.id === activeId && a.id !== activeId) return 1;
+      }
+
+      return baseIndex.get(a.id) - baseIndex.get(b.id);
+    });
+  }
+
   function selectSubject(subjectId) {
     const target = SUBJECTS.find((s) => s.id === subjectId);
     if (!target) return;
+
+    touchRecentSubject(target.id);
 
     if (target.id !== state.currentSubject.id) {
       const sharedSettings = { ...state.store.settings };
@@ -613,7 +736,9 @@
       }
 
       state.examConfig.chapters = state.DATA.chapters.map((c) => c.chapter);
-      state.examConfig.count = Math.min(40, state.ALL_QUESTIONS.length);
+      state.examConfig.count = Math.min(state.currentSubject.id === 'ttqt' ? 50 : 40, state.ALL_QUESTIONS.length);
+      state.examConfig.minutes = state.currentSubject.id === 'ttqt' ? 75 : 30;
+      state.examConfig.level = 'all';
       App.fn.applySettings();
     }
 
@@ -636,7 +761,14 @@
   App.saveStore = saveStore;
   App.storage = storage;
   App.subjectHasCore = subjectHasCore;
+  App.subjectHasLevels = subjectHasLevels;
+  App.subjectHasDecks = subjectHasDecks;
+  App.getDeckQuestions = getDeckQuestions;
+  App.filterQuestionsByLevel = filterQuestionsByLevel;
   App.getQuestionCategory = getQuestionCategory;
   App.filterQuestionsByTag = filterQuestionsByTag;
+  App.getRecentSubjectOrder = getRecentSubjectOrder;
+  App.touchRecentSubject = touchRecentSubject;
+  App.getOrderedSubjects = getOrderedSubjects;
   App.selectSubject = selectSubject;
 })((window.QuizApp = window.QuizApp || { fn: {} }));

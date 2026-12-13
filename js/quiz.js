@@ -63,6 +63,9 @@
     if (mode !== 'review') {
       state.store.activeSession = state.session;
       App.saveStore();
+      if (typeof App.touchRecentSubject === 'function') {
+        App.touchRecentSubject(state.currentSubject.id);
+      }
     }
 
     enterQuizView();
@@ -87,6 +90,9 @@
     saved.index = Math.max(0, Math.min(Number(saved.index) || 0, validItems.length - 1));
     state.session = saved;
     App.saveStore();
+    if (typeof App.touchRecentSubject === 'function') {
+      App.touchRecentSubject(state.currentSubject.id);
+    }
     enterQuizView();
   }
 
@@ -182,6 +188,125 @@
     return `${summaryHtml}<div class="exp-reasons-list">${itemsHtml}</div>`;
   }
 
+  function formatExamQuestionText(text) {
+    const safe = utils.escapeHtml(text || '');
+    return safe.replace(
+      /(^|[\s("'/])(KHÔNG ĐÚNG|KHÔNG ĐƯỢC|KHÔNG|SAI|ĐÚNG NHẤT|ĐÚNG|NGOẠI TRỪ|DUY NHẤT|BẮT BUỘC|CHỈ|TRỪ)(?=$|[\s.,:;?!"')/])/g,
+      '$1<strong>$2</strong>'
+    );
+  }
+
+  function renderA4ExamSheet() {
+    const s = state.session;
+    if (!s || !els.examA4Sheet) return;
+    const total = s.items.length;
+    const answered = Object.keys(s.answers || {}).length;
+    const subName =
+      state.currentSubject && state.currentSubject.data && state.currentSubject.data.meta
+        ? state.currentSubject.data.meta.title
+        : state.currentSubject.label;
+    const timeStr = s.durationSec > 0 ? `${Math.round(s.durationSec / 60)} phút` : 'Không giới hạn';
+    const displayLetters = ['A', 'B', 'C', 'D'];
+
+    const qBlocks = s.items
+      .map((item, idx) => {
+        const q = item && state.QUESTION_MAP[item.id];
+        if (!q) return '';
+        const userAns = s.answers[q.id];
+        const isBookmarked = state.store.bookmarks.includes(q.id);
+        const isFocused = idx === s.index;
+        const isRight = Boolean(userAns) && userAns === q.answer;
+
+        const optsHtml = item.optOrder
+          .map((origLetter, optIdx) => {
+            const dispLetter = displayLetters[optIdx];
+            const isSelected = userAns === origLetter;
+            const isCorrect = q.answer === origLetter;
+            let cls = 'option-btn a4-opt-btn';
+            if (s.submitted) {
+              if (isCorrect) cls += ' correct';
+              else if (isSelected && !isCorrect) cls += ' wrong';
+              else cls += ' dimmed';
+            } else if (isSelected) {
+              cls += ' selected';
+            }
+            return `
+              <button type="button" class="${cls}" data-qidx="${idx}" data-orig="${origLetter}" ${s.submitted ? 'disabled' : ''}>
+                <span class="option-letter">${dispLetter}.</span>
+                <span class="option-content">${utils.escapeHtml(q.options[origLetter])}</span>
+              </button>
+            `;
+          })
+          .join('');
+
+        let gradedHtml = '';
+        if (s.submitted) {
+          const correctDispLetter = displayLetters[item.optOrder.indexOf(q.answer)] || q.answer;
+          const badgeText = !userAns ? 'Bỏ trống' : isRight ? '✓ Đúng' : '✕ Sai';
+          gradedHtml = `
+            <div class="a4-q-graded">
+              <div class="a4-q-graded-head">
+                <span class="exp-badge ${isRight ? 'ok' : 'bad'}">${badgeText}</span>
+                <span class="a4-q-correct-ans">Đáp án đúng: <strong>${correctDispLetter}</strong></span>
+              </div>
+              <div class="a4-q-exp">${renderOptionReasonsHtml(q, item.optOrder, userAns)}</div>
+              ${q.legalRef ? `<div class="a4-q-ref"><strong>Căn cứ:</strong> ${utils.escapeHtml(q.legalRef)}</div>` : ''}
+            </div>
+          `;
+        }
+
+        return `
+          <div class="a4-q${isFocused ? ' is-focused' : ''}" id="a4q_${idx}" data-qidx="${idx}">
+            <div class="a4-q-head">
+              <div class="a4-q-stem"><strong>Câu ${idx + 1}.</strong> ${formatExamQuestionText(q.question)}</div>
+              <button type="button" class="a4-q-bm${isBookmarked ? ' active' : ''}" data-qid="${q.id}" title="Đánh dấu câu này" aria-label="Đánh dấu câu ${idx + 1}">${isBookmarked ? '★' : '☆'}</button>
+            </div>
+            <div class="options-list a4-opts">${optsHtml}</div>
+            ${gradedHtml}
+          </div>
+        `;
+      })
+      .join('');
+
+    els.examA4Sheet.innerHTML = `
+      <header class="a4-paper-header">
+        <div class="a4-paper-org">${utils.escapeHtml(subName.toUpperCase())}</div>
+        <h2 class="a4-paper-title">${utils.escapeHtml(s.title)}</h2>
+        <div class="a4-paper-meta">
+          <span>Thời gian làm bài: <strong>${timeStr}</strong></span>
+          <span>Số câu hỏi: <strong>${total} câu</strong></span>
+          <span class="a4-q-progress" id="a4ProgressCount">Đã làm: <strong>${answered}/${total}</strong></span>
+        </div>
+        ${s.submitted ? '' : '<p class="a4-paper-note">Thí sinh chọn một phương án đúng nhất (A, B, C hoặc D) cho mỗi câu hỏi.</p>'}
+      </header>
+      <div class="a4-q-list">${qBlocks}</div>
+      <footer class="a4-paper-end">— HẾT —</footer>
+    `;
+    state._a4RenderKey = `${s.startedAt}_${total}_${s.submitted ? 1 : 0}`;
+  }
+
+  function updateA4QuestionOption(qIdx) {
+    const s = state.session;
+    if (!s || !els.examA4Sheet) return;
+    const item = s.items[qIdx];
+    const q = item && state.QUESTION_MAP[item.id];
+    if (!q) return;
+    const qEl = els.examA4Sheet.querySelector(`.a4-q[data-qidx="${qIdx}"]`);
+    if (qEl) {
+      const userAns = s.answers[q.id];
+      qEl.querySelectorAll('.a4-opt-btn').forEach((btn) => {
+        btn.classList.toggle('selected', btn.dataset.orig === userAns);
+      });
+    }
+    const answered = Object.keys(s.answers || {}).length;
+    const total = s.items.length;
+    const progEl = document.getElementById('a4ProgressCount');
+    if (progEl) progEl.innerHTML = `Đã làm: <strong>${answered}/${total}</strong>`;
+    els.quizProgressFill.style.width = `${(answered / Math.max(1, total)) * 100}%`;
+    els.quizCounter.textContent = `Đã làm ${answered} / ${total}`;
+    els.qbarMapLabel.textContent = `${answered}/${total}`;
+  }
+
   function renderCurrentQuestion() {
     const s = state.session;
     if (!s || !Array.isArray(s.items) || !s.items.length) return;
@@ -190,6 +315,38 @@
     const q = item && state.QUESTION_MAP[item.id];
     if (!q) return;
     const total = s.items.length;
+    const isA4Exam = s.mode === 'exam' && Boolean(els.examA4Sheet);
+
+    if (els.appShell) {
+      els.appShell.classList.toggle('in-exam-a4', isA4Exam);
+    }
+    if (els.examA4Sheet) {
+      els.examA4Sheet.classList.toggle('hidden', !isA4Exam);
+    }
+    if (els.questionCard) {
+      els.questionCard.classList.toggle('hidden', isA4Exam);
+    }
+
+    if (isA4Exam) {
+      if (els.appShell) els.appShell.classList.remove('has-feedback');
+      const expectedKey = `${s.startedAt}_${total}_${s.submitted ? 1 : 0}`;
+      if (state._a4RenderKey !== expectedKey || !els.examA4Sheet.innerHTML) {
+        renderA4ExamSheet();
+      }
+      const answered = Object.keys(s.answers || {}).length;
+      els.quizProgressFill.style.width = `${(answered / Math.max(1, total)) * 100}%`;
+      els.quizCounter.textContent = `Đã làm ${answered} / ${total}`;
+      els.qbarMapLabel.textContent = `${answered}/${total}`;
+      els.quizTags.innerHTML = '<span class="q-tag">Giấy thi A4</span>';
+      if (els.quizQuickResult) els.quizQuickResult.classList.add('hidden');
+      els.explanationBox.classList.add('hidden');
+      els.btnPrevQ.disabled = true;
+      els.btnNextLabel.textContent = s.submitted ? 'Kết quả' : 'Nộp bài';
+      els.btnBookmarkQ.classList.toggle('bookmarked', state.store.bookmarks.includes(q.id));
+      renderPcLiveMap();
+      return;
+    }
+
     const userAns = s.answers[q.id];
     const showFeedback =
       s.submitted || (s.mode === 'practice' && state.store.settings.instantFeedback && Boolean(userAns));
@@ -199,23 +356,26 @@
       els.appShell.classList.toggle('has-feedback', showExp);
     }
 
+    const chObj = state.CHAPTER_MAP[q.chapter];
     const pct = ((s.index + 1) / total) * 100;
     els.quizProgressFill.style.width = `${pct}%`;
-    els.quizCounter.textContent = `Câu ${s.index + 1} / ${total}`;
+    els.quizCounter.textContent = `Chương ${q.chapter}: ${chObj.shortTitle}`;
     els.qbarMapLabel.textContent = `${s.index + 1}/${total}`;
 
     const tags = [];
     const cat = App.getQuestionCategory(q);
-    if (q.isCore) tags.push('<span class="q-tag q-tag-core">🎯 Trọng tâm 9+</span>');
-    if (q.lawUpdated) tags.push('<span class="q-tag q-tag-law">⚡ Cập nhật luật mới</span>');
-    if (cat.isFormula) tags.push('<span class="q-tag q-tag-formula">🧮 Tính toán</span>');
-    if (cat.isTrap) tags.push('<span class="q-tag q-tag-trap">⚠️ Bẫy / So sánh</span>');
-    if (s.mode === 'review') tags.push('<span class="q-tag q-tag-mode">Chế độ xem lại</span>');
-    els.quizTags.innerHTML = tags.join('');
+    if (q.level === 'easy') tags.push('<span class="q-tag q-tag-easy">Cơ bản</span>');
+    else if (q.level === 'medium') tags.push('<span class="q-tag q-tag-med">Trung bình</span>');
+    else if (q.level === 'hard') tags.push('<span class="q-tag q-tag-hard">Nâng cao</span>');
+    if (q.isCore) tags.push('<span class="q-tag q-tag-core">Trọng tâm</span>');
+    if (q.lawUpdated) tags.push('<span class="q-tag q-tag-law">Luật mới</span>');
+    if (cat.isFormula) tags.push('<span class="q-tag q-tag-formula">Tính toán</span>');
+    if (cat.isTrap) tags.push('<span class="q-tag q-tag-trap">So sánh</span>');
+    if (s.mode === 'review') tags.push('<span class="q-tag q-tag-mode">Xem lại</span>');
+    els.quizTags.innerHTML = tags.join('<span class="q-tag-sep">·</span>');
 
-    const chObj = state.CHAPTER_MAP[q.chapter];
-    els.qChapterLabel.textContent = `Chương ${q.chapter}: ${chObj.shortTitle} • Câu ${q.num}`;
-    els.qText.textContent = q.question;
+    els.qChapterLabel.textContent = '';
+    els.qText.innerHTML = `<strong class="q-num-inline">Câu ${s.index + 1}.</strong> ${formatExamQuestionText(q.question)}`;
 
     const displayLetters = ['A', 'B', 'C', 'D'];
     els.optionsList.innerHTML = item.optOrder
@@ -237,7 +397,7 @@
         const disabled = s.submitted || (showFeedback && s.mode === 'practice') ? 'disabled' : '';
         return `
           <button class="${cls}" data-orig="${origLetter}" ${disabled}>
-            <span class="option-letter">${dispLetter}</span>
+            <span class="option-letter">${dispLetter}.</span>
             <span class="option-content">${utils.escapeHtml(optText)}</span>
           </button>
         `;
@@ -366,11 +526,30 @@
     }
   }
 
-  function selectOption(origLetter) {
+  function selectOption(origLetter, targetIdx = null) {
     const s = state.session;
     if (!s || s.submitted) return;
-    const item = s.items[s.index];
-    const q = state.QUESTION_MAP[item.id];
+    const idx = typeof targetIdx === 'number' && !Number.isNaN(targetIdx) ? targetIdx : s.index;
+    const item = s.items[idx];
+    const q = item && state.QUESTION_MAP[item.id];
+    if (!q) return;
+
+    if (s.mode === 'exam') {
+      s.index = idx;
+      s.answers[q.id] = origLetter;
+      utils.haptic(10);
+      state.store.activeSession = s;
+      App.saveStore();
+      if (els.examA4Sheet) {
+        updateA4QuestionOption(idx);
+        els.examA4Sheet.querySelectorAll('.a4-q').forEach((el, i) => {
+          el.classList.toggle('is-focused', i === idx);
+        });
+      }
+      els.btnBookmarkQ.classList.toggle('bookmarked', state.store.bookmarks.includes(q.id));
+      renderPcLiveMap();
+      return;
+    }
 
     if (s.mode === 'practice' && state.store.settings.instantFeedback && s.answers[q.id]) {
       return;
@@ -400,7 +579,7 @@
 
     clearTimeout(state.autoAdvanceTimer);
     if (state.store.settings.autoAdvance && s.index < s.items.length - 1) {
-      const shouldInstantExam = s.mode === 'exam' || !state.store.settings.instantFeedback;
+      const shouldInstantExam = !state.store.settings.instantFeedback;
       if (shouldInstantExam) {
         state.autoAdvanceTimer = setTimeout(() => goQuestion(s.index + 1), 320);
       } else if (isRight) {
@@ -420,6 +599,21 @@
     if (s.mode !== 'review') {
       state.store.activeSession = s;
       App.saveStore();
+    }
+    if (s.mode === 'exam' && els.examA4Sheet) {
+      els.examA4Sheet.querySelectorAll('.a4-q').forEach((el, i) => {
+        el.classList.toggle('is-focused', i === newIdx);
+      });
+      const targetEl = document.getElementById(`a4q_${newIdx}`);
+      if (targetEl) {
+        targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      els.btnBookmarkQ.classList.toggle(
+        'bookmarked',
+        state.store.bookmarks.includes(s.items[newIdx].id)
+      );
+      renderPcLiveMap();
+      return;
     }
     renderCurrentQuestion();
     const mainCol = els.questionCard && els.questionCard.closest('.quiz-pc-main');
@@ -446,6 +640,15 @@
   function handleNextClick() {
     const s = state.session;
     if (!s) return;
+    if (s.mode === 'exam') {
+      if (s.submitted) {
+        showResultView(state.lastResultData);
+        return;
+      }
+      if (!confirmSubmitIfNeeded()) return;
+      submitSession();
+      return;
+    }
     const isLast = s.index === s.items.length - 1;
     if (!isLast) {
       goQuestion(s.index + 1);
@@ -513,6 +716,9 @@
 
     state.store.activeSession = null;
     App.saveStore();
+    if (typeof App.touchRecentSubject === 'function') {
+      App.touchRecentSubject(state.currentSubject.id);
+    }
 
     state.lastResultData = {
       sessionSnapshot: s,
@@ -630,6 +836,7 @@
     els.questionStage.addEventListener(
       'touchstart',
       (e) => {
+        if (state.session && state.session.mode === 'exam') return;
         if (e.touches.length !== 1) return;
         startX = e.touches[0].clientX;
         startY = e.touches[0].clientY;

@@ -1,23 +1,24 @@
-const CACHE_NAME = 'on-thi-pro-v20261208-34';
+const CACHE_NAME = 'on-thi-pro-v20261213-42';
 const CORE_ASSETS = [
   './',
   './index.html',
-  './css/base.css?v=20261208-34',
-  './css/layout.css?v=20261208-34',
-  './css/views.css?v=20261208-34',
-  './css/quiz.css?v=20261208-34',
-  './data/thue.js?v=20261208-34',
-  './data/cnxhkh.js?v=20261208-34',
-  './data/tttc.js?v=20261208-34',
-  './data/qtnhtm.js?v=20261208-34',
-  './data/cheatsheets.js?v=20261208-34',
-  './js/config.js?v=20261208-34',
-  './js/utils.js?v=20261208-34',
-  './js/views.js?v=20261208-34',
-  './js/quiz.js?v=20261208-34',
-  './js/music.js?v=20261208-34',
-  './js/main.js?v=20261208-34',
-  './manifest.json?v=20261208-34',
+  './css/base.css?v=20261213-42',
+  './css/layout.css?v=20261213-42',
+  './css/views.css?v=20261213-42',
+  './css/quiz.css?v=20261213-42',
+  './data/thue.js?v=20261213-42',
+  './data/cnxhkh.js?v=20261213-42',
+  './data/tttc.js?v=20261213-42',
+  './data/qtnhtm.js?v=20261213-42',
+  './data/ttqt.js?v=20261213-42',
+  './data/cheatsheets.js?v=20261213-42',
+  './js/config.js?v=20261213-42',
+  './js/utils.js?v=20261213-42',
+  './js/views.js?v=20261213-42',
+  './js/quiz.js?v=20261213-42',
+  './js/music.js?v=20261213-42',
+  './js/main.js?v=20261213-42',
+  './manifest.json?v=20261213-42',
   './icon.svg',
 ];
 
@@ -50,12 +51,12 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Network-first for HTML, CSS, and app JS (offline fallback to cache)
+  // Network-first for HTML, CSS, and JS/data bundles (offline fallback to cache)
   if (
     req.mode === 'navigate' ||
     url.pathname.endsWith('.html') ||
     url.pathname.endsWith('.css') ||
-    url.pathname.includes('/js/')
+    url.pathname.endsWith('.js')
   ) {
     event.respondWith(
       fetch(req)

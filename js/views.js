@@ -63,14 +63,17 @@
       els.pcSideSubjectTitle.textContent = `${state.currentSubject.icon} ${state.currentSubject.label}`;
     }
     if (els.pcQuickSubjects) {
-      els.pcQuickSubjects.innerHTML = SUBJECTS.map(
-        (s) => `
+      const ordered = typeof App.getOrderedSubjects === 'function' ? App.getOrderedSubjects() : SUBJECTS;
+      els.pcQuickSubjects.innerHTML = ordered
+        .map(
+          (s) => `
           <button type="button" class="pc-qsub-btn ${s.id === state.currentSubject.id ? 'active' : ''}" data-sub="${s.id}">
             <span>${s.icon}</span>
             <span>${utils.escapeHtml(s.label)}</span>
           </button>
         `
-      ).join('');
+        )
+        .join('');
     }
   }
 
@@ -93,7 +96,7 @@
     if (els.appShell) {
       els.appShell.classList.toggle('in-quiz', isQuiz);
       if (!isQuiz) {
-        els.appShell.classList.remove('has-feedback');
+        els.appShell.classList.remove('has-feedback', 'in-exam-a4');
       }
     }
 
@@ -151,41 +154,42 @@
   }
 
   function renderSubjects() {
-    const totalAll = SUBJECTS.reduce(
-      (sum, s) => sum + s.data.chapters.reduce((cs, c) => cs + c.questions.length, 0),
-      0
-    );
-    if (els.subjectsHeroSub) {
-      els.subjectsHeroSub.textContent = `${SUBJECTS.length} môn học • Tổng ${totalAll} câu hỏi • Đầy đủ chế độ ôn tập, thi thử & tra cứu`;
-    }
+    const ordered = typeof App.getOrderedSubjects === 'function' ? App.getOrderedSubjects() : SUBJECTS;
+    const recentOrder = typeof App.getRecentSubjectOrder === 'function' ? App.getRecentSubjectOrder() : [];
 
-    els.subjectList.innerHTML = SUBJECTS.map((s) => {
-      const chCount = s.data.chapters.length;
-      const qIdSet = new Set();
-      s.data.chapters.forEach((c) => c.questions.forEach((q) => qIdSet.add(q.id)));
-      const qCount = qIdSet.size;
-      const sStore = s.id === state.currentSubject.id ? state.store : App.loadStore(s.storageKey);
-      const doneIds = Object.keys(sStore.progress || {}).filter((id) => qIdSet.has(id));
-      const doneCount = doneIds.length;
+    els.subjectList.innerHTML = ordered
+      .map((s, idx) => {
+        const chCount = s.data.chapters.length;
+        const qIdSet = new Set();
+        s.data.chapters.forEach((c) => c.questions.forEach((q) => qIdSet.add(q.id)));
+        const qCount = qIdSet.size;
+        const sStore = s.id === state.currentSubject.id ? state.store : App.loadStore(s.storageKey);
+        const doneIds = Object.keys(sStore.progress || {}).filter((id) => qIdSet.has(id));
+        const doneCount = doneIds.length;
 
-      let totalCorrect = 0;
-      let totalAttempts = 0;
-      doneIds.forEach((id) => {
-        totalCorrect += sStore.progress[id].correct || 0;
-        totalAttempts += (sStore.progress[id].correct || 0) + (sStore.progress[id].wrong || 0);
-      });
+        let totalCorrect = 0;
+        let totalAttempts = 0;
+        doneIds.forEach((id) => {
+          totalCorrect += sStore.progress[id].correct || 0;
+          totalAttempts += (sStore.progress[id].correct || 0) + (sStore.progress[id].wrong || 0);
+        });
 
-      const pct = qCount ? Math.round((doneCount / qCount) * 100) : 0;
-      const acc = totalAttempts ? Math.round((totalCorrect / totalAttempts) * 100) : 0;
-      const hasResume = Boolean(
-        sStore.activeSession &&
-          !sStore.activeSession.submitted &&
-          Array.isArray(sStore.activeSession.items) &&
-          sStore.activeSession.items.some((it) => it && qIdSet.has(it.id))
-      );
+        const pct = qCount ? Math.round((doneCount / qCount) * 100) : 0;
+        const acc = totalAttempts ? Math.round((totalCorrect / totalAttempts) * 100) : 0;
+        const hasResume = Boolean(
+          sStore.activeSession &&
+            !sStore.activeSession.submitted &&
+            Array.isArray(sStore.activeSession.items) &&
+            sStore.activeSession.items.some((it) => it && qIdSet.has(it.id))
+        );
+        const hasHistory =
+          Boolean(sStore.activeSession) ||
+          doneCount > 0 ||
+          (Array.isArray(sStore.examHistory) && sStore.examHistory.length > 0);
+        const isTopRecent = idx === 0 && (recentOrder[0] === s.id || hasHistory);
 
-      return `
-        <button class="subject-card" data-subject="${s.id}">
+        return `
+        <button class="subject-card${isTopRecent ? ' is-recent' : ''}" data-subject="${s.id}">
           <div class="subject-card-top">
             <div class="subject-icon-box">${s.icon}</div>
             <div class="subject-card-info">
@@ -194,6 +198,7 @@
                 <span>${qCount} câu</span>
                 <span>•</span>
                 <span>${chCount} ${s.id === 'cnxhkh' ? 'phần' : 'chương'}</span>
+                ${isTopRecent ? '<span class="subject-recent-pill">🕒 Vừa học</span>' : ''}
                 ${hasResume ? '<span class="subject-resume-pill">▶ Đang làm dở</span>' : ''}
               </div>
             </div>
@@ -210,7 +215,8 @@
           </div>
         </button>
       `;
-    }).join('');
+      })
+      .join('');
   }
 
   function renderHome() {
@@ -291,6 +297,46 @@
       els.btnResumeSession.classList.add('hidden');
     }
 
+    if (els.deckSection && els.deckList) {
+      const hasDecks = App.subjectHasDecks();
+      els.deckSection.classList.toggle('hidden', !hasDecks);
+      if (hasDecks) {
+        els.deckList.innerHTML = DATA.decks
+          .map((deck) => {
+            const dQs = App.getDeckQuestions(deck);
+            const dDone = dQs.filter((q) => store.progress[q.id]).length;
+            const dPct = dQs.length ? Math.round((dDone / dQs.length) * 100) : 0;
+            const easyC = dQs.filter((q) => q.level === 'easy').length;
+            const medC = dQs.filter((q) => q.level === 'medium').length;
+            const hardC = dQs.filter((q) => q.level === 'hard').length;
+            const hasStudy = Boolean(DATA.preStudy && DATA.preStudy.byDeck && DATA.preStudy.byDeck[deck.id]);
+            const mixStr = [
+              easyC ? `🟢${easyC}` : '',
+              medC ? `🟡${medC}` : '',
+              hardC ? `🔴${hardC}` : '',
+            ].filter(Boolean).join(' • ');
+
+            return `
+              <div class="deck-card" data-deck="${utils.escapeHtml(deck.id)}">
+                <div class="deck-top">
+                  <span class="deck-badge ${deck.mode === 'exam' ? 'is-exam' : deck.id.includes('adv') ? 'is-hard' : ''}">${utils.escapeHtml(deck.badge || (deck.mode === 'exam' ? 'Đề thi thử' : 'Bộ luyện tập'))}</span>
+                  <span class="deck-count">${dQs.length} câu${deck.durationMin ? ` • ${deck.durationMin}p` : ''}</span>
+                </div>
+                <div class="deck-title">${utils.escapeHtml(deck.title)}</div>
+                ${deck.subtitle ? `<div class="deck-sub">${utils.escapeHtml(deck.subtitle)}</div>` : ''}
+                ${mixStr ? `<div class="deck-mix">${mixStr}${dDone ? ` • Đã làm ${dDone}/${dQs.length} (${dPct}%)` : ''}</div>` : ''}
+                <div class="deck-actions">
+                  ${hasStudy ? `<button type="button" class="btn-prestudy" data-deck-study="${utils.escapeHtml(deck.id)}">📖 Học trước</button>` : ''}
+                  <button type="button" class="btn-deck-start" data-deck-start="${utils.escapeHtml(deck.id)}">${deck.mode === 'exam' ? '⏱️ Thi ngay' : '▶ Làm bài'}</button>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+      }
+    }
+
+    const hasPreStudyCh = Boolean(DATA.preStudy && DATA.preStudy.byChapter);
     els.chapterList.innerHTML = DATA.chapters
       .map((ch) => {
         const qCount = ch.questions.length;
@@ -301,9 +347,10 @@
         const chLaw = ch.questions.filter((q) => q.lawUpdated).length;
         const chCore = ch.questions.filter((q) => q.isCore).length;
         const chPct = qCount ? Math.round((chDone / qCount) * 100) : 0;
+        const chStudy = hasPreStudyCh && DATA.preStudy.byChapter[ch.chapter];
 
         return `
-          <button class="chapter-card" data-chapter="${ch.chapter}">
+          <div class="chapter-card" role="button" tabindex="0" data-chapter="${ch.chapter}">
             <div class="ch-top">
               <div class="ch-num-badge">C${ch.chapter}</div>
               <div class="ch-info">
@@ -323,7 +370,15 @@
               </div>
               <span class="ch-bar-pct">${chPct}%</span>
             </div>
-          </button>
+            ${
+              chStudy
+                ? `<div class="ch-actions-row">
+                    <button type="button" class="btn-prestudy" data-ch-study="${ch.chapter}">📖 Học trước kiến thức</button>
+                    <button type="button" class="btn-ch-start" data-ch-start="${ch.chapter}">▶ Làm bài</button>
+                  </div>`
+                : ''
+            }
+          </div>
         `;
       })
       .join('');
@@ -391,6 +446,16 @@
     els.weaknessCard.classList.remove('hidden');
   }
 
+  function sortQuestionsByDifficulty(pool) {
+    const rank = { easy: 0, medium: 1, hard: 2 };
+    return pool.slice().sort((a, b) => {
+      const ra = Object.prototype.hasOwnProperty.call(rank, a.level) ? rank[a.level] : 1;
+      const rb = Object.prototype.hasOwnProperty.call(rank, b.level) ? rank[b.level] : 1;
+      if (ra !== rb) return ra - rb;
+      return (a.chapter - b.chapter) || ((a.num || 0) - (b.num || 0));
+    });
+  }
+
   function preparePracticeQuestions(questions) {
     let pool = questions.slice();
     if (state.store.settings.practiceUnseen) {
@@ -403,12 +468,231 @@
     const shouldShuffle = Boolean(state.store.settings.practiceShuffle);
     if (shouldShuffle) {
       pool = utils.shuffleArray(pool);
+    } else if (App.subjectHasLevels()) {
+      pool = sortQuestionsByDifficulty(pool);
     }
     return { questions: pool, shuffleOptions: shouldShuffle };
   }
 
+  function startDeckSession(deckId, forceShuffle = null) {
+    const deck = state.DECK_MAP && state.DECK_MAP[deckId];
+    if (!deck) return;
+    let pool = App.getDeckQuestions(deck);
+    if (!pool.length) {
+      utils.showToast('Bộ đề này chưa có câu hỏi!');
+      return;
+    }
+    const isExam = deck.mode === 'exam';
+    const shouldShuffle = forceShuffle !== null ? forceShuffle : isExam || Boolean(state.store.settings.practiceShuffle);
+    if (shouldShuffle) {
+      pool = utils.shuffleArray(pool);
+    } else if (App.subjectHasLevels()) {
+      pool = sortQuestionsByDifficulty(pool);
+    }
+    App.fn.startSession({
+      mode: isExam ? 'exam' : 'practice',
+      title: deck.title,
+      questions: pool,
+      durationSec: isExam && deck.durationMin ? deck.durationMin * 60 : 0,
+      shuffleOptions: shouldShuffle,
+    });
+  }
+
+  function openPreStudy(kind, id) {
+    const { DATA, CHAPTER_MAP, DECK_MAP } = state;
+    const pre = DATA.preStudy;
+    if (!pre) return;
+
+    let guide = null;
+    let title = '';
+    let badge = '';
+    let count = 0;
+    let isExam = false;
+    let durationMin = 0;
+
+    if (kind === 'chapter') {
+      const ch = CHAPTER_MAP[Number(id)];
+      guide = pre.byChapter && pre.byChapter[Number(id)];
+      if (!ch || !guide) return;
+      title = `Chương ${ch.chapter}: ${ch.shortTitle}`;
+      badge = `Kiến thức bài giảng • ${ch.questions.length} câu`;
+      count = ch.questions.length;
+    } else if (kind === 'deck') {
+      const deck = DECK_MAP && DECK_MAP[id];
+      guide = pre.byDeck && pre.byDeck[id];
+      if (!deck || !guide) return;
+      const dQs = App.getDeckQuestions(deck);
+      title = deck.title;
+      badge = `Kiến thức bộ đề • ${dQs.length} câu${deck.durationMin ? ` • ${deck.durationMin} phút` : ''}`;
+      count = dQs.length;
+      isExam = deck.mode === 'exam';
+      durationMin = deck.durationMin || 0;
+    }
+
+    if (!guide) return;
+    state.preStudyTarget = { kind, id };
+    if (els.preStudyBadge) els.preStudyBadge.textContent = badge;
+    if (els.preStudyTitle) els.preStudyTitle.textContent = title;
+
+    const blocks = [];
+    if (guide.intro) {
+      blocks.push(`<p class="ps-intro">${utils.escapeHtml(guide.intro)}</p>`);
+    }
+
+    let resolvedGroups = Array.isArray(guide.groups) ? guide.groups : null;
+    if (!resolvedGroups && Array.isArray(guide.lessonIds) && pre.byChapter) {
+      const wantIds = new Set(guide.lessonIds);
+      resolvedGroups = [];
+      DATA.chapters.forEach((ch) => {
+        const chGuide = pre.byChapter[ch.chapter];
+        const chLessons = chGuide && Array.isArray(chGuide.lessons)
+          ? chGuide.lessons.filter((ls) => wantIds.has(ls.id))
+          : [];
+        if (chLessons.length) {
+          resolvedGroups.push({
+            heading: `Chương ${ch.chapter}: ${ch.title}`,
+            lessons: chLessons,
+          });
+        }
+      });
+    }
+
+    if (Array.isArray(resolvedGroups) && resolvedGroups.length) {
+      resolvedGroups.forEach((grp) => {
+        const itemsHtml = (grp.lessons || [])
+          .map(
+            (ls) => `
+          <article class="ps-lesson">
+            <h4 class="ps-lesson-title">${utils.escapeHtml(ls.title)}</h4>
+            <p class="ps-lesson-body">${utils.escapeHtml(ls.body)}</p>
+            ${ls.formula ? `<div class="ps-lesson-formula">${utils.escapeHtml(ls.formula)}</div>` : ''}
+            ${ls.example ? `<div class="ps-lesson-example"><strong>Ví dụ:</strong> ${utils.escapeHtml(ls.example)}</div>` : ''}
+          </article>
+        `
+          )
+          .join('');
+        blocks.push(`
+          <section class="ps-group">
+            ${grp.heading ? `<h3 class="ps-group-heading">${utils.escapeHtml(grp.heading)}</h3>` : ''}
+            ${itemsHtml}
+          </section>
+        `);
+      });
+    } else if (Array.isArray(guide.lessons) && guide.lessons.length) {
+      const itemsHtml = guide.lessons
+        .map(
+          (ls) => `
+        <article class="ps-lesson">
+          <h4 class="ps-lesson-title">${utils.escapeHtml(ls.title)}</h4>
+          <p class="ps-lesson-body">${utils.escapeHtml(ls.body)}</p>
+          ${ls.formula ? `<div class="ps-lesson-formula">${utils.escapeHtml(ls.formula)}</div>` : ''}
+          ${ls.example ? `<div class="ps-lesson-example"><strong>Ví dụ:</strong> ${utils.escapeHtml(ls.example)}</div>` : ''}
+        </article>
+      `
+        )
+        .join('');
+      blocks.push(`<section class="ps-group">${itemsHtml}</section>`);
+    }
+
+    if (els.preStudyBody) {
+      if (!blocks.length && guide.concepts && Array.isArray(guide.concepts)) {
+        const fallbackLessons = guide.concepts
+          .map(
+            (c) => `
+          <article class="ps-lesson">
+            <h4 class="ps-lesson-title">${utils.escapeHtml(c.title)}</h4>
+            <p class="ps-lesson-body">${utils.escapeHtml(c.body)}</p>
+          </article>
+        `
+          )
+          .join('');
+        blocks.push(`<section class="ps-group">${fallbackLessons}</section>`);
+      }
+      if (!blocks.length) {
+        const srcQs =
+          kind === 'deck' && DECK_MAP[id]
+            ? App.getDeckQuestions(DECK_MAP[id])
+            : kind === 'chapter' && CHAPTER_MAP[Number(id)]
+              ? CHAPTER_MAP[Number(id)].questions || []
+              : [];
+        const qsLessons = srcQs
+          .slice(0, 20)
+          .map(
+            (q, i) => `
+          <article class="ps-lesson">
+            <h4 class="ps-lesson-title">${i + 1}. ${utils.escapeHtml(q.legalRef || q.question)}</h4>
+            <p class="ps-lesson-body">${utils.escapeHtml(q.explanation || q.question)}</p>
+          </article>
+        `
+          )
+          .join('');
+        if (qsLessons) blocks.push(`<section class="ps-group">${qsLessons}</section>`);
+      }
+      els.preStudyBody.innerHTML = blocks.join('');
+      els.preStudyBody.scrollTop = 0;
+    }
+    if (els.btnStartFromPreStudy) {
+      els.btnStartFromPreStudy.textContent = isExam
+        ? `⏱️ Vào thi (${count} câu • ${durationMin}p)`
+        : `▶ Làm ${count} câu (Dễ → Khó)`;
+    }
+    if (els.btnStartShuffledFromPreStudy) {
+      els.btnStartShuffledFromPreStudy.classList.toggle('hidden', isExam);
+    }
+
+    openSheet(els.sheetPreStudy);
+  }
+
+  function startFromPreStudy(shouldShuffle) {
+    const tgt = state.preStudyTarget;
+    closeAllSheets();
+    if (!tgt) return;
+    if (tgt.kind === 'deck') {
+      startDeckSession(tgt.id, shouldShuffle);
+      return;
+    }
+    if (tgt.kind === 'chapter') {
+      const ch = state.CHAPTER_MAP[Number(tgt.id)];
+      if (!ch) return;
+      let pool = ch.questions.slice();
+      if (state.store.settings.practiceUnseen) {
+        const unseen = pool.filter((q) => !(state.store.progress[q.id] && state.store.progress[q.id].last === 'correct'));
+        if (unseen.length) pool = unseen;
+      }
+      if (shouldShuffle) {
+        pool = utils.shuffleArray(pool);
+      } else if (App.subjectHasLevels()) {
+        pool = sortQuestionsByDifficulty(pool);
+      }
+      App.fn.startSession({
+        mode: 'practice',
+        title: `Chương ${ch.chapter}: ${ch.shortTitle}`,
+        questions: pool,
+        shuffleOptions: shouldShuffle,
+      });
+    }
+  }
+
   function renderExamSetup() {
     const { DATA, store, examConfig } = state;
+    if (els.examCountGroup) {
+      els.examCountGroup.querySelectorAll('.chip').forEach((c) => {
+        c.classList.toggle('active', Number(c.dataset.value) === examConfig.count);
+      });
+    }
+    if (els.examTimeGroup) {
+      els.examTimeGroup.querySelectorAll('.chip').forEach((c) => {
+        c.classList.toggle('active', Number(c.dataset.value) === examConfig.minutes);
+      });
+    }
+    const hasLevels = App.subjectHasLevels();
+    if (els.examLevelBox && els.examLevelGroup) {
+      els.examLevelBox.classList.toggle('hidden', !hasLevels);
+      if (!hasLevels) examConfig.level = 'all';
+      els.examLevelGroup.querySelectorAll('.chip').forEach((c) => {
+        c.classList.toggle('active', c.dataset.value === (examConfig.level || 'all'));
+      });
+    }
     const hasCore = App.subjectHasCore();
     const coreChip = App.$('examCoreChip');
     if (coreChip && els.examTagGroup) {
@@ -474,6 +758,7 @@
     els.sheetMap.classList.add('hidden');
     els.sheetSettings.classList.add('hidden');
     if (els.sheetCalc) els.sheetCalc.classList.add('hidden');
+    if (els.sheetPreStudy) els.sheetPreStudy.classList.add('hidden');
     document.body.style.overflow = '';
   }
 
@@ -482,9 +767,17 @@
     const total = ALL_QUESTIONS.length;
     const hasLaw = (DATA.meta.lawUpdatedCount || 0) > 0;
     const hasCore = App.subjectHasCore();
+    const hasLevels = App.subjectHasLevels();
     const coreCount = hasCore ? ALL_QUESTIONS.filter((q) => q.isCore).length : 0;
     const pills = [
       { key: 'all', label: `Tất cả (${total})` },
+      ...(hasLevels
+        ? [
+            { key: 'easy', label: `🟢 Cơ bản (${ALL_QUESTIONS.filter((q) => q.level === 'easy').length})` },
+            { key: 'medium', label: `🟡 Trung bình (${ALL_QUESTIONS.filter((q) => q.level === 'medium').length})` },
+            { key: 'hard', label: `🔴 Nâng cao (${ALL_QUESTIONS.filter((q) => q.level === 'hard').length})` },
+          ]
+        : []),
       ...(hasCore ? [{ key: 'core', label: `🎯 Trọng tâm (${coreCount})` }] : []),
       ...(hasLaw ? [{ key: 'law', label: `⚡ Luật mới (${DATA.meta.lawUpdatedCount})` }] : []),
       { key: 'formula', label: '🧮 Tính toán' },
@@ -514,6 +807,9 @@
     const qNorm = utils.removeDiacritics(bankQuery.trim());
     return ALL_QUESTIONS.filter((q) => {
       if (bankFilter === 'law' && !q.lawUpdated) return false;
+      if ((bankFilter === 'easy' || bankFilter === 'medium' || bankFilter === 'hard') && q.level !== bankFilter) {
+        return false;
+      }
       if ((bankFilter === 'core' || bankFilter === 'formula' || bankFilter === 'trap') &&
           !App.filterQuestionsByTag([q], bankFilter).length) {
         return false;
@@ -559,6 +855,7 @@
           <article class="bank-card" data-qid="${q.id}">
             <div class="bank-card-head">
               <span>Ch.${q.chapter}: ${utils.escapeHtml(ch.shortTitle)} • Câu ${q.num}</span>
+              ${q.level === 'easy' ? '<span class="q-tag q-tag-easy">🟢 Cơ bản</span>' : q.level === 'medium' ? '<span class="q-tag q-tag-med">🟡 Trung bình</span>' : q.level === 'hard' ? '<span class="q-tag q-tag-hard">🔴 Nâng cao</span>' : ''}
               ${q.isCore ? '<span class="ch-core-pill">🎯 Trọng tâm</span>' : ''}
               ${q.lawUpdated ? '<span class="ch-law-pill">⚡ Luật mới</span>' : ''}
             </div>
@@ -782,7 +1079,11 @@
     renderSubjects,
     renderHome,
     renderWeaknessCard,
+    sortQuestionsByDifficulty,
     preparePracticeQuestions,
+    startDeckSession,
+    openPreStudy,
+    startFromPreStudy,
     renderExamSetup,
     openSheet,
     closeAllSheets,

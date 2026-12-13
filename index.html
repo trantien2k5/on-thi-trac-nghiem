@@ -8,18 +8,18 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Ôn Thi Pro" />
-  <meta name="description" content="Ứng dụng web luyện thi trắc nghiệm đa môn (Thuế, Thị trường tài chính, CNXHKH) có đáp án, giải thích chi tiết, flashcard, sổ tay công thức và chạy offline." />
+  <meta name="description" content="Ứng dụng web luyện thi trắc nghiệm đa môn (Thuế, Thị trường tài chính, CNXHKH, QTr NHTM, Thanh toán quốc tế) có đáp án, giải thích chi tiết, học trước kiến thức, flashcard và chạy offline." />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <title>Ôn Thi Trắc Nghiệm &amp; Tự Luận — Thuế, TTTC, CNXHKH &amp; QTr NHTM</title>
+  <title>Ôn Thi Trắc Nghiệm &amp; Tự Luận — Thuế, TTTC, CNXHKH, QTr NHTM &amp; TTQT</title>
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
-  <link rel="manifest" href="./manifest.json?v=20261208-34" />
-  <link rel="stylesheet" href="./css/base.css?v=20261208-34" />
-  <link rel="stylesheet" href="./css/layout.css?v=20261208-34" />
-  <link rel="stylesheet" href="./css/views.css?v=20261208-34" />
-  <link rel="stylesheet" href="./css/quiz.css?v=20261208-34" />
-  <script>window.APP_VERSION = '20261208-34';</script>
+  <link rel="manifest" href="./manifest.json?v=20261213-42" />
+  <link rel="stylesheet" href="./css/base.css?v=20261213-42" />
+  <link rel="stylesheet" href="./css/layout.css?v=20261213-42" />
+  <link rel="stylesheet" href="./css/views.css?v=20261213-42" />
+  <link rel="stylesheet" href="./css/quiz.css?v=20261213-42" />
+  <script>window.APP_VERSION = '20261213-42';</script>
 </head>
 <body>
   <div id="app" class="app-shell">
@@ -31,7 +31,7 @@
         </button>
         <div class="top-bar-title" id="topBarTitle">
           <span class="brand-title">Ôn Thi Thuế</span>
-          <span class="brand-badge">4 môn học</span>
+          <span class="brand-badge">5 môn học</span>
         </div>
         <div class="top-bar-actions">
           <div class="exam-timer hidden" id="examTimer" aria-live="polite">
@@ -157,12 +157,6 @@
 
       <!-- VIEW 0: SUBJECT LIST (MAIN LANDING) -->
       <section class="view active" id="viewSubjects" aria-label="Danh sách môn học">
-        <div class="subjects-hero">
-          <div class="hero-pill">📚 Hệ thống ôn thi trắc nghiệm</div>
-          <h1 class="hero-title">Chọn môn học để bắt đầu</h1>
-          <p class="hero-sub" id="subjectsHeroSub">4 môn học • Đầy đủ chế độ ôn tập từng chương, thi thử, sổ tay tự luận &amp; tra cứu</p>
-        </div>
-
         <div class="section-header">
           <h2>Danh sách môn học</h2>
         </div>
@@ -271,6 +265,14 @@
           <div class="weakness-actions" id="weaknessActions"></div>
         </div>
 
+        <!-- Preset Decks (Basic / Exam Sets / Advanced) -->
+        <div class="hidden" id="deckSection">
+          <div class="section-header">
+            <h2>📝 Bộ đề luyện tập (Cơ bản → Nâng cao)</h2>
+          </div>
+          <div class="deck-list" id="deckList"></div>
+        </div>
+
         <!-- Chapters List -->
         <div class="section-header">
           <h2>Ôn tập theo chương</h2>
@@ -308,6 +310,7 @@
             <div class="chip-group" id="examCountGroup">
               <button class="chip" data-value="20">20 câu</button>
               <button class="chip active" data-value="40">40 câu</button>
+              <button class="chip" data-value="50">50 câu</button>
               <button class="chip" data-value="60">60 câu</button>
               <button class="chip" data-value="100">100 câu</button>
             </div>
@@ -320,6 +323,17 @@
               <button class="chip active" data-value="30">30 phút</button>
               <button class="chip" data-value="45">45 phút</button>
               <button class="chip" data-value="60">60 phút</button>
+              <button class="chip" data-value="75">75 phút</button>
+            </div>
+          </div>
+
+          <div class="form-group hidden" id="examLevelBox">
+            <label class="form-label">Mức độ câu hỏi</label>
+            <div class="chip-group chip-group-4" id="examLevelGroup">
+              <button class="chip active" data-value="all">Tất cả mức</button>
+              <button class="chip" data-value="easy">🟢 Cơ bản</button>
+              <button class="chip" data-value="medium">🟡 Trung bình</button>
+              <button class="chip" data-value="hard">🔴 Nâng cao</button>
             </div>
           </div>
 
@@ -385,6 +399,7 @@
 
             <!-- Swipeable Question Container -->
             <div class="question-stage" id="questionStage">
+              <div class="a4-paper hidden" id="examA4Sheet" aria-label="Tờ đề thi A4"></div>
               <article class="question-card" id="questionCard">
                 <div class="question-chapter-lbl" id="qChapterLabel">Chương 1 • Câu 1</div>
                 <h2 class="question-text" id="qText">Đang tải câu hỏi...</h2>
@@ -704,7 +719,7 @@
         <div class="backup-box">
           <div class="setting-label" style="margin-bottom:8px;">
             <strong>💾 Sao lưu &amp; Đồng bộ tiến độ</strong>
-            <span>Xuất/nhập dữ liệu học tập của cả 3 môn giữa các thiết bị</span>
+            <span>Xuất/nhập dữ liệu học tập của tất cả các môn giữa các thiết bị</span>
           </div>
           <div class="backup-btn-row">
             <button class="btn-outline" id="btnExportBackup" type="button">📤 Xuất file (.json)</button>
@@ -761,23 +776,41 @@
       </div>
     </div>
 
+    <!-- Bottom Sheet: Pre-Study Knowledge Guide -->
+    <div class="bottom-sheet prestudy-sheet hidden" id="sheetPreStudy" role="dialog" aria-modal="true" aria-label="Học trước kiến thức">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <div class="prestudy-head-meta">
+          <span class="prestudy-badge" id="preStudyBadge">📖 Học trước kiến thức</span>
+          <h3 id="preStudyTitle">Kiến thức trọng tâm</h3>
+        </div>
+        <button class="icon-btn" id="btnClosePreStudy" aria-label="Đóng">✕</button>
+      </div>
+      <div class="prestudy-body" id="preStudyBody"></div>
+      <div class="prestudy-footer">
+        <button type="button" class="btn-outline" id="btnStartShuffledFromPreStudy">🔀 Làm trộn câu</button>
+        <button type="button" class="btn-primary" id="btnStartFromPreStudy">▶ Vào làm trắc nghiệm</button>
+      </div>
+    </div>
+
     <!-- Toast Notification -->
     <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
   </div>
 
   <!-- Datasets -->
-  <script src="./data/thue.js?v=20261208-34"></script>
-  <script src="./data/cnxhkh.js?v=20261208-34"></script>
-  <script src="./data/tttc.js?v=20261208-34"></script>
-  <script src="./data/qtnhtm.js?v=20261208-34"></script>
-  <script src="./data/cheatsheets.js?v=20261208-34"></script>
+  <script src="./data/thue.js?v=20261213-42"></script>
+  <script src="./data/cnxhkh.js?v=20261213-42"></script>
+  <script src="./data/tttc.js?v=20261213-42"></script>
+  <script src="./data/qtnhtm.js?v=20261213-42"></script>
+  <script src="./data/ttqt.js?v=20261213-42"></script>
+  <script src="./data/cheatsheets.js?v=20261213-42"></script>
 
   <!-- Modular App Logic -->
-  <script src="./js/config.js?v=20261208-34"></script>
-  <script src="./js/utils.js?v=20261208-34"></script>
-  <script src="./js/views.js?v=20261208-34"></script>
-  <script src="./js/quiz.js?v=20261208-34"></script>
-  <script src="./js/music.js?v=20261208-34"></script>
-  <script src="./js/main.js?v=20261208-34"></script>
+  <script src="./js/config.js?v=20261213-42"></script>
+  <script src="./js/utils.js?v=20261213-42"></script>
+  <script src="./js/views.js?v=20261213-42"></script>
+  <script src="./js/quiz.js?v=20261213-42"></script>
+  <script src="./js/music.js?v=20261213-42"></script>
+  <script src="./js/main.js?v=20261213-42"></script>
 </body>
 </html>
