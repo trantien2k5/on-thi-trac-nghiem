@@ -14,12 +14,12 @@
   <meta http-equiv="Expires" content="0" />
   <title>Ôn Thi Trắc Nghiệm &amp; Tự Luận — Thuế, TTTC, CNXHKH, QTr NHTM &amp; TTQT</title>
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
-  <link rel="manifest" href="./manifest.json?v=20261213-59" />
-  <link rel="stylesheet" href="./css/base.css?v=20261213-59" />
-  <link rel="stylesheet" href="./css/layout.css?v=20261213-59" />
-  <link rel="stylesheet" href="./css/views.css?v=20261213-59" />
-  <link rel="stylesheet" href="./css/quiz.css?v=20261213-59" />
-  <script>window.APP_VERSION = '20261213-59';</script>
+  <link rel="manifest" href="./manifest.json?v=20261213-61" />
+  <link rel="stylesheet" href="./css/base.css?v=20261213-61" />
+  <link rel="stylesheet" href="./css/layout.css?v=20261213-61" />
+  <link rel="stylesheet" href="./css/views.css?v=20261213-61" />
+  <link rel="stylesheet" href="./css/quiz.css?v=20261213-61" />
+  <script>window.APP_VERSION = '20261213-61';</script>
 </head>
 <body>
   <div id="app" class="app-shell">
@@ -184,27 +184,31 @@
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 18l6-6-6-6"/></svg>
         </button>
 
-        <!-- Preset Decks (Basic / Exam Sets / Advanced) -->
-        <div class="hidden" id="deckSection">
-          <div class="section-header">
-            <h2>📝 Bộ đề luyện tập (Cơ bản → Nâng cao)</h2>
-          </div>
-          <div class="deck-list" id="deckList"></div>
-        </div>
-
-        <!-- Chapters List -->
+        <!-- Chapters List (Simple clean cards; click opens 20q sub-decks & study/exam popup) -->
         <div class="section-header">
           <h2>Ôn tập theo chương</h2>
-          <button class="text-btn" id="btnPracticeAll">Làm cả 231 câu →</button>
+          <button class="text-btn" id="btnPracticeAll">Làm cả 266 câu →</button>
         </div>
         <div class="practice-opts-bar" id="practiceOptsBar">
-          <button class="opt-pill" id="togglePracticeShuffle" type="button" aria-pressed="false">🔀 Trộn câu &amp; đáp án</button>
+          <button class="opt-pill" id="togglePracticeShuffle" type="button" aria-pressed="false">🔀 Đảo câu &amp; đáp án</button>
           <button class="opt-pill" id="togglePracticeUnseen" type="button" aria-pressed="false">🆕 Chỉ câu chưa đúng</button>
           <button class="opt-pill opt-pill-danger hidden" id="qaWrong" type="button">🔁 <span id="qaWrongCount">0 câu sai</span></button>
           <button class="opt-pill opt-pill-amber hidden" id="qaBookmark" type="button">⭐ <span id="qaBookmarkCount">0 đã lưu</span></button>
         </div>
         <div class="chapter-list" id="chapterList">
           <!-- Rendered dynamically -->
+        </div>
+
+        <!-- Standard Full-Coverage Exam Sets (50 questions/exam, 0 duplicates across entire bank) -->
+        <div id="standardExamSection">
+          <div class="section-header std-exam-header">
+            <div>
+              <h2>🎯 Bộ đề chuẩn cấu trúc thi</h2>
+              <p class="section-sub-note" id="standardExamSub">Chia 50 câu/đề phủ đều mọi chương • Không trùng câu đến hết kho</p>
+            </div>
+            <button type="button" class="btn-random-exam" id="btnRandomStandardExam">🎲 Random 50 câu</button>
+          </div>
+          <div class="deck-list" id="standardExamList"></div>
         </div>
 
         <!-- Legal Basis Footer Card -->
@@ -714,24 +718,58 @@
       </div>
     </div>
 
+    <!-- Bottom Sheet: Chapter / Standard Exam Popup -->
+    <div class="bottom-sheet deck-action-sheet hidden" id="sheetDeckAction" role="dialog" aria-modal="true" aria-label="Chọn chế độ luyện tập hoặc thi thử">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <div class="prestudy-head-meta">
+          <span class="prestudy-badge" id="deckActionBadge">Chương</span>
+          <h3 id="deckActionTitle">Chọn đề làm bài</h3>
+        </div>
+        <button class="icon-btn" id="btnCloseDeckAction" aria-label="Đóng">✕</button>
+      </div>
+      <div class="deck-action-body">
+        <div class="deck-action-toprow">
+          <p class="deck-action-sub" id="deckActionSub"></p>
+          <button type="button" class="btn-action-study hidden" id="btnActionStudy">📖 Học kiến thức</button>
+        </div>
+        <div class="deck-action-meta hidden" id="deckActionChaptersMeta"></div>
+        <div class="segmented deck-action-mode" id="actionModeSeg" role="tablist">
+          <button type="button" class="seg-btn active" data-action-mode="practice">📝 Luyện tập (xem đáp án)</button>
+          <button type="button" class="seg-btn" data-action-mode="exam">⏱️ Thi thử bấm giờ</button>
+        </div>
+        <div class="deck-action-opts">
+          <label class="deck-opt-chk">
+            <input type="checkbox" id="chkActionShuffle" checked />
+            <span>🔀 Đảo thứ tự câu &amp; đáp án A/B/C/D</span>
+          </label>
+          <label class="deck-opt-chk" id="wrapActionUnseen">
+            <input type="checkbox" id="chkActionUnseen" />
+            <span>🆕 Chỉ lọc câu chưa đúng</span>
+          </label>
+        </div>
+        <div class="deck-action-list" id="deckActionList"></div>
+      </div>
+    </div>
+
     <!-- Toast Notification -->
     <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
   </div>
 
   <!-- Datasets -->
-  <script src="./data/thue.js?v=20261213-59"></script>
-  <script src="./data/cnxhkh.js?v=20261213-59"></script>
-  <script src="./data/tttc.js?v=20261213-59"></script>
-  <script src="./data/qtnhtm.js?v=20261213-59"></script>
-  <script src="./data/ttqt.js?v=20261213-59"></script>
-  <script src="./data/cheatsheets.js?v=20261213-59"></script>
+  <script src="./data/thue.js?v=20261213-61"></script>
+  <script src="./data/cnxhkh.js?v=20261213-61"></script>
+  <script src="./data/tttc.js?v=20261213-61"></script>
+  <script src="./data/qtnhtm.js?v=20261213-61"></script>
+  <script src="./data/ttqt.js?v=20261213-61"></script>
+  <script src="./data/cheatsheets.js?v=20261213-61"></script>
 
   <!-- Modular App Logic -->
-  <script src="./js/config.js?v=20261213-59"></script>
-  <script src="./js/utils.js?v=20261213-59"></script>
-  <script src="./js/views.js?v=20261213-59"></script>
-  <script src="./js/quiz.js?v=20261213-59"></script>
-  <script src="./js/music.js?v=20261213-59"></script>
-  <script src="./js/main.js?v=20261213-59"></script>
+  <script src="./js/config.js?v=20261213-61"></script>
+  <script src="./js/utils.js?v=20261213-61"></script>
+  <script src="./js/views.js?v=20261213-61"></script>
+  <script src="./js/quiz.js?v=20261213-61"></script>
+  <script src="./js/music.js?v=20261213-61"></script>
+  <script src="./js/main.js?v=20261213-61"></script>
 </body>
 </html>

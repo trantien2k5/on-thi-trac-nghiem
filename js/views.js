@@ -311,10 +311,6 @@
       els.btnResumeSession.classList.add('hidden');
     }
 
-    if (els.deckSection) {
-      els.deckSection.classList.add('hidden');
-    }
-
     const hasPreStudyCh = Boolean(DATA.preStudy && DATA.preStudy.byChapter);
     els.chapterList.innerHTML = DATA.chapters
       .map((ch) => {
@@ -325,7 +321,8 @@
         ).length;
         const chLaw = ch.questions.filter((q) => q.lawUpdated).length;
         const chPct = qCount ? Math.round((chDone / qCount) * 100) : 0;
-        const chStudy = hasPreStudyCh && DATA.preStudy.byChapter[ch.chapter];
+        const subDecks = App.getChapterSubDecks(ch, 20);
+        const subLabel = subDecks.length > 1 ? `${subDecks.length} đề (20 câu)` : `1 đề (${qCount} câu)`;
 
         return `
           <div class="chapter-card" role="button" tabindex="0" data-chapter="${ch.chapter}">
@@ -336,10 +333,13 @@
                 <div class="ch-meta">
                   <span>${qCount} câu</span>
                   <span>•</span>
+                  <span>${subLabel}</span>
+                  <span>•</span>
                   <span>Đã làm ${chDone}/${qCount}${chDone ? ` (${chRight} đúng)` : ''}</span>
                   ${chLaw ? `<span class="ch-law-pill">⚡ ${chLaw} luật mới</span>` : ''}
                 </div>
               </div>
+              <span class="ch-chevron" aria-hidden="true">${hasPreStudyCh && DATA.preStudy.byChapter[ch.chapter] ? '📖 ›' : '›'}</span>
             </div>
             <div class="ch-bar-row">
               <div class="ch-bar-track">
@@ -347,18 +347,53 @@
               </div>
               <span class="ch-bar-pct">${chPct}%</span>
             </div>
-            ${
-              chStudy
-                ? `<div class="ch-actions-row">
-                    <button type="button" class="btn-prestudy" data-ch-study="${ch.chapter}">Học kiến thức</button>
-                    <button type="button" class="btn-ch-start" data-ch-start="${ch.chapter}">Làm bài</button>
-                  </div>`
-                : ''
-            }
           </div>
         `;
       })
       .join('');
+
+    const stdSets = App.buildStandardExamSets(ALL_QUESTIONS, DATA.chapters, 50);
+    state.standardExamSets = stdSets;
+    if (els.standardExamSection && els.standardExamList) {
+      els.standardExamSection.classList.toggle('hidden', !stdSets.length);
+      if (els.standardExamSub) {
+        const usedInCycle = (store.examCycleUsedIds || []).filter((id) => state.QUESTION_MAP[id]).length;
+        const remainCycle = Math.max(0, total - usedInCycle);
+        els.standardExamSub.textContent =
+          `${stdSets.length} đề phủ 100% kho (${total} câu, 0 trùng) • Lượt Random còn ${remainCycle}/${total} câu chưa bốc`;
+      }
+      els.standardExamList.innerHTML = stdSets
+        .map((st) => {
+          const done = st.questions.filter((q) => store.progress[q.id]).length;
+          const pctSet = st.count ? Math.round((done / st.count) * 100) : 0;
+          const chCount = st.breakdown.length;
+          return `
+            <div class="std-exam-card" role="button" tabindex="0" data-std-exam="${utils.escapeHtml(st.id)}">
+              <div class="ch-top">
+                <div class="ch-num-badge std-badge">${st.index < 10 ? `Đ${st.index}` : st.index}</div>
+                <div class="ch-info">
+                  <div class="ch-title">${utils.escapeHtml(st.title)} <span class="std-q-pill">${st.count} câu</span></div>
+                  <div class="ch-meta">
+                    <span>Phủ ${chCount}/${DATA.chapters.length} chương</span>
+                    <span>•</span>
+                    <span>${st.isPartial ? 'Phần còn lại trong kho' : 'Chuẩn cấu trúc thi'}</span>
+                    <span>•</span>
+                    <span>Đã làm ${done}/${st.count}</span>
+                  </div>
+                </div>
+                <span class="ch-chevron" aria-hidden="true">›</span>
+              </div>
+              <div class="ch-bar-row">
+                <div class="ch-bar-track">
+                  <div class="ch-bar-fill" style="width:${pctSet}%"></div>
+                </div>
+                <span class="ch-bar-pct">${pctSet}%</span>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
 
     els.legalList.innerHTML = DATA.meta.laws.map((l) => `<li>${utils.escapeHtml(l)}</li>`).join('');
     renderWeaknessCard();
@@ -475,6 +510,208 @@
     });
   }
 
+  function getExamMinutesForCount(qCount) {
+    if (state.currentSubject.id === 'ttqt') {
+      return Math.max(10, Math.round(qCount * 1.5));
+    }
+    return Math.max(10, Math.round(qCount * 0.75));
+  }
+
+  function openDeckActionPopup(kind, id) {
+    state.deckActionTarget = { kind, id };
+    state.deckActionMode = kind === 'standard' ? 'exam' : 'practice';
+    if (els.chkActionShuffle) els.chkActionShuffle.checked = true;
+    if (els.chkActionUnseen) els.chkActionUnseen.checked = Boolean(state.store.settings.practiceUnseen);
+    renderDeckActionPopup();
+    openSheet(els.sheetDeckAction);
+  }
+
+  function setDeckActionMode(mode) {
+    state.deckActionMode = mode === 'exam' ? 'exam' : 'practice';
+    renderDeckActionPopup();
+  }
+
+  function renderDeckActionPopup() {
+    const tgt = state.deckActionTarget;
+    if (!tgt) return;
+    const { DATA, CHAPTER_MAP, store, deckActionMode } = state;
+    const isExamMode = deckActionMode === 'exam';
+
+    if (els.actionModeSeg) {
+      els.actionModeSeg.querySelectorAll('[data-action-mode]').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.actionMode === deckActionMode);
+      });
+    }
+    if (els.wrapActionUnseen) {
+      els.wrapActionUnseen.classList.toggle('hidden', isExamMode);
+    }
+
+    if (tgt.kind === 'chapter') {
+      const ch = CHAPTER_MAP[Number(tgt.id)];
+      if (!ch) return;
+      const subDecks = App.getChapterSubDecks(ch, 20);
+      const doneCount = ch.questions.filter((q) => store.progress[q.id]).length;
+      const hasStudy = Boolean(DATA.preStudy && DATA.preStudy.byChapter && DATA.preStudy.byChapter[ch.chapter]);
+
+      if (els.deckActionBadge) els.deckActionBadge.textContent = `Chương ${ch.chapter} • ${ch.questions.length} câu`;
+      if (els.deckActionTitle) els.deckActionTitle.textContent = ch.title;
+      if (els.deckActionSub) {
+        els.deckActionSub.textContent = `Đã làm ${doneCount}/${ch.questions.length} câu • Chia ${subDecks.length} đề (tối đa 20 câu/đề)`;
+      }
+      if (els.btnActionStudy) els.btnActionStudy.classList.toggle('hidden', !hasStudy);
+      if (els.deckActionChaptersMeta) {
+        els.deckActionChaptersMeta.classList.add('hidden');
+        els.deckActionChaptersMeta.innerHTML = '';
+      }
+
+      const itemsHtml = subDecks
+        .map((sd) => {
+          const sdDone = sd.questions.filter((q) => store.progress[q.id]).length;
+          const mins = getExamMinutesForCount(sd.count);
+          const rightLbl = isExamMode ? `⏱️ Thi (${mins}p)` : '▶ Luyện';
+          return `
+            <button type="button" class="deck-sub-item" data-sub-idx="${sd.index}">
+              <div class="deck-sub-info">
+                <strong>${utils.escapeHtml(sd.title)} (${sd.count} câu)</strong>
+                <span>${utils.escapeHtml(sd.rangeLabel)} • Đã làm ${sdDone}/${sd.count}</span>
+              </div>
+              <span class="deck-sub-go">${rightLbl}</span>
+            </button>
+          `;
+        })
+        .join('');
+
+      const allRow =
+        subDecks.length > 1
+          ? `
+            <button type="button" class="deck-sub-item is-all" data-sub-idx="all">
+              <div class="deck-sub-info">
+                <strong>Làm cả Chương ${ch.chapter} (${ch.questions.length} câu)</strong>
+                <span>Gồm toàn bộ ${subDecks.length} đề gộp chung</span>
+              </div>
+              <span class="deck-sub-go">${isExamMode ? `⏱️ Thi (${getExamMinutesForCount(ch.questions.length)}p)` : '▶ Luyện'}</span>
+            </button>
+          `
+          : '';
+
+      if (els.deckActionList) els.deckActionList.innerHTML = itemsHtml + allRow;
+    } else if (tgt.kind === 'standard') {
+      const stdSet = (state.standardExamSets || []).find((s) => s.id === tgt.id);
+      if (!stdSet) return;
+      const done = stdSet.questions.filter((q) => store.progress[q.id]).length;
+      const mins = getExamMinutesForCount(stdSet.count);
+      const hasPreAll = Boolean(DATA.preStudy && DATA.preStudy.byChapter);
+
+      if (els.deckActionBadge) els.deckActionBadge.textContent = `Bộ đề chuẩn cấu trúc • ${stdSet.count} câu`;
+      if (els.deckActionTitle) els.deckActionTitle.textContent = `${stdSet.title} (${stdSet.count} câu)`;
+      if (els.deckActionSub) {
+        els.deckActionSub.textContent = `Đã làm ${done}/${stdSet.count} câu • Không trùng câu với các đề còn lại`;
+      }
+      if (els.btnActionStudy) els.btnActionStudy.classList.toggle('hidden', !hasPreAll);
+      if (els.deckActionChaptersMeta) {
+        els.deckActionChaptersMeta.classList.remove('hidden');
+        els.deckActionChaptersMeta.innerHTML = stdSet.breakdown
+          .map((b) => `<span class="std-ch-chip">Ch.${b.chapter}: ${b.count} câu</span>`)
+          .join('');
+      }
+
+      const startLabel = isExamMode
+        ? `⏱️ Vào Thi thử (${stdSet.count} câu • ${mins} phút)`
+        : `▶ Vào Luyện tập (${stdSet.count} câu)`;
+
+      if (els.deckActionList) {
+        els.deckActionList.innerHTML = `
+          <button type="button" class="deck-sub-item is-primary-launch" data-sub-idx="std">
+            <div class="deck-sub-info">
+              <strong>${startLabel}</strong>
+              <span>Mỗi lần bấm tự động đảo thứ tự câu hỏi và 4 đáp án A/B/C/D</span>
+            </div>
+            <span class="deck-sub-go">Bắt đầu ›</span>
+          </button>
+        `;
+      }
+    }
+  }
+
+  function startFromDeckAction(subKey) {
+    const tgt = state.deckActionTarget;
+    if (!tgt) return;
+    const isExamMode = state.deckActionMode === 'exam';
+    const shouldShuffle = els.chkActionShuffle ? Boolean(els.chkActionShuffle.checked) : true;
+    const onlyUnseen = !isExamMode && els.chkActionUnseen ? Boolean(els.chkActionUnseen.checked) : false;
+
+    let pool = [];
+    let title = '';
+
+    if (tgt.kind === 'chapter') {
+      const ch = state.CHAPTER_MAP[Number(tgt.id)];
+      if (!ch) return;
+      if (subKey === 'all') {
+        pool = ch.questions.slice();
+        title = `Ch.${ch.chapter}: ${ch.shortTitle || ch.title}`;
+      } else {
+        const subDecks = App.getChapterSubDecks(ch, 20);
+        const pickedSub = subDecks.find((sd) => String(sd.index) === String(subKey));
+        if (!pickedSub) return;
+        pool = pickedSub.questions.slice();
+        title = `Ch.${ch.chapter} • ${pickedSub.title} (${pickedSub.count} câu)`;
+      }
+    } else if (tgt.kind === 'standard') {
+      const stdSet = (state.standardExamSets || []).find((s) => s.id === tgt.id);
+      if (!stdSet) return;
+      pool = stdSet.questions.slice();
+      title = `${stdSet.title} (${stdSet.count} câu)`;
+    }
+
+    if (onlyUnseen) {
+      const filtered = pool.filter((q) => !(state.store.progress[q.id] && state.store.progress[q.id].last === 'correct'));
+      if (!filtered.length) {
+        utils.showToast('🎉 Bạn đã trả lời đúng hết các câu trong đề này!');
+        return;
+      }
+      pool = filtered;
+    }
+
+    if (!pool.length) {
+      utils.showToast('Chưa có câu hỏi trong đề này!');
+      return;
+    }
+
+    if (shouldShuffle) {
+      pool = utils.shuffleArray(pool);
+    } else if (App.subjectHasLevels()) {
+      pool = sortQuestionsByDifficulty(pool);
+    }
+
+    closeAllSheets();
+    App.fn.startSession({
+      mode: isExamMode ? 'exam' : 'practice',
+      title,
+      questions: pool,
+      durationSec: isExamMode ? getExamMinutesForCount(pool.length) * 60 : 0,
+      shuffleOptions: shouldShuffle,
+    });
+  }
+
+  function startRandomStandardExam() {
+    const draw = App.drawRandomStandardExam(50);
+    if (!draw || !draw.questions.length) {
+      utils.showToast('Chưa có câu hỏi trong kho!');
+      return;
+    }
+    const mins = getExamMinutesForCount(draw.questions.length);
+    if (draw.cycleReset) {
+      utils.showToast(`🔄 Đã bốc hết vòng câu hỏi, bắt đầu vòng mới không trùng (${draw.questions.length} câu)!`, 2600);
+    }
+    App.fn.startSession({
+      mode: 'exam',
+      title: `Đề Random chuẩn thi (${draw.questions.length} câu)`,
+      questions: draw.questions,
+      durationSec: mins * 60,
+      shuffleOptions: true,
+    });
+  }
+
   function openPreStudy(kind, id) {
     const { DATA, CHAPTER_MAP, DECK_MAP } = state;
     const pre = DATA.preStudy;
@@ -494,6 +731,21 @@
       title = `Chương ${ch.chapter}: ${ch.shortTitle}`;
       badge = `Kiến thức bài giảng • ${ch.questions.length} câu`;
       count = ch.questions.length;
+    } else if (kind === 'all') {
+      if (!pre.byChapter) return;
+      const groups = DATA.chapters
+        .map((ch) => {
+          const g = pre.byChapter[ch.chapter];
+          return g && Array.isArray(g.lessons)
+            ? { heading: `Chương ${ch.chapter}: ${ch.title}`, lessons: g.lessons }
+            : null;
+        })
+        .filter(Boolean);
+      if (!groups.length) return;
+      guide = { intro: 'Tổng hợp kiến thức trọng tâm toàn bộ các chương trước khi làm đề chuẩn thi.', groups };
+      title = `${state.currentSubject.headerTitle} — Tổng hợp kiến thức`;
+      badge = `Kiến thức đầy đủ • ${state.ALL_QUESTIONS.length} câu`;
+      count = state.ALL_QUESTIONS.length;
     } else if (kind === 'deck') {
       const deck = DECK_MAP && DECK_MAP[id];
       guide = pre.byDeck && pre.byDeck[id];
@@ -732,6 +984,7 @@
     els.sheetSettings.classList.add('hidden');
     if (els.sheetCalc) els.sheetCalc.classList.add('hidden');
     if (els.sheetPreStudy) els.sheetPreStudy.classList.add('hidden');
+    if (els.sheetDeckAction) els.sheetDeckAction.classList.add('hidden');
     document.body.style.overflow = '';
   }
 
@@ -1042,6 +1295,10 @@
     sortQuestionsByDifficulty,
     preparePracticeQuestions,
     startDeckSession,
+    openDeckActionPopup,
+    setDeckActionMode,
+    startFromDeckAction,
+    startRandomStandardExam,
     openPreStudy,
     startFromPreStudy,
     renderExamSetup,

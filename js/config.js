@@ -62,10 +62,10 @@
       icon: '🌐',
       label: 'Thanh toán quốc tế',
       headerTitle: 'Thanh toán quốc tế',
-      headerBadge: '270 câu',
+      headerBadge: '266 câu',
       heroPill: '🎓 Chuẩn bài giảng cô Linh (Buổi 1–11) + ICC',
       heroTitle: 'Ôn Thi Trắc Nghiệm Thanh Toán Quốc Tế',
-      heroSub: '270 câu hỏi • 6 chương • Kèm bài giảng kiến thức từng chương & thi thử 50 câu / 75 phút',
+      heroSub: '266 câu hỏi • 6 chương • Kèm bài giảng kiến thức từng chương & thi thử 50 câu / 75 phút',
       legalTitle: 'Nguồn bài giảng, giáo trình & tập quán quốc tế',
       storageKey: 'ttqt_quiz_vn_2026_v1',
       data: window.TTQT_QUIZ_DATA,
@@ -369,6 +369,7 @@
     fcKnown: [],
     smartStep: 0,
     smartStats: {},
+    examCycleUsedIds: [],
     examHistory: [],
     activeSession: null,
     settings: {
@@ -477,8 +478,10 @@
     btnPracticeAll: $('btnPracticeAll'),
     togglePracticeShuffle: $('togglePracticeShuffle'),
     togglePracticeUnseen: $('togglePracticeUnseen'),
-    deckSection: $('deckSection'),
-    deckList: $('deckList'),
+    standardExamSection: $('standardExamSection'),
+    standardExamSub: $('standardExamSub'),
+    standardExamList: $('standardExamList'),
+    btnRandomStandardExam: $('btnRandomStandardExam'),
     chapterList: $('chapterList'),
     legalCardTitle: $('legalCardTitle'),
     legalList: $('legalList'),
@@ -597,6 +600,18 @@
     btnClosePreStudy: $('btnClosePreStudy'),
     btnStartFromPreStudy: $('btnStartFromPreStudy'),
     btnStartShuffledFromPreStudy: $('btnStartShuffledFromPreStudy'),
+    sheetDeckAction: $('sheetDeckAction'),
+    deckActionBadge: $('deckActionBadge'),
+    deckActionTitle: $('deckActionTitle'),
+    deckActionSub: $('deckActionSub'),
+    deckActionChaptersMeta: $('deckActionChaptersMeta'),
+    btnActionStudy: $('btnActionStudy'),
+    actionModeSeg: $('actionModeSeg'),
+    chkActionShuffle: $('chkActionShuffle'),
+    chkActionUnseen: $('chkActionUnseen'),
+    wrapActionUnseen: $('wrapActionUnseen'),
+    deckActionList: $('deckActionList'),
+    btnCloseDeckAction: $('btnCloseDeckAction'),
     toast: $('toast'),
   };
 
@@ -630,6 +645,9 @@
     fcIndex: 0,
     calcInput: '',
     preStudyTarget: null,
+    deckActionTarget: null,
+    deckActionMode: 'practice',
+    standardExamSets: [],
     examConfig: {
       count: 40,
       minutes: 30,
@@ -731,6 +749,7 @@
       fcKnown: cleanIdList(parsed.fcKnown),
       smartStep: Math.max(0, Number(parsed.smartStep) || 0),
       smartStats,
+      examCycleUsedIds: cleanIdList(parsed.examCycleUsedIds),
       examHistory: Array.isArray(parsed.examHistory)
         ? parsed.examHistory.filter((h) => h && typeof h === 'object').slice(0, 20)
         : [],
@@ -905,6 +924,217 @@
     });
   }
 
+  function getChapterSubDecks(chapterObj, chunkSize = 20) {
+    const qs = chapterObj && Array.isArray(chapterObj.questions) ? chapterObj.questions : [];
+    const subDecks = [];
+    for (let i = 0; i < qs.length; i += chunkSize) {
+      const slice = qs.slice(i, i + chunkSize);
+      const idx = Math.floor(i / chunkSize) + 1;
+      subDecks.push({
+        index: idx,
+        title: `Đề ${idx}`,
+        rangeLabel: `Câu ${i + 1}–${i + slice.length}`,
+        count: slice.length,
+        questions: slice,
+      });
+    }
+    return subDecks;
+  }
+
+  function orderChapterPoolBalanced(questions) {
+    const easy = [];
+    const med = [];
+    const hard = [];
+    const other = [];
+    questions.forEach((q) => {
+      if (q.level === 'easy') easy.push(q);
+      else if (q.level === 'medium') med.push(q);
+      else if (q.level === 'hard') hard.push(q);
+      else other.push(q);
+    });
+    const out = [];
+    while (easy.length || med.length || hard.length || other.length) {
+      if (med.length) out.push(med.shift());
+      if (easy.length) out.push(easy.shift());
+      if (hard.length) out.push(hard.shift());
+      if (other.length) out.push(other.shift());
+    }
+    return out;
+  }
+
+  function allocateProportionalQuotas(queues, targetSize) {
+    const totalAvail = queues.reduce((s, q) => s + q.items.length, 0);
+    const take = Math.min(targetSize, totalAvail);
+    if (take <= 0) return queues.map(() => 0);
+
+    const exact = queues.map((q) => (q.items.length / totalAvail) * take);
+    const quotas = exact.map((v, i) => Math.min(queues[i].items.length, Math.floor(v)));
+    let assigned = quotas.reduce((s, v) => s + v, 0);
+
+    if (assigned < take) {
+      for (let i = 0; i < queues.length && assigned < take; i += 1) {
+        if (queues[i].items.length > 0 && quotas[i] === 0) {
+          quotas[i] = 1;
+          assigned += 1;
+        }
+      }
+    }
+
+    const remainders = exact
+      .map((v, i) => ({ i, rem: v - quotas[i] }))
+      .sort((a, b) => b.rem - a.rem);
+
+    let guard = 0;
+    while (assigned < take && guard < 500) {
+      guard += 1;
+      let progressed = false;
+      for (const { i } of remainders) {
+        if (assigned >= take) break;
+        if (quotas[i] < queues[i].items.length) {
+          quotas[i] += 1;
+          assigned += 1;
+          progressed = true;
+        }
+      }
+      if (!progressed) break;
+    }
+    return quotas;
+  }
+
+  function buildStandardExamSets(questions = state.ALL_QUESTIONS, chapters = state.DATA.chapters, examSize = 50) {
+    const list = Array.isArray(questions) ? questions : [];
+    const chList = Array.isArray(chapters) ? chapters : [];
+    if (!list.length) return [];
+
+    const queues = chList.map((ch) => ({
+      chapter: ch.chapter,
+      shortTitle: ch.shortTitle || ch.title || `Ch.${ch.chapter}`,
+      items: orderChapterPoolBalanced(ch.questions || []),
+    }));
+
+    const sets = [];
+    const fullCount = Math.floor(list.length / examSize);
+
+    for (let e = 0; e < fullCount; e += 1) {
+      const quotas = allocateProportionalQuotas(queues, examSize);
+      const picked = [];
+      const breakdown = [];
+      queues.forEach((qObj, idx) => {
+        const take = quotas[idx];
+        if (take > 0) {
+          picked.push(...qObj.items.splice(0, take));
+          breakdown.push({ chapter: qObj.chapter, shortTitle: qObj.shortTitle, count: take });
+        }
+      });
+      sets.push({
+        id: `std_exam_${e + 1}`,
+        index: e + 1,
+        title: `Đề chuẩn ${String(e + 1).padStart(2, '0')}`,
+        count: picked.length,
+        isPartial: false,
+        breakdown,
+        questions: picked,
+        questionIds: picked.map((x) => x.id),
+      });
+    }
+
+    const leftover = [];
+    const leftBreakdown = [];
+    queues.forEach((qObj) => {
+      if (qObj.items.length) {
+        leftover.push(...qObj.items);
+        leftBreakdown.push({ chapter: qObj.chapter, shortTitle: qObj.shortTitle, count: qObj.items.length });
+      }
+    });
+    if (leftover.length) {
+      const idx = sets.length + 1;
+      sets.push({
+        id: `std_exam_${idx}`,
+        index: idx,
+        title: fullCount === 0 ? `Đề chuẩn 01` : `Đề tổng hợp ${String(idx).padStart(2, '0')}`,
+        count: leftover.length,
+        isPartial: fullCount > 0 && leftover.length < examSize,
+        breakdown: leftBreakdown,
+        questions: leftover,
+        questionIds: leftover.map((x) => x.id),
+      });
+    }
+    return sets;
+  }
+
+  function shuffleArrayLocal(arr) {
+    const out = arr.slice();
+    for (let i = out.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = out[i];
+      out[i] = out[j];
+      out[j] = tmp;
+    }
+    return out;
+  }
+
+  function drawRandomStandardExam(size = 50) {
+    const total = state.ALL_QUESTIONS.length;
+    if (!total) return null;
+    const target = Math.min(size, total);
+    const usedSet = new Set((state.store.examCycleUsedIds || []).filter((id) => state.QUESTION_MAP[id]));
+
+    const unseen = state.ALL_QUESTIONS.filter((q) => !usedSet.has(q.id));
+    let cycleReset = false;
+    const picked = [];
+    const pickedIds = new Set();
+
+    const drawProportionalFromPool = (pool, countNeeded) => {
+      if (!pool.length || countNeeded <= 0) return [];
+      const chQueues = state.DATA.chapters.map((ch) => ({
+        chapter: ch.chapter,
+        items: shuffleArrayLocal(pool.filter((q) => q.chapter === ch.chapter)),
+      }));
+      const quotas = allocateProportionalQuotas(chQueues, countNeeded);
+      const res = [];
+      chQueues.forEach((qObj, idx) => {
+        res.push(...qObj.items.slice(0, quotas[idx]));
+      });
+      return res;
+    };
+
+    if (unseen.length >= target) {
+      const chosen = drawProportionalFromPool(unseen, target);
+      chosen.forEach((q) => {
+        picked.push(q);
+        pickedIds.add(q.id);
+      });
+    } else {
+      unseen.forEach((q) => {
+        picked.push(q);
+        pickedIds.add(q.id);
+      });
+      usedSet.clear();
+      cycleReset = true;
+      const needMore = target - picked.length;
+      if (needMore > 0) {
+        const refillPool = state.ALL_QUESTIONS.filter((q) => !pickedIds.has(q.id));
+        const extra = drawProportionalFromPool(refillPool, needMore);
+        extra.forEach((q) => {
+          picked.push(q);
+          pickedIds.add(q.id);
+        });
+      }
+    }
+
+    picked.forEach((q) => usedSet.add(q.id));
+    state.store.examCycleUsedIds = Array.from(usedSet);
+    saveStore();
+
+    return {
+      questions: shuffleArrayLocal(picked),
+      shuffleOptions: true,
+      cycleReset,
+      cycleUsedCount: usedSet.size,
+      totalBankCount: total,
+    };
+  }
+
   function selectSubject(subjectId) {
     const target = SUBJECTS.find((s) => s.id === subjectId);
     if (!target) return;
@@ -976,5 +1206,8 @@
   App.getRecentSubjectOrder = getRecentSubjectOrder;
   App.touchRecentSubject = touchRecentSubject;
   App.getOrderedSubjects = getOrderedSubjects;
+  App.getChapterSubDecks = getChapterSubDecks;
+  App.buildStandardExamSets = buildStandardExamSets;
+  App.drawRandomStandardExam = drawRandomStandardExam;
   App.selectSubject = selectSubject;
 })((window.QuizApp = window.QuizApp || { fn: {} }));

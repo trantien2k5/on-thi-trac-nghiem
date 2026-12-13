@@ -1,16 +1,16 @@
-// Thanh toán quốc tế (TTQT) — 270 câu từ Cơ bản → Nâng cao (6 Chương, 6 Bộ đề & Học trước kiến thức)
+// Thanh toán quốc tế (TTQT) — 266 câu từ Cơ bản → Nâng cao (6 Chương, 6 Bộ đề & Học trước kiến thức)
 window.TTQT_QUIZ_DATA = {
   "meta": {
     "id": "ttqt",
     "shortName": "TTQT",
     "title": "Ôn Thi Thanh Toán Quốc Tế",
     "heroTitle": "Ôn Thi Trắc Nghiệm Thanh Toán Quốc Tế",
-    "badge": "270 câu • 6 chương • 4 đề thi 50 câu/75p",
-    "heroPill": "🎯 109 câu trọng tâm + Học trước kiến thức 6 chương",
+    "badge": "266 câu • 6 chương • 4 đề thi 50 câu/75p",
+    "heroPill": "🎯 107 câu trọng tâm + Học trước kiến thức 6 chương",
     "subtitle": "Bám sát 11 buổi giảng cô Phan Thị Phương Linh + Đề cương VHU (FIN424), Giáo trình Trần Hoàng Ngân & UCP 600 / ISBP 821 / ISP 98",
-    "totalQuestions": 270,
+    "totalQuestions": 266,
     "lawUpdatedCount": 0,
-    "coreQuestions": 109,
+    "coreQuestions": 107,
     "laws": [
       "Bài giảng Thanh toán quốc tế (Buổi 1–11, cô Phan Thị Phương Linh & Đề cương học phần FIN424 — ĐH Văn Hiến VHU)",
       "Giáo trình Thanh toán quốc tế — PGS.TS Trần Hoàng Ngân (UEH, chính) & Nguyễn Văn Tiến (thay thế)",
@@ -29,14 +29,12 @@ window.TTQT_QUIZ_DATA = {
       "questionIds": [
         "ttqt_c1_q1",
         "ttqt_c1_q2",
-        "ttqt_c1_q3",
         "ttqt_c1_q4",
         "ttqt_c1_q5",
         "ttqt_c1_q6",
         "ttqt_c1_q7",
         "ttqt_c1_q8",
         "ttqt_c1_q9",
-        "ttqt_c1_q27",
         "ttqt_c1_q30",
         "ttqt_c2_q1",
         "ttqt_c2_q2",
@@ -59,7 +57,6 @@ window.TTQT_QUIZ_DATA = {
         "ttqt_c3_q8",
         "ttqt_c3_q9",
         "ttqt_c3_q27",
-        "ttqt_c4_q1",
         "ttqt_c4_q2",
         "ttqt_c4_q3",
         "ttqt_c4_q4",
@@ -114,43 +111,43 @@ window.TTQT_QUIZ_DATA = {
       "durationMin": 75,
       "questionIds": [
         "ttqt_c1_q1",
-        "ttqt_c1_q5",
-        "ttqt_c1_q30",
+        "ttqt_c1_q7",
         "ttqt_c1_q10",
         "ttqt_c1_q14",
         "ttqt_c1_q19",
         "ttqt_c1_q23",
-        "ttqt_c2_q3",
-        "ttqt_c2_q10",
+        "ttqt_c2_q2",
+        "ttqt_c2_q6",
         "ttqt_c2_q11",
         "ttqt_c2_q20",
         "ttqt_c2_q35",
-        "ttqt_c2_q42",
         "ttqt_c2_q26",
         "ttqt_c2_q30",
-        "ttqt_c3_q3",
+        "ttqt_c3_q1",
+        "ttqt_c3_q4",
         "ttqt_c3_q27",
-        "ttqt_c3_q17",
+        "ttqt_c3_q10",
+        "ttqt_c3_q18",
         "ttqt_c3_q35",
         "ttqt_c3_q24",
         "ttqt_c3_q30",
-        "ttqt_c4_q6",
-        "ttqt_c4_q8",
-        "ttqt_c4_q48",
-        "ttqt_c4_q13",
-        "ttqt_c4_q21",
+        "ttqt_c4_q7",
+        "ttqt_c4_q11",
+        "ttqt_c4_q14",
+        "ttqt_c4_q22",
         "ttqt_c4_q39",
         "ttqt_c4_q49",
         "ttqt_c4_q29",
         "ttqt_c4_q34",
         "ttqt_c4_q45",
-        "ttqt_c5_q5",
-        "ttqt_c5_q45",
-        "ttqt_c5_q50",
-        "ttqt_c5_q13",
+        "ttqt_c5_q1",
+        "ttqt_c5_q6",
+        "ttqt_c5_q46",
+        "ttqt_c5_q56",
+        "ttqt_c5_q14",
         "ttqt_c5_q19",
         "ttqt_c5_q20",
-        "ttqt_c5_q27",
+        "ttqt_c5_q28",
         "ttqt_c5_q54",
         "ttqt_c5_q32",
         "ttqt_c5_q34",
@@ -174,49 +171,49 @@ window.TTQT_QUIZ_DATA = {
       "durationMin": 75,
       "questionIds": [
         "ttqt_c1_q2",
-        "ttqt_c1_q7",
+        "ttqt_c1_q8",
         "ttqt_c1_q11",
         "ttqt_c1_q16",
         "ttqt_c1_q20",
         "ttqt_c1_q25",
-        "ttqt_c2_q1",
-        "ttqt_c2_q6",
+        "ttqt_c2_q4",
+        "ttqt_c2_q8",
         "ttqt_c2_q13",
-        "ttqt_c2_q22",
+        "ttqt_c2_q33",
         "ttqt_c2_q40",
         "ttqt_c2_q32",
         "ttqt_c2_q36",
-        "ttqt_c3_q1",
-        "ttqt_c3_q6",
+        "ttqt_c3_q2",
+        "ttqt_c3_q7",
         "ttqt_c3_q11",
-        "ttqt_c3_q13",
+        "ttqt_c3_q14",
         "ttqt_c3_q25",
         "ttqt_c3_q20",
         "ttqt_c3_q31",
-        "ttqt_c4_q1",
-        "ttqt_c4_q7",
-        "ttqt_c4_q11",
-        "ttqt_c4_q14",
-        "ttqt_c4_q17",
+        "ttqt_c4_q3",
+        "ttqt_c4_q9",
+        "ttqt_c4_q41",
+        "ttqt_c4_q15",
+        "ttqt_c4_q18",
         "ttqt_c4_q23",
-        "ttqt_c4_q44",
+        "ttqt_c4_q46",
         "ttqt_c4_q30",
         "ttqt_c4_q36",
         "ttqt_c4_q47",
-        "ttqt_c5_q1",
-        "ttqt_c5_q6",
-        "ttqt_c5_q46",
-        "ttqt_c5_q56",
+        "ttqt_c5_q2",
+        "ttqt_c5_q7",
+        "ttqt_c5_q10",
+        "ttqt_c5_q61",
         "ttqt_c5_q15",
-        "ttqt_c5_q21",
+        "ttqt_c5_q22",
         "ttqt_c5_q23",
         "ttqt_c5_q43",
-        "ttqt_c5_q58",
+        "ttqt_c5_q60",
         "ttqt_c5_q35",
         "ttqt_c5_q36",
         "ttqt_c5_q42",
-        "ttqt_c6_q4",
-        "ttqt_c6_q9",
+        "ttqt_c6_q5",
+        "ttqt_c6_q36",
         "ttqt_c6_q14",
         "ttqt_c6_q17",
         "ttqt_c6_q35",
@@ -238,35 +235,35 @@ window.TTQT_QUIZ_DATA = {
         "ttqt_c1_q15",
         "ttqt_c1_q17",
         "ttqt_c1_q21",
-        "ttqt_c2_q4",
-        "ttqt_c2_q8",
+        "ttqt_c2_q7",
+        "ttqt_c2_q9",
         "ttqt_c2_q14",
-        "ttqt_c2_q17",
-        "ttqt_c2_q33",
+        "ttqt_c2_q16",
+        "ttqt_c2_q34",
         "ttqt_c2_q23",
         "ttqt_c2_q28",
         "ttqt_c2_q37",
-        "ttqt_c3_q2",
-        "ttqt_c3_q7",
-        "ttqt_c3_q12",
+        "ttqt_c3_q5",
+        "ttqt_c3_q8",
         "ttqt_c3_q15",
-        "ttqt_c3_q32",
+        "ttqt_c3_q28",
+        "ttqt_c3_q34",
         "ttqt_c3_q22",
         "ttqt_c3_q33",
-        "ttqt_c4_q2",
-        "ttqt_c4_q9",
-        "ttqt_c4_q41",
+        "ttqt_c4_q4",
+        "ttqt_c4_q5",
+        "ttqt_c4_q10",
         "ttqt_c4_q16",
-        "ttqt_c4_q18",
+        "ttqt_c4_q19",
         "ttqt_c4_q24",
         "ttqt_c4_q51",
         "ttqt_c4_q32",
         "ttqt_c4_q37",
-        "ttqt_c5_q2",
-        "ttqt_c5_q7",
-        "ttqt_c5_q10",
-        "ttqt_c5_q16",
-        "ttqt_c5_q24",
+        "ttqt_c5_q3",
+        "ttqt_c5_q8",
+        "ttqt_c5_q11",
+        "ttqt_c5_q17",
+        "ttqt_c5_q25",
         "ttqt_c5_q47",
         "ttqt_c5_q48",
         "ttqt_c5_q30",
@@ -293,42 +290,42 @@ window.TTQT_QUIZ_DATA = {
       "mode": "exam",
       "durationMin": 75,
       "questionIds": [
-        "ttqt_c1_q4",
-        "ttqt_c1_q27",
+        "ttqt_c1_q5",
         "ttqt_c1_q26",
         "ttqt_c1_q28",
         "ttqt_c1_q22",
-        "ttqt_c2_q7",
-        "ttqt_c2_q9",
+        "ttqt_c2_q1",
+        "ttqt_c2_q3",
+        "ttqt_c2_q10",
         "ttqt_c2_q15",
         "ttqt_c2_q19",
         "ttqt_c2_q39",
         "ttqt_c2_q25",
         "ttqt_c2_q29",
-        "ttqt_c3_q5",
-        "ttqt_c3_q8",
-        "ttqt_c3_q16",
-        "ttqt_c3_q28",
+        "ttqt_c3_q3",
+        "ttqt_c3_q9",
+        "ttqt_c3_q17",
+        "ttqt_c3_q29",
         "ttqt_c3_q36",
         "ttqt_c3_q19",
         "ttqt_c3_q23",
-        "ttqt_c4_q3",
-        "ttqt_c4_q10",
-        "ttqt_c4_q50",
+        "ttqt_c4_q6",
+        "ttqt_c4_q8",
+        "ttqt_c4_q48",
         "ttqt_c4_q20",
-        "ttqt_c4_q25",
-        "ttqt_c4_q42",
+        "ttqt_c4_q26",
+        "ttqt_c4_q43",
         "ttqt_c4_q52",
         "ttqt_c4_q28",
         "ttqt_c4_q33",
         "ttqt_c4_q40",
-        "ttqt_c5_q4",
+        "ttqt_c5_q5",
         "ttqt_c5_q9",
         "ttqt_c5_q12",
         "ttqt_c5_q18",
         "ttqt_c5_q26",
-        "ttqt_c5_q49",
         "ttqt_c5_q53",
+        "ttqt_c5_q62",
         "ttqt_c5_q31",
         "ttqt_c5_q39",
         "ttqt_c5_q57",
@@ -742,7 +739,7 @@ window.TTQT_QUIZ_DATA = {
     },
     "byDeck": {
       "deck_basic": {
-        "intro": "Nội dung định nghĩa, giải thích, công thức và ví dụ minh họa tương ứng với 76 câu hỏi trong bộ đề này.",
+        "intro": "Nội dung định nghĩa, giải thích, công thức và ví dụ minh họa tương ứng với 73 câu hỏi trong bộ đề này.",
         "lessonIds": [
           "ch1_1",
           "ch1_2",
@@ -780,26 +777,26 @@ window.TTQT_QUIZ_DATA = {
           "ch1_1",
           "ch1_3",
           "ch1_4",
+          "ch1_5",
           "ch1_6",
           "ch2_1",
           "ch2_2",
-          "ch2_3",
           "ch2_4",
           "ch2_5",
           "ch2_6",
           "ch3_1",
+          "ch3_2",
           "ch3_3",
           "ch3_4",
           "ch3_5",
-          "ch4_1",
           "ch4_2",
           "ch4_3",
           "ch4_4",
           "ch4_5",
           "ch4_6",
+          "ch4_7",
           "ch5_1",
           "ch5_2",
-          "ch5_3",
           "ch5_4",
           "ch5_5",
           "ch5_6",
@@ -817,9 +814,7 @@ window.TTQT_QUIZ_DATA = {
           "ch1_1",
           "ch1_2",
           "ch1_4",
-          "ch1_5",
           "ch1_6",
-          "ch2_1",
           "ch2_2",
           "ch2_3",
           "ch2_4",
@@ -838,10 +833,10 @@ window.TTQT_QUIZ_DATA = {
           "ch5_2",
           "ch5_4",
           "ch5_5",
-          "ch5_6",
           "ch5_7",
           "ch5_8",
           "ch6_1",
+          "ch6_2",
           "ch6_3",
           "ch6_4",
           "ch6_6"
@@ -862,10 +857,12 @@ window.TTQT_QUIZ_DATA = {
           "ch3_1",
           "ch3_2",
           "ch3_3",
+          "ch3_5",
           "ch3_6",
           "ch4_1",
           "ch4_2",
           "ch4_3",
+          "ch4_4",
           "ch4_5",
           "ch4_7",
           "ch5_1",
@@ -884,15 +881,16 @@ window.TTQT_QUIZ_DATA = {
         "intro": "Nội dung định nghĩa, giải thích, công thức và ví dụ minh họa tương ứng với 50 câu hỏi trong bộ đề này.",
         "lessonIds": [
           "ch1_1",
-          "ch1_2",
           "ch1_3",
           "ch1_5",
           "ch1_6",
+          "ch2_1",
           "ch2_2",
           "ch2_3",
           "ch2_4",
           "ch2_5",
           "ch2_6",
+          "ch3_1",
           "ch3_2",
           "ch3_3",
           "ch3_5",
@@ -970,7 +968,7 @@ window.TTQT_QUIZ_DATA = {
           "num": 1,
           "level": "easy",
           "isCore": true,
-          "question": "Theo bài giảng môn Thanh toán quốc tế, nguyên nhân sâu xa dẫn đến sự hình thành hoạt động thanh toán quốc tế là gì?",
+          "question": "Nguyên nhân sâu xa dẫn đến sự hình thành hoạt động thanh toán quốc tế là gì?",
           "options": {
             "A": "Do sự khác biệt về điều kiện tự nhiên, khí hậu, tập quán dẫn đến chuyên môn hóa và trao đổi ngoại thương giữa các quốc gia.",
             "B": "Do nhu cầu du lịch nội địa giữa các tỉnh thành trong cùng một quốc gia phát triển mạnh.",
@@ -993,7 +991,7 @@ window.TTQT_QUIZ_DATA = {
           "num": 2,
           "level": "easy",
           "isCore": true,
-          "question": "Thanh toán quốc tế (TTQT) được phân loại theo mục đích gồm hai nhóm nào, và môn học này tập trung chủ yếu vào nhóm nào?",
+          "question": "Thanh toán quốc tế (TTQT) được phân loại theo mục đích gồm hai nhóm nào, và hoạt động thanh toán tiền hàng xuất nhập khẩu thuộc nhóm nào?",
           "options": {
             "B": "TTQT trong ngoại thương và TTQT phi ngoại thương; môn học tập trung vào TTQT trong ngoại thương.",
             "A": "TTQT nội địa và TTQT khu vực; môn học tập trung vào TTQT nội địa.",
@@ -1011,29 +1009,6 @@ window.TTQT_QUIZ_DATA = {
           "legalRef": "Buổi 1 — Phân loại TTQT theo mục đích."
         },
         {
-          "id": "ttqt_c1_q3",
-          "chapter": 1,
-          "num": 3,
-          "level": "easy",
-          "isCore": true,
-          "question": "Theo cấu trúc chương trình môn Thanh toán quốc tế (45 tiết, 6 chương) cô giới thiệu ở Buổi 1, chương nào là chương DUY NHẤT có bài tập tính toán và hình thức thi cuối kỳ là gì?",
-          "options": {
-            "C": "Chương 2 (Tỷ giá hối đoái); thi trắc nghiệm đề đóng 50 câu trong 75 phút.",
-            "A": "Chương 4 (Chứng từ tài chính); thi vấn đáp đề mở.",
-            "B": "Chương 5 (Phương thức TTQT); thi tự luận đề mở 90 phút.",
-            "D": "Chương 6 (Chứng từ thương mại); thi trắc nghiệm đề mở 40 câu trong 60 phút."
-          },
-          "answer": "C",
-          "explanation": "Cô nhấn mạnh ngay Buổi 1: môn có 6 chương, nặng lý thuyết pháp lý & chứng từ; Chương 2 (Tỷ giá hối đoái) được giới thiệu là trọng tâm bài tập tính toán (tính tỷ giá chéo). Điểm cuối kỳ (60%) thi trắc nghiệm đề đóng 50 câu / 75 phút.",
-          "optionReasons": {
-            "C": "Đúng chính xác theo quy chế học phần cô thông báo ở Buổi 1.",
-            "A": "Sai: Chương 4 chủ yếu học đọc hiểu và lập hối phiếu/chứng từ tài chính, không phải chương tính toán duy nhất.",
-            "B": "Sai hình thức thi và chương có bài tập.",
-            "D": "Sai vì môn này thi đề đóng 50 câu / 75 phút."
-          },
-          "legalRef": "Buổi 1 — Giới thiệu học phần & Đánh giá kết thúc học phần."
-        },
-        {
           "id": "ttqt_c1_q4",
           "chapter": 1,
           "num": 4,
@@ -1041,18 +1016,18 @@ window.TTQT_QUIZ_DATA = {
           "isCore": false,
           "question": "Đặc điểm nào sau đây KHÔNG đúng khi nói về thanh toán quốc tế?",
           "options": {
-            "D": "Tiền mặt là phương tiện thanh toán chủ yếu và phổ biến nhất trong giao dịch giữa các doanh nghiệp XNK.",
+            "C": "Tiền mặt là phương tiện thanh toán chủ yếu và phổ biến nhất trong giao dịch giữa các doanh nghiệp XNK.",
             "A": "Chịu sự chi phối của luật pháp và các tập quán quốc tế.",
             "B": "Chủ yếu được thực hiện thông qua hệ thống ngân hàng thương mại.",
-            "C": "Ngôn ngữ sử dụng phổ biến nhất trong chứng từ và giao dịch là tiếng Anh."
+            "D": "Ngôn ngữ sử dụng phổ biến nhất trong chứng từ và giao dịch là tiếng Anh."
           },
-          "answer": "D",
+          "answer": "C",
           "explanation": "Trong TTQT, tiền mặt hầu như KHÔNG được sử dụng (do khoảng cách địa lý, an toàn và kiểm soát ngoại hối); thay vào đó là các phương tiện như hối phiếu, kỳ phiếu, séc, thẻ thanh toán thông qua hệ thống ngân hàng.",
           "optionReasons": {
-            "D": "Đúng đáp án cần chọn (vì phát biểu sai với thực tế TTQT: tiền mặt hầu như không dùng).",
+            "C": "Đúng đáp án cần chọn (vì phát biểu sai với thực tế TTQT: tiền mặt hầu như không dùng).",
             "A": "Phát biểu đúng về khung pháp lý điều chỉnh TTQT.",
             "B": "Phát biểu đúng về đặc điểm TTQT.",
-            "C": "Phát biểu đúng về ngôn ngữ phổ biến trong TTQT."
+            "D": "Phát biểu đúng về ngôn ngữ phổ biến trong TTQT."
           },
           "legalRef": "Buổi 2 — 7 đặc điểm của Thanh toán quốc tế."
         },
@@ -1064,18 +1039,18 @@ window.TTQT_QUIZ_DATA = {
           "isCore": false,
           "question": "Hoạt động nào sau đây thuộc phạm vi Thanh toán quốc tế PHI ngoại thương?",
           "options": {
-            "A": "Chuyển kiều hối, quà biếu cá nhân hoặc chi phí duy trì đại sứ quán Việt Nam ở nước ngoài.",
-            "B": "Công ty thủy sản xuất khẩu tôm đông lạnh sang thị trường EU.",
-            "C": "Doanh nghiệp Việt Nam thuê tàu biển của hãng vận tải Singapore để chở hàng xuất khẩu.",
-            "D": "Doanh nghiệp Việt Nam nhập khẩu dây chuyền sản xuất từ Nhật Bản."
+            "D": "Chuyển kiều hối, quà biếu cá nhân hoặc chi phí duy trì đại sứ quán Việt Nam ở nước ngoài.",
+            "A": "Công ty thủy sản xuất khẩu tôm đông lạnh sang thị trường EU.",
+            "B": "Doanh nghiệp Việt Nam thuê tàu biển của hãng vận tải Singapore để chở hàng xuất khẩu.",
+            "C": "Doanh nghiệp Việt Nam nhập khẩu dây chuyền sản xuất từ Nhật Bản."
           },
-          "answer": "A",
+          "answer": "D",
           "explanation": "Thanh toán phi ngoại thương phát sinh từ các quan hệ ngoại giao, xã hội, hợp tác KHKT, viện trợ, quà biếu, trợ cấp cá nhân, không gắn với mua bán hàng hóa và dịch vụ thương mại.",
           "optionReasons": {
-            "A": "Đúng: kiều hối, quà biếu, chi phí cơ quan ngoại giao là thanh toán phi ngoại thương.",
-            "B": "Thuộc TTQT trong ngoại thương (xuất khẩu hàng hóa).",
-            "C": "Thuộc TTQT trong ngoại thương (cung ứng/sử dụng dịch vụ thương mại quốc tế).",
-            "D": "Thuộc TTQT trong ngoại thương (nhập khẩu hàng hóa)."
+            "D": "Đúng: kiều hối, quà biếu, chi phí cơ quan ngoại giao là thanh toán phi ngoại thương.",
+            "A": "Thuộc TTQT trong ngoại thương (xuất khẩu hàng hóa).",
+            "B": "Thuộc TTQT trong ngoại thương (cung ứng/sử dụng dịch vụ thương mại quốc tế).",
+            "C": "Thuộc TTQT trong ngoại thương (nhập khẩu hàng hóa)."
           },
           "legalRef": "Buổi 1 — Phân biệt TTQT trong ngoại thương và phi ngoại thương."
         },
@@ -1087,16 +1062,16 @@ window.TTQT_QUIZ_DATA = {
           "isCore": true,
           "question": "Trong giao dịch trên sàn thương mại điện tử (như Shopee, TikTok, Taobao xuyên biên giới), yếu tố nào giúp giao dịch an toàn hơn so với chuyển khoản cá nhân trực tiếp?",
           "options": {
-            "B": "Sàn TMĐT giữ tiền trung gian và chỉ giải ngân cho người bán sau khi hoàn tất giao nhận hàng.",
-            "A": "Sàn TMĐT miễn toàn bộ thuế nhập khẩu và cước vận chuyển quốc tế.",
+            "A": "Sàn TMĐT giữ tiền trung gian và chỉ giải ngân cho người bán sau khi hoàn tất giao nhận hàng.",
+            "B": "Sàn TMĐT miễn toàn bộ thuế nhập khẩu và cước vận chuyển quốc tế.",
             "C": "Người mua luôn được giao hàng miễn phí rồi mới quyết định có trả tiền hay không mà không cần đặt lệnh.",
             "D": "Ngân hàng trung ương bảo hiểm 100% giá trị mọi đơn hàng mua qua sàn."
           },
-          "answer": "B",
+          "answer": "A",
           "explanation": "Như cô phân tích ở Buổi 1, khi mua qua sàn TMĐT, dù người mua trả trước hay trả sau, sàn luôn giữ vai trò trung gian giữ tiền và chỉ chuyển cho người bán sau khi giao nhận hoàn tất.",
           "optionReasons": {
-            "B": "Đúng cơ chế bảo vệ trung gian của sàn TMĐT.",
-            "A": "Sai: giao dịch xuyên biên giới vẫn phát sinh cước vận chuyển và thuế theo quy định.",
+            "A": "Đúng cơ chế bảo vệ trung gian của sàn TMĐT.",
+            "B": "Sai: giao dịch xuyên biên giới vẫn phát sinh cước vận chuyển và thuế theo quy định.",
             "C": "Sai: thanh toán trên sàn vẫn cần lệnh/xác nhận và cơ chế giữ tiền của sàn.",
             "D": "Sai: NHTW không bảo hiểm đơn hàng TMĐT cá nhân."
           },
@@ -1110,17 +1085,17 @@ window.TTQT_QUIZ_DATA = {
           "isCore": false,
           "question": "Bộ quy tắc nào của Phòng Thương mại Quốc tế (ICC) điều chỉnh trực tiếp nghiệp vụ Tín dụng chứng từ (L/C) hiện nay?",
           "options": {
-            "C": "UCP 600",
+            "B": "UCP 600",
             "A": "URC 522",
-            "B": "ULB 1930",
+            "C": "ULB 1930",
             "D": "Công ước Geneva 1931"
           },
-          "answer": "C",
+          "answer": "B",
           "explanation": "UCP 600 (Quy tắc và thực hành thống nhất về Tín dụng chứng từ) là bộ văn bản pháp lý tùy ý cốt lõi điều chỉnh L/C hiện nay. URC 522 điều chỉnh Nhờ thu; ULB 1930 điều chỉnh Hối phiếu; Geneva 1931 điều chỉnh Séc.",
           "optionReasons": {
-            "C": "Đúng: UCP 600 điều chỉnh Tín dụng chứng từ (L/C).",
+            "B": "Đúng: UCP 600 điều chỉnh Tín dụng chứng từ (L/C).",
             "A": "Sai: URC 522 điều chỉnh phương thức Nhờ thu.",
-            "B": "Sai: ULB 1930 là Luật Thống nhất về Hối phiếu.",
+            "C": "Sai: ULB 1930 là Luật Thống nhất về Hối phiếu.",
             "D": "Sai: Công ước Geneva 1931 điều chỉnh về Séc."
           },
           "legalRef": "Buổi 2 — Hệ thống văn bản pháp lý điều chỉnh TTQT."
@@ -1133,18 +1108,18 @@ window.TTQT_QUIZ_DATA = {
           "isCore": false,
           "question": "Khi giao dịch thương mại quốc tế phát sinh tranh chấp, hai hình thức giải quyết phổ biến nhất được các bên sử dụng là gì?",
           "options": {
-            "D": "Trọng tài thương mại quốc tế hoặc Tòa án.",
+            "C": "Trọng tài thương mại quốc tế hoặc Tòa án.",
             "A": "Đơn vị vận chuyển bưu chính hoặc Phòng Công chứng.",
             "B": "Cảnh sát giao thông cửa khẩu hoặc Cục Thuế.",
-            "C": "Hiệp hội Bảo hiểm hoặc Sàn giao dịch chứng khoán."
+            "D": "Hiệp hội Bảo hiểm hoặc Sàn giao dịch chứng khoán."
           },
-          "answer": "D",
+          "answer": "C",
           "explanation": "Khi phát sinh tranh chấp trong TMQT, các bên áp dụng luật đã thỏa thuận và lựa chọn giải quyết tại Trọng tài thương mại quốc tế hoặc Tòa án.",
           "optionReasons": {
-            "D": "Đúng: hai thiết chế giải quyết tranh chấp thương mại quốc tế là Trọng tài và Tòa án.",
+            "C": "Đúng: hai thiết chế giải quyết tranh chấp thương mại quốc tế là Trọng tài và Tòa án.",
             "A": "Sai: không phải cơ quan xét xử tranh chấp.",
             "B": "Sai: không có thẩm quyền tài phán giải quyết tranh chấp hợp đồng TMQT.",
-            "C": "Sai: không phải cơ quan giải quyết tranh chấp hợp đồng."
+            "D": "Sai: không phải cơ quan giải quyết tranh chấp hợp đồng."
           },
           "legalRef": "Buổi 2 — So sánh Trọng tài thương mại quốc tế và Tòa án."
         },
@@ -1156,18 +1131,18 @@ window.TTQT_QUIZ_DATA = {
           "isCore": false,
           "question": "Bộ quy tắc nào của ICC chuyên điều chỉnh phương thức thanh toán Nhờ thu (Collection)?",
           "options": {
-            "A": "URC 522",
-            "B": "ISBP 745",
-            "C": "Incoterms 2020",
-            "D": "UCP 600"
+            "D": "URC 522",
+            "A": "ISBP 745",
+            "B": "Incoterms 2020",
+            "C": "UCP 600"
           },
-          "answer": "A",
+          "answer": "D",
           "explanation": "URC 522 (Uniform Rules for Collections) là quy tắc thống nhất về nhờ thu của ICC.",
           "optionReasons": {
-            "A": "Đúng: URC 522 điều chỉnh phương thức Nhờ thu.",
-            "B": "Sai: ISBP hướng dẫn kiểm tra chứng từ theo L/C.",
-            "C": "Sai: Incoterms điều chỉnh điều kiện giao hàng.",
-            "D": "Sai: UCP 600 điều chỉnh L/C."
+            "D": "Đúng: URC 522 điều chỉnh phương thức Nhờ thu.",
+            "A": "Sai: ISBP hướng dẫn kiểm tra chứng từ theo L/C.",
+            "B": "Sai: Incoterms điều chỉnh điều kiện giao hàng.",
+            "C": "Sai: UCP 600 điều chỉnh L/C."
           },
           "legalRef": "Buổi 2 — Hệ thống văn bản pháp lý điều chỉnh TTQT."
         },
@@ -1177,18 +1152,18 @@ window.TTQT_QUIZ_DATA = {
           "num": 10,
           "level": "medium",
           "isCore": true,
-          "question": "(Bẫy cô lưu ý Buổi 1) Khi nói 'Xuất nhập khẩu là hoạt động trao đổi hàng hóa vượt ra khỏi biên giới lãnh thổ quốc gia', nhận định này chưa đầy đủ ở điểm nào?",
+          "question": "Khi nói 'Xuất nhập khẩu là hoạt động trao đổi hàng hóa vượt ra khỏi biên giới lãnh thổ quốc gia', nhận định này chưa đầy đủ ở điểm nào?",
           "options": {
-            "B": "Thiếu biên giới hải quan: đưa hàng ra/vào khu chế xuất hoặc đặc khu kinh tế ngay trong lãnh thổ vẫn được tính là xuất nhập khẩu.",
-            "A": "Hàng hóa bán giữa hai tỉnh nội địa có khoảng cách trên 1.000 km cũng được tính là xuất nhập khẩu.",
+            "A": "Thiếu biên giới hải quan: đưa hàng ra/vào khu chế xuất hoặc đặc khu kinh tế ngay trong lãnh thổ vẫn được tính là xuất nhập khẩu.",
+            "B": "Hàng hóa bán giữa hai tỉnh nội địa có khoảng cách trên 1.000 km cũng được tính là xuất nhập khẩu.",
             "C": "Chỉ tính là xuất nhập khẩu khi hàng hóa được vận chuyển bằng đường hàng không qua hai châu lục.",
             "D": "Chỉ tính là xuất nhập khẩu nếu hai bên thanh toán bằng tiền mặt USD."
           },
-          "answer": "B",
+          "answer": "A",
           "explanation": "Cô chốt ở Buổi 1: XNK có thể vượt khỏi biên giới lãnh thổ HOẶC biên giới hải quan (ví dụ doanh nghiệp nội địa bán hàng vào khu chế xuất/đặc khu kinh tế hoặc ngược lại đều là hoạt động XNK).",
           "optionReasons": {
-            "B": "Đúng chính xác điểm bổ sung về biên giới hải quan (KCX, đặc khu kinh tế) cô nhấn mạnh.",
-            "A": "Sai: giao dịch trong lãnh thổ hải quan nội địa là nội thương.",
+            "A": "Đúng chính xác điểm bổ sung về biên giới hải quan (KCX, đặc khu kinh tế) cô nhấn mạnh.",
+            "B": "Sai: giao dịch trong lãnh thổ hải quan nội địa là nội thương.",
             "C": "Sai: XNK đi bằng đường biển, bộ, sắt, hàng không đều được.",
             "D": "Sai: XNK chủ yếu không dùng tiền mặt."
           },
@@ -1200,19 +1175,19 @@ window.TTQT_QUIZ_DATA = {
           "num": 11,
           "level": "medium",
           "isCore": true,
-          "question": "(Bẫy cô lưu ý Buổi 2) Phát biểu nào chuẩn xác nhất về đồng tiền sử dụng trong Thanh toán quốc tế?",
+          "question": "Phát biểu nào sau đây chuẩn xác nhất về đồng tiền sử dụng trong Thanh toán quốc tế?",
           "options": {
-            "C": "Đồng tiền TTQT phải là ngoại tệ đối với ÍT NHẤT một trong hai quốc gia; ngoại lệ có thể dùng đồng tiền chung trong khối như Euro.",
+            "B": "Đồng tiền TTQT phải là ngoại tệ đối với ÍT NHẤT một trong hai quốc gia; ngoại lệ có thể dùng đồng tiền chung trong khối như Euro.",
             "A": "Đồng tiền TTQT bắt buộc phải là đồng nội tệ của nước nhập khẩu.",
-            "B": "Đồng tiền TTQT luôn phải là đồng bảng Anh (GBP) hoặc yên Nhật (JPY).",
+            "C": "Đồng tiền TTQT luôn phải là đồng bảng Anh (GBP) hoặc yên Nhật (JPY).",
             "D": "Đồng tiền TTQT luôn là ngoại tệ đối với cả hai quốc gia tham gia giao dịch (như giao dịch Việt Nam – Hàn Quốc bắt buộc dùng EUR)."
           },
-          "answer": "C",
+          "answer": "B",
           "explanation": "Nếu Mỹ xuất khẩu sang Việt Nam và thu USD thì USD là nội tệ của Mỹ nhưng là ngoại tệ với Việt Nam (ngoại tệ với ít nhất 1 bên). Ngoài ra các nước Eurozone giao dịch với nhau bằng EUR là ngoại lệ đồng tiền chung.",
           "optionReasons": {
-            "C": "Đúng chính xác đặc điểm tiền tệ trong TTQT cô giảng ở Buổi 2.",
+            "B": "Đúng chính xác đặc điểm tiền tệ trong TTQT cô giảng ở Buổi 2.",
             "A": "Sai: thực tế phần lớn hợp đồng dùng USD hoặc ngoại tệ mạnh, không bắt buộc là nội tệ bên nhập khẩu.",
-            "B": "Sai: có nhiều đồng tiền tự do chuyển đổi khác (chủ yếu là USD).",
+            "C": "Sai: có nhiều đồng tiền tự do chuyển đổi khác (chủ yếu là USD).",
             "D": "Sai: không bắt buộc phải là ngoại tệ đối với cả hai quốc gia."
           },
           "legalRef": "Buổi 2 — Đặc điểm 4 của Thanh toán quốc tế."
@@ -1225,18 +1200,18 @@ window.TTQT_QUIZ_DATA = {
           "isCore": true,
           "question": "Trong 3 nhóm rủi ro của Thương mại quốc tế, để phòng ngừa nhóm RỦI RO CHÍNH TRỊ (chiến tranh, đình công, dân biến, cấm vận), biện pháp nào khả thi và hiệu quả nhất với doanh nghiệp?",
           "options": {
-            "D": "Mua bảo hiểm để bù đắp thiệt hại tài chính nếu biến cố xảy ra.",
+            "C": "Mua bảo hiểm để bù đắp thiệt hại tài chính nếu biến cố xảy ra.",
             "A": "Dùng hợp đồng kỳ hạn ngoại hối (Forward) để triệt tiêu nguy cơ chiến tranh.",
             "B": "Không ký hợp đồng thương mại bằng tiếng Anh.",
-            "C": "Doanh nghiệp tự đàm phán yêu cầu chính phủ hai nước thay đổi chế độ chính trị."
+            "D": "Doanh nghiệp tự đàm phán yêu cầu chính phủ hai nước thay đổi chế độ chính trị."
           },
-          "answer": "D",
+          "answer": "C",
           "explanation": "Chủ thể TMQT quá nhỏ bé không thể ngăn chiến tranh, cấm vận hay đình công; do đó biện pháp thiết thực là mua bảo hiểm rủi ro để bù đắp tổn thất. Chứng từ vận tải & phương thức thanh toán xử lý rủi ro thương mại; phái sinh ngoại hối xử lý rủi ro tỷ giá.",
           "optionReasons": {
-            "D": "Đúng theo hệ thống phân tích rủi ro – biện pháp cô giảng ở Buổi 2.",
+            "C": "Đúng theo hệ thống phân tích rủi ro – biện pháp cô giảng ở Buổi 2.",
             "A": "Sai: Forward phòng ngừa rủi ro tỷ giá (nhóm rủi ro đặc thù), không ngăn được chiến tranh/cấm vận.",
             "B": "Sai: ngôn ngữ liên quan rủi ro đặc thù, không giải quyết rủi ro chính trị.",
-            "C": "Sai: doanh nghiệp không thể can thiệp chính trị quốc gia."
+            "D": "Sai: doanh nghiệp không thể can thiệp chính trị quốc gia."
           },
           "legalRef": "Buổi 2 — 3 nhóm rủi ro trong TMQT & biện pháp hạn chế."
         },
@@ -1246,20 +1221,20 @@ window.TTQT_QUIZ_DATA = {
           "num": 13,
           "level": "medium",
           "isCore": false,
-          "question": "(Lưu ý của cô ở Buổi 2) Trong các yếu tố sau, yếu tố nào KHÔNG được xem là 'rủi ro chính trị' ảnh hưởng trực tiếp đến thương mại và thanh toán quốc tế?",
+          "question": "Trong các yếu tố sau, yếu tố nào KHÔNG được xem là 'rủi ro chính trị' ảnh hưởng trực tiếp đến thương mại và thanh toán quốc tế?",
           "options": {
-            "A": "Cấu trúc thể chế chính trị của một quốc gia là 'một đảng hay hai đảng'.",
-            "B": "Đình công kéo dài tại cảng biển làm hư hỏng hàng nông sản, thực phẩm.",
-            "C": "Lệnh cấm vận kinh tế hoặc phong tỏa tài khoản xuyên biên giới.",
-            "D": "Chiến tranh hoặc xung đột vũ trang làm gián đoạn tuyến vận tải biển."
+            "D": "Cấu trúc thể chế chính trị của một quốc gia là 'một đảng hay hai đảng'.",
+            "A": "Đình công kéo dài tại cảng biển làm hư hỏng hàng nông sản, thực phẩm.",
+            "B": "Lệnh cấm vận kinh tế hoặc phong tỏa tài khoản xuyên biên giới.",
+            "C": "Chiến tranh hoặc xung đột vũ trang làm gián đoạn tuyến vận tải biển."
           },
-          "answer": "A",
+          "answer": "D",
           "explanation": "Khi sinh viên nhóm 2 đề cập thể chế một đảng hay đa đảng là rủi ro chính trị, cô đã bác bỏ ngay: cấu trúc một đảng hay hai đảng không phải rủi ro chính trị gây cản trở thương mại; rủi ro chính trị là bất ổn xã hội, chiến tranh, đình công, cấm vận.",
           "optionReasons": {
-            "A": "Đúng: cô đã đính chính trên lớp rằng đặc điểm một đảng hay hai đảng không phải rủi ro chính trị trong TMQT.",
-            "B": "Là rủi ro chính trị/xã hội gây trễ giao hàng và hỏng nông sản.",
-            "C": "Là rủi ro chính trị trực tiếp làm ách tắc thanh toán.",
-            "D": "Là rủi ro chính trị thực tế (cô lấy VD Nga–Ukraina, Mỹ–Israel)."
+            "D": "Đúng: cô đã đính chính trên lớp rằng đặc điểm một đảng hay hai đảng không phải rủi ro chính trị trong TMQT.",
+            "A": "Là rủi ro chính trị/xã hội gây trễ giao hàng và hỏng nông sản.",
+            "B": "Là rủi ro chính trị trực tiếp làm ách tắc thanh toán.",
+            "C": "Là rủi ro chính trị thực tế (cô lấy VD Nga–Ukraina, Mỹ–Israel)."
           },
           "legalRef": "Buổi 2 — Nhận xét nhóm 2 về rủi ro chính trị."
         },
@@ -1271,16 +1246,16 @@ window.TTQT_QUIZ_DATA = {
           "isCore": false,
           "question": "Để hạn chế các 'rủi ro đặc thù' trong TMQT (khác biệt ngôn ngữ, khác biệt pháp luật giữa các quốc gia, biến động tỷ giá), doanh nghiệp nên kết hợp biện pháp nào?",
           "options": {
-            "B": "Quy định rõ luật áp dụng, ngôn ngữ, cơ quan tài phán trong hợp đồng và sử dụng công cụ phái sinh ngoại hối.",
-            "A": "Chỉ giao dịch bằng miệng qua điện thoại để tránh sai lệch văn bản.",
+            "A": "Quy định rõ luật áp dụng, ngôn ngữ, cơ quan tài phán trong hợp đồng và sử dụng công cụ phái sinh ngoại hối.",
+            "B": "Chỉ giao dịch bằng miệng qua điện thoại để tránh sai lệch văn bản.",
             "C": "Giao hàng không cần chứng từ vận tải để rút ngắn thời gian.",
             "D": "Tự ý bỏ qua luật quốc gia và chỉ viết một điều khoản miệng với bên vận chuyển."
           },
-          "answer": "B",
+          "answer": "A",
           "explanation": "Khác biệt ngôn ngữ và pháp lý xử lý bằng cách quy định chặt chẽ trong hợp đồng thương mại (ngôn ngữ gốc, luật điều chỉnh, trọng tài); rủi ro tỷ giá xử lý bằng các hợp đồng phái sinh.",
           "optionReasons": {
-            "B": "Đúng biện pháp xử lý nhóm rủi ro đặc thù.",
-            "A": "Sai: giao dịch miệng làm tăng tranh chấp ngôn ngữ và chứng cứ.",
+            "A": "Đúng biện pháp xử lý nhóm rủi ro đặc thù.",
+            "B": "Sai: giao dịch miệng làm tăng tranh chấp ngôn ngữ và chứng cứ.",
             "C": "Sai: thiếu chứng từ vận tải làm mất kiểm soát hàng hóa và không thanh toán được qua ngân hàng.",
             "D": "Sai: hợp đồng TMQT không thể bỏ qua quy định pháp luật bắt buộc."
           },
@@ -1294,17 +1269,17 @@ window.TTQT_QUIZ_DATA = {
           "isCore": true,
           "question": "Thứ tự ưu tiên pháp lý từ CAO NHẤT xuống THẤP NHẤT khi giải quyết xung đột quy định trong thanh toán quốc tế là gì?",
           "options": {
-            "C": "Nguồn luật & công ước QT > Hiệp định đa biên & song biên > Luật riêng từng quốc gia > Thông lệ & tập quán QT (VBPL tùy ý).",
+            "B": "Nguồn luật & công ước QT > Hiệp định đa biên & song biên > Luật riêng từng quốc gia > Thông lệ & tập quán QT (VBPL tùy ý).",
             "A": "Thông lệ tập quán QT > Luật quốc gia > Hiệp định song/đa biên > Công ước QT.",
-            "B": "Luật riêng từng quốc gia > Thông lệ tập quán QT > Công ước QT > Hiệp định song biên.",
+            "C": "Luật riêng từng quốc gia > Thông lệ tập quán QT > Công ước QT > Hiệp định song biên.",
             "D": "Hợp đồng miệng > Thông lệ tập quán QT > Luật quốc gia > Công ước QT."
           },
-          "answer": "C",
+          "answer": "B",
           "explanation": "Cô chốt rõ thứ tự ưu tiên 4 bậc từ trên xuống: (1) Công ước quốc tế → (2) Hiệp định đa biên/song biên → (3) Luật quốc gia → (4) Thông lệ, tập quán quốc tế (văn bản pháp lý tùy ý).",
           "optionReasons": {
-            "C": "Đúng chuẩn thứ tự ưu tiên 4 tầng nguồn luật cô giảng ở Buổi 2.",
+            "B": "Đúng chuẩn thứ tự ưu tiên 4 tầng nguồn luật cô giảng ở Buổi 2.",
             "A": "Sai hoàn toàn vì đảo ngược thứ tự ưu tiên.",
-            "B": "Sai vì công ước quốc tế và hiệp định xếp trên luật quốc gia.",
+            "C": "Sai vì công ước quốc tế và hiệp định xếp trên luật quốc gia.",
             "D": "Sai thứ tự và vai trò hợp đồng miệng."
           },
           "legalRef": "Buổi 2 — Thứ tự ưu tiên nguồn luật trong TTQT."
@@ -1317,18 +1292,18 @@ window.TTQT_QUIZ_DATA = {
           "isCore": false,
           "question": "So sánh giữa Trọng tài thương mại quốc tế và Tòa án, nhận định nào sau đây phản ánh đúng đặc điểm tố tụng của hai thiết chế?",
           "options": {
-            "D": "Tòa án xử qua nhiều cấp nên chậm hơn nhưng có quyền kháng án; Trọng tài xử chung thẩm một lần nên nhanh hơn nhưng không được kháng án.",
+            "C": "Tòa án xử qua nhiều cấp nên chậm hơn nhưng có quyền kháng án; Trọng tài xử chung thẩm một lần nên nhanh hơn nhưng không được kháng án.",
             "A": "Tòa án là tổ chức phi chính phủ, còn Trọng tài là cơ quan quyền lực nhà nước có quyền tự cưỡng chế tài sản.",
             "B": "Chi phí giải quyết tại Trọng tài luôn miễn phí theo ngân sách nhà nước.",
-            "C": "Trọng tài luôn xử công khai bản án để răn đe, còn Tòa án luôn xử kín để bảo mật doanh nghiệp."
+            "D": "Trọng tài luôn xử công khai bản án để răn đe, còn Tòa án luôn xử kín để bảo mật doanh nghiệp."
           },
-          "answer": "D",
+          "answer": "C",
           "explanation": "Tòa án xét xử nhiều cấp (sơ thẩm, phúc thẩm...) nên mất nhiều thời gian nhưng cho phép kháng cáo/kháng án; Trọng tài chỉ phán xử 1 lần chung thẩm (nhanh gọn) nhưng không kháng án được. Trọng tài xét xử kín, chi phí thường cao hơn Tòa án.",
           "optionReasons": {
-            "D": "Đúng chính xác so sánh về cấp xét xử và tính hai mặt mà cô lưu ý.",
+            "C": "Đúng chính xác so sánh về cấp xét xử và tính hai mặt mà cô lưu ý.",
             "A": "Sai ngược: Tòa án là cơ quan nhà nước có quyền cưỡng chế; Trọng tài là tổ chức phi chính phủ.",
             "B": "Sai: phí trọng tài thường cao hơn án phí tòa án nhà nước.",
-            "C": "Sai ngược: Tòa án xét xử công khai; Trọng tài mới xét xử kín bảo mật."
+            "D": "Sai ngược: Tòa án xét xử công khai; Trọng tài mới xét xử kín bảo mật."
           },
           "legalRef": "Buổi 2 — So sánh Trọng tài thương mại quốc tế và Tòa án."
         },
@@ -1340,18 +1315,18 @@ window.TTQT_QUIZ_DATA = {
           "isCore": false,
           "question": "Trong các nhóm yếu tố ảnh hưởng đến hoạt động TTQT của Ngân hàng thương mại (NHTM), yếu tố nào thuộc nhóm NHÂN TỐ CHỦ QUAN từ chính ngân hàng?",
           "options": {
-            "A": "Quy mô mạng lưới, thương hiệu, nhân lực, nền tảng công nghệ thông tin và chính sách khách hàng của NHTM.",
-            "B": "Sự ổn định chính trị của quốc gia đối tác.",
-            "C": "Môi trường pháp lý và hệ thống chế tài thương mại quốc gia.",
-            "D": "Tốc độ tăng trưởng kinh tế vĩ mô toàn cầu."
+            "D": "Quy mô mạng lưới, thương hiệu, nhân lực, nền tảng công nghệ thông tin và chính sách khách hàng của NHTM.",
+            "A": "Sự ổn định chính trị của quốc gia đối tác.",
+            "B": "Môi trường pháp lý và hệ thống chế tài thương mại quốc gia.",
+            "C": "Tốc độ tăng trưởng kinh tế vĩ mô toàn cầu."
           },
-          "answer": "A",
+          "answer": "D",
           "explanation": "3 nhân tố khách quan là: chính trị, môi trường kinh tế, môi trường pháp lý. 6 nhân tố chủ quan của NHTM gồm: quy mô hoạt động, thương hiệu, chiến lược kinh doanh, nguồn nhân lực, công nghệ thông tin, chính sách khách hàng.",
           "optionReasons": {
-            "A": "Đúng: toàn bộ là nhân tố chủ quan thuộc nội lực và định hướng của NHTM.",
-            "B": "Là nhân tố khách quan (chính trị).",
-            "C": "Là nhân tố khách quan (pháp lý).",
-            "D": "Là nhân tố khách quan (kinh tế)."
+            "D": "Đúng: toàn bộ là nhân tố chủ quan thuộc nội lực và định hướng của NHTM.",
+            "A": "Là nhân tố khách quan (chính trị).",
+            "B": "Là nhân tố khách quan (pháp lý).",
+            "C": "Là nhân tố khách quan (kinh tế)."
           },
           "legalRef": "Buổi 2 — Các nhân tố ảnh hưởng đến hoạt động TTQT của NHTM."
         },
@@ -1363,16 +1338,16 @@ window.TTQT_QUIZ_DATA = {
           "isCore": false,
           "question": "Vì sao đa số doanh nghiệp hoạt động trong thương mại quốc tế thường ưu tiên lựa chọn Trọng tài thương mại quốc tế hơn Tòa án?",
           "options": {
-            "B": "Vì trọng tài bảo mật thông tin kinh doanh, thủ tục nhanh gọn, các bên được quyền chọn trọng tài viên có chuyên môn sâu và ngôn ngữ phù hợp.",
-            "A": "Vì trọng tài cho phép bên thua kiện kháng cáo qua tối thiểu 3 cấp xét xử liên tiếp.",
+            "A": "Vì trọng tài bảo mật thông tin kinh doanh, thủ tục nhanh gọn, các bên được quyền chọn trọng tài viên có chuyên môn sâu và ngôn ngữ phù hợp.",
+            "B": "Vì trọng tài cho phép bên thua kiện kháng cáo qua tối thiểu 3 cấp xét xử liên tiếp.",
             "C": "Vì phán quyết của trọng tài không cần bất kỳ công ước quốc tế nào vẫn mặc nhiên cưỡng chế trực tiếp được như cảnh sát.",
             "D": "Vì doanh nghiệp không bao giờ phải đóng phí khi đưa vụ việc ra trọng tài."
           },
-          "answer": "B",
+          "answer": "A",
           "explanation": "Doanh nghiệp TMQT cần sự nhanh chóng (1 cấp chung thẩm), tính bảo mật (không lộ bí mật hợp đồng, giá cả, uy tín), quyền tự chủ chọn trọng tài viên am hiểu nghiệp vụ ngoại thương/ngôn ngữ, và không bị bó hẹp bởi biên giới lãnh thổ.",
           "optionReasons": {
-            "B": "Đúng lý do thực tiễn khiến doanh nghiệp XNK ưa chuộng trọng tài.",
-            "A": "Sai: trọng tài xét xử 1 lần chung thẩm, không có nhiều cấp kháng án.",
+            "A": "Đúng lý do thực tiễn khiến doanh nghiệp XNK ưa chuộng trọng tài.",
+            "B": "Sai: trọng tài xét xử 1 lần chung thẩm, không có nhiều cấp kháng án.",
             "C": "Sai: trọng tài không có quyền lực nhà nước để tự cưỡng chế, việc thi hành rộng nhờ Công ước New York 1958 thông qua tòa án hỗ trợ.",
             "D": "Sai: phí trọng tài thực tế cao hơn tòa án."
           },
@@ -1384,19 +1359,19 @@ window.TTQT_QUIZ_DATA = {
           "num": 19,
           "level": "hard",
           "isCore": true,
-          "question": "(Bẫy cô chốt Buổi 2) Sự khác biệt CỐT LÕI về hiệu lực giữa các phiên bản của 'Luật' so với 'Văn bản pháp lý tùy ý' (như UCP, Incoterms) là gì?",
+          "question": "Sự khác biệt CỐT LÕI về hiệu lực giữa các phiên bản của 'Luật' so với 'Văn bản pháp lý tùy ý' (như UCP, Incoterms) là gì?",
           "options": {
-            "C": "Khi phiên bản Luật mới ra đời thì phiên bản Luật cũ mặc nhiên mất hiệu lực; còn với VBPL tùy ý, các phiên bản trước và sau ĐỀU CÒN HIỆU LỰC để các bên tùy chọn dẫn chiếu.",
+            "B": "Khi phiên bản Luật mới ra đời thì phiên bản Luật cũ mặc nhiên mất hiệu lực; còn với VBPL tùy ý, các phiên bản trước và sau ĐỀU CÒN HIỆU LỰC để các bên tùy chọn dẫn chiếu.",
             "A": "Cả Luật cũ lẫn VBPL tùy ý cũ đều tự động mất hiệu lực hoàn toàn ngay ngày ban hành bản mới.",
-            "B": "Chỉ Luật có phiên bản mới làm mất hiệu lực bản cũ đối với doanh nghiệp FDI, còn doanh nghiệp nội địa thì tùy ý.",
+            "C": "Chỉ Luật có phiên bản mới làm mất hiệu lực bản cũ đối với doanh nghiệp FDI, còn doanh nghiệp nội địa thì tùy ý.",
             "D": "VBPL tùy ý có hiệu lực cao hơn Luật quốc gia nếu được ban hành sau."
           },
-          "answer": "C",
+          "answer": "B",
           "explanation": "Đây là 1 trong 4 điểm khác biệt quan trọng cô nhấn mạnh khi sửa bài Nhóm 3 & Nhóm 1 ở Buổi 2: với VBPL tùy ý (như Incoterms 2010 và 2020, hoặc UCP 500 và 600), bản mới không triệt tiêu bản cũ; các bên muốn dùng phiên bản năm nào thì ghi rõ trong hợp đồng.",
           "optionReasons": {
-            "C": "Đúng tuyệt đối theo lời cô phân tích ở Buổi 2.",
+            "B": "Đúng tuyệt đối theo lời cô phân tích ở Buổi 2.",
             "A": "Sai vì VBPL tùy ý bản cũ vẫn còn hiệu lực nếu hợp đồng dẫn chiếu đúng bản đó.",
-            "B": "Sai: quy tắc hiệu lực luật không phân biệt doanh nghiệp FDI hay nội địa.",
+            "C": "Sai: quy tắc hiệu lực luật không phân biệt doanh nghiệp FDI hay nội địa.",
             "D": "Sai: VBPL tùy ý luôn xếp dưới luật quốc gia và công ước quốc tế."
           },
           "legalRef": "Buổi 2 — So sánh Luật và Văn bản pháp lý tùy ý (4 điểm khác biệt)."
@@ -1407,20 +1382,20 @@ window.TTQT_QUIZ_DATA = {
           "num": 20,
           "level": "hard",
           "isCore": true,
-          "question": "(Bẫy cô sửa Buổi 2) Hai bên ký hợp đồng ngoại thương có dẫn chiếu áp dụng tập quán quốc tế (VBPL tùy ý), nhưng điều khoản được dẫn chiếu đó lại mâu thuẫn với quy định bắt buộc của luật quốc gia điều chỉnh hợp đồng. Cơ quan giải quyết tranh chấp xử lý ra sao?",
+          "question": "Hai bên ký hợp đồng ngoại thương có dẫn chiếu áp dụng tập quán quốc tế (VBPL tùy ý), nhưng điều khoản được dẫn chiếu đó lại mâu thuẫn với quy định bắt buộc của luật quốc gia điều chỉnh hợp đồng. Cơ quan giải quyết tranh chấp xử lý ra sao?",
           "options": {
-            "D": "Áp dụng theo Luật quốc gia vì Luật có thứ tự ưu tiên pháp lý cao hơn VBPL tùy ý và mang tính cưỡng chế bắt buộc.",
+            "C": "Áp dụng theo Luật quốc gia vì Luật có thứ tự ưu tiên pháp lý cao hơn VBPL tùy ý và mang tính cưỡng chế bắt buộc.",
             "A": "Áp dụng theo tập quán quốc tế vì hai bên đã tự nguyện ghi vào hợp đồng.",
             "B": "Hủy bỏ hoàn toàn hợp đồng mà không xem xét bất kỳ điều khoản nào khác.",
-            "C": "Áp dụng ngẫu nhiên theo bên nào nộp đơn kiện trước."
+            "D": "Áp dụng ngẫu nhiên theo bên nào nộp đơn kiện trước."
           },
-          "answer": "D",
+          "answer": "C",
           "explanation": "Theo thứ tự ưu tiên nguồn luật (Công ước QT > Hiệp định > Luật quốc gia > VBPL tùy ý), dù hai bên dẫn chiếu VBPL tùy ý vào hợp đồng nhưng nếu nội dung đó trái luật quốc gia/công ước quốc tế thì vẫn phải xử theo luật.",
           "optionReasons": {
-            "D": "Đúng nguyên tắc thứ tự ưu tiên nguồn luật cô nhấn mạnh ở Buổi 2.",
+            "C": "Đúng nguyên tắc thứ tự ưu tiên nguồn luật cô nhấn mạnh ở Buổi 2.",
             "A": "Sai: thỏa thuận dẫn chiếu VBPL tùy ý không được phép trái quy định bắt buộc của luật áp dụng.",
             "B": "Sai: chỉ phần mâu thuẫn bị điều chỉnh theo nguồn luật bậc cao hơn.",
-            "C": "Sai hoàn toàn về nguyên tắc xét xử."
+            "D": "Sai hoàn toàn về nguyên tắc xét xử."
           },
           "legalRef": "Buổi 2 — Thứ tự ưu tiên nguồn luật & Hiệu lực VBPL tùy ý."
         },
@@ -1430,20 +1405,20 @@ window.TTQT_QUIZ_DATA = {
           "num": 21,
           "level": "hard",
           "isCore": false,
-          "question": "(Bẫy định nghĩa cô đính chính ở Buổi 2) Vì sao KHÔNG chính xác nếu định nghĩa 'tính dự phòng' của Văn bản pháp lý tùy ý là 'dùng để lấp chỗ trống khi luật cho phép thỏa thuận mà hai bên không thỏa thuận'?",
+          "question": "Vì sao KHÔNG chính xác nếu định nghĩa 'tính dự phòng' của Văn bản pháp lý tùy ý là 'dùng để lấp chỗ trống khi luật cho phép thỏa thuận mà hai bên không thỏa thuận'?",
           "options": {
-            "A": "Vì 'lấp chỗ trống khi hai bên không thỏa thuận' là cơ chế của luật bổ sung/tùy nghi, còn VBPL tùy ý bản chất là tổng hợp điều khoản mẫu từ thực tiễn và CHỈ CÓ HIỆU LỰC KHI ĐƯỢC ĐƯA VÀO HỢP ĐỒNG.",
-            "B": "Vì VBPL tùy ý do Quốc hội mỗi nước thông qua như một đạo luật hình sự.",
-            "C": "Vì VBPL tùy ý không bao giờ có điều khoản về giao nhận hay thanh toán.",
-            "D": "Vì VBPL tùy ý luôn tự động áp dụng dù không ai nhắc tới nó trong hợp đồng."
+            "D": "Vì 'lấp chỗ trống khi hai bên không thỏa thuận' là cơ chế của luật bổ sung/tùy nghi, còn VBPL tùy ý bản chất là tổng hợp điều khoản mẫu từ thực tiễn và CHỈ CÓ HIỆU LỰC KHI ĐƯỢC ĐƯA VÀO HỢP ĐỒNG.",
+            "A": "Vì VBPL tùy ý do Quốc hội mỗi nước thông qua như một đạo luật hình sự.",
+            "B": "Vì VBPL tùy ý không bao giờ có điều khoản về giao nhận hay thanh toán.",
+            "C": "Vì VBPL tùy ý luôn tự động áp dụng dù không ai nhắc tới nó trong hợp đồng."
           },
-          "answer": "A",
+          "answer": "D",
           "explanation": "Ở Buổi 2, Nhóm 3 đọc định nghĩa trên mạng khiến cô chỉnh ngay: VBPL tùy ý KHÔNG tự động nhảy vào lấp chỗ trống khi hợp đồng im lặng; nó chỉ có giá trị pháp lý khi các bên chủ động dẫn chiếu vào hợp đồng (đúc kết tình huống mẫu giúp hợp đồng lường trước rủi ro).",
           "optionReasons": {
-            "A": "Đúng chính xác phần cô phản biện sinh viên ở Buổi 2.",
-            "B": "Sai: do tổ chức thương mại/hiệp hội (như ICC) ban hành.",
-            "C": "Sai: Incoterms, UCP, URC chính là điều khoản mẫu về giao nhận và thanh toán.",
-            "D": "Sai: không đưa vào hợp đồng thì không có hiệu lực áp dụng."
+            "D": "Đúng chính xác phần cô phản biện sinh viên ở Buổi 2.",
+            "A": "Sai: do tổ chức thương mại/hiệp hội (như ICC) ban hành.",
+            "B": "Sai: Incoterms, UCP, URC chính là điều khoản mẫu về giao nhận và thanh toán.",
+            "C": "Sai: không đưa vào hợp đồng thì không có hiệu lực áp dụng."
           },
           "legalRef": "Buổi 2 — Đính chính định nghĩa VBPL tùy ý."
         },
@@ -1453,18 +1428,18 @@ window.TTQT_QUIZ_DATA = {
           "num": 22,
           "level": "hard",
           "isCore": false,
-          "question": "Khi so sánh giữa Trọng tài và Tòa án, tại sao cô lưu ý KHÔNG nên gán cứng đặc điểm nào là 'ưu điểm' hay 'nhược điểm' tuyệt đối?",
+          "question": "Khi so sánh giữa Trọng tài thương mại quốc tế và Tòa án quốc gia, vì sao KHÔNG nên gán cứng đặc điểm nào là 'ưu điểm' hay 'nhược điểm' tuyệt đối?",
           "options": {
-            "B": "Vì mỗi đặc điểm đều có tính hai mặt tùy nhu cầu của doanh nghiệp: ví dụ xử 1 lần chung thẩm vừa giúp nhanh gọn vừa khiến doanh nghiệp mất quyền kháng án nếu bất lợi.",
-            "A": "Vì doanh nghiệp không bao giờ được phép chọn Trọng tài trong hợp đồng XNK.",
+            "A": "Vì mỗi đặc điểm đều có tính hai mặt tùy nhu cầu của doanh nghiệp: ví dụ xử 1 lần chung thẩm vừa giúp nhanh gọn vừa khiến doanh nghiệp mất quyền kháng án nếu bất lợi.",
+            "B": "Vì doanh nghiệp không bao giờ được phép chọn Trọng tài trong hợp đồng XNK.",
             "C": "Vì Trọng tài và Tòa án thực chất là cùng một cơ quan trực thuộc Bộ Tài chính.",
             "D": "Vì trong mọi trường hợp, Trọng tài luôn chậm hơn và công khai hơn Tòa án."
           },
-          "answer": "B",
+          "answer": "A",
           "explanation": "Cô phân tích rất kỹ tính hai mặt: Tòa án công khai (minh bạch cao nhưng dễ lộ bí mật kinh doanh), nhiều cấp (chậm nhưng sửa sai được qua kháng án); Trọng tài kín & 1 cấp (nhanh & bảo mật nhưng mất quyền kháng án, chi phí cao, thiếu quyền cưỡng chế trực tiếp).",
           "optionReasons": {
-            "B": "Đúng tinh thần phân tích tính hai mặt của cô ở Buổi 2.",
-            "A": "Sai: Trọng tài là kênh phổ biến nhất trong hợp đồng TMQT.",
+            "A": "Đúng tinh thần phân tích tính hai mặt của cô ở Buổi 2.",
+            "B": "Sai: Trọng tài là kênh phổ biến nhất trong hợp đồng TMQT.",
             "C": "Sai: Tòa án thuộc hệ thống tư pháp nhà nước, Trọng tài là tổ chức phi chính phủ.",
             "D": "Sai ngược thực tế tố tụng."
           },
@@ -1478,17 +1453,17 @@ window.TTQT_QUIZ_DATA = {
           "isCore": false,
           "question": "Vai trò nào sau đây thể hiện góc độ 'lợi ích tổng hợp đối với Ngân hàng thương mại (NHTM)' chứ KHÔNG chỉ thuần túy là chức năng thu phí chuyển tiền đơn lẻ?",
           "options": {
-            "C": "TTQT là mắt xích kết nối các hoạt động tín dụng (cho vay ngắn hạn theo hợp đồng NK), bảo lãnh, bao thanh toán và đa dạng hóa dịch vụ giữ chân khách hàng XNK.",
+            "B": "TTQT là mắt xích kết nối các hoạt động tín dụng (cho vay ngắn hạn theo hợp đồng NK), bảo lãnh, bao thanh toán và đa dạng hóa dịch vụ giữ chân khách hàng XNK.",
             "A": "TTQT biến NHTM thành cơ quan hải quan trực tiếp thông quan hàng hóa tại cảng.",
-            "B": "TTQT thay thế hoàn toàn hoạt động nhận tiền gửi tiết kiệm nội địa của NHTM.",
+            "C": "TTQT thay thế hoàn toàn hoạt động nhận tiền gửi tiết kiệm nội địa của NHTM.",
             "D": "TTQT giúp NHTM miễn toàn bộ quy định dự trữ bắt buộc và hệ số an toàn vốn CAR."
           },
-          "answer": "C",
+          "answer": "B",
           "explanation": "Cô giảng ở Buổi 2: vai trò đối với NHTM không chỉ là nguồn thu phí trực tiếp mà còn kết nối chuỗi dịch vụ ngân hàng (cho vay, bảo lãnh ngoại thương, tài trợ XNK), thu hút tiền gửi và nâng cao năng lực cạnh tranh giữ chân khách hàng.",
           "optionReasons": {
-            "C": "Đúng đầy đủ ý cô giảng về vai trò TTQT với NHTM.",
+            "B": "Đúng đầy đủ ý cô giảng về vai trò TTQT với NHTM.",
             "A": "Sai: hải quan là cơ quan quản lý nhà nước, không phải chức năng của NHTM.",
-            "B": "Sai: TTQT bổ sung và kết nối chứ không thay thế huy động vốn nội địa.",
+            "C": "Sai: TTQT bổ sung và kết nối chứ không thay thế huy động vốn nội địa.",
             "D": "Sai: NHTM vẫn chịu đủ quy định an toàn vốn và DTBB."
           },
           "legalRef": "Buổi 2 — Vai trò của TTQT đối với NHTM."
@@ -1501,18 +1476,18 @@ window.TTQT_QUIZ_DATA = {
           "isCore": false,
           "question": "Tại sao một số giao dịch mua bán cá nhân xuyên biên giới thông qua đơn vị vận chuyển quốc tế (khi người mua tự trả tiền lúc nhận hàng) vẫn khác với COD nội địa đơn thuần?",
           "options": {
-            "D": "Vì hàng phải qua thủ tục hải quan, chịu thuế nhập khẩu/VAT và phát sinh quy trình nộp đủ thuế phí với đơn vị vận chuyển quốc tế cùng bước chuyển đổi tiền tệ.",
+            "C": "Vì hàng phải qua thủ tục hải quan, chịu thuế nhập khẩu/VAT và phát sinh quy trình nộp đủ thuế phí với đơn vị vận chuyển quốc tế cùng bước chuyển đổi tiền tệ.",
             "A": "Vì mua hàng xuyên biên giới cá nhân không bao giờ chịu ảnh hưởng của khoảng cách địa lý.",
             "B": "Vì mọi đơn hàng cá nhân xuyên biên giới đều bắt buộc mở L/C tại ngân hàng phát hành.",
-            "C": "Vì đơn vị vận chuyển quốc tế không bao giờ phát sinh bất kỳ khoản cước nào."
+            "D": "Vì đơn vị vận chuyển quốc tế không bao giờ phát sinh bất kỳ khoản cước nào."
           },
-          "answer": "D",
+          "answer": "C",
           "explanation": "Trong phân tích Buổi 1, cô chỉ rõ 4 điểm khác của ngoại thương: không gặp mặt giao tiền trực tiếp, qua vận chuyển quốc tế & thủ tục hải quan (thuế/phí), khoảng cách địa lý xa, và có bước chuyển đổi tiền tệ (ở cấp độ doanh nghiệp có ngân hàng trung gian).",
           "optionReasons": {
-            "D": "Đúng các yếu tố khác biệt của giao dịch xuyên biên giới.",
+            "C": "Đúng các yếu tố khác biệt của giao dịch xuyên biên giới.",
             "A": "Sai: khoảng cách địa lý là rào cản trực tiếp của ngoại thương.",
             "B": "Sai: giao dịch cá nhân nhỏ lẻ thường dùng thẻ/chuyển tiền/sàn TMĐT chứ không mở L/C.",
-            "C": "Sai: cước vận chuyển quốc tế thường cao và nhiều phụ phí."
+            "D": "Sai: cước vận chuyển quốc tế thường cao và nhiều phụ phí."
           },
           "legalRef": "Buổi 1 — Quy trình thanh toán ngoại thương."
         },
@@ -1524,18 +1499,18 @@ window.TTQT_QUIZ_DATA = {
           "isCore": false,
           "question": "Trong chuỗi quan hệ nhân quả của Thương mại quốc tế và Thanh toán quốc tế, nhận định nào là ĐÚNG NHẤT?",
           "options": {
-            "A": "Ngoại thương là nguồn gốc làm nảy sinh TTQT; ngược lại, khi TTQT phát triển an toàn và nhanh chóng lại đóng vai trò 'bôi trơn' thúc đẩy ngoại thương mở rộng.",
-            "B": "Ngoại thương và TTQT là hai lĩnh vực hoàn toàn độc lập, không có sự tác động qua lại.",
-            "C": "Sự phát triển của TTQT làm suy giảm quy mô ngoại thương vì tăng thủ tục ngân hàng.",
-            "D": "TTQT có trước ngoại thương hàng thế kỷ rồi mới làm xuất hiện nhu cầu mua bán hàng hóa giữa các nước."
+            "D": "Ngoại thương là nguồn gốc làm nảy sinh TTQT; ngược lại, khi TTQT phát triển an toàn và nhanh chóng lại đóng vai trò 'bôi trơn' thúc đẩy ngoại thương mở rộng.",
+            "A": "Ngoại thương và TTQT là hai lĩnh vực hoàn toàn độc lập, không có sự tác động qua lại.",
+            "B": "Sự phát triển của TTQT làm suy giảm quy mô ngoại thương vì tăng thủ tục ngân hàng.",
+            "C": "TTQT có trước ngoại thương hàng thế kỷ rồi mới làm xuất hiện nhu cầu mua bán hàng hóa giữa các nước."
           },
-          "answer": "A",
+          "answer": "D",
           "explanation": "Đây là mối quan hệ biện chứng cô giảng ở Buổi 1 & Buổi 2: ngoại thương sinh ra TTQT; ngược lại TTQT phát triển (an toàn, nhanh, đa phương thức) tạo động lực bôi trơn, đẩy mạnh quy mô và tần suất xuất nhập khẩu.",
           "optionReasons": {
-            "A": "Đúng chính xác bản chất quan hệ tương hỗ giữa TMQT và TTQT.",
-            "B": "Sai vì TTQT là khâu thực hiện nghĩa vụ tiền tệ của TMQT.",
-            "C": "Sai vì TTQT giảm rủi ro tin cậy giữa người mua – bán ở hai nước, giúp giao dịch tăng mạnh.",
-            "D": "Sai ngược trình tự hình thành."
+            "D": "Đúng chính xác bản chất quan hệ tương hỗ giữa TMQT và TTQT.",
+            "A": "Sai vì TTQT là khâu thực hiện nghĩa vụ tiền tệ của TMQT.",
+            "B": "Sai vì TTQT giảm rủi ro tin cậy giữa người mua – bán ở hai nước, giúp giao dịch tăng mạnh.",
+            "C": "Sai ngược trình tự hình thành."
           },
           "legalRef": "Buổi 1 & Buổi 2 — Vai trò TTQT đối với nền kinh tế."
         },
@@ -1547,43 +1522,20 @@ window.TTQT_QUIZ_DATA = {
           "isCore": false,
           "question": "Khi doanh nghiệp mua hàng nước ngoài gặp rủi ro hàng hóa giao không đúng mẫu hoặc bị trì hoãn do bên bán không giao hàng, nhóm rủi ro này được xếp vào loại nào và kiểm soát chủ yếu bằng gì?",
           "options": {
-            "B": "Nhóm rủi ro thương mại; kiểm soát qua chứng từ vận tải/giám định và lựa chọn phương thức thanh toán phù hợp.",
-            "A": "Nhóm rủi ro đặc thù; kiểm soát bằng việc chọn hệ thống một đảng hay hai đảng.",
+            "A": "Nhóm rủi ro thương mại; kiểm soát qua chứng từ vận tải/giám định và lựa chọn phương thức thanh toán phù hợp.",
+            "B": "Nhóm rủi ro đặc thù; kiểm soát bằng việc chọn hệ thống một đảng hay hai đảng.",
             "C": "Không được coi là rủi ro trong TMQT vì đã có sàn TMĐT bồi thường mặc định.",
             "D": "Nhóm rủi ro chính trị; kiểm soát bằng cách đổi đồng tiền hợp đồng sang ngoại tệ khác."
           },
-          "answer": "B",
+          "answer": "A",
           "explanation": "Rủi ro phát sinh trực tiếp giữa người mua – người bán (không giao hàng, sai hàng, không trả tiền, không nhận hàng, biến động giá hàng) thuộc nhóm rủi ro thương mại, được kiểm soát qua bộ chứng từ và phương thức thanh toán (như L/C, CAD, nhờ thu).",
           "optionReasons": {
-            "B": "Đúng nhóm rủi ro và biện pháp kiểm soát tương ứng.",
-            "A": "Sai: không liên quan thể chế chính trị.",
+            "A": "Đúng nhóm rủi ro và biện pháp kiểm soát tương ứng.",
+            "B": "Sai: không liên quan thể chế chính trị.",
             "C": "Sai: hợp đồng thương mại B2B không mặc định qua sàn bán lẻ.",
             "D": "Sai: đổi đồng tiền không khắc phục việc người bán giao sai hàng."
           },
           "legalRef": "Buổi 2 — Nhóm rủi ro thương mại & Biện pháp hạn chế."
-        },
-        {
-          "id": "ttqt_c1_q27",
-          "chapter": 1,
-          "num": 27,
-          "level": "easy",
-          "isCore": false,
-          "question": "Theo cấu trúc chuẩn của học phần Thanh toán quốc tế (mã FIN424 tại ĐH Văn Hiến) và Giáo trình chính Trần Hoàng Ngân, hai trụ cột kiến thức lớn nhất của môn học là gì?",
-          "options": {
-            "C": "Kinh doanh ngoại hối & quản lý rủi ro tỷ giá; và Các phương tiện & phương thức thanh toán quốc tế.",
-            "A": "Định giá chứng khoán phái sinh vốn; và Kiểm toán báo cáo tài chính công ty đại chúng.",
-            "B": "Kế toán ngân sách nhà nước; và Luật Thuế thu nhập cá nhân.",
-            "D": "Marketing thương hiệu nội địa; và Quản trị chuỗi cung ứng bán lẻ trong nước."
-          },
-          "answer": "C",
-          "explanation": "Cả đề cương FIN424 (ĐH Văn Hiến) lẫn Giáo trình Thanh toán quốc tế của PGS.TS Trần Hoàng Ngân đều chia nội dung thành hai mảng trụ cột: (1) Tiền tệ, tỷ giá, kinh doanh ngoại hối & quản trị rủi ro tỷ giá; (2) Các phương tiện (hối phiếu, séc...) và phương thức TTQT (chuyển tiền, nhờ thu, L/C) cùng bộ chứng từ.",
-          "optionReasons": {
-            "C": "Đúng hoàn toàn theo đề cương chi tiết FIN424 (VHU) và mục lục Giáo trình Trần Hoàng Ngân.",
-            "A": "Sai: thuộc môn Đầu tư tài chính / Kiểm toán.",
-            "B": "Sai: đây là nội dung thuộc môn Tài chính công / Thuế.",
-            "D": "Sai: thuộc môn Marketing / Logistics nội địa."
-          },
-          "legalRef": "Đề cương chi tiết FIN424 (ĐH Văn Hiến) & Giáo trình TTQT — Trần Hoàng Ngân."
         },
         {
           "id": "ttqt_c1_q28",
@@ -1593,18 +1545,18 @@ window.TTQT_QUIZ_DATA = {
           "isCore": true,
           "question": "Theo Thông tư 21/2024/TT-NHNN (hiệu lực từ 01/07/2024) về nghiệp vụ Thư tín dụng tại Việt Nam, loại thư tín dụng nào KHÔNG thuộc phạm vi điều chỉnh của Thông tư này?",
           "options": {
-            "D": "Thư tín dụng dự phòng (Standby L/C).",
+            "B": "Thư tín dụng dự phòng (Standby L/C).",
             "A": "Thư tín dụng thương mại trả chậm (Usance / Deferred Payment L/C).",
-            "B": "Nghiệp vụ xác nhận và thương lượng thanh toán thư tín dụng thương mại.",
-            "C": "Thư tín dụng thương mại trả ngay (At sight L/C)."
+            "C": "Nghiệp vụ xác nhận và thương lượng thanh toán thư tín dụng thương mại.",
+            "D": "Thư tín dụng thương mại trả ngay (At sight L/C)."
           },
-          "answer": "D",
+          "answer": "B",
           "explanation": "Thông tư 21/2024/TT-NHNN chuẩn hóa các nghiệp vụ L/C thương mại phục vụ mua bán hàng hóa, dịch vụ (phát hành, xác nhận, thương lượng thanh toán, hoàn trả) và cho phép thỏa thuận áp dụng UCP 600 / eUCP / ISBP 821, nhưng Thông tư tách bạch rõ KHÔNG điều chỉnh Thư tín dụng dự phòng (Standby L/C — thường tuân thủ ISP 98 hoặc quy định bảo lãnh riêng).",
           "optionReasons": {
-            "D": "Đúng: TT 21/2024/TT-NHNN điều chỉnh L/C thương mại và không điều chỉnh Standby L/C.",
+            "B": "Đúng: TT 21/2024/TT-NHNN điều chỉnh L/C thương mại và không điều chỉnh Standby L/C.",
             "A": "Sai: L/C thương mại trả chậm thuộc phạm vi điều chỉnh của Thông tư 21.",
-            "B": "Sai: cả 4 nghiệp vụ phát hành, xác nhận, thương lượng, hoàn trả L/C thương mại đều được Thông tư 21 quy định.",
-            "C": "Sai: L/C thương mại trả ngay thuộc đối tượng điều chỉnh chính của Thông tư 21."
+            "C": "Sai: cả 4 nghiệp vụ phát hành, xác nhận, thương lượng, hoàn trả L/C thương mại đều được Thông tư 21 quy định.",
+            "D": "Sai: L/C thương mại trả ngay thuộc đối tượng điều chỉnh chính của Thông tư 21."
           },
           "legalRef": "Thông tư 21/2024/TT-NHNN — Phạm vi điều chỉnh nghiệp vụ L/C."
         },
@@ -1613,17 +1565,17 @@ window.TTQT_QUIZ_DATA = {
           "chapter": 1,
           "question": "(Bẫy Điều 36 UCP 600 — Bất khả kháng) Nếu ngân hàng đóng cửa đúng vào ngày L/C hết hạn do sự kiện Bất khả kháng (thiên tai, chiến tranh, bạo loạn, đình công — Điều 36 UCP 600), khi mở cửa hoạt động trở lại, ngân hàng có tự động gia hạn L/C để thanh toán hoặc thương lượng bộ chứng từ hết hạn trong thời gian đóng cửa không?",
           "options": {
-            "A": "Không tự động gia hạn: khi mở cửa trở lại, ngân hàng sẽ KHÔNG thanh toán hay thương lượng dưới một L/C đã hết hạn trong thời gian bất khả kháng (khác với ngày nghỉ lễ thông thường tại Điều 29).",
-            "B": "Ngân hàng bắt buộc phải thanh toán 50% giá trị L/C không cần chứng từ.",
-            "C": "Có: tự động gia hạn sang ngày làm việc ngân hàng tiếp theo giống như ngày nghỉ cuối tuần.",
+            "C": "Không tự động gia hạn: khi mở cửa trở lại, ngân hàng sẽ KHÔNG thanh toán hay thương lượng dưới một L/C đã hết hạn trong thời gian bất khả kháng (khác với ngày nghỉ lễ thông thường tại Điều 29).",
+            "A": "Ngân hàng bắt buộc phải thanh toán 50% giá trị L/C không cần chứng từ.",
+            "B": "Có: tự động gia hạn sang ngày làm việc ngân hàng tiếp theo giống như ngày nghỉ cuối tuần.",
             "D": "Có: tự động gia hạn thêm 30 ngày lịch để hỗ trợ người xuất khẩu."
           },
-          "answer": "A",
+          "answer": "C",
           "explanation": "Điểm cực kỳ dễ nhầm giữa Điều 29 và Điều 36 UCP 600: nếu đóng cửa thông thường (thứ Bảy, Chủ Nhật, lễ ngân hàng) thì ngày hết hạn lùi sang ngày làm việc tiếp theo (Đ.29a); nhưng nếu đóng cửa vì Bất khả kháng (Force Majeure — Đ.36), ngân hàng KHÔNG chịu trách nhiệm và KHÔNG thanh toán/thương lượng khi mở cửa lại nếu L/C đã hết hạn trong thời gian đó.",
           "optionReasons": {
-            "A": "ĐÚNG: Phản ánh chính xác Điều 36 UCP 600 về Bất khả kháng (Force Majeure).",
-            "B": "SAI: Không bao giờ có quy định trả 50% không cần chứng từ.",
-            "C": "SAI: Đó là quy tắc của Điều 29(a) đối với ngày đóng cửa định kỳ/lễ thông thường, không phải Điều 36.",
+            "C": "ĐÚNG: Phản ánh chính xác Điều 36 UCP 600 về Bất khả kháng (Force Majeure).",
+            "A": "SAI: Không bao giờ có quy định trả 50% không cần chứng từ.",
+            "B": "SAI: Đó là quy tắc của Điều 29(a) đối với ngày đóng cửa định kỳ/lễ thông thường, không phải Điều 36.",
             "D": "SAI: UCP 600 không có quy định gia hạn 30 ngày trong trường hợp bất khả kháng."
           },
           "legalRef": "UCP 600 (Điều 36: Bất khả kháng / Force Majeure vs Điều 29)",
@@ -1636,18 +1588,18 @@ window.TTQT_QUIZ_DATA = {
           "chapter": 1,
           "question": "Khi giao kết hợp đồng ngoại thương có điều khoản giải quyết tranh chấp, các bên thường lựa chọn trong 4 nguồn luật nào và vai trò 'bảo lãnh ngoại thương' của NHTM thể hiện ra sao?",
           "options": {
-            "B": "Bốn lựa chọn luật: Luật quốc tế, luật nước thứ ba, luật nước xuất khẩu hoặc luật nước nhập khẩu; bảo lãnh ngoại thương là việc NHTM cam kết trả thay nếu bên mua không thanh toán.",
+            "D": "Bốn lựa chọn luật: Luật quốc tế, luật nước thứ ba, luật nước xuất khẩu hoặc luật nước nhập khẩu; bảo lãnh ngoại thương là việc NHTM cam kết trả thay nếu bên mua không thanh toán.",
             "A": "Chỉ chọn luật hành chính của cảng biển; bảo lãnh ngoại thương là việc hải quan miễn thuế nhập khẩu.",
-            "C": "Bắt buộc dùng luật hình sự quốc tế cho mọi tranh chấp giao hàng chậm.",
-            "D": "Chỉ được phép chọn duy nhất luật của nước xuất khẩu; NHTM không bao giờ tham gia bảo lãnh ngoại thương."
+            "B": "Bắt buộc dùng luật hình sự quốc tế cho mọi tranh chấp giao hàng chậm.",
+            "C": "Chỉ được phép chọn duy nhất luật của nước xuất khẩu; NHTM không bao giờ tham gia bảo lãnh ngoại thương."
           },
-          "answer": "B",
+          "answer": "D",
           "explanation": "Trong Chương 1, cô liệt kê 4 lựa chọn luật giải quyết tranh chấp có thể thỏa thuận trong hợp đồng (luật quốc tế, nước thứ ba, nước XK, nước NK) và chỉ ra vai trò mở rộng của NHTM trong TTQT gồm tài trợ XNK và bảo lãnh ngoại thương (NH cam kết trả thay nếu bên mua vi phạm nghĩa vụ).",
           "optionReasons": {
-            "B": "ĐÚNG: Đủ cả 4 lựa chọn nguồn luật và đúng bản chất bảo lãnh ngoại thương của NHTM.",
+            "D": "ĐÚNG: Đủ cả 4 lựa chọn nguồn luật và đúng bản chất bảo lãnh ngoại thương của NHTM.",
             "A": "SAI: Sai hoàn toàn cả về nguồn luật lẫn khái niệm bảo lãnh ngoại thương.",
-            "C": "SAI: Tranh chấp thương mại dùng luật dân sự/thương mại hoặc trọng tài, không phải luật hình sự cho giao hàng chậm.",
-            "D": "SAI: Các bên hoàn toàn có quyền thỏa thuận 1 trong 4 nguồn luật trên và NHTM có nghiệp vụ bảo lãnh ngoại thương."
+            "B": "SAI: Tranh chấp thương mại dùng luật dân sự/thương mại hoặc trọng tài, không phải luật hình sự cho giao hàng chậm.",
+            "C": "SAI: Các bên hoàn toàn có quyền thỏa thuận 1 trong 4 nguồn luật trên và NHTM có nghiệp vụ bảo lãnh ngoại thương."
           },
           "legalRef": "Buổi 2 — Giải quyết tranh chấp & Vai trò TTQT đối với NHTM",
           "level": "easy",
@@ -1667,19 +1619,19 @@ window.TTQT_QUIZ_DATA = {
           "num": 1,
           "level": "easy",
           "isCore": true,
-          "question": "Theo bài giảng Chương 2, 'Tỷ giá hối đoái' được hiểu cơ bản nhất là gì?",
+          "question": "Trong Thanh toán quốc tế, 'Tỷ giá hối đoái' được hiểu cơ bản nhất là gì?",
           "options": {
-            "C": "Giá cả của một đồng tiền được biểu hiện bằng một số lượng đơn vị của đồng tiền khác (số đơn vị nội tệ trên 1 đơn vị ngoại tệ hoặc ngược lại).",
-            "A": "Lãi suất cho vay qua đêm trên thị trường liên ngân hàng bằng nội tệ.",
-            "B": "Thuế suất nhập khẩu áp dụng tại cửa khẩu đối với hàng hóa xa xỉ.",
+            "A": "Giá cả của một đồng tiền được biểu hiện bằng một số lượng đơn vị của đồng tiền khác (số đơn vị nội tệ trên 1 đơn vị ngoại tệ hoặc ngược lại).",
+            "B": "Lãi suất cho vay qua đêm trên thị trường liên ngân hàng bằng nội tệ.",
+            "C": "Thuế suất nhập khẩu áp dụng tại cửa khẩu đối với hàng hóa xa xỉ.",
             "D": "Tỷ lệ lạm phát hàng năm do Tổng cục Thống kê công bố."
           },
-          "answer": "C",
+          "answer": "A",
           "explanation": "Tỷ giá hối đoái phản ánh mối quan hệ về mặt giá trị (giá cả) giữa hai đồng tiền khác nhau, ví dụ 1 USD = 25.000 VND.",
           "optionReasons": {
-            "C": "Đúng định nghĩa cốt lõi của tỷ giá hối đoái.",
-            "A": "Sai: đó là lãi suất liên ngân hàng.",
-            "B": "Sai: đó là thuế xuất nhập khẩu.",
+            "A": "Đúng định nghĩa cốt lõi của tỷ giá hối đoái.",
+            "B": "Sai: đó là lãi suất liên ngân hàng.",
+            "C": "Sai: đó là thuế xuất nhập khẩu.",
             "D": "Sai: đó là chỉ số lạm phát."
           },
           "legalRef": "Buổi 3 — Chương 2: Khái niệm tỷ giá hối đoái."
@@ -1692,18 +1644,18 @@ window.TTQT_QUIZ_DATA = {
           "isCore": true,
           "question": "Trong phương pháp biểu diễn tỷ giá TRỰC TIẾP (như Việt Nam niêm yết 1 USD/VND = 25.000), đồng tiền nào là đồng tiền yết giá và đồng nào là đồng tiền định giá?",
           "options": {
-            "D": "Ngoại tệ (USD) là đồng tiền yết giá (cố định 1 đơn vị); Nội tệ (VND) là đồng tiền định giá (biến đổi).",
+            "B": "Ngoại tệ (USD) là đồng tiền yết giá (cố định 1 đơn vị); Nội tệ (VND) là đồng tiền định giá (biến đổi).",
             "A": "Cả USD và VND đều là đồng tiền yết giá cố định ở mức 1 đơn vị.",
-            "B": "Không phân biệt đồng yết giá và đồng định giá trong biểu diễn trực tiếp.",
-            "C": "Nội tệ (VND) là đồng tiền yết giá; Ngoại tệ (USD) là đồng tiền định giá."
+            "C": "Không phân biệt đồng yết giá và đồng định giá trong biểu diễn trực tiếp.",
+            "D": "Nội tệ (VND) là đồng tiền yết giá; Ngoại tệ (USD) là đồng tiền định giá."
           },
-          "answer": "D",
+          "answer": "B",
           "explanation": "Trong biểu diễn trực tiếp `Ngoại tệ / Nội tệ`: đồng đứng trước là Ngoại tệ được giữ cố định (1 đơn vị) gọi là đồng tiền yết giá; đồng đứng sau là Nội tệ biến đổi theo thị trường gọi là đồng tiền định giá.",
           "optionReasons": {
-            "D": "Đúng hoàn toàn quy ước biểu diễn trực tiếp (Việt Nam và đa số quốc gia áp dụng).",
+            "B": "Đúng hoàn toàn quy ước biểu diễn trực tiếp (Việt Nam và đa số quốc gia áp dụng).",
             "A": "Sai: phải có 1 đồng cố định đơn vị và 1 đồng biến đổi.",
-            "B": "Sai: việc xác định đồng yết giá/định giá là nền tảng đọc tỷ giá.",
-            "C": "Sai: đó là quy ước của biểu diễn gián tiếp."
+            "C": "Sai: việc xác định đồng yết giá/định giá là nền tảng đọc tỷ giá.",
+            "D": "Sai: đó là quy ước của biểu diễn gián tiếp."
           },
           "legalRef": "Buổi 3 — Cách biểu diễn tỷ giá trực tiếp."
         },
@@ -1715,17 +1667,17 @@ window.TTQT_QUIZ_DATA = {
           "isCore": false,
           "question": "Những quốc gia/đồng tiền nào sau đây sử dụng phương pháp biểu diễn tỷ giá GIÁN TIẾP?",
           "options": {
-            "A": "Anh (GBP), Úc (AUD), New Zealand (NZD), đồng Euro (EUR) và đồng SDR của IMF.",
-            "B": "Tất cả 100% các quốc gia trên thế giới đều dùng gián tiếp.",
-            "C": "Việt Nam, Thái Lan, Hàn Quốc, Trung Quốc.",
+            "C": "Anh (GBP), Úc (AUD), New Zealand (NZD), đồng Euro (EUR) và đồng SDR của IMF.",
+            "A": "Tất cả 100% các quốc gia trên thế giới đều dùng gián tiếp.",
+            "B": "Việt Nam, Thái Lan, Hàn Quốc, Trung Quốc.",
             "D": "Lào, Campuchia, Indonesia và Philippines."
           },
-          "answer": "A",
+          "answer": "C",
           "explanation": "Cô liệt kê rõ ở Buổi 3: đa số các nước dùng trực tiếp; chỉ một số ít nước/đồng tiền dùng gián tiếp gồm Anh (GBP), Úc (AUD), New Zealand (NZD), Euro (EUR) và đồng SDR của IMF (VD: GBP/USD = 1,2).",
           "optionReasons": {
-            "A": "Đúng chính xác danh sách các đồng tiền yết giá gián tiếp cô nêu trên lớp.",
-            "B": "Sai: đa số các nước áp dụng biểu diễn trực tiếp.",
-            "C": "Sai: Việt Nam và các nước này đều niêm yết trực tiếp (1 ngoại tệ = X nội tệ).",
+            "C": "Đúng chính xác danh sách các đồng tiền yết giá gián tiếp cô nêu trên lớp.",
+            "A": "Sai: đa số các nước áp dụng biểu diễn trực tiếp.",
+            "B": "Sai: Việt Nam và các nước này đều niêm yết trực tiếp (1 ngoại tệ = X nội tệ).",
             "D": "Sai: các nước này áp dụng biểu diễn trực tiếp."
           },
           "legalRef": "Buổi 3 — Cách biểu diễn tỷ giá gián tiếp."
@@ -1738,18 +1690,18 @@ window.TTQT_QUIZ_DATA = {
           "isCore": true,
           "question": "Nguyên tắc bất biến khi ngân hàng niêm yết Tỷ giá mua (Bid) và Tỷ giá bán (Ask) trên bảng tỷ giá là gì?",
           "options": {
-            "B": "Tỷ giá mua luôn luôn nhỏ hơn tỷ giá bán.",
+            "D": "Tỷ giá mua luôn luôn nhỏ hơn tỷ giá bán.",
             "A": "Tỷ giá mua bằng một nửa tỷ giá bán.",
-            "C": "Tỷ giá mua luôn luôn lớn hơn tỷ giá bán.",
-            "D": "Tỷ giá mua luôn bằng đúng tỷ giá bán."
+            "B": "Tỷ giá mua luôn luôn lớn hơn tỷ giá bán.",
+            "C": "Tỷ giá mua luôn bằng đúng tỷ giá bán."
           },
-          "answer": "B",
+          "answer": "D",
           "explanation": "Cô dặn ghi chú kỹ: Tỷ giá mua luôn luôn nhỏ hơn tỷ giá bán (vì ngân hàng mua vào giá thấp và bán ra giá cao hơn để thu chênh lệch lợi nhuận).",
           "optionReasons": {
-            "B": "Đúng nguyên tắc bất biến giúp kiểm tra kết quả mọi bài tập tỷ giá.",
+            "D": "Đúng nguyên tắc bất biến giúp kiểm tra kết quả mọi bài tập tỷ giá.",
             "A": "Sai: chênh lệch mua–bán thường rất nhỏ (tính theo điểm tỷ giá).",
-            "C": "Sai: nếu mua > bán thì ngân hàng sẽ bị lỗ ngay lập tức.",
-            "D": "Sai: ngân hàng cần biên chênh lệch (spread) làm lợi nhuận."
+            "B": "Sai: nếu mua > bán thì ngân hàng sẽ bị lỗ ngay lập tức.",
+            "C": "Sai: ngân hàng cần biên chênh lệch (spread) làm lợi nhuận."
           },
           "legalRef": "Buổi 3 — Tỷ giá mua và tỷ giá bán."
         },
@@ -1761,17 +1713,17 @@ window.TTQT_QUIZ_DATA = {
           "isCore": false,
           "question": "'Điểm tỷ giá' (pip/point) trong giao dịch ngoại hối được định nghĩa là gì?",
           "options": {
-            "C": "Đơn vị thập phân cuối cùng của tỷ giá được yết theo thông lệ (thường là 2 chữ số cuối trong cách ghi rút gọn).",
-            "A": "Địa điểm trụ sở chính của ngân hàng thương mại.",
-            "B": "Số lượng chi nhánh ngân hàng được phép kinh doanh ngoại tệ.",
+            "A": "Đơn vị thập phân cuối cùng của tỷ giá được yết theo thông lệ (thường là 2 chữ số cuối trong cách ghi rút gọn).",
+            "B": "Địa điểm trụ sở chính của ngân hàng thương mại.",
+            "C": "Số lượng chi nhánh ngân hàng được phép kinh doanh ngoại tệ.",
             "D": "Mức thuế suất giá trị gia tăng đánh trên giao dịch ngoại tệ."
           },
-          "answer": "C",
+          "answer": "A",
           "explanation": "Điểm tỷ giá là đơn vị cuối cùng của tỷ giá được yết (thường thể hiện ở 2 số cuối, ví dụ 23.401/05).",
           "optionReasons": {
-            "C": "Đúng định nghĩa điểm tỷ giá cô giảng ở Buổi 3.",
-            "A": "Sai: không chỉ địa điểm vật lý.",
-            "B": "Sai: không phải số lượng chi nhánh.",
+            "A": "Đúng định nghĩa điểm tỷ giá cô giảng ở Buổi 3.",
+            "B": "Sai: không chỉ địa điểm vật lý.",
+            "C": "Sai: không phải số lượng chi nhánh.",
             "D": "Sai: không liên quan thuế GTGT."
           },
           "legalRef": "Buổi 3 — Khái niệm điểm tỷ giá."
@@ -1784,18 +1736,18 @@ window.TTQT_QUIZ_DATA = {
           "isCore": false,
           "question": "Khi xem bảng niêm yết tỷ giá của Vietcombank (gồm Mua tiền mặt, Mua chuyển khoản, Bán), nếu khách hàng mang tiền USD giấy đến bán cho ngân hàng thì áp dụng tỷ giá nào?",
           "options": {
-            "D": "Tỷ giá mua tiền mặt (thấp hơn tỷ giá mua chuyển khoản).",
+            "B": "Tỷ giá mua tiền mặt (thấp hơn tỷ giá mua chuyển khoản).",
             "A": "Tỷ giá bán của ngân hàng.",
-            "B": "Tỷ giá trung bình cộng của mua tiền mặt và bán.",
-            "C": "Tỷ giá mua chuyển khoản (cao hơn tỷ giá mua tiền mặt)."
+            "C": "Tỷ giá trung bình cộng của mua tiền mặt và bán.",
+            "D": "Tỷ giá mua chuyển khoản (cao hơn tỷ giá mua tiền mặt)."
           },
-          "answer": "D",
+          "answer": "B",
           "explanation": "Bán ngoại tệ tiền mặt cho ngân hàng chịu chi phí kiểm đếm, bảo quản, lưu giữ tiền giấy nên ngân hàng áp dụng tỷ giá mua tiền mặt (thấp hơn mua chuyển khoản). Ví dụ cô nêu: mua TM 25.760 < mua CK 25.790 < bán 26.170.",
           "optionReasons": {
-            "D": "Đúng thực tế bảng niêm yết Vietcombank cô minh họa ở Buổi 3.",
+            "B": "Đúng thực tế bảng niêm yết Vietcombank cô minh họa ở Buổi 3.",
             "A": "Sai: tỷ giá bán áp dụng khi ngân hàng bán USD cho khách.",
-            "B": "Sai: không dùng tỷ giá trung bình này.",
-            "C": "Sai: mua chuyển khoản chỉ áp dụng khi tiền đã nằm trong tài khoản USD."
+            "C": "Sai: không dùng tỷ giá trung bình này.",
+            "D": "Sai: mua chuyển khoản chỉ áp dụng khi tiền đã nằm trong tài khoản USD."
           },
           "legalRef": "Buổi 3 — Phân biệt mua tiền mặt và mua chuyển khoản."
         },
@@ -1807,17 +1759,17 @@ window.TTQT_QUIZ_DATA = {
           "isCore": true,
           "question": "Hiện nay Việt Nam đang áp dụng chế độ điều hành tỷ giá nào và từ năm 2016 Ngân hàng Nhà nước công bố loại tỷ giá nào hàng ngày?",
           "options": {
-            "A": "Chế độ tỷ giá thả nổi có quản lý (có điều tiết); từ 01/01/2016 NHNN công bố tỷ giá trung tâm hàng ngày kèm biên độ dao động.",
-            "B": "Chế độ bản vị vàng tự do chuyển đổi ra vàng miếng.",
-            "C": "Chế độ tỷ giá thả nổi hoàn toàn; không công bố tỷ giá tham chiếu.",
+            "C": "Chế độ tỷ giá thả nổi có quản lý (có điều tiết); từ 01/01/2016 NHNN công bố tỷ giá trung tâm hàng ngày kèm biên độ dao động.",
+            "A": "Chế độ bản vị vàng tự do chuyển đổi ra vàng miếng.",
+            "B": "Chế độ tỷ giá thả nổi hoàn toàn; không công bố tỷ giá tham chiếu.",
             "D": "Chế độ tỷ giá cố định tuyệt đối gắn cứng 1 USD = 20.000 VND vĩnh viễn."
           },
-          "answer": "A",
+          "answer": "C",
           "explanation": "Việt Nam thực hiện chế độ tỷ giá thả nổi có quản lý: từ 01/01/2016 NHNN công bố Tỷ giá trung tâm hàng ngày để các TCTD giao dịch trong biên độ trần/sàn (hiện nay ±5%).",
           "optionReasons": {
-            "A": "Đúng chính sách tỷ giá của Việt Nam cô giảng ở Buổi 3.",
-            "B": "Sai: bản vị vàng đã chấm dứt từ lâu.",
-            "C": "Sai: VN có quản lý biên độ và can thiệp của NHNN, không thả nổi hoàn toàn.",
+            "C": "Đúng chính sách tỷ giá của Việt Nam cô giảng ở Buổi 3.",
+            "A": "Sai: bản vị vàng đã chấm dứt từ lâu.",
+            "B": "Sai: VN có quản lý biên độ và can thiệp của NHNN, không thả nổi hoàn toàn.",
             "D": "Sai: tỷ giá trung tâm biến động hàng ngày, không cố định vĩnh viễn."
           },
           "legalRef": "Buổi 3 & Buổi 4 — Chính sách tỷ giá của Việt Nam."
@@ -1830,18 +1782,18 @@ window.TTQT_QUIZ_DATA = {
           "isCore": false,
           "question": "Khi tỷ giá USD/VND tăng (ví dụ từ 20.000 lên 23.000 VND/USD), nhóm đối tượng nào trong hoạt động ngoại thương được hưởng lợi trực tiếp về doanh thu quy đổi ra nội tệ?",
           "options": {
-            "B": "Nhà xuất khẩu (bán hàng thu USD đổi được nhiều VND hơn).",
+            "D": "Nhà xuất khẩu (bán hàng thu USD đổi được nhiều VND hơn).",
             "A": "Người đi du lịch nước ngoài từ Việt Nam (chi phí đổi ngoại tệ đắt hơn).",
-            "C": "Du học sinh Việt Nam đang tự túc chi phí bằng tiền gia đình gửi từ VND.",
-            "D": "Nhà nhập khẩu (phải bỏ nhiều VND hơn để mua USD trả tiền hàng)."
+            "B": "Du học sinh Việt Nam đang tự túc chi phí bằng tiền gia đình gửi từ VND.",
+            "C": "Nhà nhập khẩu (phải bỏ nhiều VND hơn để mua USD trả tiền hàng)."
           },
-          "answer": "B",
+          "answer": "D",
           "explanation": "Vai trò điều tiết xuất nhập khẩu của tỷ giá: USD/VND tăng giúp 1 USD thu về từ xuất khẩu đổi được nhiều VND hơn → kích thích xuất khẩu; ngược lại nhập khẩu và chi tiêu ở nước ngoài trở nên đắt đỏ hơn.",
           "optionReasons": {
-            "B": "Đúng: tỷ giá trực tiếp tăng khuyến khích xuất khẩu.",
+            "D": "Đúng: tỷ giá trực tiếp tăng khuyến khích xuất khẩu.",
             "A": "Sai: khách du lịch Việt Nam đi nước ngoài tốn nhiều VND hơn.",
-            "C": "Sai: gia đình ở VN phải chi nhiều VND hơn để mua cùng số USD.",
-            "D": "Sai: nhà nhập khẩu bị bất lợi vì đội giá vốn mua ngoại tệ."
+            "B": "Sai: gia đình ở VN phải chi nhiều VND hơn để mua cùng số USD.",
+            "C": "Sai: nhà nhập khẩu bị bất lợi vì đội giá vốn mua ngoại tệ."
           },
           "legalRef": "Buổi 3 — Vai trò của tỷ giá hối đoái."
         },
@@ -1853,17 +1805,17 @@ window.TTQT_QUIZ_DATA = {
           "isCore": false,
           "question": "Trong bảng niêm yết tỷ giá rút gọn dạng `USD/VND 23.401/05`, tỷ giá mua và tỷ giá bán đầy đủ lần lượt là bao nhiêu?",
           "options": {
-            "C": "Tỷ giá mua = 23.401; Tỷ giá bán = 23.405.",
-            "A": "Tỷ giá mua = 23.401; Tỷ giá bán = 23.505.",
-            "B": "Tỷ giá mua = 23.005; Tỷ giá bán = 23.401.",
+            "A": "Tỷ giá mua = 23.401; Tỷ giá bán = 23.405.",
+            "B": "Tỷ giá mua = 23.401; Tỷ giá bán = 23.505.",
+            "C": "Tỷ giá mua = 23.005; Tỷ giá bán = 23.401.",
             "D": "Tỷ giá mua = 23.405; Tỷ giá bán = 23.401."
           },
-          "answer": "C",
+          "answer": "A",
           "explanation": "Cách viết tắt thay 2 số cuối (điểm tỷ giá): `23.401/05` có nghĩa là mua `23.401` và bán `23.405` (thỏa mãn Mua < Bán).",
           "optionReasons": {
-            "C": "Đúng: thay hai chữ số cuối `01` bằng `05` và thỏa mãn 23.401 < 23.405.",
-            "A": "Sai vì `05` lớn hơn `01` nên không cần tăng hàng trăm lên `5`.",
-            "B": "Sai hoàn toàn vị trí điểm tỷ giá.",
+            "A": "Đúng: thay hai chữ số cuối `01` bằng `05` và thỏa mãn 23.401 < 23.405.",
+            "B": "Sai vì `05` lớn hơn `01` nên không cần tăng hàng trăm lên `5`.",
+            "C": "Sai hoàn toàn vị trí điểm tỷ giá.",
             "D": "Sai vì vi phạm nguyên tắc Mua < Bán."
           },
           "legalRef": "Buổi 3 — Cách viết tắt niêm yết tỷ giá."
@@ -1876,18 +1828,18 @@ window.TTQT_QUIZ_DATA = {
           "isCore": false,
           "question": "Trong 3 chế độ tỷ giá, nhược điểm lớn nhất của chế độ TỶ GIÁ CỐ ĐỊNH là gì?",
           "options": {
-            "D": "Đòi hỏi Ngân hàng Trung ương phải có dự trữ ngoại hối rất lớn để liên tục can thiệp và không phản ánh đúng cung cầu thực tế.",
+            "B": "Đòi hỏi Ngân hàng Trung ương phải có dự trữ ngoại hối rất lớn để liên tục can thiệp và không phản ánh đúng cung cầu thực tế.",
             "A": "Không tồn tại bất kỳ quốc gia nào áp dụng được dù chỉ trong thời gian ngắn.",
-            "B": "Tỷ giá thay đổi hỗn loạn từng giây khiến doanh nghiệp không tính được giá cố định.",
-            "C": "Ngân hàng Trung ương hoàn toàn bị cấm nắm giữ dự trữ ngoại hối."
+            "C": "Tỷ giá thay đổi hỗn loạn từng giây khiến doanh nghiệp không tính được giá cố định.",
+            "D": "Ngân hàng Trung ương hoàn toàn bị cấm nắm giữ dự trữ ngoại hối."
           },
-          "answer": "D",
+          "answer": "B",
           "explanation": "Chế độ tỷ giá cố định giữ tỷ giá ổn định dài hạn nhưng kìm hãm phản ứng theo thị trường và buộc NHTW tốn dự trữ ngoại hối cực lớn để giữ neo (như Ả Rập Saudi neo SAR với USD nhờ nguồn lực dầu mỏ).",
           "optionReasons": {
-            "D": "Đúng nhược điểm cốt lõi của chế độ tỷ giá cố định.",
+            "B": "Đúng nhược điểm cốt lõi của chế độ tỷ giá cố định.",
             "A": "Sai: một số nước như Ả Rập Saudi vẫn duy trì neo tỷ giá cố định.",
-            "B": "Sai: đó là nhược điểm của chế độ thả nổi tự do.",
-            "C": "Sai: ngược lại NHTW phải dự trữ ngoại hối lớn mới giữ được tỷ giá cố định."
+            "C": "Sai: đó là nhược điểm của chế độ thả nổi tự do.",
+            "D": "Sai: ngược lại NHTW phải dự trữ ngoại hối lớn mới giữ được tỷ giá cố định."
           },
           "legalRef": "Buổi 3 & Buổi 4 — Các chế độ tỷ giá."
         },
@@ -1899,17 +1851,17 @@ window.TTQT_QUIZ_DATA = {
           "isCore": true,
           "question": "(Bẫy đọc rút gọn) Một bảng tỷ giá niêm yết dạng viết tắt là `USD/VND 23.407/05`. Tỷ giá mua và tỷ giá bán đúng phải đọc như thế nào?",
           "options": {
-            "A": "Mua = 23.407; Bán = 23.505.",
-            "B": "Mua = 23.405; Bán = 23.407.",
-            "C": "Mua = 23.307; Bán = 23.405.",
+            "C": "Mua = 23.407; Bán = 23.505.",
+            "A": "Mua = 23.405; Bán = 23.407.",
+            "B": "Mua = 23.307; Bán = 23.405.",
             "D": "Mua = 23.407; Bán = 23.405."
           },
-          "answer": "A",
+          "answer": "C",
           "explanation": "Nguyên tắc bất biến: Tỷ giá mua luôn nhỏ hơn tỷ giá bán. Ở `23.407/05`, vì `05 < 07` nên không thể đọc là `23.405`; chữ số hàng trăm phải tiến 1 đơn vị từ 4 lên 5 thành `23.505`.",
           "optionReasons": {
-            "A": "Đúng quy tắc đọc niêm yết rút gọn khi hai số cuối bên phải nhỏ hơn bên trái.",
-            "B": "Sai thứ tự: số đứng trước luôn là Mua, số đứng sau luôn là Bán.",
-            "C": "Sai: không được tự giảm số đứng trước.",
+            "C": "Đúng quy tắc đọc niêm yết rút gọn khi hai số cuối bên phải nhỏ hơn bên trái.",
+            "A": "Sai thứ tự: số đứng trước luôn là Mua, số đứng sau luôn là Bán.",
+            "B": "Sai: không được tự giảm số đứng trước.",
             "D": "Sai bẫy: 23.407 > 23.405 sẽ vi phạm nguyên tắc Mua < Bán."
           },
           "legalRef": "Buổi 3 — Bẫy đọc niêm yết rút gọn tỷ giá."
@@ -1920,20 +1872,20 @@ window.TTQT_QUIZ_DATA = {
           "num": 12,
           "level": "medium",
           "isCore": true,
-          "question": "(Bài tập cơ bản — Ví dụ cô giảng) Cho tỷ giá `USD/VND = 23.000` và `GBP/VND = 31.000`. Tính tỷ giá chéo `GBP/USD`?",
+          "question": "Cho tỷ giá `USD/VND = 23.000` và `GBP/VND = 31.000`. Tỷ giá chéo `GBP/USD` bằng bao nhiêu?",
           "options": {
-            "B": "1,3478",
+            "D": "1,3478",
             "A": "8.000",
-            "C": "0,7419",
-            "D": "54.000"
+            "B": "0,7419",
+            "C": "54.000"
           },
-          "answer": "B",
+          "answer": "D",
           "explanation": "Theo phương pháp phân số cô hướng dẫn: `GBP/USD = (GBP/VND) ÷ (USD/VND) = 31.000 ÷ 23.000 ≈ 1,3478`.",
           "optionReasons": {
-            "B": "Đúng: 31.000 / 23.000 = 1,347826... ≈ 1,3478.",
+            "D": "Đúng: 31.000 / 23.000 = 1,347826... ≈ 1,3478.",
             "A": "Sai phép trừ.",
-            "C": "Sai: đây là phép chia ngược USD/GBP (23.000 / 31.000).",
-            "D": "Sai phép cộng."
+            "B": "Sai: đây là phép chia ngược USD/GBP (23.000 / 31.000).",
+            "C": "Sai phép cộng."
           },
           "legalRef": "Buổi 3 — Ví dụ 1 tỷ giá chéo giản đơn."
         },
@@ -1945,17 +1897,17 @@ window.TTQT_QUIZ_DATA = {
           "isCore": true,
           "question": "(Bài tập giản đơn) Ngân hàng công bố `USD/VND = 25.200` và `USD/SGD = 1,3500`. Tỷ giá chéo `SGD/VND` bằng bao nhiêu?",
           "options": {
-            "C": "18.666,67",
-            "A": "34.020",
-            "B": "0,000054",
+            "A": "18.666,67",
+            "B": "34.020",
+            "C": "0,000054",
             "D": "25.201,35"
           },
-          "answer": "C",
+          "answer": "A",
           "explanation": "Đặt theo phân số để khử đồng tiền chung USD: `SGD/VND = (USD/VND) ÷ (USD/SGD) = 25.200 ÷ 1,3500 = 18.666,67` VND/SGD.",
           "optionReasons": {
-            "C": "Đúng: 25.200 / 1,35 = 18.666,67.",
-            "A": "Sai: lấy 25.200 × 1,35 sẽ ra đơn vị vô nghĩa (USD² / (VND·SGD))^-1.",
-            "B": "Sai: chia ngược ra VND/SGD.",
+            "A": "Đúng: 25.200 / 1,35 = 18.666,67.",
+            "B": "Sai: lấy 25.200 × 1,35 sẽ ra đơn vị vô nghĩa (USD² / (VND·SGD))^-1.",
+            "C": "Sai: chia ngược ra VND/SGD.",
             "D": "Sai phép cộng."
           },
           "legalRef": "Buổi 3 — Ví dụ 2 tỷ giá chéo giản đơn (phương pháp phân số)."
@@ -1968,18 +1920,18 @@ window.TTQT_QUIZ_DATA = {
           "isCore": true,
           "question": "(Nhân tố tác động tỷ giá) Trong điều kiện các yếu tố khác không đổi, khi NỀN KINH TẾ TĂNG TRƯỞNG MẠNH khiến thu nhập và nhu cầu nhập khẩu hàng hóa tăng lên, tỷ giá `USD/VND` sẽ biến động thế nào?",
           "options": {
-            "D": "Tăng vì nhập khẩu tăng làm cầu ngoại tệ trên thị trường tăng lên.",
+            "B": "Tăng vì nhập khẩu tăng làm cầu ngoại tệ trên thị trường tăng lên.",
             "A": "Giảm mạnh do người dân chuyển hết sang bán ngoại tệ dự trữ.",
-            "B": "Giảm vì kinh tế mạnh lên làm cầu ngoại tệ biến mất.",
-            "C": "Không bao giờ thay đổi dù nhu cầu nhập khẩu tăng gấp đôi."
+            "C": "Giảm vì kinh tế mạnh lên làm cầu ngoại tệ biến mất.",
+            "D": "Không bao giờ thay đổi dù nhu cầu nhập khẩu tăng gấp đôi."
           },
-          "answer": "D",
+          "answer": "B",
           "explanation": "Cô đặc biệt lưu ý ở Buổi 3 (từng trừ điểm Nhóm 3 vì nói ngược): Tăng trưởng KT → thu nhập tăng → nhu cầu nhập khẩu tăng → cầu ngoại tệ (USD) tăng → giá của USD tính bằng VND (`USD/VND`) tăng lên!",
           "optionReasons": {
-            "D": "Đúng chuỗi truyền dẫn vi mô cung–cầu mà cô yêu cầu nắm chắc.",
+            "B": "Đúng chuỗi truyền dẫn vi mô cung–cầu mà cô yêu cầu nắm chắc.",
             "A": "Sai chiều tác động của nhu cầu nhập khẩu.",
-            "B": "Sai bẫy phổ biến: nhóm sinh viên trên lớp từng trả lời nhầm hướng này và bị cô sửa ngay.",
-            "C": "Sai vì cầu tăng trong khi cung giữ nguyên luôn đẩy giá (tỷ giá) tăng."
+            "C": "Sai bẫy phổ biến: nhóm sinh viên trên lớp từng trả lời nhầm hướng này và bị cô sửa ngay.",
+            "D": "Sai vì cầu tăng trong khi cung giữ nguyên luôn đẩy giá (tỷ giá) tăng."
           },
           "legalRef": "Buổi 3 — Nhân tố tăng trưởng kinh tế tác động lên tỷ giá."
         },
@@ -1991,17 +1943,17 @@ window.TTQT_QUIZ_DATA = {
           "isCore": true,
           "question": "Khi lãi suất đồng VND tăng cao hơn đáng kể so với lãi suất USD (các yếu tố khác không đổi), dòng vốn quốc tế dịch chuyển khiến tỷ giá `USD/VND` có xu hướng thế nào?",
           "options": {
-            "A": "Giảm vì nhà đầu tư nước ngoài bán USD mua VND để gửi tiết kiệm/đầu tư hưởng lãi suất cao, làm tăng cung USD.",
-            "B": "Tăng gấp đôi ngay lập tức do dự trữ ngoại hối giảm.",
-            "C": "Tăng vì nhà đầu tư đổ xô bán VND mua USD.",
+            "C": "Giảm vì nhà đầu tư nước ngoài bán USD mua VND để gửi tiết kiệm/đầu tư hưởng lãi suất cao, làm tăng cung USD.",
+            "A": "Tăng gấp đôi ngay lập tức do dự trữ ngoại hối giảm.",
+            "B": "Tăng vì nhà đầu tư đổ xô bán VND mua USD.",
             "D": "Không chịu bất kỳ tác động nào từ lãi suất."
           },
-          "answer": "A",
+          "answer": "C",
           "explanation": "Lãi suất VND hấp dẫn hơn → dòng vốn ngoại đổ vào (bán USD lấy VND) → cung USD tăng & cầu VND tăng → `USD/VND` giảm (VND lên giá tương đối).",
           "optionReasons": {
-            "A": "Đúng cơ chế tác động của lãi suất lên cung–cầu ngoại tệ.",
-            "B": "Sai: dòng vốn vào làm tăng chứ không giảm cung ngoại tệ.",
-            "C": "Sai: lãi suất cao hơn hút vốn vào đồng tiền đó chứ không đẩy ra.",
+            "C": "Đúng cơ chế tác động của lãi suất lên cung–cầu ngoại tệ.",
+            "A": "Sai: dòng vốn vào làm tăng chứ không giảm cung ngoại tệ.",
+            "B": "Sai: lãi suất cao hơn hút vốn vào đồng tiền đó chứ không đẩy ra.",
             "D": "Sai: lãi suất là một trong 4 nhân tố chính ảnh hưởng tỷ giá."
           },
           "legalRef": "Buổi 3 — Nhân tố lãi suất tác động lên tỷ giá."
@@ -2014,18 +1966,18 @@ window.TTQT_QUIZ_DATA = {
           "isCore": false,
           "question": "Nếu tỷ lệ lạm phát ở Việt Nam cao hơn hẳn tỷ lệ lạm phát ở Mỹ trong cùng giai đoạn, đồng tiền nào mất giá nhanh hơn và tỷ giá `USD/VND` diễn biến ra sao?",
           "options": {
-            "B": "VND mất giá nhanh hơn → tỷ giá USD/VND có xu hướng TĂNG.",
+            "D": "VND mất giá nhanh hơn → tỷ giá USD/VND có xu hướng TĂNG.",
             "A": "Lạm phát chỉ ảnh hưởng nội địa, không ảnh hưởng tỷ giá USD/VND.",
-            "C": "USD mất giá nhanh hơn → tỷ giá USD/VND có xu hướng TĂNG.",
-            "D": "VND mất giá nhanh hơn → tỷ giá USD/VND có xu hướng GIẢM."
+            "B": "USD mất giá nhanh hơn → tỷ giá USD/VND có xu hướng TĂNG.",
+            "C": "VND mất giá nhanh hơn → tỷ giá USD/VND có xu hướng GIẢM."
           },
-          "answer": "B",
+          "answer": "D",
           "explanation": "Lạm phát VN cao hơn Mỹ → sức mua đồng VND giảm nhanh hơn USD → cần nhiều VND hơn để đổi lấy 1 USD → tỷ giá `USD/VND` tăng.",
           "optionReasons": {
-            "B": "Đúng hoàn toàn mối quan hệ giữa chênh lệch lạm phát và tỷ giá.",
+            "D": "Đúng hoàn toàn mối quan hệ giữa chênh lệch lạm phát và tỷ giá.",
             "A": "Sai: chênh lệch lạm phát tác động trực tiếp đến sức mua tương đối của 2 đồng tiền.",
-            "C": "Sai: lạm phát VN cao hơn thì VND mất giá nhanh hơn chứ không phải USD.",
-            "D": "Sai hướng tỷ giá: VND yếu đi thì 1 USD đổi được nhiều VND hơn (tỷ giá tăng)."
+            "B": "Sai: lạm phát VN cao hơn thì VND mất giá nhanh hơn chứ không phải USD.",
+            "C": "Sai hướng tỷ giá: VND yếu đi thì 1 USD đổi được nhiều VND hơn (tỷ giá tăng)."
           },
           "legalRef": "Buổi 3 — Nhân tố lạm phát tác động lên tỷ giá."
         },
@@ -2037,17 +1989,17 @@ window.TTQT_QUIZ_DATA = {
           "isCore": false,
           "question": "Hiện nay theo quy định của Ngân hàng Nhà nước Việt Nam, biên độ giao dịch tỷ giá giao ngay của các tổ chức tín dụng xoay quanh Tỷ giá trung tâm hàng ngày là bao nhiêu?",
           "options": {
-            "C": "±5%",
-            "A": "±1%",
-            "B": "±3%",
+            "A": "±5%",
+            "B": "±1%",
+            "C": "±3%",
             "D": "±15%"
           },
-          "answer": "C",
+          "answer": "A",
           "explanation": "Cô cập nhật ở Buổi 3 & Buổi 4: trước đây biên độ là ±3%, còn biên độ hiện hành NHNN áp dụng quanh tỷ giá trung tâm là ±5%.",
           "optionReasons": {
-            "C": "Đúng mức biên độ hiện hành ±5%.",
-            "A": "Sai: biên độ quá hẹp so với hiện hành.",
-            "B": "Sai bẫy: ±3% là mức biên độ cũ trước khi điều chỉnh lên ±5%.",
+            "A": "Đúng mức biên độ hiện hành ±5%.",
+            "B": "Sai: biên độ quá hẹp so với hiện hành.",
+            "C": "Sai bẫy: ±3% là mức biên độ cũ trước khi điều chỉnh lên ±5%.",
             "D": "Sai: biên độ hiện hành là ±5%."
           },
           "legalRef": "Buổi 3 & Buổi 4 — Biên độ tỷ giá trung tâm của NHNN Việt Nam."
@@ -2060,18 +2012,18 @@ window.TTQT_QUIZ_DATA = {
           "isCore": true,
           "question": "Giả sử NHNN công bố Tỷ giá trung tâm ngày hôm nay là `24.000 VND/USD` với biên độ `±5%`. Tỷ giá trần và tỷ giá sàn cho phép các NHTM niêm yết là bao nhiêu?",
           "options": {
-            "D": "Trần = 25.200; Sàn = 22.800 VND/USD.",
+            "B": "Trần = 25.200; Sàn = 22.800 VND/USD.",
             "A": "Trần = 24.500; Sàn = 23.500 VND/USD.",
-            "B": "Trần = 26.400; Sàn = 21.600 VND/USD.",
-            "C": "Trần = 24.720; Sàn = 23.280 VND/USD."
+            "C": "Trần = 26.400; Sàn = 21.600 VND/USD.",
+            "D": "Trần = 24.720; Sàn = 23.280 VND/USD."
           },
-          "answer": "D",
+          "answer": "B",
           "explanation": "Trần = 24.000 × (1 + 5%) = 24.000 × 1,05 = 25.200; Sàn = 24.000 × (1 − 5%) = 24.000 × 0,95 = 22.800.",
           "optionReasons": {
-            "D": "Đúng phép tính biên độ ±5% quanh 24.000.",
+            "B": "Đúng phép tính biên độ ±5% quanh 24.000.",
             "A": "Sai: cộng trừ nhầm 500đ thay vì 5%.",
-            "B": "Sai: đây là biên độ ±10%.",
-            "C": "Sai: đây là kết quả tính theo biên độ cũ ±3%."
+            "C": "Sai: đây là biên độ ±10%.",
+            "D": "Sai: đây là kết quả tính theo biên độ cũ ±3%."
           },
           "legalRef": "Buổi 3 & Buổi 4 — Tính biên độ trần/sàn tỷ giá trung tâm."
         },
@@ -2083,17 +2035,17 @@ window.TTQT_QUIZ_DATA = {
           "isCore": false,
           "question": "Trong bảng yết giá `EUR/CHF = 0,9520 / 0,9560`, hành vi của ngân hàng ứng với con số `0,9520` là gì?",
           "options": {
-            "A": "Ngân hàng MUA vào 1 EUR và BÁN ra 0,9520 CHF.",
-            "B": "Khách hàng mua vào 1 EUR với giá 0,9520 CHF.",
-            "C": "Ngân hàng mua vào 1 CHF và bán ra 0,9520 EUR.",
+            "C": "Ngân hàng MUA vào 1 EUR và BÁN ra 0,9520 CHF.",
+            "A": "Khách hàng mua vào 1 EUR với giá 0,9520 CHF.",
+            "B": "Ngân hàng mua vào 1 CHF và bán ra 0,9520 EUR.",
             "D": "Ngân hàng BÁN ra 1 EUR và MUA vào 0,9520 CHF."
           },
-          "answer": "A",
+          "answer": "C",
           "explanation": "Nguyên tắc đọc cặp tỷ giá `A/B = Mua / Bán` đứng từ góc độ ngân hàng: Tỷ giá mua (số nhỏ bên trái) là ngân hàng MUA đồng đứng trước (A = EUR) và BÁN đồng đứng sau (B = CHF).",
           "optionReasons": {
-            "A": "Đúng quy tắc xác định hành vi ngân hàng để làm bài tập tỷ giá chéo.",
-            "B": "Sai: bảng yết giá luôn đứng từ phía ngân hàng, khách hàng ngược lại phải mua EUR ở giá 0,9560.",
-            "C": "Sai đảo ngược đồng yết giá và định giá.",
+            "C": "Đúng quy tắc xác định hành vi ngân hàng để làm bài tập tỷ giá chéo.",
+            "A": "Sai: bảng yết giá luôn đứng từ phía ngân hàng, khách hàng ngược lại phải mua EUR ở giá 0,9560.",
+            "B": "Sai đảo ngược đồng yết giá và định giá.",
             "D": "Sai: bán EUR và mua CHF ứng với tỷ giá bán 0,9560."
           },
           "legalRef": "Buổi 4 — Nguyên tắc đọc hành vi ngân hàng với cặp A/B."
@@ -2106,43 +2058,20 @@ window.TTQT_QUIZ_DATA = {
           "isCore": false,
           "question": "Khi nguồn cung ngoại tệ trên thị trường sụt giảm mạnh (ví dụ xuất khẩu giảm sâu, kiều hối và FDI chững lại) trong khi cầu ngoại tệ giữ nguyên, tỷ giá `USD/VND` thay đổi thế nào?",
           "options": {
-            "B": "Tăng vì ngoại tệ trở nên khan hiếm hơn so với nhu cầu.",
+            "D": "Tăng vì ngoại tệ trở nên khan hiếm hơn so với nhu cầu.",
             "A": "Giảm vì thiếu ngoại tệ làm người dân không còn muốn giữ USD.",
-            "C": "Giữ nguyên tuyệt đối không đổi.",
-            "D": "Giảm xuống bằng 0."
+            "B": "Giữ nguyên tuyệt đối không đổi.",
+            "C": "Giảm xuống bằng 0."
           },
-          "answer": "B",
+          "answer": "D",
           "explanation": "Áp dụng quy luật cung–cầu trong Kinh tế vi mô (cô sửa cho Nhóm 2 ở Buổi 3): hàng hóa (ngoại tệ) cung giảm mà cầu giữ nguyên thì giá cả của nó (tỷ giá trực tiếp USD/VND) tăng lên.",
           "optionReasons": {
-            "B": "Đúng quy luật cung giảm → giá (tỷ giá) tăng.",
+            "D": "Đúng quy luật cung giảm → giá (tỷ giá) tăng.",
             "A": "Sai: Nhóm 2 trên lớp từng nói nhầm hướng này và bị cô đính chính ngay.",
-            "C": "Sai vì mất cân đối cung cầu đẩy tỷ giá biến động.",
-            "D": "Sai phi thực tế."
+            "B": "Sai vì mất cân đối cung cầu đẩy tỷ giá biến động.",
+            "C": "Sai phi thực tế."
           },
           "legalRef": "Buổi 3 — Cung cầu ngoại tệ (lỗi Nhóm 2 được cô sửa)."
-        },
-        {
-          "id": "ttqt_c2_q21",
-          "chapter": 2,
-          "num": 21,
-          "level": "medium",
-          "isCore": false,
-          "question": "Theo cô phân tích ở Buổi 4 về cách giải bài tập tỷ giá chéo cá nhân nộp trên MS Teams, yêu cầu nào BẮT BUỘC phải có khi trình bày để không bị mất điểm?",
-          "options": {
-            "C": "Giải thích rõ cách xác định tỷ giá mua/tỷ giá bán của từng bước dựa trên hành vi mua–bán của ngân hàng, không dùng máy móc thuật ngữ chưa nắm bản chất.",
-            "A": "Luôn lấy Tỷ giá mua chia cho Tỷ giá mua ở mọi cặp tiền.",
-            "B": "Đánh máy trực tiếp kết quả từ AI mà không cần viết tay hay giải thích.",
-            "D": "Chỉ cần ghi đáp án số cuối cùng, không cần ghi phép tính hay giải thích."
-          },
-          "answer": "C",
-          "explanation": "Cuối Buổi 4 cô chỉnh lớp rất kỹ: bài làm không được chỉ ghi đáp án hay dùng thuật ngữ Bid/Ask theo AI mà không hiểu; phải giải thích rõ ngân hàng mua đồng nào, bán đồng nào để chọn đúng tỷ giá mua hay bán ở từng cặp.",
-          "optionReasons": {
-            "C": "Đúng yêu cầu phương pháp luận và trình bày cô dặn cuối Buổi 4.",
-            "A": "Sai toán học: dễ ra kết quả sai (thậm chí Mua > Bán).",
-            "B": "Sai quy chế: dùng AI bị phát hiện cho 0 điểm.",
-            "D": "Sai: cô bác các bài chỉ ghi kết quả ngắn cụt."
-          },
-          "legalRef": "Buổi 4 — Chấn chỉnh cách trình bày bài tập tỷ giá chéo."
         },
         {
           "id": "ttqt_c2_q22",
@@ -2152,18 +2081,18 @@ window.TTQT_QUIZ_DATA = {
           "isCore": false,
           "question": "Tại sao một quốc gia có thể chủ động phá giá đồng nội tệ (làm tỷ giá trực tiếp tăng) như một công cụ trong cạnh tranh thương mại quốc tế?",
           "options": {
-            "D": "Vì làm hàng xuất khẩu của nước đó rẻ hơn tương đối bằng ngoại tệ trên thị trường quốc tế, giúp tăng sức cạnh tranh xuất khẩu.",
-            "A": "Vì xóa bỏ hoàn toàn lạm phát nhập khẩu trong nền kinh tế.",
-            "B": "Vì giúp người dân trong nước mua hàng nhập khẩu xa xỉ rẻ hơn một nửa.",
-            "C": "Vì làm tăng ngay giá trị mua hàng của đồng nội tệ tại nước ngoài."
+            "A": "Vì làm hàng xuất khẩu của nước đó rẻ hơn tương đối bằng ngoại tệ trên thị trường quốc tế, giúp tăng sức cạnh tranh xuất khẩu.",
+            "B": "Vì xóa bỏ hoàn toàn lạm phát nhập khẩu trong nền kinh tế.",
+            "C": "Vì giúp người dân trong nước mua hàng nhập khẩu xa xỉ rẻ hơn một nửa.",
+            "D": "Vì làm tăng ngay giá trị mua hàng của đồng nội tệ tại nước ngoài."
           },
-          "answer": "D",
+          "answer": "A",
           "explanation": "Vai trò thứ 4 của tỷ giá (cô lấy ví dụ case study Trung Quốc): đồng nội tệ rẻ tương đối giúp đối tác nước ngoài mua hàng xuất khẩu của nước đó tốn ít ngoại tệ hơn → tăng cạnh tranh xuất khẩu.",
           "optionReasons": {
-            "D": "Đúng vai trò công cụ cạnh tranh thương mại.",
-            "A": "Sai: phá giá nội tệ có nguy cơ làm tăng lạm phát nhập khẩu.",
-            "B": "Sai ngược: nội tệ yếu làm hàng nhập khẩu đắt hơn.",
-            "C": "Sai: sức mua nội tệ ở nước ngoài giảm chứ không tăng."
+            "A": "Đúng vai trò công cụ cạnh tranh thương mại.",
+            "B": "Sai: phá giá nội tệ có nguy cơ làm tăng lạm phát nhập khẩu.",
+            "C": "Sai ngược: nội tệ yếu làm hàng nhập khẩu đắt hơn.",
+            "D": "Sai: sức mua nội tệ ở nước ngoài giảm chứ không tăng."
           },
           "legalRef": "Buổi 3 — Vai trò thứ 4 của tỷ giá hối đoái."
         },
@@ -2173,18 +2102,18 @@ window.TTQT_QUIZ_DATA = {
           "num": 23,
           "level": "hard",
           "isCore": true,
-          "question": "(Bẫy ký hiệu cô nhấn mạnh ở Buổi 4 — sửa lỗi Nhóm 6 & Nhóm 1) Khi nhìn thấy tỷ giá niêm yết `VND/USD` TĂNG MẠNH, điều này có nghĩa là gì và Ngân hàng Nhà nước có nên BÁN USD ra để hạ tỷ giá này không?",
+          "question": "Khi nhìn thấy tỷ giá niêm yết `VND/USD` TĂNG MẠNH, điều này có nghĩa là gì và Ngân hàng Nhà nước có nên BÁN USD ra để hạ tỷ giá này không?",
           "options": {
-            "A": "1 VND đang đổi được nhiều USD hơn (VND tăng giá, USD mất giá); nếu NHNN bán USD ra sẽ làm cung USD tăng thêm khiến VND/USD càng TĂNG tiếp.",
-            "B": "VND đang mất giá mạnh; NHNN nên bán USD ra ngay để giảm VND/USD.",
+            "B": "1 VND đang đổi được nhiều USD hơn (VND tăng giá, USD mất giá); nếu NHNN bán USD ra sẽ làm cung USD tăng thêm khiến VND/USD càng TĂNG tiếp.",
+            "A": "VND đang mất giá mạnh; NHNN nên bán USD ra ngay để giảm VND/USD.",
             "C": "1 USD đang đổi được nhiều VND hơn (USD tăng giá); NHNN phải mua thêm USD vào.",
             "D": "Ký hiệu VND/USD và USD/VND luôn có ý nghĩa kinh tế hoàn toàn giống nhau."
           },
-          "answer": "A",
+          "answer": "B",
           "explanation": "Đây là câu bẫy cực hay cô dùng để kiểm tra Nhóm 6 và Nhóm 1 ở Buổi 4: phải đọc kỹ đồng đứng trước! `VND/USD` là số USD trên 1 VND. Khi `VND/USD` tăng nghĩa là VND lên giá (USD yếu đi). Bán USD ra lúc này chỉ làm USD thêm thừa và đẩy `VND/USD` tăng cao hơn nữa.",
           "optionReasons": {
-            "A": "Đúng tuyệt đối bản chất đồng yết giá / định giá và tác động cung cầu.",
-            "B": "Sai bẫy: đây là phản xạ nhầm với ký hiệu quen thuộc USD/VND (nhóm 1 đã bị cô bắt lỗi ngay câu này).",
+            "B": "Đúng tuyệt đối bản chất đồng yết giá / định giá và tác động cung cầu.",
+            "A": "Sai bẫy: đây là phản xạ nhầm với ký hiệu quen thuộc USD/VND (nhóm 1 đã bị cô bắt lỗi ngay câu này).",
             "C": "Sai vì đọc nhầm vị trí đồng đứng trước (yết giá là VND, không phải USD).",
             "D": "Sai: VND/USD là nghịch đảo của USD/VND."
           },
@@ -2196,19 +2125,19 @@ window.TTQT_QUIZ_DATA = {
           "num": 24,
           "level": "hard",
           "isCore": true,
-          "question": "(Bài tập chuẩn Buổi 4 cô sửa trên lớp) Ngân hàng yết giá: `USD/CHF = 1,1807 / 1,1874` và `USD/HKD = 7,7515 / 7,7585`. Tính tỷ giá chéo `HKD/CHF` (Tỷ giá mua - Tỷ giá bán)?",
+          "question": "Ngân hàng yết giá: `USD/CHF = 1,1807 / 1,1874` và `USD/HKD = 7,7515 / 7,7585`. Tính tỷ giá chéo `HKD/CHF` (Tỷ giá mua – Tỷ giá bán)?",
           "options": {
-            "B": "0,1521 - 0,1531",
+            "C": "0,1521 - 0,1531",
             "A": "0,1523 - 0,1530",
-            "C": "6,5281 - 6,5711",
+            "B": "6,5281 - 6,5711",
             "D": "0,1531 - 0,1521"
           },
-          "answer": "B",
+          "answer": "C",
           "explanation": "Công thức khung: `HKD/CHF = (USD/CHF) ÷ (USD/HKD)`. Mua HKD/CHF (NH mua HKD, bán CHF) = Mua(USD/CHF) ÷ Bán(USD/HKD) = 1,1807 ÷ 7,7585 = 0,15218... ≈ 0,1521. Bán HKD/CHF (NH bán HKD, mua CHF) = Bán(USD/CHF) ÷ Mua(USD/HKD) = 1,1874 ÷ 7,7515 = 0,15318... ≈ 0,1531. Kết quả: 0,1521 - 0,1531 (Mua < Bán).",
           "optionReasons": {
-            "B": "Đúng chính xác từng con số cô giải mẫu trong Buổi 4.",
+            "C": "Đúng chính xác từng con số cô giải mẫu trong Buổi 4.",
             "A": "Sai vì chia nhầm Mua/Mua (1,1807/7,7515) và Bán/Bán (1,1874/7,7585).",
-            "C": "Sai vì đây là cặp nghịch đảo CHF/HKD.",
+            "B": "Sai vì đây là cặp nghịch đảo CHF/HKD.",
             "D": "Sai vì đảo ngược Mua > Bán."
           },
           "legalRef": "Buổi 4 — Bài tập mẫu tỷ giá chéo phức hợp HKD/CHF."
@@ -2221,18 +2150,18 @@ window.TTQT_QUIZ_DATA = {
           "isCore": true,
           "question": "(Bài tập tỷ giá chéo phức hợp — cùng đồng định giá) Ngân hàng niêm yết: `EUR/USD = 1,0820 / 1,0860` và `GBP/USD = 1,2640 / 1,2690`. Tính tỷ giá mua và tỷ giá bán của cặp `GBP/EUR` (làm tròn 4 chữ số thập phân)?",
           "options": {
-            "C": "1,1639 - 1,1728",
+            "D": "1,1639 - 1,1728",
             "A": "0,8526 - 0,8592",
             "B": "1,1728 - 1,1639",
-            "D": "1,1682 - 1,1685"
+            "C": "1,1682 - 1,1685"
           },
-          "answer": "C",
+          "answer": "D",
           "explanation": "Khung phân số: `GBP/EUR = (GBP/USD) ÷ (EUR/USD)`. Tỷ giá mua GBP/EUR (NH mua GBP, bán EUR) = Mua(GBP/USD) ÷ Bán(EUR/USD) = 1,2640 ÷ 1,0860 = 1,1639. Tỷ giá bán GBP/EUR (NH bán GBP, mua EUR) = Bán(GBP/USD) ÷ Mua(EUR/USD) = 1,2690 ÷ 1,0820 = 1,1728. Thỏa 1,1639 < 1,1728.",
           "optionReasons": {
-            "C": "Đúng: 1,2640/1,0860 = 1,1639 và 1,2690/1,0820 = 1,1728.",
+            "D": "Đúng: 1,2640/1,0860 = 1,1639 và 1,2690/1,0820 = 1,1728.",
             "A": "Sai vì tính ngược ra cặp EUR/GBP (1,0820/1,2690 = 0,8526; 1,0860/1,2640 = 0,8592).",
             "B": "Sai thứ tự (Mua > Bán).",
-            "D": "Sai do chia thẳng Mua/Mua và Bán/Bán."
+            "C": "Sai do chia thẳng Mua/Mua và Bán/Bán."
           },
           "legalRef": "Buổi 4 — Vận dụng công thức tỷ giá chéo phức hợp cùng đồng định giá."
         },
@@ -2244,18 +2173,18 @@ window.TTQT_QUIZ_DATA = {
           "isCore": true,
           "question": "(Bài tập tỷ giá chéo phức hợp — nhân nối tiếp) Ngân hàng yết giá: `EUR/USD = 1,0800 / 1,0850` và `USD/VND = 25.100 / 25.300`. Tính tỷ giá `EUR/VND` (Mua - Bán)?",
           "options": {
-            "D": "27.108 - 27.450,5",
-            "A": "27.450,5 - 27.108",
-            "B": "27.324 - 27.233,5",
-            "C": "23.133,6 - 23.425,9"
+            "A": "27.108 - 27.450,5",
+            "B": "27.450,5 - 27.108",
+            "C": "27.324 - 27.233,5",
+            "D": "23.133,6 - 23.425,9"
           },
-          "answer": "D",
+          "answer": "A",
           "explanation": "Khung phân số: `EUR/VND = (EUR/USD) × (USD/VND)`. NH mua EUR/VND (mua EUR, bán VND) → mua EUR ở EUR/USD (1,0800) × bán VND tức mua USD ở USD/VND (25.100) = 27.108. NH bán EUR/VND (bán EUR, mua VND) → 1,0850 × 25.300 = 27.450,5.",
           "optionReasons": {
-            "D": "Đúng: khi nhân 2 cặp nối tiếp cùng chiều tử–mẫu, Mua = Mua × Mua và Bán = Bán × Bán.",
-            "A": "Sai vì đặt Mua > Bán.",
-            "B": "Sai vì ghép chéo Mua × Bán cho phép nhân.",
-            "C": "Sai vì chia thay cho nhân."
+            "A": "Đúng: khi nhân 2 cặp nối tiếp cùng chiều tử–mẫu, Mua = Mua × Mua và Bán = Bán × Bán.",
+            "B": "Sai vì đặt Mua > Bán.",
+            "C": "Sai vì ghép chéo Mua × Bán cho phép nhân.",
+            "D": "Sai vì chia thay cho nhân."
           },
           "legalRef": "Buổi 4 — Vận dụng tỷ giá chéo phức hợp dạng tích."
         },
@@ -2267,16 +2196,16 @@ window.TTQT_QUIZ_DATA = {
           "isCore": false,
           "question": "(Bài tập ứng dụng thực tế) Một doanh nghiệp xuất khẩu Việt Nam vừa thu về 50.000 EUR và muốn bán toàn bộ để lấy VND. Ngân hàng niêm yết `EUR/USD = 1,1000 / 1,1050` và `USD/VND = 25.000 / 25.200`. Số tiền VND doanh nghiệp thực nhận là bao nhiêu?",
           "options": {
-            "A": "1.375.000.000 VND",
-            "B": "1.386.000.000 VND",
+            "B": "1.375.000.000 VND",
+            "A": "1.386.000.000 VND",
             "C": "1.392.300.000 VND",
             "D": "1.381.250.000 VND"
           },
-          "answer": "A",
+          "answer": "B",
           "explanation": "Doanh nghiệp bán EUR lấy VND tức là Ngân hàng MUA EUR, BÁN VND (tỷ giá mua `EUR/VND`). `EUR/VND_Mua = 1,1000 × 25.000 = 27.500` VND/EUR. Số VND nhận được = 50.000 × 27.500 = 1.375.000.000 VND.",
           "optionReasons": {
-            "A": "Đúng: áp dụng tỷ giá mua của NH (27.500 VND/EUR × 50.000 EUR = 1,375 tỷ).",
-            "B": "Sai: ghép nhầm 1,1000 × 25.200.",
+            "B": "Đúng: áp dụng tỷ giá mua của NH (27.500 VND/EUR × 50.000 EUR = 1,375 tỷ).",
+            "A": "Sai: ghép nhầm 1,1000 × 25.200.",
             "C": "Sai: dùng nhầm tỷ giá bán của NH (1,1050 × 25.200 = 27.846).",
             "D": "Sai: ghép nhầm 1,1050 × 25.000."
           },
@@ -2290,17 +2219,17 @@ window.TTQT_QUIZ_DATA = {
           "isCore": false,
           "question": "(Bài tập ứng dụng nhập khẩu) Doanh nghiệp Việt Nam cần mua 100.000 CHF để thanh toán tiền hàng nhập khẩu từ Thụy Sĩ. Ngân hàng yết `USD/CHF = 0,8800 / 0,8850` và `USD/VND = 25.000 / 25.200`. Số VND doanh nghiệp phải bỏ ra xấp xỉ bao nhiêu?",
           "options": {
-            "B": "2.863.636.364 VND",
+            "C": "2.863.636.364 VND",
             "A": "2.840.909.091 VND",
-            "C": "2.824.858.757 VND",
+            "B": "2.824.858.757 VND",
             "D": "2.847.457.627 VND"
           },
-          "answer": "B",
+          "answer": "C",
           "explanation": "Khách hàng cần mua CHF bằng VND ⇔ Ngân hàng BÁN CHF, MUA VND (tính tỷ giá BÁN `CHF/VND`). Ta có `CHF/VND = (USD/VND) ÷ (USD/CHF)`. Tỷ giá bán `CHF/VND = Bán(USD/VND) ÷ Mua(USD/CHF) = 25.200 ÷ 0,8800 = 28.636,3636...` VND/CHF. Nhân 100.000 CHF = 2.863.636.364 VND.",
           "optionReasons": {
-            "B": "Đúng: ngân hàng bán CHF cho khách (tức mua vào USD bằng VND rồi bán CHF? Cụ thể trên bảng USD/CHF: để bán CHF ra, NH phải dùng tỷ giá Mua USD/CHF = 0,8800) → 25.200/0,8800 × 100.000 ≈ 2.863.636.364 VND.",
+            "C": "Đúng: ngân hàng bán CHF cho khách (tức mua vào USD bằng VND rồi bán CHF? Cụ thể trên bảng USD/CHF: để bán CHF ra, NH phải dùng tỷ giá Mua USD/CHF = 0,8800) → 25.200/0,8800 × 100.000 ≈ 2.863.636.364 VND.",
             "A": "Sai: dùng nhầm 25.000 / 0,8800.",
-            "C": "Sai: đây là tỷ giá mua CHF/VND (25.000 / 0,8850), áp dụng nếu khách đi bán CHF.",
+            "B": "Sai: đây là tỷ giá mua CHF/VND (25.000 / 0,8850), áp dụng nếu khách đi bán CHF.",
             "D": "Sai: dùng nhầm 25.200 / 0,8850."
           },
           "legalRef": "Buổi 4 — Tính số tiền nội tệ khi nhập khẩu qua tỷ giá chéo."
@@ -2313,18 +2242,18 @@ window.TTQT_QUIZ_DATA = {
           "isCore": false,
           "question": "(Bẫy hành vi ngân hàng) Khi tính tỷ giá MUA của cặp `A/B` từ hai cặp đã cho là `C/A` và `C/B`, ngân hàng cần thực hiện hành vi nào trên thị trường và chọn tỷ giá nào?",
           "options": {
-            "C": "NH mua A và bán B; nên chọn Tỷ giá BÁN của C/A (vì NH bán C để mua A) và Tỷ giá MUA của C/B (vì NH mua C để bán B).",
+            "D": "NH mua A và bán B; nên chọn Tỷ giá BÁN của C/A (vì NH bán C để mua A) và Tỷ giá MUA của C/B (vì NH mua C để bán B).",
             "A": "NH mua A và bán B; nên chọn Tỷ giá MUA của C/A và Tỷ giá BÁN của C/B.",
             "B": "NH bán A và mua B; nên chọn Tỷ giá MUA của cả hai cặp.",
-            "D": "NH bán A và mua B; nên chọn Tỷ giá BÁN của cả hai cặp."
+            "C": "NH bán A và mua B; nên chọn Tỷ giá BÁN của cả hai cặp."
           },
-          "answer": "C",
+          "answer": "D",
           "explanation": "Mua `A/B` tức là NH MUA vào đồng A và BÁN ra đồng B. Trên cặp `C/A`, để MUA đồng đứng sau A, NH phải BÁN đồng đứng trước C → dùng `Bán(C/A)`. Trên cặp `C/B`, để BÁN đồng đứng sau B, NH phải MUA đồng đứng trước C → dùng `Mua(C/B)`. Khi đó `A/B_Mua = Mua(C/B) ÷ Bán(C/A)`.",
           "optionReasons": {
-            "C": "Đúng tuyệt đối logic giải bài tập cô dạy ở Buổi 4.",
+            "D": "Đúng tuyệt đối logic giải bài tập cô dạy ở Buổi 4.",
             "A": "Sai: đảo ngược vai trò tỷ giá của C/A và C/B.",
             "B": "Sai định nghĩa tỷ giá mua A/B.",
-            "D": "Sai định nghĩa và phép chọn tỷ giá."
+            "C": "Sai định nghĩa và phép chọn tỷ giá."
           },
           "legalRef": "Buổi 4 — Logic xác định tỷ giá mua/bán của cặp tỷ giá chéo."
         },
@@ -2336,18 +2265,18 @@ window.TTQT_QUIZ_DATA = {
           "isCore": false,
           "question": "Giả sử `USD/JPY = 150,20/50` và `USD/VND = 25.000/200`. Tính tỷ giá `JPY/VND` (Mua - Bán, làm tròn 2 chữ số thập phân)?",
           "options": {
-            "D": "166,11 - 167,78",
-            "A": "375,50 - 379,26",
-            "B": "167,78 - 166,11",
-            "C": "166,44 - 167,44"
+            "A": "166,11 - 167,78",
+            "B": "375,50 - 379,26",
+            "C": "167,78 - 166,11",
+            "D": "166,44 - 167,44"
           },
-          "answer": "D",
+          "answer": "A",
           "explanation": "`JPY/VND = (USD/VND) ÷ (USD/JPY)`. Tỷ giá mua JPY/VND = 25.000 ÷ 150,50 = 166,1129... ≈ 166,11. Tỷ giá bán JPY/VND = 25.200 ÷ 150,20 = 167,7762... ≈ 167,78.",
           "optionReasons": {
-            "D": "Đúng: 25.000/150,50 = 166,11 và 25.200/150,20 = 167,78.",
-            "A": "Sai phép toán.",
-            "B": "Sai thứ tự Mua > Bán.",
-            "C": "Sai: chia nhầm Mua/Mua và Bán/Bán."
+            "A": "Đúng: 25.000/150,50 = 166,11 và 25.200/150,20 = 167,78.",
+            "B": "Sai phép toán.",
+            "C": "Sai thứ tự Mua > Bán.",
+            "D": "Sai: chia nhầm Mua/Mua và Bán/Bán."
           },
           "legalRef": "Buổi 4 — Bài tập tỷ giá chéo phức hợp JPY/VND."
         },
@@ -2357,18 +2286,18 @@ window.TTQT_QUIZ_DATA = {
           "num": 31,
           "level": "hard",
           "isCore": false,
-          "question": "Tại sao một số tài liệu cũ ghi Việt Nam áp dụng biên độ tỷ giá trung tâm `±3%` trong khi bài giảng nhấn mạnh con số `±5%`?",
+          "question": "Vì sao nhiều tài liệu cũ ghi Việt Nam áp dụng biên độ tỷ giá trung tâm `±3%` trong khi quy định hiện hành là `±5%`?",
           "options": {
-            "A": "Do NHNN Việt Nam đã mở rộng biên độ giao dịch từ ±3% lên ±5% để linh hoạt thích ứng với biến động thị trường ngoại hối quốc tế.",
-            "B": "Do Việt Nam chuyển từ biểu diễn trực tiếp sang biểu diễn gián tiếp.",
+            "B": "Do NHNN Việt Nam đã mở rộng biên độ giao dịch từ ±3% lên ±5% để linh hoạt thích ứng với biến động thị trường ngoại hối quốc tế.",
+            "A": "Do Việt Nam chuyển từ biểu diễn trực tiếp sang biểu diễn gián tiếp.",
             "C": "Do tỷ giá ở Việt Nam đã chuyển sang chế độ cố định tuyệt đối 100%.",
             "D": "Do ±3% áp dụng cho doanh nghiệp tư nhân còn ±5% chỉ áp dụng cho cá nhân."
           },
-          "answer": "A",
+          "answer": "B",
           "explanation": "Cô lưu ý cập nhật thực tế ở Buổi 3 & Buổi 4: trước đây biên độ là ±3%, sau đó NHNN mở rộng lên ±5% quanh tỷ giá trung tâm (giúp giảm áp lực can thiệp cứng và bám sát thị trường hơn).",
           "optionReasons": {
-            "A": "Đúng lý do lịch sử thay đổi biên độ NHNN từ ±3% lên ±5%.",
-            "B": "Sai: VN vẫn niêm yết tỷ giá trực tiếp.",
+            "B": "Đúng lý do lịch sử thay đổi biên độ NHNN từ ±3% lên ±5%.",
+            "A": "Sai: VN vẫn niêm yết tỷ giá trực tiếp.",
             "C": "Sai: VN theo chế độ thả nổi có quản lý.",
             "D": "Sai: biên độ ±5% áp dụng cho tỷ giá giao ngay liên quan TCTD và thị trường chính thức."
           },
@@ -2382,17 +2311,17 @@ window.TTQT_QUIZ_DATA = {
           "isCore": false,
           "question": "(Bẫy đọc bảng rút gọn đa hàng) Một bảng yết giá ghi: `AUD/VND 16.495/80` và `CAD/VND 18.292/15`. Cách đọc đúng hai tỷ giá này là gì?",
           "options": {
-            "B": "AUD/VND: 16.495 - 16.580; CAD/VND: 18.292 - 18.315.",
+            "C": "AUD/VND: 16.495 - 16.580; CAD/VND: 18.292 - 18.315.",
             "A": "AUD/VND: 16.495 - 16.580; CAD/VND: 18.292 - 18.415.",
-            "C": "AUD/VND: 16.480 - 16.495; CAD/VND: 18.215 - 18.292.",
+            "B": "AUD/VND: 16.480 - 16.495; CAD/VND: 18.215 - 18.292.",
             "D": "AUD/VND: 16.495 - 16.480; CAD/VND: 18.292 - 18.215."
           },
-          "answer": "B",
+          "answer": "C",
           "explanation": "Áp dụng quy tắc điểm tỷ giá và Mua < Bán: ở `16.495/80`, vì `80 < 95` nên hàng trăm 4 tăng lên 5 → `16.580`. Ở `18.292/15`, vì `15 < 92` nên hàng trăm 2 tăng lên 3 → `18.315`.",
           "optionReasons": {
-            "B": "Đúng quy tắc tăng 1 đơn vị ở hàng liền trước điểm tỷ giá khi 2 số cuối nhỏ hơn.",
+            "C": "Đúng quy tắc tăng 1 đơn vị ở hàng liền trước điểm tỷ giá khi 2 số cuối nhỏ hơn.",
             "A": "Sai vì tăng hẳn 2 đơn vị hàng trăm ở cặp CAD/VND.",
-            "C": "Sai vì đảo vị trí Mua và Bán.",
+            "B": "Sai vì đảo vị trí Mua và Bán.",
             "D": "Sai vì vi phạm Mua < Bán."
           },
           "legalRef": "Buổi 3 — Quy tắc đọc điểm tỷ giá rút gọn."
@@ -2403,20 +2332,20 @@ window.TTQT_QUIZ_DATA = {
           "num": 33,
           "level": "medium",
           "isCore": false,
-          "question": "Trong mô hình giải thích các nhân tố tác động đến tỷ giá trên lớp, cô yêu cầu sinh viên quy về công cụ phân tích nào để tránh nhớ máy móc và dễ bị sai chiều?",
+          "question": "Khi phân tích chiều biến động của tỷ giá trực tiếp (như `USD/VND`) dưới tác động của các nhân tố kinh tế, công cụ phân tích nền tảng nào giúp xác định đúng hướng tăng hay giảm tỷ giá?",
           "options": {
-            "C": "Quy luật Cung – Cầu – Giá trong Kinh tế vi mô (coi ngoại tệ như hàng hóa và tỷ giá trực tiếp là giá của hàng hóa ngoại tệ đó).",
+            "D": "Quy luật Cung – Cầu – Giá trong Kinh tế vi mô (coi ngoại tệ như hàng hóa và tỷ giá trực tiếp là giá của hàng hóa ngoại tệ đó).",
             "A": "Công thức tính chiết khấu hối phiếu theo ULB 1930.",
             "B": "Bốn bộ quy tắc UCP 600, ISBP 821, eUCP 2.1, URR 725.",
-            "D": "Phương pháp ký hậu hối phiếu miễn truy đòi."
+            "C": "Phương pháp ký hậu hối phiếu miễn truy đòi."
           },
-          "answer": "C",
+          "answer": "D",
           "explanation": "Ở Buổi 3, cô hướng dẫn coi ngoại tệ là 'hàng hóa' và tỷ giá trực tiếp (USD/VND) là 'giá': cầu ngoại tệ tăng → giá (tỷ giá) tăng; cung ngoại tệ tăng → giá (tỷ giá) giảm.",
           "optionReasons": {
-            "C": "Đúng phương pháp tư duy vi mô cung–cầu–giá cô dạy ở Buổi 3.",
+            "D": "Đúng phương pháp tư duy vi mô cung–cầu–giá cô dạy ở Buổi 3.",
             "A": "Sai: thuộc Chương 4.",
             "B": "Sai: thuộc Chương 5 (L/C).",
-            "D": "Sai: thuộc Chương 4."
+            "C": "Sai: thuộc Chương 4."
           },
           "legalRef": "Buổi 3 — Phương pháp phân tích nhân tố tác động tỷ giá."
         },
@@ -2428,18 +2357,18 @@ window.TTQT_QUIZ_DATA = {
           "isCore": false,
           "question": "Ưu điểm nổi bật của chế độ tỷ giá THẢ NỔI CÓ QUẢN LÝ (điều tiết) so với hai chế độ tỷ giá cố định và thả nổi hoàn toàn là gì?",
           "options": {
-            "D": "Kết hợp được tính linh hoạt phản ánh cung cầu thị trường nhưng vẫn giữ được biên độ ổn định nhờ sự can thiệp của Chính phủ/NHTW khi biến động quá mức.",
-            "A": "Không bao giờ phát sinh rủi ro tỷ giá cho các doanh nghiệp XNK.",
-            "B": "Loại bỏ hoàn toàn mọi biến động tỷ giá trên thị trường quốc tế về bằng 0.",
-            "C": "Ngân hàng Trung ương không cần dự trữ ngoại hối cũng như không cần công cụ chính sách tiền tệ."
+            "A": "Kết hợp được tính linh hoạt phản ánh cung cầu thị trường nhưng vẫn giữ được biên độ ổn định nhờ sự can thiệp của Chính phủ/NHTW khi biến động quá mức.",
+            "B": "Không bao giờ phát sinh rủi ro tỷ giá cho các doanh nghiệp XNK.",
+            "C": "Loại bỏ hoàn toàn mọi biến động tỷ giá trên thị trường quốc tế về bằng 0.",
+            "D": "Ngân hàng Trung ương không cần dự trữ ngoại hối cũng như không cần công cụ chính sách tiền tệ."
           },
-          "answer": "D",
+          "answer": "A",
           "explanation": "Chế độ thả nổi có quản lý khắc phục nhược điểm của cả hai thái cực: vừa linh hoạt theo thị trường, vừa tránh cú sốc biến động thái quá gây rủi ro vĩ mô và XNK nhờ can thiệp trực tiếp (mua/bán ngoại tệ) hoặc gián tiếp (lãi suất, OMO, DTBB) của NHTW.",
           "optionReasons": {
-            "D": "Đúng bản chất dung hòa của chế độ tỷ giá thả nổi có điều tiết.",
-            "A": "Sai: biến động trong biên độ vẫn tạo ra rủi ro tỷ giá nhất định.",
-            "B": "Sai: tỷ giá vẫn dao động trong biên độ cho phép.",
-            "C": "Sai: NHTW vẫn cần dự trữ ngoại hối và các công cụ chính sách tiền tệ để điều tiết."
+            "A": "Đúng bản chất dung hòa của chế độ tỷ giá thả nổi có điều tiết.",
+            "B": "Sai: biến động trong biên độ vẫn tạo ra rủi ro tỷ giá nhất định.",
+            "C": "Sai: tỷ giá vẫn dao động trong biên độ cho phép.",
+            "D": "Sai: NHTW vẫn cần dự trữ ngoại hối và các công cụ chính sách tiền tệ để điều tiết."
           },
           "legalRef": "Buổi 3 — So sánh 3 chế độ tỷ giá."
         },
@@ -2451,16 +2380,16 @@ window.TTQT_QUIZ_DATA = {
           "isCore": true,
           "question": "Khi đề bài cho Tỷ giá giao ngay (Spot) và Điểm kỳ hạn (Swap points: Điểm mua / Điểm bán), quy tắc chuẩn để tính Tỷ giá kỳ hạn (Forward) là gì?",
           "options": {
-            "A": "Nếu Điểm mua < Điểm bán (tăng dần) thì CỘNG điểm kỳ hạn vào tỷ giá giao ngay; nếu Điểm mua > Điểm bán (giảm dần) thì TRỪ đi.",
-            "B": "Luôn luôn CỘNG điểm kỳ hạn vào tỷ giá giao ngay trong mọi trường hợp.",
+            "B": "Nếu Điểm mua < Điểm bán (tăng dần) thì CỘNG điểm kỳ hạn vào tỷ giá giao ngay; nếu Điểm mua > Điểm bán (giảm dần) thì TRỪ đi.",
+            "A": "Luôn luôn CỘNG điểm kỳ hạn vào tỷ giá giao ngay trong mọi trường hợp.",
             "C": "Nếu Điểm mua < Điểm bán thì TRỪ đi; nếu Điểm mua > Điểm bán thì CỘNG vào.",
             "D": "Chỉ lấy trung bình cộng của điểm mua và điểm bán rồi nhân với tỷ giá giao ngay."
           },
-          "answer": "A",
+          "answer": "B",
           "explanation": "Để đảm bảo nguyên tắc bất biến Forward Bid < Forward Ask (chênh lệch mua-bán kỳ hạn rộng hơn giao ngay): khi Điểm mua < Điểm bán (đồng yết giá lãi suất thấp hơn đồng định giá → thặng dư kỳ hạn) ta CỘNG vào Spot; ngược lại khi Điểm mua > Điểm bán (chiết khấu kỳ hạn) ta TRỪ ra khỏi Spot.",
           "optionReasons": {
-            "A": "Đúng quy tắc chuẩn ('nhỏ trước lớn sau thì cộng, lớn trước nhỏ sau thì trừ').",
-            "B": "Sai: nếu điểm mua > điểm bán mà cộng vào sẽ làm Tỷ giá mua > Tỷ giá bán (vô lý).",
+            "B": "Đúng quy tắc chuẩn ('nhỏ trước lớn sau thì cộng, lớn trước nhỏ sau thì trừ').",
+            "A": "Sai: nếu điểm mua > điểm bán mà cộng vào sẽ làm Tỷ giá mua > Tỷ giá bán (vô lý).",
             "C": "Sai: làm đảo ngược quy tắc khiến chênh lệch mua–bán kỳ hạn bị thu hẹp hoặc âm.",
             "D": "Sai: không dùng phép nhân hay trung bình cộng đối với Swap points."
           },
@@ -2474,17 +2403,17 @@ window.TTQT_QUIZ_DATA = {
           "isCore": true,
           "question": "(Bài tập Tỷ giá kỳ hạn theo lãi suất — Giáo trình Trần Hoàng Ngân) Cho Tỷ giá giao ngay USD/VND = 25.000 / 25.100; lãi suất thị trường USD là 4% – 5%/năm; VND là 7% – 8%/năm (cơ sở năm 360 ngày). Tỷ giá kỳ hạn 90 ngày (Forward Bid / Ask) của cặp USD/VND xấp xỉ bao nhiêu?",
           "options": {
-            "B": "25.123 / 25.349 VND/USD.",
+            "C": "25.123 / 25.349 VND/USD.",
             "A": "24.877 / 24.854 VND/USD.",
-            "C": "25.349 / 25.123 VND/USD.",
+            "B": "25.349 / 25.123 VND/USD.",
             "D": "25.188 / 25.288 VND/USD."
           },
-          "answer": "B",
+          "answer": "C",
           "explanation": "Áp dụng công thức ngang bằng lãi suất có biên độ (cơ sở 90/360 = 0,25 năm): F_Bid = 25.000 × (1 + 7%×0,25) / (1 + 5%×0,25) = 25.000 × 1,0175 / 1,0125 ≈ 25.123,46; F_Ask = 25.100 × (1 + 8%×0,25) / (1 + 4%×0,25) = 25.100 × 1,0200 / 1,0100 ≈ 25.348,51. Kết quả: 25.123 / 25.349 VND/USD.",
           "optionReasons": {
-            "B": "Đúng: F_Bid dùng lãi suất gửi VND (7%) và vay USD (5%); F_Ask dùng lãi suất vay VND (8%) và gửi USD (4%).",
+            "C": "Đúng: F_Bid dùng lãi suất gửi VND (7%) và vay USD (5%); F_Ask dùng lãi suất vay VND (8%) và gửi USD (4%).",
             "A": "Sai: đã đặt ngược lãi suất USD và VND lên tử–mẫu.",
-            "C": "Sai: bị ngược chiều Bid > Ask (25.349 > 25.123).",
+            "B": "Sai: bị ngược chiều Bid > Ask (25.349 > 25.123).",
             "D": "Sai: nhầm công thức bình quân cộng hoặc sai kỳ hạn 90/360."
           },
           "legalRef": "Giáo trình TTQT Trần Hoàng Ngân (Ch.4: Định giá tỷ giá kỳ hạn theo chênh lệch lãi suất)."
@@ -2497,18 +2426,18 @@ window.TTQT_QUIZ_DATA = {
           "isCore": false,
           "question": "(Bài tập điểm kỳ hạn Swap points) Ngân hàng niêm yết tỷ giá giao ngay EUR/USD = 1,0820 / 1,0850 và điểm kỳ hạn 3 tháng là 45 / 30 (pips). Tỷ giá kỳ hạn 3 tháng (Mua – Bán) bằng bao nhiêu?",
           "options": {
-            "C": "1,0775 / 1,0820 USD/EUR.",
+            "D": "1,0775 / 1,0820 USD/EUR.",
             "A": "1,0865 / 1,0880 USD/EUR.",
             "B": "1,0790 / 1,0805 USD/EUR.",
-            "D": "1,0820 / 1,0850 USD/EUR."
+            "C": "1,0820 / 1,0850 USD/EUR."
           },
-          "answer": "C",
+          "answer": "D",
           "explanation": "Điểm kỳ hạn 45 / 30 có Điểm mua (45) > Điểm bán (30) → đồng yết giá EUR đang ở trạng thái chiết khấu kỳ hạn, phải TRỪ vào Spot: F_Bid = 1,0820 − 0,0045 = 1,0775; F_Ask = 1,0850 − 0,0030 = 1,0820 (thỏa mãn F_Bid < F_Ask và spread rộng hơn Spot).",
           "optionReasons": {
-            "C": "Đúng phép trừ 0,0045 ở chiều mua và 0,0030 ở chiều bán.",
+            "D": "Đúng phép trừ 0,0045 ở chiều mua và 0,0030 ở chiều bán.",
             "A": "Sai: đây là kết quả nếu cộng nhầm dù 45 > 30 (chưa nói nếu cộng 1,0865 < 1,0880 sẽ bị hẹp spread).",
             "B": "Sai: đảo ngược 30 và 45 khi trừ (1,0820−0,0030 và 1,0850−0,0045).",
-            "D": "Sai: không tính điểm kỳ hạn."
+            "C": "Sai: không tính điểm kỳ hạn."
           },
           "legalRef": "Giáo trình TTQT Trần Hoàng Ngân — Quy tắc tính Tỷ giá kỳ hạn từ Swap points."
         },
@@ -2520,18 +2449,18 @@ window.TTQT_QUIZ_DATA = {
           "isCore": false,
           "question": "Trong quản lý rủi ro tỷ giá doanh nghiệp, 'Rủi ro tỷ giá giao dịch' (Transaction Exposure) phát sinh trong tình huống nào?",
           "options": {
-            "D": "Doanh nghiệp đã ký hợp đồng mua bán hàng hóa bằng ngoại tệ trả chậm trong tương lai và chịu tác động khi tỷ giá thay đổi đến ngày thanh toán.",
-            "A": "Doanh nghiệp chỉ bán hàng thu bằng nội tệ VND cho khách hàng nội địa tại TP.HCM.",
-            "B": "Ngân hàng bị mất điện hệ thống thanh toán bù trừ nội địa trong 1 giờ.",
-            "C": "Hàng hóa bị hư hỏng vật lý do bão khi tàu đang chạy trên biển."
+            "A": "Doanh nghiệp đã ký hợp đồng mua bán hàng hóa bằng ngoại tệ trả chậm trong tương lai và chịu tác động khi tỷ giá thay đổi đến ngày thanh toán.",
+            "B": "Doanh nghiệp chỉ bán hàng thu bằng nội tệ VND cho khách hàng nội địa tại TP.HCM.",
+            "C": "Ngân hàng bị mất điện hệ thống thanh toán bù trừ nội địa trong 1 giờ.",
+            "D": "Hàng hóa bị hư hỏng vật lý do bão khi tàu đang chạy trên biển."
           },
-          "answer": "D",
+          "answer": "A",
           "explanation": "Rủi ro giao dịch (Transaction Exposure) phát sinh khi dòng tiền ngoại tệ phải thu/phải trả đã được cam kết theo hợp đồng trước đó nhưng chưa đến hạn thanh toán, nên giá trị quy đổi ra nội tệ bị biến động theo tỷ giá giao ngay lúc thanh toán.",
           "optionReasons": {
-            "D": "Đúng bản chất Transaction Exposure đối với các khoản phải thu/phải trả ngoại tệ.",
-            "A": "Sai: giao dịch nội tệ hoàn toàn không phát sinh rủi ro tỷ giá.",
-            "B": "Sai: đây là rủi ro hoạt động/hệ thống.",
-            "C": "Sai: đây là rủi ro tổn thất hàng hóa trong vận tải."
+            "A": "Đúng bản chất Transaction Exposure đối với các khoản phải thu/phải trả ngoại tệ.",
+            "B": "Sai: giao dịch nội tệ hoàn toàn không phát sinh rủi ro tỷ giá.",
+            "C": "Sai: đây là rủi ro hoạt động/hệ thống.",
+            "D": "Sai: đây là rủi ro tổn thất hàng hóa trong vận tải."
           },
           "legalRef": "Giáo trình TTQT Trần Hoàng Ngân (Ch.8: Quản lý rủi ro tỷ giá)."
         },
@@ -2543,16 +2472,16 @@ window.TTQT_QUIZ_DATA = {
           "isCore": false,
           "question": "Theo lý thuyết Ngang bằng lãi suất có phòng ngừa (CIP), khi lãi suất của đồng tiền YẾT GIÁ cao hơn lãi suất của đồng tiền ĐỊNH GIÁ, trên thị trường kỳ hạn đồng tiền yết giá sẽ thể hiện như thế nào?",
           "options": {
-            "A": "Có điểm kỳ hạn chiết khấu (Forward Discount) — tỷ giá kỳ hạn thấp hơn tỷ giá giao ngay.",
-            "B": "Tỷ giá kỳ hạn luôn luôn bằng đúng tỷ giá giao ngay.",
+            "B": "Có điểm kỳ hạn chiết khấu (Forward Discount) — tỷ giá kỳ hạn thấp hơn tỷ giá giao ngay.",
+            "A": "Tỷ giá kỳ hạn luôn luôn bằng đúng tỷ giá giao ngay.",
             "C": "Ngân hàng cấm niêm yết giao dịch kỳ hạn đối với đồng tiền đó.",
             "D": "Có điểm kỳ hạn thặng dư (Forward Premium) — tỷ giá kỳ hạn cao hơn tỷ giá giao ngay."
           },
-          "answer": "A",
+          "answer": "B",
           "explanation": "Theo CIP, đồng tiền có lãi suất cao hơn sẽ bị chiết khấu trên thị trường kỳ hạn (Forward < Spot) để triệt tiêu cơ hội kinh doanh chênh lệch lãi suất không rủi ro (Arbitrage). Ngược lại, đồng tiền lãi suất thấp hơn có thặng dư kỳ hạn (Forward > Spot).",
           "optionReasons": {
-            "A": "Đúng nguyên lý CIP: đồng tiền lãi suất cao hơn thì giảm giá ở kỳ hạn (điểm kỳ hạn âm).",
-            "B": "Sai: chỉ bằng nhau khi lãi suất hai đồng tiền bằng nhau.",
+            "B": "Đúng nguyên lý CIP: đồng tiền lãi suất cao hơn thì giảm giá ở kỳ hạn (điểm kỳ hạn âm).",
+            "A": "Sai: chỉ bằng nhau khi lãi suất hai đồng tiền bằng nhau.",
             "C": "Sai: đây là trạng thái bình thường của thị trường kỳ hạn.",
             "D": "Sai: thặng dư kỳ hạn xảy ra khi lãi suất đồng yết giá THẤP hơn đồng định giá."
           },
@@ -2563,17 +2492,17 @@ window.TTQT_QUIZ_DATA = {
           "chapter": 2,
           "question": "Tỷ giá trung tâm hàng ngày do Ngân hàng Nhà nước Việt Nam (NHNN) công bố được tính toán tham chiếu từ tỷ giá bình quân liên ngân hàng kết hợp với diễn biến rổ bao nhiêu đồng tiền chủ chốt và đối chiếu cơ chế điều hành nào ở Trung Quốc / Ả Rập Saudi?",
           "options": {
-            "B": "Rổ 8 đồng tiền (USD, EUR, CNY, JPY, KRW, TWD, THB, SGD); Trung Quốc điều tiết ±2% quanh rổ CFETS, còn Ả Rập Saudi neo cố định 1 USD = 3,75 SAR.",
+            "C": "Rổ 8 đồng tiền (USD, EUR, CNY, JPY, KRW, TWD, THB, SGD); Trung Quốc điều tiết ±2% quanh rổ CFETS, còn Ả Rập Saudi neo cố định 1 USD = 3,75 SAR.",
             "A": "Rổ 2 đồng tiền (chỉ USD và LAK); cả Trung Quốc lẫn Ả Rập Saudi đều thả nổi tự do 100%.",
-            "C": "Rổ 20 đồng tiền ảo; Việt Nam neo cố định tuyệt đối 1 USD = 20.000 VND.",
+            "B": "Rổ 20 đồng tiền ảo; Việt Nam neo cố định tuyệt đối 1 USD = 20.000 VND.",
             "D": "Không tham chiếu bất kỳ rổ tiền tệ nào; chỉ tính bằng giá vàng miếng trong nước."
           },
-          "answer": "B",
+          "answer": "C",
           "explanation": "Theo cập nhật Chương 2 (Chính sách tỷ giá trung tâm VN & đối chiếu quốc tế): NHNN VN tham chiếu bình quân gia quyền rổ 8 đồng tiền (USD, EUR, CNY, JPY, KRW, TWD, THB, SGD) kết hợp cân đối vĩ mô; đối chiếu quốc tế có Trung Quốc (PBOC ±2% quanh rổ CFETS) và Ả Rập Saudi (neo cứng 1 USD = 3,75 SAR).",
           "optionReasons": {
-            "B": "ĐÚNG: Chính xác số lượng rổ 8 đồng tiền của VN và cơ chế của Trung Quốc, Ả Rập Saudi.",
+            "C": "ĐÚNG: Chính xác số lượng rổ 8 đồng tiền của VN và cơ chế của Trung Quốc, Ả Rập Saudi.",
             "A": "SAI: Rổ tham chiếu của VN gồm 8 đồng tiền thương mại-đầu tư lớn nhất, không phải 2 đồng tiền có LAK.",
-            "C": "SAI: Tiền ảo không nằm trong rổ tỷ giá trung tâm và VN áp dụng thả nổi có quản lý (±5%), không neo cứng.",
+            "B": "SAI: Tiền ảo không nằm trong rổ tỷ giá trung tâm và VN áp dụng thả nổi có quản lý (±5%), không neo cứng.",
             "D": "SAI: Tỷ giá trung tâm không tính theo giá vàng miếng nội địa."
           },
           "legalRef": "Buổi 3 & Buổi 4 — Chính sách Tỷ giá trung tâm NHNN VN & Đối chiếu quốc tế",
@@ -2586,18 +2515,18 @@ window.TTQT_QUIZ_DATA = {
           "chapter": 2,
           "question": "Khi Ngân hàng Trung ương (NHTW) thực hiện chính sách 'tỷ giá thả nổi có quản lý' và can thiệp mạnh tay trên thị trường để giữ tỷ giá trong vùng mục tiêu, NHTW thường phải đối mặt với 3 rủi ro lớn nào?",
           "options": {
-            "C": "Rủi ro lỗ tài chính (do mua cao bán thấp ngược dòng thị trường), suy giảm/cạn kiệt dự trữ ngoại hối, và phản ứng phụ làm biến động lãi suất – thanh khoản nội tệ – lạm phát.",
+            "D": "Rủi ro lỗ tài chính (do mua cao bán thấp ngược dòng thị trường), suy giảm/cạn kiệt dự trữ ngoại hối, và phản ứng phụ làm biến động lãi suất – thanh khoản nội tệ – lạm phát.",
             "A": "Làm tỷ giá chợ đen giảm xuống bằng 0 và triệt tiêu hoàn toàn nhu cầu nhập khẩu.",
             "B": "Rủi ro bị cấm vận ngay lập tức bởi ICC, mất quyền in tiền xu và không thể thu thuế XNK.",
-            "D": "Chỉ phát sinh duy nhất chi phí in bảng tỷ giá giấy tại các chi nhánh ngân hàng."
+            "C": "Chỉ phát sinh duy nhất chi phí in bảng tỷ giá giấy tại các chi nhánh ngân hàng."
           },
-          "answer": "C",
+          "answer": "D",
           "explanation": "Trong bài giảng Chương 2 về can thiệp tỷ giá có điều tiết, NHTW đối mặt 3 rủi ro cốt lõi: (1) Lỗ tài chính khi buộc bán ngoại tệ giá thấp để kìm tỷ giá; (2) Suy giảm dự trữ ngoại hối quốc gia nếu cung ứng ngoại tệ kéo dài; (3) Phản ứng phụ tiền tệ (hút/bơm VND khi mua/bán ngoại tệ gây sốc thanh khoản, lãi suất và áp lực lạm phát).",
           "optionReasons": {
-            "C": "ĐÚNG: Bao quát chính xác 3 nhóm rủi ro can thiệp tỷ giá của NHTW.",
+            "D": "ĐÚNG: Bao quát chính xác 3 nhóm rủi ro can thiệp tỷ giá của NHTW.",
             "A": "SAI: Khi NHTW giữ tỷ giá chính thức thấp giả tạo, cầu ngoại tệ tăng còn có thể đẩy giá chợ đen tăng cao hơn.",
             "B": "SAI: NHTW có thẩm quyền điều hành tiền tệ hợp pháp, không bị ICC cấm vận.",
-            "D": "SAI: Chi phí tài chính và rủi ro vĩ mô nằm ở dự trữ ngoại hối và thanh khoản, không phải in bảng giấy."
+            "C": "SAI: Chi phí tài chính và rủi ro vĩ mô nằm ở dự trữ ngoại hối và thanh khoản, không phải in bảng giấy."
           },
           "legalRef": "Buổi 3 & Buổi 4 — 3 rủi ro của NHTW khi can thiệp tỷ giá",
           "level": "hard",
@@ -2609,18 +2538,18 @@ window.TTQT_QUIZ_DATA = {
           "chapter": 2,
           "question": "Trong 4 tiêu thức phân loại tỷ giá hối đoái của Chương 2, sự khác biệt giữa 'Tỷ giá danh nghĩa' (Nominal Exchange Rate) và 'Tỷ giá thực tế' (Real Exchange Rate) là gì?",
           "options": {
-            "D": "Tỷ giá danh nghĩa là tỷ giá niêm yết thuần túy giữa hai đồng tiền trên thị trường; còn Tỷ giá thực tế đã được điều chỉnh theo chênh lệch mức giá/lạm phát để phản ánh sức mua và sức cạnh tranh thực sự.",
-            "A": "Tỷ giá danh nghĩa chỉ dùng ở chợ đen; Tỷ giá thực tế là tỷ giá do các tiệm vàng tự quy định.",
-            "B": "Tỷ giá danh nghĩa tính bằng tiền mặt; Tỷ giá thực tế chỉ dùng cho hợp đồng tương lai Futures.",
-            "C": "Hai khái niệm hoàn toàn giống nhau và không bao giờ chênh lệch dù lạm phát tăng cao."
+            "A": "Tỷ giá danh nghĩa là tỷ giá niêm yết thuần túy giữa hai đồng tiền trên thị trường; còn Tỷ giá thực tế đã được điều chỉnh theo chênh lệch mức giá/lạm phát để phản ánh sức mua và sức cạnh tranh thực sự.",
+            "B": "Tỷ giá danh nghĩa chỉ dùng ở chợ đen; Tỷ giá thực tế là tỷ giá do các tiệm vàng tự quy định.",
+            "C": "Tỷ giá danh nghĩa tính bằng tiền mặt; Tỷ giá thực tế chỉ dùng cho hợp đồng tương lai Futures.",
+            "D": "Hai khái niệm hoàn toàn giống nhau và không bao giờ chênh lệch dù lạm phát tăng cao."
           },
-          "answer": "D",
+          "answer": "A",
           "explanation": "Theo tiêu thức bản chất kinh tế trong Chương 2: Tỷ giá danh nghĩa (NER) là mức giá chuyển đổi trực tiếp giữa hai đồng tiền; Tỷ giá thực tế (RER = NER × P*/P) điều chỉnh thêm chênh lệch rổ giá cả/lạm phát giữa hai nước để đo lường sức cạnh tranh hàng hóa thực chất.",
           "optionReasons": {
-            "D": "ĐÚNG: Nêu chuẩn xác ranh giới giữa tỷ giá danh nghĩa và tỷ giá thực tế đã điều chỉnh lạm phát/sức mua.",
-            "A": "SAI: Phân loại theo quản lý thị trường mới có tỷ giá chính thức vs chợ đen.",
-            "B": "SAI: Tiền mặt vs chuyển khoản là phân loại theo phương thức thanh toán, còn Futures thuộc nghiệp vụ kinh doanh.",
-            "C": "SAI: Khi lạm phát hai nước khác nhau, tỷ giá thực tế và danh nghĩa phân kỳ rõ rệt."
+            "A": "ĐÚNG: Nêu chuẩn xác ranh giới giữa tỷ giá danh nghĩa và tỷ giá thực tế đã điều chỉnh lạm phát/sức mua.",
+            "B": "SAI: Phân loại theo quản lý thị trường mới có tỷ giá chính thức vs chợ đen.",
+            "C": "SAI: Tiền mặt vs chuyển khoản là phân loại theo phương thức thanh toán, còn Futures thuộc nghiệp vụ kinh doanh.",
+            "D": "SAI: Khi lạm phát hai nước khác nhau, tỷ giá thực tế và danh nghĩa phân kỳ rõ rệt."
           },
           "legalRef": "Buổi 3 — Phân loại tỷ giá theo bản chất kinh tế",
           "level": "medium",
@@ -2640,18 +2569,18 @@ window.TTQT_QUIZ_DATA = {
           "num": 1,
           "level": "easy",
           "isCore": true,
-          "question": "Theo nghĩa rộng của bài giảng Chương 3, khái niệm 'Ngoại hối' bao gồm 4 nhóm tài sản nào?",
+          "question": "Theo nghĩa rộng, khái niệm 'Ngoại hối' bao gồm 4 nhóm tài sản nào?",
           "options": {
-            "A": "Ngoại tệ; nội tệ do người không cư trú nắm giữ; vàng tiền tệ theo chuẩn quốc tế; và các giấy tờ có giá ghi bằng ngoại tệ (hối phiếu, séc...).",
-            "B": "Chỉ gồm duy nhất tiền giấy ngoại tệ (USD, EUR) lưu thông tại quầy thu đổi.",
+            "B": "Ngoại tệ; nội tệ do người không cư trú nắm giữ; vàng tiền tệ theo chuẩn quốc tế; và các giấy tờ có giá ghi bằng ngoại tệ (hối phiếu, séc...).",
+            "A": "Chỉ gồm duy nhất tiền giấy ngoại tệ (USD, EUR) lưu thông tại quầy thu đổi.",
             "C": "Bất động sản, nhà xưởng và hàng tồn kho trong nước tính bằng VND.",
             "D": "Mọi tài sản cá nhân của công dân cư trú gửi tiết kiệm bằng VND."
           },
-          "answer": "A",
+          "answer": "B",
           "explanation": "Ngoại hối theo nghĩa rộng gồm 4 nhóm trên; còn theo nghĩa thực tế trên thị trường thường nói đến ngoại tệ (đồng tiền của quốc gia khác).",
           "optionReasons": {
-            "A": "Đúng 4 thành phần cấu thành ngoại hối theo nghĩa rộng cô giảng ở Buổi 5.",
-            "B": "Sai: tiền giấy ngoại tệ chỉ là một phần trong khái niệm ngoại hối.",
+            "B": "Đúng 4 thành phần cấu thành ngoại hối theo nghĩa rộng cô giảng ở Buổi 5.",
+            "A": "Sai: tiền giấy ngoại tệ chỉ là một phần trong khái niệm ngoại hối.",
             "C": "Sai: bất động sản nội địa không phải phương tiện tiền tệ ngoại hối.",
             "D": "Sai: tiền gửi VND của người cư trú là nội tệ, không phải ngoại hối."
           },
@@ -2665,17 +2594,17 @@ window.TTQT_QUIZ_DATA = {
           "isCore": true,
           "question": "Theo nghĩa thực tế, 'Thị trường ngoại hối' (Forex) chủ yếu là thị trường nào và giao dịch giữa các ngân hàng chiếm khoảng bao nhiêu phần trăm khối lượng toàn cầu?",
           "options": {
-            "B": "Thị trường liên ngân hàng (Interbank); giao dịch giữa các ngân hàng chiếm khoảng 85%, ngoài ngân hàng khoảng 15%.",
+            "C": "Thị trường liên ngân hàng (Interbank); giao dịch giữa các ngân hàng chiếm khoảng 85%, ngoài ngân hàng khoảng 15%.",
             "A": "Thị trường bán lẻ tại các tiệm vàng; chiếm khoảng 90%.",
-            "C": "Sở giao dịch chứng khoán tập trung; giao dịch giữa cá nhân chiếm 95%.",
+            "B": "Sở giao dịch chứng khoán tập trung; giao dịch giữa cá nhân chiếm 95%.",
             "D": "Chợ đen tự do; giao dịch tiền mặt chiếm 80%."
           },
-          "answer": "B",
+          "answer": "C",
           "explanation": "Cô giảng rõ ở Buổi 5: trên thực tế Forex vận hành chủ yếu qua hệ thống liên ngân hàng (~85% khối lượng); giao dịch ngoài ngân hàng được pháp luật cho phép chỉ chiếm ~15%.",
           "optionReasons": {
-            "B": "Đúng số liệu và bản chất liên ngân hàng cô dạy ở Buổi 5.",
+            "C": "Đúng số liệu và bản chất liên ngân hàng cô dạy ở Buổi 5.",
             "A": "Sai: tiệm vàng không phải trung tâm của thị trường Forex toàn cầu.",
-            "C": "Sai: sở giao dịch chứng khoán là nơi giao dịch cổ phiếu/trái phiếu/phái sinh niêm yết.",
+            "B": "Sai: sở giao dịch chứng khoán là nơi giao dịch cổ phiếu/trái phiếu/phái sinh niêm yết.",
             "D": "Sai: chợ đen thuộc thị trường phi chính thức quy mô nhỏ."
           },
           "legalRef": "Buổi 5 — Bản chất liên ngân hàng của thị trường Forex."
@@ -2688,18 +2617,18 @@ window.TTQT_QUIZ_DATA = {
           "isCore": false,
           "question": "Vì sao Thị trường ngoại hối thường được ví là 'thị trường không ngủ' (hoạt động 24/24 giờ mỗi ngày)?",
           "options": {
-            "C": "Vì nối tiếp liên tục theo múi giờ giữa các trung tâm tài chính châu Á, châu Âu và châu Mỹ thông qua kết nối mạng không phụ thuộc mặt bằng vật lý cố định.",
+            "D": "Vì nối tiếp liên tục theo múi giờ giữa các trung tâm tài chính châu Á, châu Âu và châu Mỹ thông qua kết nối mạng không phụ thuộc mặt bằng vật lý cố định.",
             "A": "Vì toàn thế giới nằm trên cùng một múi giờ thống nhất.",
             "B": "Vì chỉ giao dịch bằng tiền mặt tại các quầy sân bay mở xuyên đêm.",
-            "D": "Vì chỉ có duy nhất một sở giao dịch vật lý ở New York mở cửa suốt 24 giờ."
+            "C": "Vì chỉ có duy nhất một sở giao dịch vật lý ở New York mở cửa suốt 24 giờ."
           },
-          "answer": "C",
+          "answer": "D",
           "explanation": "Thị trường Forex là thị trường không gian toàn cầu: khi thị trường châu Á đóng cửa thì châu Âu mở cửa, tiếp nối sang châu Mỹ giúp giao dịch diễn ra liên tục 24/24.",
           "optionReasons": {
-            "C": "Đúng đặc điểm 1 & 2 của thị trường ngoại hối cô giảng ở Buổi 5.",
+            "D": "Đúng đặc điểm 1 & 2 của thị trường ngoại hối cô giảng ở Buổi 5.",
             "A": "Sai: chính nhờ chênh lệch múi giờ Á–Âu–Mỹ mới tạo ra chu kỳ liên tục 24/24.",
             "B": "Sai: quầy sân bay chỉ phục vụ bán lẻ nhỏ cho khách du lịch.",
-            "D": "Sai: Forex là thị trường không gian không gắn với 1 mặt bằng vật lý duy nhất."
+            "C": "Sai: Forex là thị trường không gian không gắn với 1 mặt bằng vật lý duy nhất."
           },
           "legalRef": "Buổi 5 — 8 đặc điểm của thị trường ngoại hối."
         },
@@ -2711,18 +2640,18 @@ window.TTQT_QUIZ_DATA = {
           "isCore": false,
           "question": "Đồng tiền nào được sử dụng nhiều nhất trên thị trường ngoại hối toàn cầu nhờ quy mô kinh tế, khả năng chuyển đổi và thanh khoản cao?",
           "options": {
-            "D": "Đô la Mỹ (USD)",
-            "A": "Đồng Kip Lào (LAK)",
-            "B": "Việt Nam đồng (VND)",
-            "C": "Đồng Riel Campuchia (KHR)"
+            "A": "Đô la Mỹ (USD)",
+            "B": "Đồng Kip Lào (LAK)",
+            "C": "Việt Nam đồng (VND)",
+            "D": "Đồng Riel Campuchia (KHR)"
           },
-          "answer": "D",
+          "answer": "A",
           "explanation": "Đặc điểm thứ 6 của Forex: USD vẫn là đồng tiền được sử dụng phổ biến nhất toàn cầu (dù hiện nay chia sẻ một phần tỷ trọng với EUR, CNY, JPY...).",
           "optionReasons": {
-            "D": "Đúng: USD giữ vị trí trung tâm thanh khoản trên Forex.",
-            "A": "Sai: đồng tiền không có tính chuyển đổi quốc tế rộng.",
-            "B": "Sai: VND chỉ lưu hành chủ yếu nội địa.",
-            "C": "Sai: đồng tiền khu vực quy mô nhỏ."
+            "A": "Đúng: USD giữ vị trí trung tâm thanh khoản trên Forex.",
+            "B": "Sai: đồng tiền không có tính chuyển đổi quốc tế rộng.",
+            "C": "Sai: VND chỉ lưu hành chủ yếu nội địa.",
+            "D": "Sai: đồng tiền khu vực quy mô nhỏ."
           },
           "legalRef": "Buổi 5 — Đặc điểm thứ 6 của thị trường Forex."
         },
@@ -2734,16 +2663,16 @@ window.TTQT_QUIZ_DATA = {
           "isCore": true,
           "question": "Trong 5 nghiệp vụ trên thị trường ngoại hối, đâu là nghiệp vụ SƠ CẤP duy nhất (thực hiện chuyển đổi ngay theo tỷ giá thị trường hiện tại), còn 4 nghiệp vụ kia là phái sinh?",
           "options": {
-            "A": "Giao dịch giao ngay (Spot)",
-            "B": "Giao dịch hoán đổi (Swap)",
+            "B": "Giao dịch giao ngay (Spot)",
+            "A": "Giao dịch hoán đổi (Swap)",
             "C": "Giao dịch quyền chọn (Option)",
             "D": "Giao dịch kỳ hạn (Forward)"
           },
-          "answer": "A",
+          "answer": "B",
           "explanation": "5 nghiệp vụ Forex gồm: 1 nghiệp vụ sơ cấp là Giao ngay (Spot — theo tỷ giá thực tế tại thời điểm phát sinh) và 4 nghiệp vụ phái sinh phòng ngừa rủi ro tỷ giá (Forward, Swap, Option, Future — theo tỷ giá ước tính cho tương lai).",
           "optionReasons": {
-            "A": "Đúng: Spot là nghiệp vụ giao ngay sơ cấp.",
-            "B": "Sai: Swap là nghiệp vụ phái sinh hoán đổi.",
+            "B": "Đúng: Spot là nghiệp vụ giao ngay sơ cấp.",
+            "A": "Sai: Swap là nghiệp vụ phái sinh hoán đổi.",
             "C": "Sai: Option là nghiệp vụ phái sinh quyền chọn.",
             "D": "Sai: Forward là nghiệp vụ phái sinh kỳ hạn."
           },
@@ -2757,17 +2686,17 @@ window.TTQT_QUIZ_DATA = {
           "isCore": false,
           "question": "4 nghiệp vụ PHÁI SINH trên thị trường ngoại hối nhằm mục đích phòng ngừa rủi ro tỷ giá gồm những nghiệp vụ nào?",
           "options": {
-            "B": "Kỳ hạn (Forward), Hoán đổi (Swap), Quyền chọn (Option), Tương lai (Future).",
+            "C": "Kỳ hạn (Forward), Hoán đổi (Swap), Quyền chọn (Option), Tương lai (Future).",
             "A": "Chứng nhận xuất xứ (C/O), Vận đơn (B/L), Hóa đơn thương mại, Bảo hiểm.",
-            "C": "Giao ngay (Spot), Chuyển tiền (T/T), Nhờ thu (D/P), Tín dụng chứng từ (L/C).",
+            "B": "Giao ngay (Spot), Chuyển tiền (T/T), Nhờ thu (D/P), Tín dụng chứng từ (L/C).",
             "D": "Hối phiếu (Draft), Lệnh phiếu (Promissory Note), Séc (Cheque), Thẻ tín dụng."
           },
-          "answer": "B",
+          "answer": "C",
           "explanation": "Bốn công cụ phái sinh ngoại hối cô liệt kê ở Buổi 5 là Forward, Swap, Option và Future.",
           "optionReasons": {
-            "B": "Đúng đủ 4 nghiệp vụ phái sinh ngoại hối.",
+            "C": "Đúng đủ 4 nghiệp vụ phái sinh ngoại hối.",
             "A": "Sai: đó là các chứng từ thương mại (Chương 6).",
-            "C": "Sai: T/T, D/P, L/C là các phương thức thanh toán (Chương 5), Spot là giao ngay.",
+            "B": "Sai: T/T, D/P, L/C là các phương thức thanh toán (Chương 5), Spot là giao ngay.",
             "D": "Sai: đó là các phương tiện thanh toán (Chương 4)."
           },
           "legalRef": "Buổi 5 — Các nghiệp vụ phái sinh ngoại hối."
@@ -2780,18 +2709,18 @@ window.TTQT_QUIZ_DATA = {
           "isCore": false,
           "question": "Theo tiêu thức 'tình trạng pháp lý', thị trường ngoại hối được chia làm hai loại nào và tỷ giá ở đâu thường có xu hướng cao hơn?",
           "options": {
-            "C": "Thị trường chính thức và thị trường phi chính thức; tỷ giá trên thị trường phi chính thức (chợ đen) thường cao hơn.",
+            "D": "Thị trường chính thức và thị trường phi chính thức; tỷ giá trên thị trường phi chính thức (chợ đen) thường cao hơn.",
             "A": "Thị trường tập trung và thị trường phái sinh; hai thị trường có tỷ giá giống hệt nhau.",
             "B": "Thị trường bán buôn và thị trường bán lẻ; tỷ giá bán buôn luôn cao gấp đôi bán lẻ.",
-            "D": "Thị trường nội địa và thị trường quốc tế; tỷ giá nội địa luôn bằng 0."
+            "C": "Thị trường nội địa và thị trường quốc tế; tỷ giá nội địa luôn bằng 0."
           },
-          "answer": "C",
+          "answer": "D",
           "explanation": "Phân loại theo tình trạng pháp lý gồm Chính thức (qua NHTM được cấp phép) và Phi chính thức (chợ đen, tiệm vàng không phép). Như cô lưu ý cuối Buổi 5, tỷ giá ở thị trường phi chính thức thường cao hơn thị trường chính thức.",
           "optionReasons": {
-            "C": "Đúng tiêu thức pháp lý và nhận xét so sánh tỷ giá cô giảng ở Buổi 5.",
+            "D": "Đúng tiêu thức pháp lý và nhận xét so sánh tỷ giá cô giảng ở Buổi 5.",
             "A": "Sai: tập trung/phi tập trung (OTC) là phân loại theo địa điểm giao dịch.",
             "B": "Sai: bán buôn/bán lẻ là phân loại theo tính chất kinh doanh (quy mô giao dịch).",
-            "D": "Sai: nội địa/quốc tế là phân loại theo quy mô địa lý thị trường."
+            "C": "Sai: nội địa/quốc tế là phân loại theo quy mô địa lý thị trường."
           },
           "legalRef": "Buổi 5 — Phân loại thị trường Forex theo tình trạng pháp lý."
         },
@@ -2803,18 +2732,18 @@ window.TTQT_QUIZ_DATA = {
           "isCore": false,
           "question": "Trong phân loại theo 'tính chất kinh doanh' (quy mô món giao dịch), sinh viên đi ngân hàng đổi 500 USD chi tiêu du học hoặc doanh nghiệp nhỏ mua 2.000 USD trả nhà cung cấp thuộc thị trường nào?",
           "options": {
-            "D": "Thị trường bán lẻ",
-            "A": "Thị trường phi chính thức (chợ đen)",
-            "B": "Thị trường tương lai tập trung",
-            "C": "Thị trường bán buôn liên ngân hàng"
+            "A": "Thị trường bán lẻ",
+            "B": "Thị trường phi chính thức (chợ đen)",
+            "C": "Thị trường tương lai tập trung",
+            "D": "Thị trường bán buôn liên ngân hàng"
           },
-          "answer": "D",
+          "answer": "A",
           "explanation": "Đây chính là 2 ví dụ Nhóm 1 trình bày và cô xác nhận ở Buổi 5: giao dịch quy mô nhỏ phục vụ nhu cầu cá nhân hoặc doanh nghiệp nhỏ với ngân hàng thuộc Thị trường bán lẻ.",
           "optionReasons": {
-            "D": "Đúng: giao dịch quy mô nhỏ qua ngân hàng phục vụ cá nhân/DN là thị trường bán lẻ.",
-            "A": "Sai: đổi ngoại tệ hợp pháp tại ngân hàng thuộc thị trường chính thức.",
-            "B": "Sai: không phải hợp đồng tương lai chuẩn hóa trên sở giao dịch.",
-            "C": "Sai: thị trường bán buôn là giao dịch khối lượng rất lớn giữa các NHTM và định chế tài chính."
+            "A": "Đúng: giao dịch quy mô nhỏ qua ngân hàng phục vụ cá nhân/DN là thị trường bán lẻ.",
+            "B": "Sai: đổi ngoại tệ hợp pháp tại ngân hàng thuộc thị trường chính thức.",
+            "C": "Sai: không phải hợp đồng tương lai chuẩn hóa trên sở giao dịch.",
+            "D": "Sai: thị trường bán buôn là giao dịch khối lượng rất lớn giữa các NHTM và định chế tài chính."
           },
           "legalRef": "Buổi 5 — Phân loại bán buôn và bán lẻ (ví dụ Nhóm 1)."
         },
@@ -2826,16 +2755,16 @@ window.TTQT_QUIZ_DATA = {
           "isCore": false,
           "question": "4 chức năng chính của Thị trường ngoại hối là gì?",
           "options": {
-            "A": "Chuyển đổi ngoại tệ cho TMQT; hỗ trợ luân chuyển đầu tư/tín dụng QT; cung cấp công cụ bảo hiểm rủi ro tỷ giá; và là nơi NHTW can thiệp ổn định tỷ giá.",
-            "B": "Vận chuyển hàng hóa đường biển; cấp C/O xuất xứ; đóng gói container; và kiểm dịch thực vật.",
+            "B": "Chuyển đổi ngoại tệ cho TMQT; hỗ trợ luân chuyển đầu tư/tín dụng QT; cung cấp công cụ bảo hiểm rủi ro tỷ giá; và là nơi NHTW can thiệp ổn định tỷ giá.",
+            "A": "Vận chuyển hàng hóa đường biển; cấp C/O xuất xứ; đóng gói container; và kiểm dịch thực vật.",
             "C": "In tiền giấy cho Chính phủ; cấp giấy phép xây dựng; xét xử án hình sự; và thu thuế thu nhập cá nhân.",
             "D": "Niêm yết cổ phiếu doanh nghiệp; đấu thầu trái phiếu công ty; thu phí bảo hiểm y tế; và kiểm toán doanh nghiệp."
           },
-          "answer": "A",
+          "answer": "B",
           "explanation": "Cô chốt 4 chức năng của Forex ở Buổi 5: phục vụ TMQT, luân chuyển vốn đầu tư/tín dụng QT, bảo hiểm rủi ro tỷ giá (phái sinh), và là kênh NHTW can thiệp trực tiếp hiệu quả nhất vào tỷ giá.",
           "optionReasons": {
-            "A": "Đúng đủ 4 chức năng của thị trường ngoại hối.",
-            "B": "Sai: đó là hoạt động logistics và xuất nhập khẩu hàng hóa.",
+            "B": "Đúng đủ 4 chức năng của thị trường ngoại hối.",
+            "A": "Sai: đó là hoạt động logistics và xuất nhập khẩu hàng hóa.",
             "C": "Sai: không phải chức năng của thị trường ngoại hối.",
             "D": "Sai: đó là chức năng của thị trường chứng khoán/cơ quan chuyên ngành."
           },
@@ -2847,19 +2776,19 @@ window.TTQT_QUIZ_DATA = {
           "num": 10,
           "level": "medium",
           "isCore": true,
-          "question": "(Bẫy quy định thực tế tại VN cô nhắc ở Buổi 5) Một khách hàng cá nhân hoặc doanh nghiệp tại Việt Nam mang tiền USD tiền mặt đến ngân hàng để nộp trực tiếp vào tài khoản thanh toán ngoại tệ (USD) của mình thì có được thực hiện mặc định không?",
+          "question": "Theo quy định quản lý ngoại hối hiện hành tại Việt Nam, một khách hàng cá nhân hoặc doanh nghiệp mang tiền USD tiền mặt đến ngân hàng để nộp trực tiếp vào tài khoản thanh toán ngoại tệ (USD) của mình thì có được thực hiện mặc định không?",
           "options": {
-            "B": "Không được mặc định nộp tiền mặt ngoại tệ vào tài khoản thanh toán USD (tài khoản chủ yếu nhận chuyển khoản hợp lệ; mua ngoại tệ phải chứng minh mục đích).",
+            "C": "Không được mặc định nộp tiền mặt ngoại tệ vào tài khoản thanh toán USD (tài khoản chủ yếu nhận chuyển khoản hợp lệ; mua ngoại tệ phải chứng minh mục đích).",
             "A": "Chỉ cần đổi từ USD giấy sang EUR giấy là được nộp vào tài khoản USD.",
-            "C": "Được nộp tự do mọi số lượng USD tiền mặt không giới hạn và không cần chứng từ.",
+            "B": "Được nộp tự do mọi số lượng USD tiền mặt không giới hạn và không cần chứng từ.",
             "D": "Được nộp tự do miễn là khách hàng hứa dùng để mua hàng trên sàn OTC quốc tế."
           },
-          "answer": "B",
+          "answer": "C",
           "explanation": "Cô nhấn mạnh cả ở Buổi 3 và Buổi 5: theo pháp luật quản lý ngoại hối Việt Nam, không được mặc định mang ngoại tệ tiền mặt bỏ vào tài khoản thanh toán ngoại tệ (kể cả cá nhân hay công ty); khi muốn mua ngoại tệ đều phải chứng minh mục đích hợp pháp bằng hợp đồng/chứng từ.",
           "optionReasons": {
-            "B": "Đúng quy định thực tế cô nhiều lần nhắc sinh viên chú ý.",
+            "C": "Đúng quy định thực tế cô nhiều lần nhắc sinh viên chú ý.",
             "A": "Sai quy tắc tiền tệ và quản lý ngoại hối.",
-            "C": "Sai hoàn toàn với cơ chế kiểm soát ngoại hối ở Việt Nam.",
+            "B": "Sai hoàn toàn với cơ chế kiểm soát ngoại hối ở Việt Nam.",
             "D": "Sai: sàn OTC Forex cá nhân không được phép tại Việt Nam."
           },
           "legalRef": "Buổi 3 & Buổi 5 — Kiểm soát kinh doanh ngoại hối tại Việt Nam."
@@ -2870,20 +2799,20 @@ window.TTQT_QUIZ_DATA = {
           "num": 11,
           "level": "medium",
           "isCore": true,
-          "question": "(Bẫy cô sửa cho Nhóm 5 ở Buổi 5) Khi nói về vai trò của Ngân hàng Trung ương (NHTW) trực tiếp tham gia trên thị trường Forex, hành động nào ĐÚNG bản chất giao dịch Forex?",
+          "question": "Khi nói về vai trò của Ngân hàng Trung ương (NHTW) trực tiếp tham gia trên thị trường ngoại hối (Forex), hành động nào ĐÚNG bản chất giao dịch Forex?",
           "options": {
-            "C": "Trực tiếp mua hoặc bán ngoại tệ khối lượng lớn từ dự trữ ngoại hối trên thị trường liên ngân hàng để ổn định tỷ giá.",
+            "D": "Trực tiếp mua hoặc bán ngoại tệ khối lượng lớn từ dự trữ ngoại hối trên thị trường liên ngân hàng để ổn định tỷ giá.",
             "A": "Mở tài khoản cho từng hộ gia đình đi đổi tiền lẻ đi du lịch.",
             "B": "Cấp chứng nhận xuất xứ hàng hóa (C/O) cho doanh nghiệp xuất khẩu.",
-            "D": "Điều chỉnh lãi suất điều hành VND để tác động gián tiếp đến dòng vốn."
+            "C": "Điều chỉnh lãi suất điều hành VND để tác động gián tiếp đến dòng vốn."
           },
-          "answer": "C",
+          "answer": "D",
           "explanation": "Ở Buổi 5, SV Phúc nhóm 5 trả lời 'điều chỉnh lãi suất điều hành' bị cô chỉnh gắt ('không phải trên thị trường Forex!'): trên thị trường Forex, NHTW thực hiện **trực tiếp mua/bán ngoại tệ** (tăng giảm cung cầu ngoại tệ) để ổn định tỷ giá; còn điều chỉnh lãi suất là chính sách tiền tệ gián tiếp bên ngoài.",
           "optionReasons": {
-            "C": "Đúng hành vi giao dịch trực tiếp của NHTW trên thị trường Forex.",
+            "D": "Đúng hành vi giao dịch trực tiếp của NHTW trên thị trường Forex.",
             "A": "Sai: đó là vai trò của NHTM/đại lý bán lẻ, không phải NHTW.",
             "B": "Sai: không thuộc nghiệp vụ của NHTW.",
-            "D": "Sai bẫy: cô đã bác câu trả lời này của Nhóm 5 vì lãi suất là công cụ gián tiếp, không phải giao dịch trên Forex."
+            "C": "Sai bẫy: cô đã bác câu trả lời này của Nhóm 5 vì lãi suất là công cụ gián tiếp, không phải giao dịch trên Forex."
           },
           "legalRef": "Buổi 5 — Vai trò NHTW trên thị trường ngoại hối (sửa lỗi Nhóm 5)."
         },
@@ -2893,20 +2822,20 @@ window.TTQT_QUIZ_DATA = {
           "num": 12,
           "level": "medium",
           "isCore": true,
-          "question": "(Bẫy cô sửa cho Nhóm 3 ở Buổi 5) Nhận định nào sau đây ĐÚNG về 'Nhà môi giới' trên thị trường ngoại hối tại Việt Nam?",
+          "question": "Nhận định nào sau đây ĐÚNG về 'Nhà môi giới' trên thị trường ngoại hối và quy định sàn Forex bán lẻ tại Việt Nam?",
           "options": {
-            "D": "Nhà môi giới Forex là trung gian kết nối người mua – bán ngoại tệ hưởng phí hoa hồng; công ty chứng khoán hay đại lý đổi tiền KHÔNG phải nhà môi giới Forex, và hiện VN chưa cấp phép sàn Forex bán lẻ.",
-            "A": "Các công ty cổ phần chứng khoán (như SSI) và các quầy thu đổi ngoại tệ tại sân bay (như Sky Aviation) chính là nhà môi giới Forex.",
-            "B": "Mọi công dân tại Việt Nam đều có thể mở sàn môi giới Forex trực tuyến tự do thu phí.",
-            "C": "Nhà môi giới tự mình in thêm ngoại tệ USD để bán cho ngân hàng thương mại."
+            "A": "Nhà môi giới Forex là trung gian kết nối người mua – bán ngoại tệ hưởng phí hoa hồng; công ty chứng khoán hay đại lý đổi tiền KHÔNG phải nhà môi giới Forex, và hiện VN chưa cấp phép sàn Forex bán lẻ.",
+            "B": "Các công ty cổ phần chứng khoán (như SSI) và các quầy thu đổi ngoại tệ tại sân bay (như Sky Aviation) chính là nhà môi giới Forex.",
+            "C": "Mọi công dân tại Việt Nam đều có thể mở sàn môi giới Forex trực tuyến tự do thu phí.",
+            "D": "Nhà môi giới tự mình in thêm ngoại tệ USD để bán cho ngân hàng thương mại."
           },
-          "answer": "D",
+          "answer": "A",
           "explanation": "Cô sửa rất kỹ cho Nhóm 3 ở Buổi 5: SSI là công ty chứng khoán, Sky Aviation tại sân bay Nội Bài chỉ là đại lý thu đổi ngoại tệ, không phải nhà môi giới trên thị trường ngoại hối; đồng thời tại VN chưa có sàn giao dịch Forex hợp pháp cho cá nhân.",
           "optionReasons": {
-            "D": "Đúng chính xác nội dung cô chốt ở Buổi 5.",
-            "A": "Sai bẫy: cô đã bác cả hai ví dụ SSI và Sky Aviation mà nhóm 3 đưa ra trên lớp.",
-            "B": "Sai: kinh doanh ngoại hối tại VN thuộc hoạt động kiểm soát chặt, phải có giấy phép NHNN.",
-            "C": "Sai phi lý."
+            "A": "Đúng chính xác nội dung cô chốt ở Buổi 5.",
+            "B": "Sai bẫy: cô đã bác cả hai ví dụ SSI và Sky Aviation mà nhóm 3 đưa ra trên lớp.",
+            "C": "Sai: kinh doanh ngoại hối tại VN thuộc hoạt động kiểm soát chặt, phải có giấy phép NHNN.",
+            "D": "Sai phi lý."
           },
           "legalRef": "Buổi 5 — Nhận xét Nhóm 3 về nhà môi giới ngoại hối."
         },
@@ -2918,16 +2847,16 @@ window.TTQT_QUIZ_DATA = {
           "isCore": false,
           "question": "Ngân hàng thương mại (NHTM) tham gia thị trường ngoại hối với 2 vai trò chính nào?",
           "options": {
-            "A": "(1) Phục vụ nhu cầu mua bán chuyển đổi ngoại tệ của khách hàng và (2) Phục vụ nhu cầu của chính ngân hàng (tự doanh, cân đối ngoại tệ, thanh toán quốc tế).",
-            "B": "(1) Ban hành Luật Thuế xuất nhập khẩu và (2) Cấp hộ chiếu ngoại giao.",
+            "B": "(1) Phục vụ nhu cầu mua bán chuyển đổi ngoại tệ của khách hàng và (2) Phục vụ nhu cầu của chính ngân hàng (tự doanh, cân đối ngoại tệ, thanh toán quốc tế).",
+            "A": "(1) Ban hành Luật Thuế xuất nhập khẩu và (2) Cấp hộ chiếu ngoại giao.",
             "C": "(1) Chỉ phục vụ cá nhân du lịch và (2) Tuyệt đối cấm giao dịch với ngân hàng khác.",
             "D": "(1) Sản xuất hàng xuất khẩu và (2) Vận tải tàu biển quốc tế."
           },
-          "answer": "A",
+          "answer": "B",
           "explanation": "Cô phân tích 2 vai trò của NHTM trên Forex ở Buổi 5: phục vụ khách hàng (cần đối ứng mua bán, cân đối thừa/thiếu ngoại tệ qua liên ngân hàng) và tự doanh/cân đối nguồn vốn – thanh toán cho chính bản thân ngân hàng.",
           "optionReasons": {
-            "A": "Đúng đầy đủ 2 vai trò của NHTM trên thị trường Forex.",
-            "B": "Sai: thuộc chức năng cơ quan nhà nước.",
+            "B": "Đúng đầy đủ 2 vai trò của NHTM trên thị trường Forex.",
+            "A": "Sai: thuộc chức năng cơ quan nhà nước.",
             "C": "Sai: giao dịch liên ngân hàng chiếm tới ~85% thị trường.",
             "D": "Sai: không phải hoạt động ngân hàng."
           },
@@ -2941,17 +2870,17 @@ window.TTQT_QUIZ_DATA = {
           "isCore": false,
           "question": "Đặc điểm nào phân biệt thị trường giao dịch TẬP TRUNG với thị trường PHI TẬP TRUNG (OTC) theo tiêu thức địa điểm giao dịch?",
           "options": {
-            "B": "Thị trường tập trung giao dịch qua Sở giao dịch với hợp đồng chuẩn hóa và quy tắc sàn (VD hợp đồng tương lai tiền tệ); OTC giao dịch trực tuyến qua mạng/điện tử linh hoạt thỏa thuận ngoài sở giao dịch.",
+            "C": "Thị trường tập trung giao dịch qua Sở giao dịch với hợp đồng chuẩn hóa và quy tắc sàn (VD hợp đồng tương lai tiền tệ); OTC giao dịch trực tuyến qua mạng/điện tử linh hoạt thỏa thuận ngoài sở giao dịch.",
             "A": "Thị trường tập trung không cần quy tắc thanh toán, còn OTC bắt buộc đến địa điểm vật lý ký tay.",
-            "C": "Việt Nam là trung tâm OTC ngoại tệ cá nhân tự do lớn nhất thế giới.",
+            "B": "Việt Nam là trung tâm OTC ngoại tệ cá nhân tự do lớn nhất thế giới.",
             "D": "Thị trường tập trung là chợ đen, còn OTC là sở giao dịch chứng khoán nhà nước."
           },
-          "answer": "B",
+          "answer": "C",
           "explanation": "Thị trường tập trung gắn với Sở giao dịch (hợp đồng chuẩn hóa như Futures), còn OTC kết nối qua mạng/điện tử giữa các ngân hàng/tổ chức không cần đến sàn vật lý, điều khoản thỏa thuận linh hoạt (VD giao dịch Forward/Swap liên ngân hàng hoặc sàn OTC ở Mỹ, Anh, Singapore, Hồng Kông).",
           "optionReasons": {
-            "B": "Đúng phân biệt tập trung vs phi tập trung (OTC) ở Buổi 5.",
+            "C": "Đúng phân biệt tập trung vs phi tập trung (OTC) ở Buổi 5.",
             "A": "Sai ngược: OTC không cần đến địa điểm vật lý.",
-            "C": "Sai: Việt Nam rất ít OTC ngoại hối tự do do kiểm soát ngoại hối chặt.",
+            "B": "Sai: Việt Nam rất ít OTC ngoại hối tự do do kiểm soát ngoại hối chặt.",
             "D": "Sai: chợ đen thuộc phân loại phi chính thức."
           },
           "legalRef": "Buổi 5 — Phân loại theo địa điểm: Tập trung và OTC."
@@ -2964,18 +2893,18 @@ window.TTQT_QUIZ_DATA = {
           "isCore": false,
           "question": "Tại sao khi Ngân hàng Trung ương muốn can thiệp bình ổn tỷ giá với hiệu quả nhanh và mạnh nhất, NHTW lại chọn tác động trực tiếp vào Thị trường ngoại hối (Forex)?",
           "options": {
-            "C": "Vì Forex là đầu mối chuyển đổi tiền tệ chung kết nối mọi nhánh giao dịch ngoại tệ của nền kinh tế.",
+            "D": "Vì Forex là đầu mối chuyển đổi tiền tệ chung kết nối mọi nhánh giao dịch ngoại tệ của nền kinh tế.",
             "A": "Vì NHTW chỉ được phép in thêm ngoại tệ USD khi vào thị trường Forex.",
             "B": "Vì doanh nghiệp không bao giờ sử dụng tỷ giá trên Forex để tham chiếu.",
-            "D": "Vì Forex chỉ hoạt động 1 tiếng mỗi tuần vào sáng thứ Hai."
+            "C": "Vì Forex chỉ hoạt động 1 tiếng mỗi tuần vào sáng thứ Hai."
           },
-          "answer": "C",
+          "answer": "D",
           "explanation": "Chức năng thứ 4 cô nhấn mạnh ở Buổi 5: mọi nhu cầu chuyển đổi ngoại tệ của TMQT, đầu tư, cá nhân cuối cùng đều tập trung về đầu mối Forex liên ngân hàng, nên NHTW can thiệp mua/bán ngoại tệ tại đây tạo tác động trực diện và nhanh nhất lên tỷ giá.",
           "optionReasons": {
-            "C": "Đúng lý do Forex là kênh can thiệp tỷ giá hiệu quả nhất của NHTW.",
+            "D": "Đúng lý do Forex là kênh can thiệp tỷ giá hiệu quả nhất của NHTW.",
             "A": "Sai: NHTW không thể in ngoại tệ của nước khác mà dùng dự trữ ngoại hối.",
             "B": "Sai: tỷ giá liên ngân hàng là tham chiếu của toàn thị trường.",
-            "D": "Sai: Forex hoạt động liên tục 24/24."
+            "C": "Sai: Forex hoạt động liên tục 24/24."
           },
           "legalRef": "Buổi 5 — Chức năng thứ 4 của thị trường Forex."
         },
@@ -2987,18 +2916,18 @@ window.TTQT_QUIZ_DATA = {
           "isCore": false,
           "question": "Vì sao trong các hợp đồng phái sinh ngoại hối (Forward, Swap, Option, Future), ở thời điểm đáo hạn hầu như luôn tồn tại chênh lệch giữa 'tỷ giá hợp đồng' và 'tỷ giá thực tế'?",
           "options": {
-            "D": "Vì tỷ giá hợp đồng là tỷ giá ước tính cố định khi ký ở hiện tại cho tương lai, còn tỷ giá thực tế luôn biến động liên tục theo thị trường đến ngày đáo hạn.",
-            "A": "Vì ngân hàng cố tình tính sai công thức nhân chia khi đến hạn.",
-            "B": "Vì pháp luật cấm tỷ giá hợp đồng trùng với tỷ giá thực tế.",
-            "C": "Vì các hợp đồng phái sinh luôn thực hiện giao ngay cùng ngày ký."
+            "A": "Vì tỷ giá hợp đồng là tỷ giá ước tính cố định khi ký ở hiện tại cho tương lai, còn tỷ giá thực tế luôn biến động liên tục theo thị trường đến ngày đáo hạn.",
+            "B": "Vì ngân hàng cố tình tính sai công thức nhân chia khi đến hạn.",
+            "C": "Vì pháp luật cấm tỷ giá hợp đồng trùng với tỷ giá thực tế.",
+            "D": "Vì các hợp đồng phái sinh luôn thực hiện giao ngay cùng ngày ký."
           },
-          "answer": "D",
+          "answer": "A",
           "explanation": "Cô giảng ở Buổi 5: phái sinh ký hôm nay để khóa tỷ giá ước tính cho tương lai nhằm phòng ngừa rủi ro; đến ngày thực hiện tỷ giá giao ngay thị trường chắc chắn đã biến động nên luôn có độ lệch giữa hai mức tỷ giá (tùy loại hợp đồng mà có quyền chọn hay nghĩa vụ bắt buộc thực hiện).",
           "optionReasons": {
-            "D": "Đúng bản chất giao dịch phái sinh phòng ngừa rủi ro tỷ giá.",
-            "A": "Sai phi lý.",
-            "B": "Sai: không có lệnh cấm này, chỉ là xác suất trùng khớp rất thấp do thị trường biến động.",
-            "C": "Sai: thực hiện giao ngay cùng ngày/T+2 là nghiệp vụ Spot."
+            "A": "Đúng bản chất giao dịch phái sinh phòng ngừa rủi ro tỷ giá.",
+            "B": "Sai phi lý.",
+            "C": "Sai: không có lệnh cấm này, chỉ là xác suất trùng khớp rất thấp do thị trường biến động.",
+            "D": "Sai: thực hiện giao ngay cùng ngày/T+2 là nghiệp vụ Spot."
           },
           "legalRef": "Buổi 5 — Bản chất nghiệp vụ phái sinh ngoại hối."
         },
@@ -3010,16 +2939,16 @@ window.TTQT_QUIZ_DATA = {
           "isCore": false,
           "question": "Đặc điểm nào giúp Thị trường ngoại hối trở thành thị trường tài chính có quy mô và doanh số giao dịch lớn nhất toàn cầu?",
           "options": {
-            "A": "Kết nối quy mô toàn cầu phục vụ TMQT, đầu tư và dòng vốn xuyên biên giới với thời gian hoạt động liên tục 24/24 giờ không nghỉ.",
-            "B": "Vì không cho phép các ngân hàng thương mại lớn tham gia giao dịch.",
+            "B": "Kết nối quy mô toàn cầu phục vụ TMQT, đầu tư và dòng vốn xuyên biên giới với thời gian hoạt động liên tục 24/24 giờ không nghỉ.",
+            "A": "Vì không cho phép các ngân hàng thương mại lớn tham gia giao dịch.",
             "C": "Vì giao dịch hoàn toàn bằng tiền xu kim loại.",
             "D": "Vì chỉ giao dịch các mặt hàng nông sản tươi sống qua đường biển."
           },
-          "answer": "A",
+          "answer": "B",
           "explanation": "Đặc điểm thứ 8 cô chốt ở Buổi 5: kết nối toàn cầu + nhu cầu giao thương/đầu tư khổng lồ + hoạt động liên tục 24/24 khiến doanh số Forex vượt xa mọi thị trường khác.",
           "optionReasons": {
-            "A": "Đúng đặc điểm thứ 8 của thị trường ngoại hối.",
-            "B": "Sai: NHTM chiếm ~85% khối lượng Forex.",
+            "B": "Đúng đặc điểm thứ 8 của thị trường ngoại hối.",
+            "A": "Sai: NHTM chiếm ~85% khối lượng Forex.",
             "C": "Sai: giao dịch chủ yếu bằng bút tệ/chuyển khoản điện tử.",
             "D": "Sai: đó là thị trường hàng hóa nông sản."
           },
@@ -3033,17 +2962,17 @@ window.TTQT_QUIZ_DATA = {
           "isCore": false,
           "question": "Trong 8 đặc điểm của thị trường ngoại hối, đặc điểm 'tính linh động cao và nhạy cảm với sự kiện kinh tế – chính trị – tâm lý' biểu hiện ra sao?",
           "options": {
-            "B": "Khi có tin tiêu cực, biến động lãi suất hoặc bất ổn chính trị tại một quốc gia, nhà đầu tư dễ nhanh chóng bán tháo rút vốn chuyển sang đồng tiền an toàn hơn.",
+            "C": "Khi có tin tiêu cực, biến động lãi suất hoặc bất ổn chính trị tại một quốc gia, nhà đầu tư dễ nhanh chóng bán tháo rút vốn chuyển sang đồng tiền an toàn hơn.",
             "A": "Giá của các đồng tiền hoàn toàn miễn nhiễm với mọi tin tức lãi suất hay chiến tranh.",
-            "C": "Nhà đầu tư phải chờ Quốc hội họp thông qua mới được bán ngoại tệ trên thị trường.",
+            "B": "Nhà đầu tư phải chờ Quốc hội họp thông qua mới được bán ngoại tệ trên thị trường.",
             "D": "Dòng tiền trên Forex bị khóa cứng tối thiểu 10 năm không thể chuyển đổi."
           },
-          "answer": "B",
+          "answer": "C",
           "explanation": "Đặc điểm thứ 7 cô phân tích khá kỹ ở Buổi 5: nhờ giao dịch toàn cầu qua mạng với thanh khoản cực cao, dòng tiền dịch chuyển gần như tức thì theo kỳ vọng lãi suất, chính trị và tâm lý thị trường.",
           "optionReasons": {
-            "B": "Đúng cơ chế chuyển hướng dòng tiền nhanh của Forex.",
+            "C": "Đúng cơ chế chuyển hướng dòng tiền nhanh của Forex.",
             "A": "Sai: Forex rất nhạy cảm với tin kinh tế – chính trị – chính sách tiền tệ.",
-            "C": "Sai phi thực tế.",
+            "B": "Sai phi thực tế.",
             "D": "Sai ngược với tính thanh khoản cao của Forex."
           },
           "legalRef": "Buổi 5 — Đặc điểm thứ 7 của thị trường Forex."
@@ -3054,20 +2983,20 @@ window.TTQT_QUIZ_DATA = {
           "num": 19,
           "level": "hard",
           "isCore": true,
-          "question": "(Bẫy cuối Buổi 5) Vì sao tại Việt Nam rất khó tìm ví dụ thực tế về 'Thị trường ngoại hối phi tập trung (OTC)' mở rộng cho các chủ thể giao dịch tự do như ở Mỹ, Anh hay Singapore?",
+          "question": "Vì sao tại Việt Nam rất khó tìm giao dịch trên 'Thị trường ngoại hối phi tập trung (OTC)' mở rộng cho các chủ thể giao dịch tự do như ở Mỹ, Anh hay Singapore?",
           "options": {
-            "C": "Vì pháp luật VN kiểm soát chặt hoạt động kinh doanh và sử dụng ngoại hối (cấm tự do mua bán ngoại tệ giữa các chủ thể, yêu cầu chứng từ chứng minh mục đích khi mua ngoại tệ, không mặc định nộp USD mặt vào TK).",
+            "D": "Vì pháp luật VN kiểm soát chặt hoạt động kinh doanh và sử dụng ngoại hối (cấm tự do mua bán ngoại tệ giữa các chủ thể, yêu cầu chứng từ chứng minh mục đích khi mua ngoại tệ, không mặc định nộp USD mặt vào TK).",
             "A": "Vì Việt Nam không có ngân hàng thương mại nào có chức năng thanh toán quốc tế.",
             "B": "Vì người Việt Nam chỉ dùng vàng miếng để thanh toán mọi hợp đồng nhập khẩu.",
-            "D": "Vì Việt Nam chưa có mạng Internet để kết nối giao dịch trực tuyến."
+            "C": "Vì Việt Nam chưa có mạng Internet để kết nối giao dịch trực tuyến."
           },
-          "answer": "C",
+          "answer": "D",
           "explanation": "Cô giải thích cặn kẽ ở đoạn cuối Buổi 5 (nhận xét Nhóm 2): ở Việt Nam việc mua bán ngoại tệ tự do bị khống chế bởi luật quản lý ngoại hối (mua ngoại tệ phải có chứng từ chứng minh mục đích, không tự do giao dịch ngoài kênh cấp phép), nên giao dịch OTC ngoại tệ tự do hầu như không có ở VN mà chỉ phổ biến ở các thị trường mở như Mỹ, Anh, Singapore, Hồng Kông.",
           "optionReasons": {
-            "C": "Đúng nguyên nhân pháp lý kiểm soát ngoại hối cô nhấn mạnh ở cuối Buổi 5.",
+            "D": "Đúng nguyên nhân pháp lý kiểm soát ngoại hối cô nhấn mạnh ở cuối Buổi 5.",
             "A": "Sai: các NHTM tại VN đều thực hiện nghiệp vụ TTQT.",
             "B": "Sai: hợp đồng nhập khẩu thanh toán qua ngoại tệ ngân hàng.",
-            "D": "Sai: hạ tầng mạng không phải nguyên nhân."
+            "C": "Sai: hạ tầng mạng không phải nguyên nhân."
           },
           "legalRef": "Buổi 5 — Giải thích của cô về thị trường OTC tại Việt Nam."
         },
@@ -3079,18 +3008,18 @@ window.TTQT_QUIZ_DATA = {
           "isCore": false,
           "question": "Sự khác biệt cốt lõi về nghĩa vụ thực hiện khi đáo hạn giữa hợp đồng KỲ HẠN (Forward) và hợp đồng QUYỀN CHỌN (Option) là gì?",
           "options": {
-            "D": "Forward bắt buộc cả hai bên phải thực hiện giao dịch khi đến hạn; còn Option cho người mua quyền được phép chọn thực hiện hoặc bỏ quyền (chỉ mất phí quyền chọn) nếu tỷ giá bất lợi.",
-            "A": "Cả Forward và Option đều chỉ giao ngay trong ngày ký.",
-            "B": "Option không bao giờ phải trả phí khi ký hợp đồng.",
-            "C": "Forward cho phép hủy ngang miễn phí bất cứ lúc nào; Option bắt buộc thực hiện vô điều kiện."
+            "A": "Forward bắt buộc cả hai bên phải thực hiện giao dịch khi đến hạn; còn Option cho người mua quyền được phép chọn thực hiện hoặc bỏ quyền (chỉ mất phí quyền chọn) nếu tỷ giá bất lợi.",
+            "B": "Cả Forward và Option đều chỉ giao ngay trong ngày ký.",
+            "C": "Option không bao giờ phải trả phí khi ký hợp đồng.",
+            "D": "Forward cho phép hủy ngang miễn phí bất cứ lúc nào; Option bắt buộc thực hiện vô điều kiện."
           },
-          "answer": "D",
+          "answer": "A",
           "explanation": "Thuộc nhóm 4 công cụ phái sinh Chương 3: Forward/Future ràng buộc nghĩa vụ bắt buộc khi đáo hạn; Option trao cho người mua quyền chọn (không bắt buộc thực hiện) đổi lấy khoản phí quyền chọn trả trước.",
           "optionReasons": {
-            "D": "Đúng đặc trưng quyền và nghĩa vụ của Forward vs Option.",
-            "A": "Sai: cả hai đều là giao dịch có kỳ hạn trong tương lai.",
-            "B": "Sai: người mua Option phải trả phí mua quyền (Option Premium).",
-            "C": "Sai ngược bản chất hai hợp đồng."
+            "A": "Đúng đặc trưng quyền và nghĩa vụ của Forward vs Option.",
+            "B": "Sai: cả hai đều là giao dịch có kỳ hạn trong tương lai.",
+            "C": "Sai: người mua Option phải trả phí mua quyền (Option Premium).",
+            "D": "Sai ngược bản chất hai hợp đồng."
           },
           "legalRef": "Buổi 5 — Phân biệt các công cụ phái sinh ngoại hối."
         },
@@ -3102,16 +3031,16 @@ window.TTQT_QUIZ_DATA = {
           "isCore": false,
           "question": "Một giao dịch hợp đồng tương lai tiền tệ (Currency Futures) được niêm yết với quy mô lô, ngày đáo hạn chuẩn hóa trên Sở giao dịch Chicago (CME) được xếp vào loại nào theo tiêu thức 'địa điểm' và 'nghiệp vụ'?",
           "options": {
-            "A": "Thị trường tập trung & Nghiệp vụ phái sinh (Future).",
-            "B": "Thị trường bán lẻ cá nhân & Chuyển tiền bằng thư (M/T).",
+            "B": "Thị trường tập trung & Nghiệp vụ phái sinh (Future).",
+            "A": "Thị trường bán lẻ cá nhân & Chuyển tiền bằng thư (M/T).",
             "C": "Thị trường phi tập trung (OTC) & Nghiệp vụ sơ cấp (Spot).",
             "D": "Thị trường phi chính thức & Nghiệp vụ giao ngay."
           },
-          "answer": "A",
+          "answer": "B",
           "explanation": "Ví dụ Nhóm 2 trình bày và cô chốt ở Buổi 5: hợp đồng tương lai chuẩn hóa trên sở giao dịch phái sinh thuộc Thị trường tập trung, và về nghiệp vụ là công cụ phái sinh Future.",
           "optionReasons": {
-            "A": "Đúng cả hai tiêu thức địa điểm (tập trung) và nghiệp vụ (Future).",
-            "B": "Sai hoàn toàn.",
+            "B": "Đúng cả hai tiêu thức địa điểm (tập trung) và nghiệp vụ (Future).",
+            "A": "Sai hoàn toàn.",
             "C": "Sai cả hai tiêu thức.",
             "D": "Sai: giao dịch trên sở giao dịch được cấp phép là thị trường chính thức."
           },
@@ -3125,17 +3054,17 @@ window.TTQT_QUIZ_DATA = {
           "isCore": false,
           "question": "Vì sao giao dịch trên thị trường ngoại hối liên ngân hàng có chi phí giao dịch thấp và truyền tin hiệu quả hơn nhiều so với nhiều thị trường hàng hóa truyền thống?",
           "options": {
-            "B": "Vì vận hành qua hạ tầng kết nối mạng chuẩn hóa chung, không phụ thuộc mặt bằng vật lý hay mạng lưới riêng biệt và không tốn khâu kho bãi vận chuyển vật chất.",
+            "C": "Vì vận hành qua hạ tầng kết nối mạng chuẩn hóa chung, không phụ thuộc mặt bằng vật lý hay mạng lưới riêng biệt và không tốn khâu kho bãi vận chuyển vật chất.",
             "A": "Vì các ngân hàng không cần tuân thủ bất kỳ quy định xác thực hay quản lý rủi ro nào.",
-            "C": "Vì toàn bộ ngoại tệ được chở bằng xe tải giữa các ngân hàng trong cùng thành phố.",
+            "B": "Vì toàn bộ ngoại tệ được chở bằng xe tải giữa các ngân hàng trong cùng thành phố.",
             "D": "Vì chỉ có duy nhất 1 ngân hàng trên toàn thế giới được giao dịch."
           },
-          "answer": "B",
+          "answer": "C",
           "explanation": "Cô giảng ở đặc điểm 4 & 5 của Forex: sử dụng kết nối mạng thông tin phổ biến, chuẩn hóa, không cần hệ thống/mặt bằng vật lý riêng nên truyền thông tin nhanh và chi phí giao dịch rất thấp.",
           "optionReasons": {
-            "B": "Đúng phân tích đặc điểm 4 & 5 của Forex.",
+            "C": "Đúng phân tích đặc điểm 4 & 5 của Forex.",
             "A": "Sai: liên ngân hàng vẫn kiểm soát xác thực và tuân thủ rất chặt.",
-            "C": "Sai: đa số giao dịch là chuyển khoản ghi sổ điện tử.",
+            "B": "Sai: đa số giao dịch là chuyển khoản ghi sổ điện tử.",
             "D": "Sai: hàng nghìn NHTM và tổ chức tài chính tham gia."
           },
           "legalRef": "Buổi 5 — Đặc điểm 4 & 5 của thị trường ngoại hối."
@@ -3148,18 +3077,18 @@ window.TTQT_QUIZ_DATA = {
           "isCore": false,
           "question": "Một doanh nghiệp xuất khẩu Việt Nam ký hợp đồng bán hàng thu về 500.000 USD vào 3 tháng sau. Để tránh rủi ro tỷ giá USD/VND giảm sau 3 tháng mà không làm phát sinh dòng vốn ngoại tệ ngay hôm nay, công cụ phù hợp nhất trên thị trường Forex là gì?",
           "options": {
-            "C": "Bán ngoại tệ kỳ hạn (Forward) với NHTM theo tỷ giá xác định trước cho kỳ hạn 3 tháng.",
+            "D": "Bán ngoại tệ kỳ hạn (Forward) với NHTM theo tỷ giá xác định trước cho kỳ hạn 3 tháng.",
             "A": "Giao dịch giao ngay (Spot) bán 500.000 USD ngay hôm nay dù chưa nhận được tiền hàng.",
             "B": "Mang 500.000 USD tiền mặt ra chợ đen gửi trước.",
-            "D": "Chỉ mở L/C mà không cần quan tâm tỷ giá."
+            "C": "Chỉ mở L/C mà không cần quan tâm tỷ giá."
           },
-          "answer": "C",
+          "answer": "D",
           "explanation": "Hợp đồng bán USD kỳ hạn (Forward) cho phép khóa cố định tỷ giá quy đổi sang VND cho 3 tháng sau mà không cần giao USD ngay lúc ký hợp đồng.",
           "optionReasons": {
-            "C": "Đúng: Forward là công cụ phòng ngừa rủi ro tỷ giá cho dòng tiền tương lai.",
+            "D": "Đúng: Forward là công cụ phòng ngừa rủi ro tỷ giá cho dòng tiền tương lai.",
             "A": "Sai: chưa có USD hôm nay không thể giao ngay (Spot) dòng tiền hàng chưa về.",
             "B": "Sai: vi phạm pháp luật ngoại hối và không có tiền mặt sẵn.",
-            "D": "Sai: L/C bảo đảm khả năng thanh toán USD chứ không khóa cố định tỷ giá quy đổi USD/VND 3 tháng sau."
+            "C": "Sai: L/C bảo đảm khả năng thanh toán USD chứ không khóa cố định tỷ giá quy đổi USD/VND 3 tháng sau."
           },
           "legalRef": "Buổi 5 — Ứng dụng công cụ phái sinh bảo hiểm rủi ro tỷ giá."
         },
@@ -3171,18 +3100,18 @@ window.TTQT_QUIZ_DATA = {
           "isCore": false,
           "question": "Trong giao dịch HOÁN ĐỔI ngoại tệ (FX Swap), bản chất nghiệp vụ này bao gồm hai giao dịch nào diễn ra đồng thời với cùng một đối tác?",
           "options": {
-            "D": "Đồng thời mua vào một lượng ngoại tệ ở kỳ hạn gần (thường là Spot) và bán ra chính lượng ngoại tệ đó ở kỳ hạn xa hơn (Forward) (hoặc ngược lại).",
-            "A": "Đổi một lô hàng nông sản lấy một lô hàng máy móc không dùng tiền tệ.",
-            "B": "Chuyển đổi cổ phiếu phổ thông sang trái phiếu doanh nghiệp.",
-            "C": "Ký hậu chuyển nhượng một tờ séc du lịch sang séc bảo chi."
+            "A": "Đồng thời mua vào một lượng ngoại tệ ở kỳ hạn gần (thường là Spot) và bán ra chính lượng ngoại tệ đó ở kỳ hạn xa hơn (Forward) (hoặc ngược lại).",
+            "B": "Đổi một lô hàng nông sản lấy một lô hàng máy móc không dùng tiền tệ.",
+            "C": "Chuyển đổi cổ phiếu phổ thông sang trái phiếu doanh nghiệp.",
+            "D": "Ký hậu chuyển nhượng một tờ séc du lịch sang séc bảo chi."
           },
-          "answer": "D",
+          "answer": "A",
           "explanation": "FX Swap là giao dịch kép kết hợp mua và bán cùng một đồng tiền với khối lượng tương ứng tại 2 ngày giá trị khác nhau (1 chân gần + 1 chân xa) nhằm điều hòa thanh khoản ngắn hạn ngoại tệ/nội tệ và phòng ngừa rủi ro tỷ giá.",
           "optionReasons": {
-            "D": "Đúng bản chất nghiệp vụ Hoán đổi ngoại hối (FX Swap).",
-            "A": "Sai: đó là hàng đổi hàng (Barter).",
-            "B": "Sai: thuộc thị trường chứng khoán.",
-            "C": "Sai: thuộc phương tiện séc."
+            "A": "Đúng bản chất nghiệp vụ Hoán đổi ngoại hối (FX Swap).",
+            "B": "Sai: đó là hàng đổi hàng (Barter).",
+            "C": "Sai: thuộc thị trường chứng khoán.",
+            "D": "Sai: thuộc phương tiện séc."
           },
           "legalRef": "Buổi 5 — Nghiệp vụ Hoán đổi (Swap) trên thị trường ngoại hối."
         },
@@ -3194,16 +3123,16 @@ window.TTQT_QUIZ_DATA = {
           "isCore": false,
           "question": "Tại sao một tờ hối phiếu quốc tế ghi mệnh giá bằng đồng EUR do doanh nghiệp Việt Nam nắm giữ được tính là 'ngoại hối' theo nghĩa rộng?",
           "options": {
-            "A": "Vì nó thuộc nhóm 'các giấy tờ có giá ghi đơn vị bằng ngoại tệ'.",
-            "B": "Vì doanh nghiệp là người không cư trú.",
+            "B": "Vì nó thuộc nhóm 'các giấy tờ có giá ghi đơn vị bằng ngoại tệ'.",
+            "A": "Vì doanh nghiệp là người không cư trú.",
             "C": "Vì mọi tờ giấy có chữ tiếng Anh đều tự động là ngoại hối.",
             "D": "Vì hối phiếu được in bằng mực màu đỏ."
           },
-          "answer": "A",
+          "answer": "B",
           "explanation": "Trong 4 cấu phần ngoại hối theo nghĩa rộng, nhóm thứ 4 là các giấy tờ có giá/công cụ thanh toán ghi bằng ngoại tệ (như hối phiếu, kỳ phiếu, séc).",
           "optionReasons": {
-            "A": "Đúng căn cứ phân loại ngoại hối nghĩa rộng.",
-            "B": "Sai: hối phiếu ghi bằng ngoại tệ bản thân nó đã thuộc ngoại hối bất kể do người cư trú nắm.",
+            "B": "Đúng căn cứ phân loại ngoại hối nghĩa rộng.",
+            "A": "Sai: hối phiếu ghi bằng ngoại tệ bản thân nó đã thuộc ngoại hối bất kể do người cư trú nắm.",
             "C": "Sai: ngôn ngữ tiếng Anh không quyết định tính chất ngoại hối.",
             "D": "Sai: hối phiếu còn cấm dùng mực đỏ dễ phai."
           },
@@ -3217,17 +3146,17 @@ window.TTQT_QUIZ_DATA = {
           "isCore": false,
           "question": "Trong hai ngân hàng thực hiện giao dịch liên ngân hàng: Ngân hàng A tại Việt Nam muốn chuyển đổi VND dư thừa tạm thời sang USD để tài trợ thanh khoản 1 tháng rồi quay lại VND ở tỷ giá xác định trước. Khi Ngân hàng A tự cân đối tài sản/nguồn vốn ngoại tệ như vậy, A đang thực hiện vai trò nào của NHTM?",
           "options": {
-            "B": "Vai trò phục vụ nhu cầu của chính ngân hàng (cân đối tài sản/nguồn vốn ngoại tệ thông qua giao dịch Swap liên ngân hàng).",
+            "C": "Vai trò phục vụ nhu cầu của chính ngân hàng (cân đối tài sản/nguồn vốn ngoại tệ thông qua giao dịch Swap liên ngân hàng).",
             "A": "Vai trò cơ quan ban hành chính sách tỷ giá trung tâm quốc gia.",
-            "C": "Vai trò của một nhà môi giới chứng khoán trên sàn HOSE.",
+            "B": "Vai trò của một nhà môi giới chứng khoán trên sàn HOSE.",
             "D": "Vai trò đại lý đổi tiền mặt cho khách du lịch tại sân bay."
           },
-          "answer": "B",
+          "answer": "C",
           "explanation": "Kết hợp 2 phần kiến thức Buổi 5: đây là nghiệp vụ cân đối thanh khoản nội bộ của chính NHTM (vai trò 2 của NHTM) thực hiện bằng FX Swap trên thị trường liên ngân hàng.",
           "optionReasons": {
-            "B": "Đúng cả vai trò NHTM và nghiệp vụ Forex tương ứng.",
+            "C": "Đúng cả vai trò NHTM và nghiệp vụ Forex tương ứng.",
             "A": "Sai thẩm quyền (ban hành tỷ giá trung tâm là NHNN).",
-            "C": "Sai lĩnh vực.",
+            "B": "Sai lĩnh vực.",
             "D": "Sai đối tượng phục vụ."
           },
           "legalRef": "Buổi 5 — Vai trò NHTM & Nghiệp vụ Hoán đổi."
@@ -3240,18 +3169,18 @@ window.TTQT_QUIZ_DATA = {
           "isCore": false,
           "question": "Trong giao dịch ngoại hối Giao ngay (Spot Transaction) theo thông lệ quốc tế, ngày giá trị thanh toán chuẩn (Value Date) phổ biến nhất là khi nào?",
           "options": {
-            "C": "T+2 (2 ngày làm việc sau ngày ký kết giao dịch; riêng cặp USD/CAD thường là T+1).",
+            "D": "T+2 (2 ngày làm việc sau ngày ký kết giao dịch; riêng cặp USD/CAD thường là T+1).",
             "A": "T+30 (30 ngày lịch sau ngày ký kết giao dịch).",
             "B": "T+90 (90 ngày sau ngày giao hàng trên vận đơn).",
-            "D": "Chỉ thanh toán sau 1 năm kể từ ngày ký hợp đồng."
+            "C": "Chỉ thanh toán sau 1 năm kể từ ngày ký hợp đồng."
           },
-          "answer": "C",
+          "answer": "D",
           "explanation": "Giao dịch giao ngay (Spot) là mua bán ngoại tệ theo tỷ giá hiện hành và việc chuyển giao tiền (ngày giá trị - Value Date) diễn ra trong vòng tối đa 2 ngày làm việc ngân hàng (T+2) kể từ ngày giao dịch (cặp USD/CAD là T+1). Từ T+3 trở lên thường xếp vào giao dịch kỳ hạn (Forward).",
           "optionReasons": {
-            "C": "Đúng thông lệ ngày giá trị T+2 (T+1 với USD/CAD) của giao dịch Spot.",
+            "D": "Đúng thông lệ ngày giá trị T+2 (T+1 với USD/CAD) của giao dịch Spot.",
             "A": "Sai: 30 ngày là giao dịch kỳ hạn (Forward).",
             "B": "Sai: 90 ngày là giao dịch kỳ hạn (Forward).",
-            "D": "Sai: 1 năm là giao dịch kỳ hạn dài."
+            "C": "Sai: 1 năm là giao dịch kỳ hạn dài."
           },
           "legalRef": "Giáo trình TTQT Trần Hoàng Ngân (Ch.3: Thị trường hối đoái giao ngay)."
         },
@@ -3263,18 +3192,18 @@ window.TTQT_QUIZ_DATA = {
           "isCore": true,
           "question": "(Tình huống Quyền chọn VHU) Trong hợp đồng Quyền chọn BÁN (Put Option) ngoại tệ với tỷ giá thực hiện K, khi đến ngày đáo hạn mà tỷ giá thị trường giao ngay S > K, NGƯỜI MUA quyền chọn nên quyết định thế nào?",
           "options": {
-            "D": "Không thực hiện (hủy) hợp đồng quyền chọn và bán ngoại tệ trên thị trường giao ngay với giá cao S, chấp nhận lỗ tối đa bằng phí quyền chọn.",
-            "A": "Bắt buộc phải thực hiện quyền chọn để bán với giá thấp K cho ngân hàng.",
-            "B": "Thực hiện quyền chọn bán ở giá K để tối đa hóa lợi nhuận vượt trội so với giá S.",
-            "C": "Bồi thường thêm cho ngân hàng phần chênh lệch (S − K)."
+            "A": "Không thực hiện (hủy) hợp đồng quyền chọn và bán ngoại tệ trên thị trường giao ngay với giá cao S, chấp nhận lỗ tối đa bằng phí quyền chọn.",
+            "B": "Bắt buộc phải thực hiện quyền chọn để bán với giá thấp K cho ngân hàng.",
+            "C": "Thực hiện quyền chọn bán ở giá K để tối đa hóa lợi nhuận vượt trội so với giá S.",
+            "D": "Bồi thường thêm cho ngân hàng phần chênh lệch (S − K)."
           },
-          "answer": "D",
+          "answer": "A",
           "explanation": "Quyền chọn bán (Put Option) cho phép người mua quyền ĐƯỢC BÁN ngoại tệ ở mức giá K. Khi thị trường S > K (tức bán ngoài thị trường được giá cao hơn K), người mua quyền có lợi nhất khi KHÔNG thực hiện quyền chọn mà ra thị trường giao ngay bán với giá S; chi phí bỏ ra tối đa chỉ là phí quyền chọn đã trả ban đầu.",
           "optionReasons": {
-            "D": "Đúng bản chất quyền chọn: chỉ thực hiện Put khi S < K; khi S > K thì hủy quyền để bán giá S cao hơn.",
-            "A": "Sai: người mua quyền có QUYỀN chứ không có NGHĨA VỤ bắt buộc thực hiện.",
-            "B": "Sai: bán với giá K thấp hơn thị trường S là bị thiệt chứ không tối đa lợi nhuận.",
-            "C": "Sai: lỗ tối đa của người mua quyền chọn luôn giới hạn ở mức phí quyền chọn (Premium)."
+            "A": "Đúng bản chất quyền chọn: chỉ thực hiện Put khi S < K; khi S > K thì hủy quyền để bán giá S cao hơn.",
+            "B": "Sai: người mua quyền có QUYỀN chứ không có NGHĨA VỤ bắt buộc thực hiện.",
+            "C": "Sai: bán với giá K thấp hơn thị trường S là bị thiệt chứ không tối đa lợi nhuận.",
+            "D": "Sai: lỗ tối đa của người mua quyền chọn luôn giới hạn ở mức phí quyền chọn (Premium)."
           },
           "legalRef": "Giáo trình TTQT Trần Hoàng Ngân (Ch.7) & Ngân hàng câu hỏi FIN424 VHU."
         },
@@ -3286,16 +3215,16 @@ window.TTQT_QUIZ_DATA = {
           "isCore": true,
           "question": "Trong hợp đồng Quyền chọn MUA (Call Option) cặp tỷ giá USD/VND với tỷ giá thực hiện K, NGƯỜI MUA quyền chọn sẽ quyết định thực hiện quyền mua tại mức giá K khi nào?",
           "options": {
-            "A": "Khi tỷ giá thị trường giao ngay lúc đáo hạn S > K (vì được mua rẻ hơn thị trường).",
-            "B": "Bắt buộc phải thực hiện trong mọi trạng thái bất kể S lớn hơn hay nhỏ hơn K.",
+            "B": "Khi tỷ giá thị trường giao ngay lúc đáo hạn S > K (vì được mua rẻ hơn thị trường).",
+            "A": "Bắt buộc phải thực hiện trong mọi trạng thái bất kể S lớn hơn hay nhỏ hơn K.",
             "C": "Khi tỷ giá thị trường giao ngay lúc đáo hạn S < K.",
             "D": "Chỉ khi S = 0 mới được phép thực hiện hợp đồng."
           },
-          "answer": "A",
+          "answer": "B",
           "explanation": "Call Option cho phép người mua quyền ĐƯỢC MUA ngoại tệ theo tỷ giá K. Nếu thị trường S > K, mua theo hợp đồng với giá K rẻ hơn mua ngoài thị trường ở giá S → người mua thực hiện quyền (kể cả khi K < S < K + phí p vẫn nên thực hiện để thu hồi bớt một phần phí quyền chọn).",
           "optionReasons": {
-            "A": "Đúng nguyên tắc thực hiện Call Option: S > K (mua theo quyền rẻ hơn giá Spot).",
-            "B": "Sai: không bắt buộc thực hiện — đây là khác biệt cốt lõi so với hợp đồng Forward.",
+            "B": "Đúng nguyên tắc thực hiện Call Option: S > K (mua theo quyền rẻ hơn giá Spot).",
+            "A": "Sai: không bắt buộc thực hiện — đây là khác biệt cốt lõi so với hợp đồng Forward.",
             "C": "Sai: khi S < K thì mua ở ngoài thị trường giao ngay rẻ hơn K, nên bỏ quyền.",
             "D": "Sai: điều kiện vô lý."
           },
@@ -3309,17 +3238,17 @@ window.TTQT_QUIZ_DATA = {
           "isCore": true,
           "question": "(Bài tập Quyền chọn mua — Điểm hòa vốn & Lợi nhuận) Một doanh nghiệp nhập khẩu mua Quyền chọn MUA (Call Option) 100.000 USD với tỷ giá thực hiện K = 25.000 VND/USD, phí quyền chọn p = 200 VND/USD. Đến ngày đáo hạn, tỷ giá giao ngay là S = 25.500 VND/USD. Điểm hòa vốn và lợi nhuận ròng của hợp đồng này (so với việc không mua quyền mà mua giao ngay ở giá S) là bao nhiêu?",
           "options": {
-            "B": "Điểm hòa vốn = 25.200 VND/USD; Lợi nhuận ròng = +30.000.000 VND.",
+            "C": "Điểm hòa vốn = 25.200 VND/USD; Lợi nhuận ròng = +30.000.000 VND.",
             "A": "Điểm hòa vốn = 25.000 VND/USD; Lợi nhuận ròng = +70.000.000 VND.",
-            "C": "Điểm hòa vốn = 24.800 VND/USD; Lợi nhuận ròng = +50.000.000 VND.",
+            "B": "Điểm hòa vốn = 24.800 VND/USD; Lợi nhuận ròng = +50.000.000 VND.",
             "D": "Điểm hòa vốn = 25.200 VND/USD; Lỗ ròng = −20.000.000 VND."
           },
-          "answer": "B",
+          "answer": "C",
           "explanation": "Với Call Option: Điểm hòa vốn = K + p = 25.000 + 200 = 25.200 VND/USD. Tại S = 25.500 (> K), doanh nghiệp thực hiện quyền mua ở giá 25.000, cộng phí 200 thành tổng giá vốn 25.200 VND/USD — tiết kiệm được (25.500 − 25.200) = 300 VND/USD so với mua giao ngay, tương đương lãi ròng 300 × 100.000 = +30.000.000 VND.",
           "optionReasons": {
-            "B": "Đúng hoàn toàn: Break-even = K + p = 25.200; Lãi ròng = (25.500 − 25.200) × 100.000 = 30 triệu VND.",
+            "C": "Đúng hoàn toàn: Break-even = K + p = 25.200; Lãi ròng = (25.500 − 25.200) × 100.000 = 30 triệu VND.",
             "A": "Sai: quên cộng phí quyền chọn vào giá vốn và tính sai dấu.",
-            "C": "Sai: 24.800 là nhầm công thức Put (K − p) và chưa trừ phí 20 triệu VND.",
+            "B": "Sai: 24.800 là nhầm công thức Put (K − p) và chưa trừ phí 20 triệu VND.",
             "D": "Sai: vì S = 25.500 vượt qua điểm hòa vốn 25.200 nên doanh nghiệp có lãi ròng, không phải lỗ."
           },
           "legalRef": "Giáo trình TTQT Trần Hoàng Ngân (Ch.7: Tính điểm hòa vốn và Payoff Call Option)."
@@ -3332,18 +3261,18 @@ window.TTQT_QUIZ_DATA = {
           "isCore": false,
           "question": "(Bài tập Quyền chọn bán) Một doanh nghiệp xuất khẩu mua Quyền chọn BÁN (Put Option) 100.000 USD với K = 25.200 VND/USD, phí p = 150 VND/USD. Ngày đáo hạn, tỷ giá giao ngay là S = 24.800 VND/USD. Điểm hòa vốn và kết quả ròng so với việc không phòng ngừa (bán tại S) là bao nhiêu?",
           "options": {
-            "C": "Điểm hòa vốn = 25.050 VND/USD; Thực hiện quyền giúp thu lợi ròng hơn +25.000.000 VND.",
+            "D": "Điểm hòa vốn = 25.050 VND/USD; Thực hiện quyền giúp thu lợi ròng hơn +25.000.000 VND.",
             "A": "Điểm hòa vốn = 24.950 VND/USD; Hòa vốn đúng 0 VND.",
             "B": "Điểm hòa vốn = 25.350 VND/USD; Hủy quyền và lỗ −15.000.000 VND.",
-            "D": "Điểm hòa vốn = 25.050 VND/USD; Thu lợi ròng hơn +40.000.000 VND."
+            "C": "Điểm hòa vốn = 25.050 VND/USD; Thu lợi ròng hơn +40.000.000 VND."
           },
-          "answer": "C",
+          "answer": "D",
           "explanation": "Với Put Option: Điểm hòa vốn = K − p = 25.200 − 150 = 25.050 VND/USD. Tại S = 24.800 (< K), doanh nghiệp thực hiện quyền bán ở giá 25.200, trừ phí 150 còn thu ròng 25.050 VND/USD, cao hơn giá bán giao ngay 24.800 đúng 250 VND/USD → tổng lợi ích ròng = 250 × 100.000 = +25.000.000 VND.",
           "optionReasons": {
-            "C": "Đúng: Break-even Put = K − p = 25.050; Chênh lệch ròng = (25.050 − 24.800) × 100.000 = 25 triệu VND.",
+            "D": "Đúng: Break-even Put = K − p = 25.050; Chênh lệch ròng = (25.050 − 24.800) × 100.000 = 25 triệu VND.",
             "A": "Sai: tính sai cả điểm hòa vốn lẫn payoff.",
             "B": "Sai: 25.350 là công thức Call (K + p) và tại S = 24.800 < K thì phải thực hiện quyền bán giá cao 25.200.",
-            "D": "Sai: +40 triệu là chưa trừ chi phí quyền chọn 150 × 100.000 = 15 triệu VND."
+            "C": "Sai: +40 triệu là chưa trừ chi phí quyền chọn 150 × 100.000 = 15 triệu VND."
           },
           "legalRef": "Giáo trình TTQT Trần Hoàng Ngân (Ch.7: Tính điểm hòa vốn và Payoff Put Option)."
         },
@@ -3355,18 +3284,18 @@ window.TTQT_QUIZ_DATA = {
           "isCore": false,
           "question": "Điểm khác biệt cốt lõi về cơ chế giao dịch giữa Hợp đồng TƯƠNG LAI tiền tệ (Currency Futures) và Hợp đồng KỲ HẠN ngoại tệ (Forward) là gì?",
           "options": {
-            "D": "Futures được chuẩn hóa quy mô/kỳ hạn trên Sở giao dịch, yêu cầu ký quỹ và thanh toán bù trừ lãi lỗ hàng ngày (Mark-to-market); Forward thỏa thuận tự do OTC.",
-            "A": "Futures không cần xác định trước tỷ giá hợp đồng.",
-            "B": "Futures không có nghĩa vụ thực hiện khi đáo hạn, còn Forward thì có.",
-            "C": "Forward chỉ giao dịch trên sàn chứng khoán Chicago, còn Futures giao dịch tại ngân hàng thương mại Việt Nam."
+            "A": "Futures được chuẩn hóa quy mô/kỳ hạn trên Sở giao dịch, yêu cầu ký quỹ và thanh toán bù trừ lãi lỗ hàng ngày (Mark-to-market); Forward thỏa thuận tự do OTC.",
+            "B": "Futures không cần xác định trước tỷ giá hợp đồng.",
+            "C": "Futures không có nghĩa vụ thực hiện khi đáo hạn, còn Forward thì có.",
+            "D": "Forward chỉ giao dịch trên sàn chứng khoán Chicago, còn Futures giao dịch tại ngân hàng thương mại Việt Nam."
           },
-          "answer": "D",
+          "answer": "A",
           "explanation": "Cả Forward và Futures đều có nghĩa vụ thực hiện khi đáo hạn (không phải quyền chọn), nhưng Futures niêm yết trên Sở giao dịch tập trung, chuẩn hóa lô giao dịch/ngày đáo hạn và có cơ chế ký quỹ ban đầu + thanh toán bù trừ biến động giá hàng ngày (Mark-to-market) giúp loại bỏ hầu hết rủi ro đối tác.",
           "optionReasons": {
-            "D": "Đúng mọi đặc điểm phân biệt Futures (chuẩn hóa, Sở giao dịch, ký quỹ hàng ngày) với Forward (OTC, tùy chỉnh).",
-            "A": "Sai: cả hai đều chốt mức giá/tỷ giá kỳ hạn ngay tại thời điểm giao dịch.",
-            "B": "Sai: không có nghĩa vụ thực hiện là đặc trưng của Quyền chọn (Option), không phải Futures.",
-            "C": "Sai: mô tả bị đảo ngược hoàn toàn."
+            "A": "Đúng mọi đặc điểm phân biệt Futures (chuẩn hóa, Sở giao dịch, ký quỹ hàng ngày) với Forward (OTC, tùy chỉnh).",
+            "B": "Sai: cả hai đều chốt mức giá/tỷ giá kỳ hạn ngay tại thời điểm giao dịch.",
+            "C": "Sai: không có nghĩa vụ thực hiện là đặc trưng của Quyền chọn (Option), không phải Futures.",
+            "D": "Sai: mô tả bị đảo ngược hoàn toàn."
           },
           "legalRef": "Giáo trình TTQT Trần Hoàng Ngân (Ch.6: Thị trường tiền tệ giao sau)."
         },
@@ -3378,16 +3307,16 @@ window.TTQT_QUIZ_DATA = {
           "isCore": false,
           "question": "Một tập đoàn xuất nhập khẩu vừa có khoản thu 2 triệu USD sau 60 ngày, vừa có khoản phải trả 1,8 triệu USD vào cùng thời điểm 60 ngày. Để phòng ngừa rủi ro tỷ giá bằng biện pháp NỘI BỘ (không mất phí phái sinh ngân hàng), giải pháp tối ưu nhất là gì?",
           "options": {
-            "A": "Kỹ thuật bù trừ/khớp dòng tiền (Matching / Netting) — dùng dòng thu USD thanh toán trực tiếp cho dòng chi USD, chỉ phòng ngừa phần ròng 0,2 triệu USD.",
-            "B": "Đổi toàn bộ 2 triệu USD sang EUR ngay lập tức rồi đến ngày trả đổi ngược về USD.",
+            "B": "Kỹ thuật bù trừ/khớp dòng tiền (Matching / Netting) — dùng dòng thu USD thanh toán trực tiếp cho dòng chi USD, chỉ phòng ngừa phần ròng 0,2 triệu USD.",
+            "A": "Đổi toàn bộ 2 triệu USD sang EUR ngay lập tức rồi đến ngày trả đổi ngược về USD.",
             "C": "Ký đồng thời 2 hợp đồng quyền chọn mua 2 triệu USD và quyền chọn bán 2 triệu USD.",
             "D": "Chuyển tất cả hợp đồng từ ngoại tệ sang giao dịch tiền mặt tại quầy sân bay."
           },
-          "answer": "A",
+          "answer": "B",
           "explanation": "Matching / Netting (khớp và bù trừ dòng tiền cùng ngoại tệ, cùng kỳ hạn) là biện pháp phòng ngừa rủi ro tỷ giá nội bộ hiệu quả nhất: giảm hẳn khối lượng ngoại tệ cần mua bán trên thị trường xuống chỉ còn phần chênh lệch ròng 0,2 triệu USD.",
           "optionReasons": {
-            "A": "Đúng kỹ thuật phòng ngừa nội bộ Matching / Netting trong quản trị rủi ro tỷ giá doanh nghiệp.",
-            "B": "Sai: làm tăng chi phí giao dịch và phát sinh thêm rủi ro chéo EUR/USD.",
+            "B": "Đúng kỹ thuật phòng ngừa nội bộ Matching / Netting trong quản trị rủi ro tỷ giá doanh nghiệp.",
+            "A": "Sai: làm tăng chi phí giao dịch và phát sinh thêm rủi ro chéo EUR/USD.",
             "C": "Sai: vừa tốn phí quyền chọn kép vừa không tận dụng được tự cân đối nội bộ.",
             "D": "Sai: bất hợp pháp và phi thực tế với giao dịch ngoại thương lớn."
           },
@@ -3401,17 +3330,17 @@ window.TTQT_QUIZ_DATA = {
           "isCore": false,
           "question": "So với Người mua quyền chọn (Option Holder), vị thế pháp lý và rủi ro của Người BÁN quyền chọn (Option Writer) như thế nào?",
           "options": {
-            "B": "Nhận trước phí quyền chọn nhưng chịu NGHĨA VỤ bắt buộc phải thực hiện nếu người mua chọn thực hiện; lợi nhuận tối đa bằng phí còn rủi ro lỗ có thể rất lớn.",
+            "C": "Nhận trước phí quyền chọn nhưng chịu NGHĨA VỤ bắt buộc phải thực hiện nếu người mua chọn thực hiện; lợi nhuận tối đa bằng phí còn rủi ro lỗ có thể rất lớn.",
             "A": "Được quyền tùy chọn có thực hiện hợp đồng hay không tùy biến động tỷ giá.",
-            "C": "Chịu mức lỗ tối đa luôn bị giới hạn bằng đúng số tiền phí quyền chọn.",
+            "B": "Chịu mức lỗ tối đa luôn bị giới hạn bằng đúng số tiền phí quyền chọn.",
             "D": "Không bao giờ phát sinh nghĩa vụ chuyển giao ngoại tệ khi đáo hạn."
           },
-          "answer": "B",
+          "answer": "C",
           "explanation": "Trong hợp đồng quyền chọn, chỉ Người mua quyền (Holder) mới có quyền chọn thực hiện hay hủy (lỗ tối đa bằng phí). Ngược lại, Người bán quyền (Writer) thu phí ngay từ đầu nhưng ở thế bị động: có NGHĨA VỤ phải bán/mua theo yêu cầu nếu người mua thực hiện quyền.",
           "optionReasons": {
-            "B": "Đúng hoàn toàn vị thế bất đối xứng giữa Người bán quyền chọn và Người mua quyền chọn.",
+            "C": "Đúng hoàn toàn vị thế bất đối xứng giữa Người bán quyền chọn và Người mua quyền chọn.",
             "A": "Sai: quyền chọn lựa thuộc về Người mua quyền, không thuộc về Người bán.",
-            "C": "Sai: giới hạn lỗ tối đa bằng phí là đặc quyền của Người mua, còn Người bán quyền có lợi nhuận tối đa bằng phí và rủi ro lỗ lớn.",
+            "B": "Sai: giới hạn lỗ tối đa bằng phí là đặc quyền của Người mua, còn Người bán quyền có lợi nhuận tối đa bằng phí và rủi ro lỗ lớn.",
             "D": "Sai: khi quyền chọn có lãi cho người mua (In-the-money), người bán bắt buộc phải thực hiện nghĩa vụ."
           },
           "legalRef": "Giáo trình TTQT Trần Hoàng Ngân (Ch.7: Quyền và nghĩa vụ các bên trong Option)."
@@ -3421,18 +3350,18 @@ window.TTQT_QUIZ_DATA = {
           "chapter": 3,
           "question": "Trong giao dịch Quyền chọn ngoại tệ (Option), điểm khác biệt về thời điểm thực hiện giữa Quyền chọn kiểu Châu Âu (European Option) với kiểu Mỹ (American Option), và trạng thái 'In-the-Money (ITM)' của Quyền chọn MUA (Call) là gì?",
           "options": {
-            "C": "Kiểu Châu Âu chỉ thực hiện vào đúng ngày đáo hạn; kiểu Mỹ thực hiện vào bất kỳ ngày làm việc nào đến hạn; Call Option ở trạng thái ITM khi tỷ giá thị trường S > tỷ giá thực hiện K.",
+            "D": "Kiểu Châu Âu chỉ thực hiện vào đúng ngày đáo hạn; kiểu Mỹ thực hiện vào bất kỳ ngày làm việc nào đến hạn; Call Option ở trạng thái ITM khi tỷ giá thị trường S > tỷ giá thực hiện K.",
             "A": "Kiểu Châu Âu thực hiện bất kỳ ngày nào; kiểu Mỹ chỉ thực hiện đúng ngày đáo hạn; Call ITM khi S < K.",
             "B": "Cả hai kiểu chỉ được giao dịch bằng đồng EUR tại sở giao dịch London; Call ITM khi S = 0.",
-            "D": "Kiểu Mỹ bắt buộc người mua phải thực hiện dù bị lỗ nặng hơn thị trường."
+            "C": "Kiểu Mỹ bắt buộc người mua phải thực hiện dù bị lỗ nặng hơn thị trường."
           },
-          "answer": "C",
+          "answer": "D",
           "explanation": "Theo Giáo trình TTQT (Ch.7): Quyền chọn kiểu Châu Âu chỉ cho phép thực hiện quyền vào đúng ngày đáo hạn (Expiry Date), còn kiểu Mỹ cho phép thực hiện bất cứ thời điểm nào cho tới ngày đáo hạn. Một Call Option đang ở trạng thái có giá trị nội tại dương (In-the-Money — ITM) khi S > K (mua theo quyền rẻ hơn thị trường).",
           "optionReasons": {
-            "C": "ĐÚNG: Chính xác cả định nghĩa kiểu Châu Âu/Mỹ và điều kiện ITM của Call Option (S > K).",
+            "D": "ĐÚNG: Chính xác cả định nghĩa kiểu Châu Âu/Mỹ và điều kiện ITM của Call Option (S > K).",
             "A": "SAI: Đã đảo ngược hoàn toàn đặc điểm giữa kiểu Châu Âu và kiểu Mỹ, cũng như điều kiện ITM của Call.",
             "B": "SAI: Quyền chọn ngoại tệ áp dụng cho nhiều cặp tiền, không giới hạn ở EUR hay London.",
-            "D": "SAI: Người mua quyền chọn (kể cả kiểu Mỹ) luôn có QUYỀN hủy/không thực hiện nếu bất lợi."
+            "C": "SAI: Người mua quyền chọn (kể cả kiểu Mỹ) luôn có QUYỀN hủy/không thực hiện nếu bất lợi."
           },
           "legalRef": "Giáo trình TTQT Trần Hoàng Ngân (Ch.7: Quyền chọn kiểu Châu Âu vs kiểu Mỹ & ITM/OTM)",
           "level": "medium",
@@ -3444,18 +3373,18 @@ window.TTQT_QUIZ_DATA = {
           "chapter": 3,
           "question": "Một doanh nghiệp nhập khẩu Việt Nam có khoản nợ phải trả 300.000 USD dự kiến đến hạn sau 3 tháng và nhận định tỷ giá USD/VND sắp TĂNG MẠNH. Để giảm thiểu rủi ro tỷ giá bằng biện pháp phòng ngừa nội bộ 'Leading & Lagging', doanh nghiệp nên làm gì?",
           "options": {
-            "D": "Áp dụng kỹ thuật Leading (đẩy nhanh thanh toán): trả nợ USD sớm hơn dự kiến ngay khi tỷ giá USD/VND còn thấp (nếu cân đối được vốn và được đối tác chấp thuận).",
-            "A": "Chờ đúng ngày thứ 90 mới ra chợ đen mua tiền mặt mang đi nộp.",
-            "B": "Áp dụng kỹ thuật Lagging (trì hoãn thanh toán) càng lâu càng tốt để đợi tỷ giá tăng vọt mới mua USD trả.",
-            "C": "Từ chối thanh toán toàn bộ hợp đồng và hủy bỏ lô hàng đã nhập."
+            "A": "Áp dụng kỹ thuật Leading (đẩy nhanh thanh toán): trả nợ USD sớm hơn dự kiến ngay khi tỷ giá USD/VND còn thấp (nếu cân đối được vốn và được đối tác chấp thuận).",
+            "B": "Chờ đúng ngày thứ 90 mới ra chợ đen mua tiền mặt mang đi nộp.",
+            "C": "Áp dụng kỹ thuật Lagging (trì hoãn thanh toán) càng lâu càng tốt để đợi tỷ giá tăng vọt mới mua USD trả.",
+            "D": "Từ chối thanh toán toàn bộ hợp đồng và hủy bỏ lô hàng đã nhập."
           },
-          "answer": "D",
+          "answer": "A",
           "explanation": "Kỹ thuật Leading & Lagging là biện pháp phòng ngừa nội bộ dựa trên điều chỉnh thời gian dòng tiền: nếu phải trả đồng tiền đang có xu hướng TĂNG GIÁ (USD/VND tăng), nhà nhập khẩu áp dụng **Leading** (trả sớm khi tỷ giá còn rẻ); ngược lại nếu đồng tiền thanh toán có xu hướng giảm giá thì áp dụng Lagging (trì hoãn trả sau).",
           "optionReasons": {
-            "D": "ĐÚNG: Ngoại tệ sắp tăng giá → trả nợ sớm (Leading) giúp khóa chi phí VND thấp hơn.",
-            "A": "SAI: Giao dịch chợ đen trái quy định và không khóa được rủi ro khi USD đã tăng.",
-            "B": "SAI: Trì hoãn (Lagging) khi đồng tiền nợ sắp tăng giá sẽ khiến chi phí VND đội lên nặng hơn.",
-            "C": "SAI: Đây là vi phạm hợp đồng thương mại, không phải biện pháp quản trị rủi ro."
+            "A": "ĐÚNG: Ngoại tệ sắp tăng giá → trả nợ sớm (Leading) giúp khóa chi phí VND thấp hơn.",
+            "B": "SAI: Giao dịch chợ đen trái quy định và không khóa được rủi ro khi USD đã tăng.",
+            "C": "SAI: Trì hoãn (Lagging) khi đồng tiền nợ sắp tăng giá sẽ khiến chi phí VND đội lên nặng hơn.",
+            "D": "SAI: Đây là vi phạm hợp đồng thương mại, không phải biện pháp quản trị rủi ro."
           },
           "legalRef": "Giáo trình TTQT Trần Hoàng Ngân (Ch.8: Biện pháp nội bộ Leading & Lagging)",
           "level": "medium",
@@ -3469,29 +3398,6 @@ window.TTQT_QUIZ_DATA = {
       "title": "Các phương tiện trong hoạt động TTQT (Hối phiếu, Lệnh phiếu, Séc)",
       "shortTitle": "Phương tiện TTQT",
       "questions": [
-        {
-          "id": "ttqt_c4_q1",
-          "chapter": 4,
-          "num": 1,
-          "level": "easy",
-          "isCore": true,
-          "question": "Theo lời cô nhấn mạnh ở Buổi 6 và Buổi 8, trong 3 loại chứng từ tài chính (Hối phiếu, Lệnh phiếu, Séc), loại nào phổ biến nhất và chiếm trọng tâm lớn nhất khi ôn thi?",
-          "options": {
-            "A": "Hối phiếu (Bill of Exchange / Draft)",
-            "B": "Lệnh phiếu / Kỳ phiếu (Promissory Note)",
-            "C": "Thẻ ghi nợ nội địa",
-            "D": "Séc du lịch (Traveler's Cheque)"
-          },
-          "answer": "A",
-          "explanation": "Cô dặn rất rõ ở Buổi 6 và nhắc lại ở Buổi 8: Hối phiếu là chứng từ tài chính có độ phổ biến cao nhất trong TTQT và chiếm dung lượng nội dung thi rất lớn (cả lý thuyết, đọc hiểu, điền khuyết tiếng Anh).",
-          "optionReasons": {
-            "A": "Đúng trọng tâm ôn thi Chương 4 cô dặn trực tiếp trên lớp.",
-            "B": "Sai: lệnh phiếu ít phổ biến và kém an toàn hơn hối phiếu.",
-            "C": "Sai: không thuộc nhóm chính của Chương 4.",
-            "D": "Sai: séc du lịch hiện nay ít dùng hơn trước rất nhiều."
-          },
-          "legalRef": "Buổi 6 & Buổi 8 — Trọng tâm ôn thi Chương 4."
-        },
         {
           "id": "ttqt_c4_q2",
           "chapter": 4,
@@ -3567,7 +3473,7 @@ window.TTQT_QUIZ_DATA = {
           "num": 5,
           "level": "easy",
           "isCore": true,
-          "question": "(Lỗi thuật ngữ cô bắt ở Buổi 7) Thuật ngữ chuẩn xác của 'Drawee' trên hối phiếu trong tiếng Việt là gì?",
+          "question": "Thuật ngữ tiếng Việt chuẩn xác của 'Drawee' trên tờ Hối phiếu đòi nợ là gì?",
           "options": {
             "A": "Người bị ký phát (hoặc Người trả tiền) — tuyệt đối KHÔNG gọi là 'người bị kéo'.",
             "B": "Người bị kéo (bắt buộc phải dịch nguyên văn là 'người bị kéo').",
@@ -3843,7 +3749,7 @@ window.TTQT_QUIZ_DATA = {
           "num": 17,
           "level": "medium",
           "isCore": false,
-          "question": "Trên mẫu Hối phiếu tiếng Anh hiện hành mà cô giảng ở Buổi 6, phần ghi số tiền bằng chữ đứng sau cụm từ nào và bắt buộc kết thúc bằng từ gì?",
+          "question": "Trên mẫu Hối phiếu tiếng Anh hiện hành, phần ghi số tiền bằng chữ đứng sau cụm từ nào và bắt buộc kết thúc bằng từ gì?",
           "options": {
             "A": "Đứng sau `the sum of say total ...` (đơn vị tiền tệ trước, số tiền bằng chữ sau) và kết thúc bằng chữ `only`.",
             "B": "Đứng sau `For ...` và không cần ghi đơn vị tiền tệ.",
@@ -4004,7 +3910,7 @@ window.TTQT_QUIZ_DATA = {
           "num": 24,
           "level": "medium",
           "isCore": false,
-          "question": "Theo bài giảng Buổi 6, con số được ghi sau cụm từ `For` ở góc trên bên trái của một tờ Hối phiếu tiếng Anh phải tuân theo quy tắc định dạng số nào?",
+          "question": "Con số được ghi sau cụm từ `For` ở góc trên bên trái của một tờ Hối phiếu tiếng Anh quốc tế phải tuân theo quy tắc định dạng số nào?",
           "options": {
             "C": "Quy tắc Anh – Mỹ: dấu phẩy (`,`) ngăn cách hàng ngàn, dấu chấm (`.`) ngăn cách phần thập phân, và đặt đơn vị tiền tệ trước số tiền (VD: `For USD 32,829.00`).",
             "A": "Quy tắc Việt Nam: dấu chấm (`.`) ngăn cách hàng ngàn, dấu phẩy (`,`) ngăn cách thập phân.",
@@ -4050,7 +3956,7 @@ window.TTQT_QUIZ_DATA = {
           "num": 26,
           "level": "medium",
           "isCore": false,
-          "question": "Séc du lịch (Traveler's Cheque) hiện nay ít được sử dụng phổ biến trong thanh toán quốc tế hơn trước đây chủ yếu vì lý do nào cô nêu ở Buổi 7?",
+          "question": "Séc du lịch (Traveler's Cheque) hiện nay ít được sử dụng phổ biến trong thanh toán quốc tế hơn trước đây chủ yếu vì lý do nào?",
           "options": {
             "A": "Bị thay thế bởi sự tiện lợi của thẻ thanh toán/thẻ tín dụng quốc tế; séc du lịch bất tiện vì phải tìm đúng chi nhánh/đại lý của ngân hàng phát hành và phụ thuộc giờ mở cửa.",
             "B": "Vì séc du lịch bị cấm mang ra khỏi biên giới Việt Nam theo luật quốc tế.",
@@ -4073,7 +3979,7 @@ window.TTQT_QUIZ_DATA = {
           "num": 27,
           "level": "hard",
           "isCore": true,
-          "question": "(Bẫy cô sửa bài tập lập Hối phiếu ở Buổi 6) Đề bài tiếng Việt ghi: 'Công ty Yamaha Motor bán hàng cho Công ty Nam Long; thanh toán trả chậm 90 ngày kể từ ngày chấp nhận hối phiếu qua Chiba Bank'. Khi lập Hối phiếu tiếng Anh, cách ghi thời hạn nào là CHUẨN XÁC?",
+          "question": "Đề bài hợp đồng ghi: 'Công ty Yamaha Motor bán hàng cho Công ty Nam Long; thanh toán trả chậm 90 ngày kể từ ngày chấp nhận hối phiếu qua Chiba Bank'. Khi lập Hối phiếu tiếng Anh, cách ghi thời hạn nào là CHUẨN XÁC?",
           "options": {
             "B": "At 90 days after sight of this First Bill of Exchange...",
             "A": "At 90 days after acceptance of this First Bill of Exchange...",
@@ -4096,7 +4002,7 @@ window.TTQT_QUIZ_DATA = {
           "num": 28,
           "level": "hard",
           "isCore": true,
-          "question": "(Bẫy suy diễn người thụ hưởng — Buổi 6) Trên mẫu hối phiếu do Công ty Yamaha Motor (bên bán) ký phát, dòng lệnh trả tiền ghi: `Pay to the order of Chiba Bank...`. Ai là 'Người hưởng lợi' (Beneficiary) được xác định trực tiếp trên tờ hối phiếu này?",
+          "question": "Trên mẫu hối phiếu do Công ty Yamaha Motor (bên bán) ký phát, dòng lệnh trả tiền ghi: `Pay to the order of Chiba Bank...`. Ai là 'Người hưởng lợi' (Beneficiary) được xác định trực tiếp trên tờ hối phiếu này?",
           "options": {
             "C": "Chiba Bank — đọc thẳng theo tên ghi sau `Pay to the order of`, KHÔNG suy diễn ngược thành Công ty Yamaha Motor.",
             "A": "Chính phủ Nhật Bản.",
@@ -4119,7 +4025,7 @@ window.TTQT_QUIZ_DATA = {
           "num": 29,
           "level": "hard",
           "isCore": true,
-          "question": "(Phân biệt ULB 1930 vs Luật CCCN VN 2005 — Buổi 7) Thời hạn tối đa để xuất trình một tờ Hối phiếu trả ngay (`At sight`) kể từ ngày ký phát theo ULB 1930 và theo Luật Các công cụ chuyển nhượng Việt Nam 2005 lần lượt là bao nhiêu?",
+          "question": "Thời hạn tối đa để xuất trình một tờ Hối phiếu trả ngay (`At sight`) kể từ ngày ký phát theo ULB 1930 và theo Luật Các công cụ chuyển nhượng Việt Nam 2005 lần lượt là bao nhiêu?",
           "options": {
             "D": "ULB 1930 là 1 năm; Luật CCCN VN 2005 là 90 ngày.",
             "A": "ULB 1930 là 90 ngày; Luật CCCN VN 2005 là 1 năm.",
@@ -4142,7 +4048,7 @@ window.TTQT_QUIZ_DATA = {
           "num": 30,
           "level": "hard",
           "isCore": true,
-          "question": "(Nghiệp vụ bảo lãnh hối phiếu — Buổi 7) Khi một người thứ ba ký bảo lãnh trên tờ Hối phiếu nhưng KHÔNG ghi rõ tên 'bảo lãnh cho ai', theo luật và quy tắc chung thì người đó mặc định bảo lãnh cho ai?",
+          "question": "Khi một người thứ ba ký bảo lãnh (Aval) trên tờ Hối phiếu nhưng KHÔNG ghi rõ tên 'bảo lãnh cho ai', theo luật và quy tắc chung thì người đó mặc định bảo lãnh cho ai?",
           "options": {
             "A": "Mặc định bảo lãnh cho Người ký phát (Drawer / chủ nợ).",
             "B": "Mặc định bảo lãnh cho Hãng tàu vận chuyển.",
@@ -4165,7 +4071,7 @@ window.TTQT_QUIZ_DATA = {
           "num": 31,
           "level": "hard",
           "isCore": false,
-          "question": "(Vùng chữ ký hối phiếu — Giải đáp cuối Buổi 6 cho SV Mỹ Châu) Khi lập phần chữ ký góc dưới bên phải của hối phiếu (`For and on behalf of...` và dòng `Signed` hay `Authorized Signature`), yếu tố nào là QUAN TRỌNG NHẤT bắt buộc không được sai?",
+          "question": "Khi lập phần chữ ký góc dưới bên phải của hối phiếu (`For and on behalf of...` cùng dòng `Signed` hay `Authorized Signature`), yếu tố nào là QUAN TRỌNG NHẤT bắt buộc không được sai?",
           "options": {
             "B": "Phải ghi đúng tên công ty của người ký phát ngay phía trên vị trí ký (còn `For and on behalf of...` chỉ là văn phong không bắt buộc; dùng `Signed` ước lệ hay `Authorized Signature` tùy cách trình bày).",
             "A": "Bắt buộc phải ghi chữ `For and on behalf of...` bằng mực đỏ thì hối phiếu mới có hiệu lực.",
@@ -4188,7 +4094,7 @@ window.TTQT_QUIZ_DATA = {
           "num": 32,
           "level": "hard",
           "isCore": false,
-          "question": "(Bẫy quy tắc lệch số tiền — Buổi 6) Trên một tờ hối phiếu có ghi `For USD 48,000.00` ở góc trên bên trái, nhưng phần thân chữ lại viết `the sum of say total US Dollars forty thousand eight hundred only`. Số tiền được thanh toán hợp lệ là bao nhiêu?",
+          "question": "Trên một tờ hối phiếu có ghi `For USD 48,000.00` ở góc trên bên trái, nhưng phần thân chữ lại viết `the sum of say total US Dollars forty thousand eight hundred only`. Số tiền được thanh toán hợp lệ là bao nhiêu?",
           "options": {
             "C": "40.800 USD (ưu tiên theo số tiền bằng chữ).",
             "A": "0 USD (tờ hối phiếu bị xé bỏ).",
@@ -4372,7 +4278,7 @@ window.TTQT_QUIZ_DATA = {
           "num": 40,
           "level": "hard",
           "isCore": false,
-          "question": "(Kiểm tra định danh chứng từ — Buổi 8) Khi cô hỏi kiểm tra bài cũ: 'Bank Draft là gì?', câu trả lời chuẩn xác theo Chương 4 là gì?",
+          "question": "Trong thanh toán quốc tế, khái niệm 'Bank Draft' được hiểu chính xác là gì?",
           "options": {
             "C": "Là tờ mệnh lệnh yêu cầu trả tiền vô điều kiện — chính là HỐI PHIẾU DO NGÂN HÀNG LẬP (hối phiếu ngân hàng).",
             "A": "Là tờ khai hải quan hàng hóa xuất khẩu.",
@@ -4622,7 +4528,7 @@ window.TTQT_QUIZ_DATA = {
         {
           "id": "ttqt_c4_q51",
           "chapter": 4,
-          "question": "(Bẫy vị trí và chủ thể Bảo lãnh hối phiếu — Buổi 7) Theo bài giảng Chương 4 và ULB 1930, nhận định nào sau đây là ĐÚNG về nghiệp vụ Bảo lãnh hối phiếu (Aval)?",
+          "question": "Theo ULB 1930 và thực hành nghiệp vụ hối phiếu, nhận định nào sau đây là ĐÚNG về vị trí ghi và chủ thể thực hiện Bảo lãnh hối phiếu (Aval)?",
           "options": {
             "B": "Người bảo lãnh (thường là ngân hàng/bên thứ 3) có thể ghi chữ 'Bảo lãnh / Good as aval' kèm chữ ký ở MẶT TRƯỚC hoặc MẶT SAU tờ hối phiếu (hoặc bằng văn thư riêng theo luật); Người ký phát và Người bị ký phát không tự bảo lãnh cho chính hối phiếu của mình.",
             "A": "Người bị ký phát (Drawee) có thể vừa là con nợ vừa đứng ra làm bên thứ ba bảo lãnh độc lập cho chính tờ hối phiếu đó.",
@@ -4678,7 +4584,7 @@ window.TTQT_QUIZ_DATA = {
           "num": 1,
           "level": "easy",
           "isCore": true,
-          "question": "Trong bài giảng Chương 5, tài khoản 'Nostro' và 'Vostro' được hiểu chính xác nhất như thế nào?",
+          "question": "Trong thanh toán quốc tế qua mạng lưới đại lý, tài khoản 'Nostro' và 'Vostro' được hiểu chính xác nhất như thế nào?",
           "options": {
             "D": "Là hai tên gọi của cùng một tài khoản tiền gửi không kỳ hạn liên ngân hàng: NH mở tài khoản gọi là Nostro ('của chúng tôi ở chỗ bạn'), NH nhận mở tài khoản gọi là Vostro ('của bạn ở chỗ chúng tôi').",
             "A": "Là tài khoản tiết kiệm có kỳ hạn 12 tháng của khách hàng cá nhân.",
@@ -4701,7 +4607,7 @@ window.TTQT_QUIZ_DATA = {
           "num": 2,
           "level": "easy",
           "isCore": true,
-          "question": "Bốn phương thức thanh toán quốc tế phổ biến nhất được giảng trọng tâm trong Chương 5 gồm những phương thức nào?",
+          "question": "Bốn phương thức thanh toán quốc tế phổ biến nhất qua hệ thống ngân hàng gồm những phương thức nào?",
           "options": {
             "A": "Chuyển tiền (Remittance), Giao chứng từ nhận tiền (CAD), Nhờ thu (Collection) và Tín dụng chứng từ (L/C).",
             "B": "Tiền mặt, Séc du lịch, Thẻ ATM nội địa và Hàng đổi hàng.",
@@ -4977,7 +4883,7 @@ window.TTQT_QUIZ_DATA = {
           "num": 14,
           "level": "medium",
           "isCore": true,
-          "question": "(Bẫy quy trình chuyển tiền — Buổi 9) Nếu trong phương thức Chuyển tiền trả trước, người mua đã chuyển 100% tiền sang cho người bán nhưng sau đó người bán KHÔNG giao hàng, ngân hàng chuyển tiền có trách nhiệm tự động hoàn trả lại tiền cho người mua không?",
+          "question": "Trong phương thức Chuyển tiền trả trước, nếu người mua đã chuyển 100% tiền sang cho người bán nhưng sau đó người bán KHÔNG giao hàng, ngân hàng chuyển tiền có trách nhiệm tự động hoàn trả lại tiền cho người mua không?",
           "options": {
             "A": "Không: giao dịch chuyển tiền đã thực hiện xong không kèm cam kết bảo lãnh; ngân hàng không tự ý hoàn lại tiền được.",
             "B": "Có: nếu người mua gửi bản chụp tin nhắn Zalo yêu cầu hủy lệnh.",
@@ -5000,7 +4906,7 @@ window.TTQT_QUIZ_DATA = {
           "num": 15,
           "level": "medium",
           "isCore": true,
-          "question": "(Bẫy quy trình chuyển tiền trả ngay — Buổi 9) Hợp đồng ghi điều khoản 'chuyển tiền trả ngay khi nhận bộ chứng từ'. Khi nhận đủ bộ chứng từ từ người bán, người mua lại IM LẶNG không lập lệnh chuyển tiền. Ngân hàng phục vụ người mua có được tự động trích tiền trong tài khoản người mua trả cho người bán không?",
+          "question": "Hợp đồng ghi điều khoản 'chuyển tiền trả ngay khi nhận bộ chứng từ'. Khi nhận đủ bộ chứng từ từ người bán, người mua lại IM LẶNG không lập lệnh chuyển tiền. Ngân hàng phục vụ người mua có được tự động trích tiền trong tài khoản người mua trả cho người bán không?",
           "options": {
             "B": "Không: trong phương thức chuyển tiền, ngân hàng bắt buộc phải có đề nghị/ủy nhiệm chi hợp lệ của người mua mới được phép trích tiền chuyển đi.",
             "A": "Có: chỉ cần người bán xuất trình hợp đồng là ngân hàng tự động trừ tiền của người mua.",
@@ -5023,7 +4929,7 @@ window.TTQT_QUIZ_DATA = {
           "num": 16,
           "level": "medium",
           "isCore": true,
-          "question": "(Bài tập Buổi 9 cô giảng) Một hợp đồng trị giá 100.000 USD. Theo thông lệ bán hàng thu tiền sau 1 tháng (30 ngày), nhưng để hỗ trợ đối tác, người bán đồng ý cho trả sau 60 ngày (chậm thêm 30 ngày), lãi suất giả định 12%/năm (năm 360 ngày). Chi phí vốn tăng thêm là bao nhiêu và bên nào phải thanh toán khoản này?",
+          "question": "Một hợp đồng trị giá 100.000 USD có thông lệ thu tiền sau 1 tháng (30 ngày), nhưng người bán đồng ý cho đối tác trả sau 60 ngày (chậm thêm 30 ngày), lãi suất giả định 12%/năm (năm 360 ngày). Chi phí vốn tăng thêm là bao nhiêu và bên nào chịu khoản này?",
           "options": {
             "C": "1.000 USD; đây là chi phí giả định do BÊN BÁN tự chịu, bên mua KHÔNG phải thanh toán thêm khoản này.",
             "A": "500 USD; chia đôi mỗi bên chịu một nửa.",
@@ -5046,7 +4952,7 @@ window.TTQT_QUIZ_DATA = {
           "num": 17,
           "level": "medium",
           "isCore": true,
-          "question": "(Bẫy xử lý điện chuyển tiền đến — Buổi 9) Khi ngân hàng nhận tiền tiếp nhận một điện chuyển tiền T/T đến từ nước ngoài nhưng phát hiện sai sót thông tin người thụ hưởng (ví dụ thiếu số tài khoản hoặc sai tên), ngân hàng nhận có tự động chuyển trả lại ngay cho ngân hàng gửi không?",
+          "question": "Khi ngân hàng nhận tiền tiếp nhận một điện chuyển tiền T/T đến từ nước ngoài nhưng phát hiện sai sót thông tin người thụ hưởng (ví dụ thiếu số tài khoản hoặc sai tên), ngân hàng nhận có tự động chuyển trả lại ngay cho ngân hàng gửi không?",
           "options": {
             "D": "Không: ngân hàng sẽ chưa ghi có ngay mà giữ lại tiến hành TRA SOÁT để hướng dẫn điều chỉnh thông tin; chỉ hoàn trả khi sai sót không thể khắc phục.",
             "A": "Có: tự động hoàn trả lại ngay lập tức sau 5 phút mà không cần tra soát.",
@@ -5069,7 +4975,7 @@ window.TTQT_QUIZ_DATA = {
           "num": 18,
           "level": "medium",
           "isCore": true,
-          "question": "(Bẫy phương thức CAD — Buổi 8) Vì sao trong phương thức Giao chứng từ nhận tiền (CAD), bên NHẬP KHẨU thường chịu bất lợi lớn hơn so với bên xuất khẩu?",
+          "question": "Vì sao trong phương thức Giao chứng từ nhận tiền (CAD), bên NHẬP KHẨU thường chịu bất lợi lớn hơn so với bên xuất khẩu?",
           "options": {
             "A": "Vì nhà nhập khẩu phải nộp trước tiền vào tài khoản ký thác tại nước xuất khẩu và chỉ cần nhà xuất khẩu xuất trình đủ chứng từ đúng hợp đồng là ngân hàng trả tiền ngay, dù nhà nhập khẩu chưa kiểm tra chất lượng hàng thực tế.",
             "B": "Vì nhà nhập khẩu không bao giờ nhận được bộ chứng từ để lấy hàng.",
@@ -5115,7 +5021,7 @@ window.TTQT_QUIZ_DATA = {
           "num": 20,
           "level": "medium",
           "isCore": true,
-          "question": "(Bài tập Nhờ thu D/P Buổi 10 — Tình huống Trường Giang) Trường Giang (Việt Nam) mua máy đóng gói từ Haneul (Hàn Quốc) trị giá 48.000 USD theo điều kiện D/P at sight qua Remitting Bank là Atlas Bank (HQ) và Collecting/Presenting Bank là Bình Minh Bank (VN). Nếu ngày 06/11 Trường Giang chỉ đồng ý ký chấp nhận trả sau 60 ngày, Bình Minh Bank có được giao bộ chứng từ không?",
+          "question": "(Tình huống Nhờ thu D/P) Trường Giang (Việt Nam) mua máy đóng gói từ Haneul (Hàn Quốc) trị giá 48.000 USD theo điều kiện D/P at sight qua Remitting Bank là Atlas Bank (HQ) và Collecting/Presenting Bank là Bình Minh Bank (VN). Nếu ngày 06/11 Trường Giang chỉ đồng ý ký chấp nhận trả sau 60 ngày, Bình Minh Bank có được giao bộ chứng từ không?",
           "options": {
             "C": "Không được giao: chỉ thị nhờ thu là D/P at sight (chỉ giao chứng từ khi thanh toán đủ 48.000 USD, không giao theo chấp nhận); phải giữ lại chứng từ và báo ngay Remitting Bank xin chỉ thị mới.",
             "A": "Được giao ngay vì người mua đã có thiện chí hứa trả sau 60 ngày.",
@@ -5138,7 +5044,7 @@ window.TTQT_QUIZ_DATA = {
           "num": 21,
           "level": "medium",
           "isCore": true,
-          "question": "(Bài tập Nhờ thu D/A Buổi 10 — Tình huống Phúc Sinh) Công ty Phúc Sinh (Việt Nam) bán 70.000 USD cà phê cho Green Trade (Đức) theo D/A 60 days after acceptance (không có aval ngân hàng). Ngày 10/11/2026, Green Trade ký chấp nhận hối phiếu đúng quy định. Điều gì xảy ra ngay ngày 10/11/2026?",
+          "question": "(Tình huống Nhờ thu D/A) Công ty Phúc Sinh (Việt Nam) bán 70.000 USD cà phê cho Green Trade (Đức) theo D/A 60 days after acceptance (không có aval ngân hàng). Ngày 10/11/2026, Green Trade ký chấp nhận hối phiếu đúng quy định. Điều gì xảy ra ngay ngày 10/11/2026?",
           "options": {
             "D": "Ngân hàng thu hộ (Nord Port) giao bộ chứng từ cho Green Trade để đi nhận hàng, nhưng Phúc Sinh CHƯA thực nhận 70.000 USD (vẫn chịu rủi ro tín dụng đến khi đáo hạn).",
             "A": "Ngân hàng thu hộ giữ lại bộ chứng từ và trả ngay 70.000 USD tiền mặt cho Phúc Sinh.",
@@ -5161,7 +5067,7 @@ window.TTQT_QUIZ_DATA = {
           "num": 22,
           "level": "medium",
           "isCore": true,
-          "question": "Bốn bộ quy tắc quốc tế của ICC thường gặp trong giao dịch Thư tín dụng (L/C) mà cô hệ thống ở Buổi 10 gồm những bộ nào?",
+          "question": "Bốn bộ quy tắc quốc tế của ICC thường gặp điều chỉnh trực tiếp giao dịch Thư tín dụng (L/C) hiện nay gồm những bộ nào?",
           "options": {
             "A": "UCP 600 (xử lý L/C), ISBP 821 (hướng dẫn kiểm tra chứng từ), eUCP 2.1 (xuất trình điện tử) và URR 725 (hoàn trả liên ngân hàng).",
             "B": "URC 522, ULB 1930, Công ước Geneva 1931 và Công ước New York 1958.",
@@ -5299,7 +5205,7 @@ window.TTQT_QUIZ_DATA = {
           "num": 28,
           "level": "medium",
           "isCore": false,
-          "question": "Vì sao cô nhắc không nên dùng cứng nhắc 3 ký hiệu phí như một cách thuộc máy móc, nhưng trong giao dịch chuyển tiền T/T thông lệ thực tế có 3 cách phân bổ phí ngân hàng nào?",
+          "question": "Trong giao dịch chuyển tiền quốc tế T/T, thông lệ thực tế có 3 cách phân bổ phí ngân hàng nào giữa người chuyển và người hưởng?",
           "options": {
             "C": "Người chuyển chịu toàn bộ phí (OUR), người hưởng chịu toàn bộ phí (BEN), hoặc chia sẻ phí mỗi bên chịu phí ngân hàng phía mình (SHA).",
             "A": "Ngân hàng trung gian luôn trả hộ 100% mọi loại phí chuyển tiền quốc tế.",
@@ -5322,7 +5228,7 @@ window.TTQT_QUIZ_DATA = {
           "num": 29,
           "level": "hard",
           "isCore": true,
-          "question": "(Bẫy phép tính mẫu L/C cô sửa Buổi 10) Trong phần thực hành đọc điện SWIFT MT700 trên lớp: Trường 32B ghi trị giá L/C là `9.800 USD` (dung sai ±5%); Trường 45A mô tả số lượng `2.000 m` vải với đơn giá `3,4 USD/m`. Nếu nhà xuất khẩu xuất trình hóa đơn đòi `9.800 USD` nhưng vẫn ghi `2.000 m × 3,4 USD/m`, ngân hàng phát hành xử lý thế nào?",
+          "question": "Trên một điện SWIFT MT700: Trường 32B ghi trị giá L/C là `9.800 USD` (dung sai ±5%); Trường 45A mô tả số lượng `2.000 m` vải với đơn giá `3,4 USD/m`. Nếu nhà xuất khẩu xuất trình hóa đơn đòi `9.800 USD` nhưng vẫn ghi `2.000 m × 3,4 USD/m`, ngân hàng phát hành xử lý thế nào?",
           "options": {
             "D": "Từ chối thanh toán ngay lập tức vì phát hiện lỗi sai số học cơ bản trên mặt chứng từ (`2.000 × 3,4 = 6.800 USD ≠ 9.800 USD`), không cần xét tiếp các lỗi sau.",
             "A": "Vẫn thanh toán đủ 9.800 USD vì 9.800 USD nằm đúng số tiền ghi ở Trường 32B.",
@@ -5345,7 +5251,7 @@ window.TTQT_QUIZ_DATA = {
           "num": 30,
           "level": "hard",
           "isCore": true,
-          "question": "(Bẫy các quy tắc L/C — Buổi 10) Nhận định nào sau đây là SAI về việc áp dụng 4 bộ quy tắc (UCP 600, ISBP 821, eUCP 2.1, URR 725) cho một L/C?",
+          "question": "Nhận định nào sau đây là SAI về việc dẫn chiếu áp dụng 4 bộ quy tắc (UCP 600, ISBP 821, eUCP 2.1, URR 725) cho một L/C?",
           "options": {
             "A": "Chỉ cần người bán gửi file PDF chứng từ qua email cho ngân hàng thì giao dịch đó tự động áp dụng eUCP 2.1.",
             "B": "Câu hỏi đầu tiên khi nhận L/C là kiểm tra xem L/C dẫn chiếu áp dụng những bộ quy tắc nào.",
@@ -5368,7 +5274,7 @@ window.TTQT_QUIZ_DATA = {
           "num": 31,
           "level": "hard",
           "isCore": true,
-          "question": "(Bẫy 3 tuyến phát hành L/C — Buổi 10) Khi phát hành L/C đi qua tuyến '2 ngân hàng thông báo' (có thêm Advise Through Bank, VD HSBC → Vietcombank → OCB → Người bán) so với tuyến '1 ngân hàng thông báo', điều này có nghĩa là gì?",
+          "question": "Khi phát hành L/C đi qua tuyến '2 ngân hàng thông báo' (có thêm Advise Through Bank, VD HSBC → Vietcombank → OCB → Người bán) so với tuyến '1 ngân hàng thông báo', điều này có ý nghĩa gì?",
           "options": {
             "B": "Do ngân hàng thông báo 1 không có quan hệ/kênh xác thực trực tiếp thuận tiện với người hưởng nên chuyển tiếp qua ngân hàng 2; việc đi qua 2 ngân hàng thông báo KHÔNG tự biến chúng thành ngân hàng xác nhận/bảo lãnh trả tiền.",
             "A": "Nếu người mua tự chụp bản thảo đơn mở L/C gửi trực tiếp qua Zalo cho người bán thì người bán có thể dùng luôn làm L/C hiệu lực.",
@@ -5391,7 +5297,7 @@ window.TTQT_QUIZ_DATA = {
           "num": 32,
           "level": "hard",
           "isCore": true,
-          "question": "(Bẫy ký quỹ mở L/C — Buổi 10) Ngân hàng phát hành L/C trị giá 100.000 USD cho người mua với tỷ lệ ký quỹ 20% (20.000 USD; phần 80.000 USD còn lại tài trợ/bảo đảm). Sau khi giao hàng, người bán xuất trình bộ chứng từ hoàn toàn phù hợp nhưng lúc này người mua mất khả năng thanh toán 80.000 USD còn lại. Ngân hàng phát hành phải thanh toán cho người bán bao nhiêu?",
+          "question": "Ngân hàng phát hành L/C trị giá 100.000 USD cho người mua với tỷ lệ ký quỹ 20% (20.000 USD; phần 80.000 USD còn lại được cấp hạn mức bảo đảm). Sau khi giao hàng, người bán xuất trình bộ chứng từ hoàn toàn phù hợp nhưng lúc này người mua mất khả năng thanh toán 80.000 USD còn lại. Ngân hàng phát hành phải thanh toán cho người bán bao nhiêu?",
           "options": {
             "C": "Đủ 100% giá trị xuất trình phù hợp (100.000 USD), vì cam kết L/C với người hưởng tách biệt với quan hệ ký quỹ/tín dụng giữa ngân hàng và người mua.",
             "A": "Chỉ trả 50.000 USD theo thỏa thuận chia rủi ro với người bán.",
@@ -5414,7 +5320,7 @@ window.TTQT_QUIZ_DATA = {
           "num": 33,
           "level": "hard",
           "isCore": true,
-          "question": "(Bẫy cô bác bỏ Nhóm 5 ở Buổi 9 — Ngoại lệ gian lận L/C) Nếu phát hiện nhà xuất khẩu giao toàn gạch đá thay vì máy móc nhưng lại làm giả bộ chứng từ hoàn toàn khớp L/C, và ngân hàng CHƯA giải ngân (đặc biệt với L/C trả chậm), nhà nhập khẩu có thể tự bảo vệ hợp pháp bằng cách nào?",
+          "question": "Nếu phát hiện nhà xuất khẩu giao toàn gạch đá thay vì máy móc nhưng lại làm giả bộ chứng từ hoàn toàn khớp L/C, và ngân hàng CHƯA giải ngân (đặc biệt với L/C trả chậm), nhà nhập khẩu có thể tự bảo vệ hợp pháp bằng cách nào?",
           "options": {
             "D": "Áp dụng ngoại lệ gian lận xin lệnh cấm thanh toán/phong tỏa của tòa án thương mại, hoặc phối hợp ngân hàng phát hành soi kỹ từng lỗi sai biệt nhỏ trên bộ chứng từ để từ chối thanh toán hợp pháp.",
             "A": "Hoàn toàn bất lực vì UCP 600 cấm mọi sự can thiệp của tòa án trong mọi tình huống lừa đảo.",
@@ -5437,7 +5343,7 @@ window.TTQT_QUIZ_DATA = {
           "num": 34,
           "level": "hard",
           "isCore": false,
-          "question": "(Bài tập Buổi 9 — Cơ chế hậu kiểm sau giải ngân L/C) Trường hợp ngân hàng phát hành ĐÃ thanh toán tiền cho bộ chứng từ giả mạo (thực tế container chứa gạch đá), nhà nhập khẩu có những biện pháp pháp lý nào để truy thu/bồi thường?",
+          "question": "Trường hợp ngân hàng phát hành ĐÃ thanh toán tiền cho bộ chứng từ giả mạo (thực tế container chứa gạch đá), nhà nhập khẩu có những biện pháp pháp lý nào để truy thu hoặc giảm thiểu tổn thất?",
           "options": {
             "A": "Khởi kiện trọng tài, đòi tiền ngay từ Bảo lãnh thực hiện hợp đồng / SBLC (thường <10% nếu có yêu cầu từ đầu), tố giác hình sự phối hợp Interpol truy thu tài sản, kiện hãng tàu/đại lý cấp vận đơn sai sự thật.",
             "B": "Chỉ có thể bán container gạch đá bù lỗ mà không được tố giác lừa đảo.",
@@ -5460,7 +5366,7 @@ window.TTQT_QUIZ_DATA = {
           "num": 35,
           "level": "hard",
           "isCore": false,
-          "question": "(Án lệ Standard Chartered Bank v. PNSC — Buổi 8) Trong vụ án lệ Oakprime bán nhựa đường sang Việt Nam cho Vietranscimex qua L/C, vì sao Incombank (ngân hàng bên nhập khẩu VN) từ chối hoàn trả ~1,155 triệu USD cho Standard Chartered Bank (ngân hàng đã thanh toán cho Oakprime)?",
+          "question": "(Án lệ Standard Chartered Bank v. PNSC) Trong vụ Oakprime bán nhựa đường sang Việt Nam cho Vietranscimex qua L/C, vì sao Incombank (ngân hàng bên nhập khẩu VN) từ chối hoàn trả ~1,155 triệu USD cho Standard Chartered Bank (ngân hàng đã thanh toán cho Oakprime)?",
           "options": {
             "B": "Vì Incombank kiểm tra và phát hiện bộ chứng từ xuất trình có sai biệt so với L/C nên thực hiện quyền từ chối hoàn trả hợp lệ; Standard Chartered Bank sau đó phải đi kiện hãng tàu PNSC đồng lõa cấp vận đơn ghi lùi ngày.",
             "A": "Vì Vietranscimex gửi thư viết tay xin hủy ngang L/C vô điều kiện.",
@@ -5483,7 +5389,7 @@ window.TTQT_QUIZ_DATA = {
           "num": 36,
           "level": "hard",
           "isCore": true,
-          "question": "(Bẫy vai trò Ngân hàng chỉ định & Ngân hàng xác nhận — Buổi 9 & 10) Khi L/C ghi 'Available with Any Bank by Negotiation' (hoặc chỉ định một Nominated Bank cụ thể), điều này có bắt buộc ngân hàng được chỉ định PHẢI chiết khấu/thanh toán ngay khi người bán mang chứng từ tới không?",
+          "question": "Khi L/C ghi 'Available with Any Bank by Negotiation' (hoặc chỉ định một Nominated Bank cụ thể), điều này có bắt buộc ngân hàng được chỉ định PHẢI chiết khấu/thanh toán ngay khi người bán mang chứng từ tới không?",
           "options": {
             "C": "Không: việc được nêu tên là Nominated Bank (hoặc Any Bank) KHÔNG tự động tạo ra nghĩa vụ thanh toán/chiết khấu, trừ khi ngân hàng đó đồng ý hành động và đưa ra cam kết riêng (như Confirming Bank).",
             "A": "Có: bất kỳ ngân hàng nào trên thế giới cũng bị pháp luật ép phải bỏ tiền mua chứng từ ngay lập tức.",
@@ -5506,7 +5412,7 @@ window.TTQT_QUIZ_DATA = {
           "num": 37,
           "level": "hard",
           "isCore": false,
-          "question": "(Bẫy Bài tập Nhờ thu D/P Buổi 10 — Bài 1 Trường Giang) Giả sử Trường Giang chuyển trả 47.000 USD (thay vì 48.000 USD như trên Collection Instruction) và trình bày rằng Haneul đã đồng ý giảm giá 1.000 USD qua điện thoại, nhưng Ngân hàng thu hộ (Bình Minh Bank) CHƯA nhận được chỉ thị sửa đổi từ Atlas Bank. Bình Minh Bank phải xử lý thế nào?",
+          "question": "(Tình huống Nhờ thu D/P) Trường Giang chuyển trả 47.000 USD (thay vì 48.000 USD như trên Collection Instruction) và trình bày rằng Haneul đã đồng ý giảm giá 1.000 USD qua điện thoại, nhưng Ngân hàng thu hộ (Bình Minh Bank) CHƯA nhận được chỉ thị sửa đổi từ Atlas Bank. Bình Minh Bank phải xử lý thế nào?",
           "options": {
             "D": "Không được tự ý giao chứng từ chỉ khi nhận 47.000 USD; phải tuân thủ chỉ thị thu đủ 48.000 USD (Partial payments are not authorized), thông báo ngay cho Remitting Bank (Atlas Bank) để xác nhận và chờ chỉ thị sửa đổi chính thức.",
             "A": "Tin lời khách hàng quen nên giao ngay bộ chứng từ để Trường Giang lấy hàng và giữ tạm 47.000 USD.",
@@ -5529,7 +5435,7 @@ window.TTQT_QUIZ_DATA = {
           "num": 38,
           "level": "hard",
           "isCore": false,
-          "question": "(Bẫy Bài tập Nhờ thu D/A Buổi 10 — Bài 2 Phúc Sinh) Trong Bài 2 Phúc Sinh xuất khẩu cà phê 70.000 USD theo D/A 60 ngày sau chấp nhận (quy ước lớp: bỏ ngày chấp nhận, không chỉnh ngày lễ/nghỉ). Green Trade ký chấp nhận vào ngày `10/11/2026`. Ngày đáo hạn thanh toán là ngày nào?",
+          "question": "(Bài tập Nhờ thu D/A) Công ty Phúc Sinh xuất khẩu cà phê 70.000 USD theo D/A 60 ngày sau chấp nhận (tính đúng 60 ngày dương lịch, bỏ ngày chấp nhận, không chỉnh ngày lễ/nghỉ). Green Trade ký chấp nhận vào ngày `10/11/2026`. Ngày đáo hạn thanh toán là ngày nào?",
           "options": {
             "A": "09/01/2027",
             "B": "10/12/2026",
@@ -5552,7 +5458,7 @@ window.TTQT_QUIZ_DATA = {
           "num": 39,
           "level": "hard",
           "isCore": false,
-          "question": "(L/C đối ứng & Rủi ro liên hoàn — Buổi 10) Trong cấu trúc L/C đối ứng (Reciprocal L/C — VD Hàn Quốc mở L/C nhập hàng may mặc từ VN, còn VN mở L/C nhập vải nguyên liệu từ Hàn Quốc), nếu có điều khoản quy định L/C thứ 2 chỉ chi trả khi nhận được tiền từ L/C thứ nhất, bên nào chịu rủi ro phụ thuộc?",
+          "question": "Trong cấu trúc L/C đối ứng (Reciprocal L/C — VD Hàn Quốc mở L/C nhập hàng may mặc từ VN, còn VN mở L/C nhập vải nguyên liệu từ Hàn Quốc), nếu có điều khoản quy định L/C thứ 2 chỉ chi trả khi nhận được tiền từ L/C thứ nhất, bên nào chịu rủi ro phụ thuộc?",
           "options": {
             "B": "Người hưởng lợi của L/C thứ 2 (bên xuất khẩu nguyên liệu) chịu rủi ro phụ thuộc vào tiến độ thực hiện và thanh toán của giao dịch L/C thứ nhất.",
             "A": "Ngân hàng phát hành luôn phải bỏ qua mọi điều kiện liên kết trên L/C thứ 2.",
@@ -5575,7 +5481,7 @@ window.TTQT_QUIZ_DATA = {
           "num": 40,
           "level": "hard",
           "isCore": false,
-          "question": "(Tu chỉnh L/C — Buổi 10) Nhận định nào sau đây ĐÚNG về quy trình tu chỉnh (sửa đổi) L/C và tác động đến Ngân hàng xác nhận?",
+          "question": "Nhận định nào sau đây ĐÚNG về quy trình tu chỉnh (sửa đổi) L/C và tác động đến Ngân hàng xác nhận?",
           "options": {
             "C": "Việc tu chỉnh phải thực hiện qua Ngân hàng phát hành và có thể thực hiện kể cả sau khi giao hàng (như gia hạn thời hạn xuất trình); Ngân hàng xác nhận có quyền KHÔNG mở rộng cam kết xác nhận sang phần tu chỉnh nếu không đồng ý.",
             "A": "Chỉ tu chỉnh L/C thì hợp đồng mua bán thương mại cơ sở mặc nhiên tự sửa theo.",
@@ -5598,7 +5504,7 @@ window.TTQT_QUIZ_DATA = {
           "num": 41,
           "level": "hard",
           "isCore": false,
-          "question": "(Bẫy Trường 32B mẫu L/C — Buổi 10) Một L/C ghi trị giá là `USD 9,800.00` với dung sai cho phép `+/- 5%`. Khoảng giá trị hóa đơn hợp lệ xét riêng theo dung sai số tiền là từ bao nhiêu đến bao nhiêu?",
+          "question": "Một L/C (Trường 32B) ghi trị giá là `USD 9,800.00` với dung sai cho phép `+/- 5%`. Khoảng giá trị hóa đơn hợp lệ xét riêng theo dung sai số tiền là từ bao nhiêu đến bao nhiêu?",
           "options": {
             "D": "Từ 9.310 USD đến 10.290 USD.",
             "A": "Từ 8.820 USD đến 10.780 USD.",
@@ -5621,7 +5527,7 @@ window.TTQT_QUIZ_DATA = {
           "num": 42,
           "level": "hard",
           "isCore": false,
-          "question": "(Bẫy thời hạn xuất trình L/C — Buổi 10) L/C hết hạn vào ngày `23/01/2007`. Người xuất khẩu gửi chuyển phát nhanh bộ chứng từ từ ngày `21/01/2007` (còn trong hạn) nhưng đến ngày `25/01/2007` ngân hàng chỉ định/phát hành mới thực nhận được bộ chứng từ. Tình huống này xử lý thế nào?",
+          "question": "L/C hết hạn vào ngày `23/01/2007`. Người xuất khẩu gửi chuyển phát nhanh bộ chứng từ từ ngày `21/01/2007` (còn trong hạn) nhưng đến ngày `25/01/2007` ngân hàng chỉ định/phát hành mới thực nhận được bộ chứng từ. Tình huống này xử lý thế nào?",
           "options": {
             "A": "Bộ chứng từ vẫn bị coi là XUẤT TRÌNH TRỄ HẠN (Late Presentation) vì ngày xuất trình hợp lệ tính theo ngày ngân hàng thực nhận chứng từ.",
             "B": "Ngân hàng bắt buộc phải tự gia hạn L/C thêm 7 ngày cho người bán.",
@@ -5644,7 +5550,7 @@ window.TTQT_QUIZ_DATA = {
           "num": 43,
           "level": "medium",
           "isCore": false,
-          "question": "Vì sao khi người mua đề nghị Ngân hàng mở L/C, cô lưu ý người mua KHÔNG nên sao chép toàn bộ nội dung dài dòng của hợp đồng mua bán vào đơn đề nghị mở L/C?",
+          "question": "Vì sao khi người mua lập đơn đề nghị Ngân hàng mở L/C, KHÔNG nên sao chép toàn bộ nội dung dài dòng của hợp đồng mua bán vào đơn đề nghị mở L/C?",
           "options": {
             "B": "Vì ngân hàng chỉ kiểm tra bề mặt chứng từ chứ không kiểm tra thực tế; chép những điều khoản phi chứng từ sẽ gây rối hoặc bất hợp lý khiến người bán khó lập chứng từ khớp, làm ách tắc giao dịch.",
             "A": "Vì ngân hàng sẽ dùng hợp đồng đó để miễn phí hoàn toàn mọi lệ phí mở L/C.",
@@ -5667,7 +5573,7 @@ window.TTQT_QUIZ_DATA = {
           "num": 44,
           "level": "hard",
           "isCore": false,
-          "question": "(Bẫy doanh nghiệp trong nước mở L/C — Buổi 10) Một doanh nghiệp Việt Nam nhập khẩu nguyên liệu và đến ngân hàng xin phát hành L/C thanh toán bằng USD. Doanh nghiệp này CÓ BẮT BUỘC phải có sẵn tài khoản ngoại tệ USD tại ngân hàng đó mới được mở L/C không?",
+          "question": "Một doanh nghiệp Việt Nam nhập khẩu nguyên liệu và đến ngân hàng xin phát hành L/C thanh toán bằng USD. Doanh nghiệp này CÓ BẮT BUỘC phải có sẵn tài khoản ngoại tệ USD tại ngân hàng đó mới được mở L/C không?",
           "options": {
             "C": "Không bắt buộc: doanh nghiệp có thể dùng VND để mua ngoại tệ hợp lệ tại ngân hàng hoặc sử dụng hạn mức tài trợ/vay ngoại tệ theo cấu trúc phù hợp với quy định.",
             "A": "Bắt buộc phải có sẵn 100% số dư USD tiền mặt mang từ nhà đến nộp vào tài khoản.",
@@ -6032,7 +5938,7 @@ window.TTQT_QUIZ_DATA = {
         {
           "id": "ttqt_c5_q60",
           "chapter": 5,
-          "question": "Mối quan hệ giữa mạng lưới SWIFT và tài khoản Nostro/Vostro là gì, và chuyển tiền qua mạng SWIFT hiện nay vẫn tồn tại nhóm nhược điểm thực tế nào (theo bài giảng Chương 5)?",
+          "question": "Mối quan hệ giữa mạng lưới SWIFT và tài khoản Nostro/Vostro là gì, và chuyển tiền qua mạng SWIFT hiện nay vẫn tồn tại nhóm nhược điểm thực tế nào?",
           "options": {
             "C": "SWIFT chỉ truyền thông điệp chỉ thị liên ngân hàng (không tự giữ hay dịch chuyển dòng tiền), còn hạch toán tiền thực diễn ra trên Nostro/Vostro; nhược điểm SWIFT gồm chênh lệch tỷ giá, phí NH trung gian tự trừ không báo trước, chậm 1–5 ngày làm việc và dễ bị treo tiền nếu sai thông tin nhỏ.",
             "A": "SWIFT chỉ dành cho cá nhân mua hàng trên Shopee nội địa không qua ngân hàng.",
@@ -6055,7 +5961,7 @@ window.TTQT_QUIZ_DATA = {
         {
           "id": "ttqt_c5_q61",
           "chapter": 5,
-          "question": "Theo quy định thực tiễn quản lý ngoại hối tại Việt Nam đề cập trong Chương 5, ngưỡng ngoại tệ tiền mặt cá nhân được mang qua cửa khẩu không phải khai báo hải quan và giá trị tối đa trên mỗi tờ Bank Draft (hối phiếu ngân hàng) khi sử dụng phương thức M/T lần lượt là bao nhiêu?",
+          "question": "Theo quy định thực tiễn quản lý ngoại hối tại Việt Nam, ngưỡng ngoại tệ tiền mặt cá nhân được mang qua cửa khẩu không phải khai báo hải quan và giá trị tối đa trên mỗi tờ Bank Draft (hối phiếu ngân hàng) khi sử dụng phương thức M/T lần lượt là bao nhiêu?",
           "options": {
             "D": "Tiền mặt qua cửa khẩu tối đa 5.000 USD; mỗi tờ Bank Draft tối đa 10.000 USD (đơn hàng lớn phải tách nhiều tờ và cấm chia nhỏ lệnh để lách hạn mức ngoại hối).",
             "A": "Tiền mặt qua cửa khẩu tối đa 100.000 USD; mỗi tờ Bank Draft không giới hạn tối thiểu từ 1 triệu USD.",
@@ -6124,7 +6030,7 @@ window.TTQT_QUIZ_DATA = {
         {
           "id": "ttqt_c5_q64",
           "chapter": 5,
-          "question": "(Bài học án lệ Chương 5 — Vụ Hella Shanghai BEC & 5 container nông sản Dubai qua Ajman Bank) Sự khác biệt giữa 'Gian lận chứng từ' với 'Giả mạo chứng từ', và biện pháp phòng ngừa cốt lõi rút ra từ hai vụ việc thực tế trên là gì?",
+          "question": "(Bài học án lệ Hella Shanghai BEC & 5 container nông sản Dubai qua Ajman Bank) Sự khác biệt giữa 'Gian lận chứng từ' với 'Giả mạo chứng từ', và biện pháp phòng ngừa cốt lõi rút ra từ hai vụ việc thực tế trên là gì?",
           "options": {
             "C": "'Gian lận' là khai sai nội dung/số lượng trên giao dịch có thật, còn 'Giả mạo' là tạo chứng từ khống hoặc làm giả chữ ký/con dấu; bài học sống còn là xác minh đa kênh (gọi số cố định/video lưu sẵn) khi có email đổi tài khoản và chỉ dùng ngân hàng thu hộ uy tín trong D/P.",
             "A": "Khi nhận email báo đổi số tài khoản nhận tiền T/T, doanh nghiệp nên chuyển tiền gấp ngay trong 10 phút mà không cần gọi điện kiểm tra.",
@@ -6180,7 +6086,7 @@ window.TTQT_QUIZ_DATA = {
           "num": 2,
           "level": "easy",
           "isCore": true,
-          "question": "(Câu hỏi kiểm tra trên lớp Buổi 11) Chứng từ vận tải nào sau đây có thể đóng vai trò CHỨNG TỪ SỞ HỮU hàng hóa và chuyển nhượng được theo lệnh?",
+          "question": "Chứng từ vận tải nào sau đây có thể đóng vai trò CHỨNG TỪ SỞ HỮU hàng hóa và chuyển nhượng được theo lệnh?",
           "options": {
             "A": "Vận đơn đường biển (Ocean Bill of Lading) lập theo lệnh",
             "B": "Vận đơn hàng không (Air Waybill - AWB)",
@@ -6226,7 +6132,7 @@ window.TTQT_QUIZ_DATA = {
           "num": 4,
           "level": "easy",
           "isCore": true,
-          "question": "(Câu hỏi kiểm tra trên lớp Buổi 11) Hóa đơn thương mại ghi trị giá CIF là 200.000 USD; L/C yêu cầu mua bảo hiểm ở mức tối thiểu 110% trị giá CIF. Số tiền bảo hiểm tối thiểu phải ghi trên chứng từ bảo hiểm là bao nhiêu?",
+          "question": "Hóa đơn thương mại ghi trị giá CIF là 200.000 USD; L/C yêu cầu mua bảo hiểm ở mức tối thiểu 110% trị giá CIF. Số tiền bảo hiểm tối thiểu phải ghi trên chứng từ bảo hiểm là bao nhiêu?",
           "options": {
             "C": "220.000 USD",
             "A": "200.000 USD",
@@ -6249,7 +6155,7 @@ window.TTQT_QUIZ_DATA = {
           "num": 5,
           "level": "easy",
           "isCore": true,
-          "question": "Theo bài giảng tổng kết cuối Buổi 11, chức năng chính của Hóa đơn thương mại (Commercial Invoice), Phiếu đóng gói (Packing List) và Giấy chứng nhận xuất xứ (C/O) lần lượt là gì?",
+          "question": "Chức năng chính của Hóa đơn thương mại (Commercial Invoice), Phiếu đóng gói (Packing List) và Giấy chứng nhận xuất xứ (C/O) lần lượt là gì?",
           "options": {
             "A": "Invoice phản ánh giá trị/đơn giá giao dịch; Packing List đối chiếu quy cách đóng gói, số lượng/trọng lượng; C/O xác nhận nguồn gốc xuất xứ hàng hóa (ưu đãi thuế quan).",
             "B": "Cả 3 chứng từ đều dùng để thay thế Vận đơn đường biển lấy hàng tại cảng.",
@@ -6341,7 +6247,7 @@ window.TTQT_QUIZ_DATA = {
           "num": 9,
           "level": "easy",
           "isCore": false,
-          "question": "Chứng từ bảo hiểm hàng hóa do công ty bảo hiểm phát hành có 2 dạng phổ biến là Bảo hiểm đơn (Insurance Policy) và Giấy chứng nhận bảo hiểm (Insurance Certificate). Khi kiểm tra bộ chứng từ bảo hiểm theo Buổi 11, cần kiểm tra 4 yếu tố cốt lõi nào?",
+          "question": "Chứng từ bảo hiểm hàng hóa do công ty bảo hiểm phát hành có 2 dạng phổ biến là Bảo hiểm đơn (Insurance Policy) và Giấy chứng nhận bảo hiểm (Insurance Certificate). Khi kiểm tra chứng từ bảo hiểm dưới L/C, cần kiểm tra 4 yếu tố cốt lõi nào?",
           "options": {
             "C": "Số tiền bảo hiểm (vd ≥110% CIF), điều kiện/loại bảo hiểm (ICC A/B/C), tuyến đường vận chuyển và thời điểm bắt đầu hiệu lực bảo hiểm.",
             "A": "Chỉ cần nhìn xem tờ giấy bảo hiểm có kích thước khổ A4 hay không.",
@@ -6364,7 +6270,7 @@ window.TTQT_QUIZ_DATA = {
           "num": 10,
           "level": "medium",
           "isCore": true,
-          "question": "(Bẫy Điều 18 UCP 600 — Câu hỏi kiểm tra trên lớp Buổi 11) L/C KHÔNG quy định Hóa đơn thương mại (Commercial Invoice) phải có chữ ký. Khi xuất trình, Hóa đơn thương mại không có chữ ký của người bán. Bộ chứng từ này có bị coi là sai biệt và bị từ chối không?",
+          "question": "(Bẫy Điều 18 UCP 600) L/C KHÔNG quy định Hóa đơn thương mại (Commercial Invoice) phải có chữ ký. Khi xuất trình, Hóa đơn thương mại không có chữ ký của người bán. Bộ chứng từ này có bị coi là sai biệt và bị từ chối không?",
           "options": {
             "D": "Không bị sai biệt: theo Điều 18 UCP 600, hóa đơn thương mại KHÔNG bắt buộc phải có chữ ký trừ khi L/C quy định cụ thể.",
             "A": "Chỉ hợp lệ nếu được công chứng tại UBND phường.",
@@ -6387,7 +6293,7 @@ window.TTQT_QUIZ_DATA = {
           "num": 11,
           "level": "medium",
           "isCore": true,
-          "question": "(Bẫy ngày giao hàng trễ — Câu 4 Buổi 11) L/C quy định ngày giao hàng muộn nhất (Latest Shipment Date) là `20/09/2026`. Vận đơn (B/L) ghi ngày xếp hàng lên tàu (`Shipped on board`) là `22/09/2026`. Người bán giải thích rằng hàng đã đưa ra cảng từ 19/09 nhưng tàu đến cảng trễ ngoài ý muốn. Ngân hàng phát hành xử lý sao?",
+          "question": "L/C quy định ngày giao hàng muộn nhất (Latest Shipment Date) là `20/09/2026`. Vận đơn (B/L) ghi ngày xếp hàng lên tàu (`Shipped on board`) là `22/09/2026`. Người bán giải thích rằng hàng đã đưa ra cảng từ 19/09 nhưng tàu đến cảng trễ ngoài ý muốn. Ngân hàng phát hành xử lý sao?",
           "options": {
             "A": "Xác định đây là SAI BIỆT (giao hàng trễ 2 ngày) và từ chối thanh toán; ngân hàng KHÔNG được bỏ qua dựa vào giải thích tàu trễ hay hàng đã tới cảng.",
             "B": "Vẫn chấp nhận thanh toán tự động vì hàng đã kịp lên tàu trước khi kết thúc tháng 9.",
@@ -6410,7 +6316,7 @@ window.TTQT_QUIZ_DATA = {
           "num": 12,
           "level": "medium",
           "isCore": true,
-          "question": "(Phân biệt 2 trạng thái trên Vận đơn — Buổi 11) Trên chứng từ vận tải, dòng `Shipped on board` khác với `Received for shipment` ở điểm cốt lõi nào?",
+          "question": "Trên chứng từ vận tải đường biển, dòng `Shipped on board` khác với `Received for shipment` ở điểm cốt lõi nào?",
           "options": {
             "B": "`Shipped on board` xác nhận hàng thực tế ĐÃ ĐƯỢC XẾP LÊN TÀU; còn `Received for shipment` chỉ xác nhận người chuyên chở mới NHẬN HÀNG ĐỂ CHỞ (chưa chắc đã xếp lên tàu).",
             "A": "`Shipped on board` nghĩa là hàng đang sản xuất trong nhà máy; `Received for shipment` nghĩa là hàng đã giao xong tới kho người mua.",
@@ -6433,7 +6339,7 @@ window.TTQT_QUIZ_DATA = {
           "num": 13,
           "level": "medium",
           "isCore": true,
-          "question": "(Bẫy kiểm soát người nhận hàng trên B/L — Buổi 11) L/C yêu cầu mục người nhận hàng (Consignee) trên Vận đơn đường biển ghi `To order of Issuing Bank` (theo lệnh ngân hàng phát hành). Nhà xuất khẩu lại xuất trình Vận đơn ghi `To order of Shipper` (theo lệnh người gửi hàng, dù đã ký hậu để trống hoặc chưa). Ngân hàng đánh giá thế nào?",
+          "question": "L/C yêu cầu mục người nhận hàng (Consignee) trên Vận đơn đường biển ghi `To order of Issuing Bank` (theo lệnh ngân hàng phát hành). Nhà xuất khẩu lại xuất trình Vận đơn ghi `To order of Shipper` (theo lệnh người gửi hàng, dù đã ký hậu để trống hoặc chưa). Ngân hàng đánh giá thế nào?",
           "options": {
             "C": "Là một SAI BIỆT vì không đáp ứng đúng yêu cầu của L/C về cơ chế kiểm soát quyền nhận hàng theo lệnh Ngân hàng phát hành.",
             "A": "Chỉ cần đổi tên ngân hàng sang người nhập khẩu đích danh là được.",
@@ -6456,7 +6362,7 @@ window.TTQT_QUIZ_DATA = {
           "num": 14,
           "level": "medium",
           "isCore": true,
-          "question": "(Bài tập Bảo hiểm Buổi 11 — Nhóm 2 trình bày) Lô hàng có trị giá CIF = 150.000 USD, ngày hàng xếp lên tàu (`on board`) là `22/09/2026`. L/C yêu cầu bảo hiểm ≥110% CIF và hiệu lực không muộn hơn ngày giao hàng. Chứng từ bảo hiểm xuất trình ghi số tiền `150.000 USD` và ngày bắt đầu hiệu lực `23/09/2026`. Có bao nhiêu sai biệt trên chứng từ bảo hiểm?",
+          "question": "Lô hàng có trị giá CIF = 150.000 USD, ngày hàng xếp lên tàu (`on board`) là `22/09/2026`. L/C yêu cầu bảo hiểm ≥110% CIF và hiệu lực không muộn hơn ngày giao hàng. Chứng từ bảo hiểm xuất trình ghi số tiền `150.000 USD` và ngày bắt đầu hiệu lực `23/09/2026`. Có bao nhiêu sai biệt trên chứng từ bảo hiểm?",
           "options": {
             "D": "Có 2 sai biệt: (1) Thiếu 15.000 USD bảo hiểm (tối thiểu phải là 165.000 USD); và (2) Ngày hiệu lực 23/09/2026 muộn hơn ngày giao hàng 22/09/2026.",
             "A": "Bảo hiểm có hiệu lực sau ngày giao hàng 1 ngày là chuẩn mực bắt buộc của UCP 600.",
@@ -6479,7 +6385,7 @@ window.TTQT_QUIZ_DATA = {
           "num": 15,
           "level": "medium",
           "isCore": false,
-          "question": "(Bài tập C/O & Packing List Buổi 11) Trong bài kiểm tra bộ chứng từ Buổi 11, Hóa đơn thương mại ghi `1.000 thùng / 10.000 kg`, còn Phiếu đóng gói (Packing List) và Vận đơn (B/L) ghi `950 thùng / 9.500 kg`. Khi đối chiếu chéo bộ chứng từ, nhận định nào đúng?",
+          "question": "Trong cùng bộ chứng từ xuất trình dưới L/C, Hóa đơn thương mại ghi `1.000 thùng / 10.000 kg`, còn Phiếu đóng gói (Packing List) và Vận đơn (B/L) ghi `950 thùng / 9.500 kg`. Khi đối chiếu chéo bộ chứng từ, nhận định nào đúng?",
           "options": {
             "A": "Bộ chứng từ có sai biệt mâu thuẫn số lượng và khối lượng giữa Invoice với B/L và Packing List (thiếu 50 thùng / 500 kg).",
             "B": "Ngân hàng tự động trừ 5% tiền của người mua để bù vào 50 thùng thiếu.",
@@ -6502,7 +6408,7 @@ window.TTQT_QUIZ_DATA = {
           "num": 16,
           "level": "medium",
           "isCore": false,
-          "question": "(Lưu ý xuất xứ C/O — Buổi 11 Nhóm 6) Người xuất khẩu là một công ty tại Việt Nam, nhưng trên Giấy chứng nhận xuất xứ (C/O) lại ghi xuất xứ hàng hóa là Campuchia (`Origin: Cambodia`). Nhận định nào là chuẩn xác nhất?",
+          "question": "Người xuất khẩu là một công ty tại Việt Nam, nhưng trên Giấy chứng nhận xuất xứ (C/O) lại ghi xuất xứ hàng hóa là Campuchia (`Origin: Cambodia`). Nhận định nào là chuẩn xác nhất?",
           "options": {
             "B": "Việc người xuất khẩu ở Việt Nam KHÔNG mặc nhiên đồng nghĩa hàng hóa phải có xuất xứ Việt Nam; tuy nhiên nếu L/C yêu cầu đích danh `Origin: Vietnam` thì C/O ghi Campuchia là sai biệt.",
             "A": "Doanh nghiệp xuất khẩu được phép tự cầm bút tẩy xóa chữ Cambodia sửa thành Vietnam trên C/O do cơ quan có thẩm quyền cấp.",
@@ -6525,7 +6431,7 @@ window.TTQT_QUIZ_DATA = {
           "num": 17,
           "level": "medium",
           "isCore": false,
-          "question": "(Bẫy xuất trình AWB/Sea Waybill thay B/L — Buổi 11) Nếu L/C yêu cầu xuất trình cụ thể `Full set of Ocean Bill of Lading to order...`, người bán có thể tự ý thay thế bằng `Sea Waybill` hoặc `Air Waybill` (AWB) mà không cần tu chỉnh L/C không?",
+          "question": "Nếu L/C yêu cầu xuất trình cụ thể `Full set of Ocean Bill of Lading to order...`, người bán có thể tự ý thay thế bằng `Sea Waybill` hoặc `Air Waybill` (AWB) mà không cần tu chỉnh L/C không?",
           "options": {
             "C": "Không thể mặc nhiên thay thế vì Sea Waybill và Air Waybill không phải chứng từ sở hữu có khả năng chuyển nhượng như Ocean B/L.",
             "A": "Có thể thay bằng Phiếu đóng gói (Packing List) có chữ ký người bán.",
@@ -6548,7 +6454,7 @@ window.TTQT_QUIZ_DATA = {
           "num": 18,
           "level": "hard",
           "isCore": true,
-          "question": "(Bẫy lớn Điều 16 UCP 600 — Cô hỏi Nhóm 6 ở Buổi 11) Bộ chứng từ xuất trình dưới L/C có sai biệt rõ ràng (ví dụ giao thiếu hàng 950/1.000 thùng). Ngân hàng phát hành hỏi ý kiến Người nhập khẩu (Applicant) và Người nhập khẩu ĐỒNG Ý CHẤP NHẬN SAI BIỆT để trả tiền cho người bán. Lúc này Ngân hàng phát hành CÓ BẮT BUỘC tự động phải thanh toán không?",
+          "question": "(Điều 16 UCP 600) Bộ chứng từ xuất trình dưới L/C có sai biệt rõ ràng (ví dụ giao thiếu hàng 950/1.000 thùng). Ngân hàng phát hành hỏi ý kiến Người nhập khẩu (Applicant) và Người nhập khẩu ĐỒNG Ý CHẤP NHẬN SAI BIỆT để trả tiền cho người bán. Lúc này Ngân hàng phát hành CÓ BẮT BUỘC tự động phải thanh toán không?",
           "options": {
             "D": "Không đương nhiên buộc ngân hàng phải thanh toán tự động: ngân hàng phát hành có thể xem xét trên cơ sở đề nghị bỏ qua sai biệt của người nhập khẩu (nếu đủ điều kiện tín dụng/thanh toán), nhưng quyền quyết định cuối cùng vẫn thuộc về ngân hàng phát hành theo Điều 16 UCP 600.",
             "A": "Không: hễ có bất kỳ sai biệt nào dù nhỏ nhất thì ngân hàng phát hành bị cấm tuyệt đối không bao giờ được thanh toán dù người mua đồng ý.",
@@ -6571,7 +6477,7 @@ window.TTQT_QUIZ_DATA = {
           "num": 19,
           "level": "hard",
           "isCore": true,
-          "question": "(Bẫy Điều 5 UCP 600 — Tình huống mở đầu Buổi 11) Ngân hàng nhận được bộ chứng từ xuất trình theo L/C nhập khẩu thép, kiểm tra thấy phù hợp bề mặt nên đã thanh toán. Sau đó doanh nghiệp nhập khẩu phát hiện vận đơn là GIẢ và thực tế KHÔNG CÓ LÔ HÀNG NÀO. Nhận định nào sau đây CHUẨN XÁC NHẤT theo lời cô sửa cho SV ở đầu Buổi 11?",
+          "question": "(Điều 5 UCP 600) Ngân hàng nhận được bộ chứng từ xuất trình theo L/C nhập khẩu thép, kiểm tra thấy phù hợp bề mặt nên đã thanh toán. Sau đó doanh nghiệp nhập khẩu phát hiện vận đơn là GIẢ và thực tế KHÔNG CÓ LÔ HÀNG NÀO. Nhận định nào sau đây CHUẨN XÁC NHẤT về trách nhiệm của ngân hàng?",
           "options": {
             "A": "Theo Điều 5 UCP 600 ngân hàng chỉ kiểm tra bề mặt chứng từ và không kiểm tra hàng thực tế; TUY NHIÊN, điều này không miễn trừ hoàn toàn trách nhiệm trong mọi tình huống nếu ngân hàng không làm đúng chuẩn mực kiểm tra, dấu hiệu giả mạo rõ rệt hoặc biết có gian lận mà vẫn cố tình thanh toán.",
             "B": "Ngân hàng được miễn trừ 100% mọi trách nhiệm pháp lý trong mọi trường hợp kể cả khi nhân viên ngân hàng biết rõ chứng từ giả mạo.",
@@ -6594,7 +6500,7 @@ window.TTQT_QUIZ_DATA = {
           "num": 20,
           "level": "hard",
           "isCore": true,
-          "question": "(Bẫy Slide Nhóm 6 Buổi 10 — Điều kiện phi chứng từ theo Điều 14h UCP 600) Một L/C có ghi câu điều kiện: `'Hàng hóa phải được đóng trong container mới'` nhưng L/C KHÔNG quy định bất kỳ chứng từ nào phải xuất trình để chứng minh container mới. Nhà xuất khẩu không xuất trình giấy chứng nhận container mới. Ngân hàng xử lý thế nào?",
+          "question": "(Điều 14h UCP 600 — Điều kiện phi chứng từ) Một L/C có ghi câu điều kiện: `'Hàng hóa phải được đóng trong container mới'` nhưng L/C KHÔNG quy định bất kỳ chứng từ nào phải xuất trình để chứng minh container mới. Nhà xuất khẩu không xuất trình giấy chứng nhận container mới. Ngân hàng xử lý thế nào?",
           "options": {
             "B": "Ngân hàng coi như điều kiện đó KHÔNG ĐƯỢC GHI TRONG L/C và bỏ qua (không từ chối vì thiếu chứng từ chứng minh container mới).",
             "A": "Hủy bỏ L/C và phạt người bán 50% giá trị hóa đơn.",
@@ -6709,7 +6615,7 @@ window.TTQT_QUIZ_DATA = {
           "num": 25,
           "level": "hard",
           "isCore": false,
-          "question": "(So sánh loại sai biệt Buổi 11) Tại buổi học cuối cùng (Buổi 11), cô phân biệt hai tình huống sai biệt: (1) giao hàng trễ ngày 22/09 so với 20/09 trên L/C; và (2) giao thiếu số lượng 950/1.000 thùng. Khả năng xử lý thực tế của hai sai biệt này khác nhau ra sao?",
+          "question": "Khi đối chiếu hai tình huống sai biệt: (1) giao hàng trễ ngày 22/09 so với 20/09 trên L/C; và (2) giao thiếu số lượng 950/1.000 thùng. Khả năng xử lý thực tế của hai sai biệt này khác nhau ra sao?",
           "options": {
             "C": "Sai biệt về ngày giao hàng trễ là vi phạm mốc thời gian cố định thường bị từ chối dứt khoát; còn sai biệt về số lượng hàng hóa ngân hàng có thể liên hệ người nhập khẩu xem xét chấp nhận sai biệt để tiến hành thanh toán.",
             "A": "Cả hai loại sai biệt đều bắt buộc thanh toán tự động ngay trong ngày.",
@@ -6824,7 +6730,7 @@ window.TTQT_QUIZ_DATA = {
           "num": 30,
           "level": "medium",
           "isCore": false,
-          "question": "Tại sao trong L/C thực hành trên lớp (Buổi 10), mục chứng từ vận đơn yêu cầu nộp 'Full set (3/3) Clean Ocean Bill of Lading' thay vì chỉ nộp 1 bản sao chụp?",
+          "question": "Vì sao trong giao dịch L/C đường biển, mục chứng từ vận đơn thường yêu cầu nộp trọn bộ `Full set (3/3) Clean Ocean Bill of Lading` thay vì chỉ nộp 1 bản gốc hoặc bản sao chụp?",
           "options": {
             "D": "Vì Vận đơn gốc là chứng từ sở hữu để nhận hàng tại cảng đến; việc thu giữ đủ trọn bộ 3/3 bản gốc ngăn ngừa rủi ro có người khác cầm bản gốc còn lại đi lấy hàng trước.",
             "A": "Vì 3 bản gốc mang 3 thông tin tên tàu và ngày giao hàng hoàn toàn khác nhau.",

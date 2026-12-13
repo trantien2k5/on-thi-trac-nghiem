@@ -352,11 +352,13 @@ test('All CSS files have balanced braces and quiz.css uses green/red option stat
   assert(tail.includes('var(--danger-soft)') && tail.includes('var(--danger)'), 'Missing red wrong rule');
   assert(!tail.includes('line-through'), 'Found unwanted line-through rule on wrong options');
 
-  // Verify fluid edge-to-edge PC layout (no fixed outer max-width box)
+  // Verify fluid edge-to-edge PC layout (no fixed outer max-width box) & compact filter pills
   const layoutCss = readText('css/layout.css');
+  const viewsCss = readText('css/views.css');
   assert(layoutCss.includes('max-width: none;'), 'layout.css PC .app-shell should remove fixed max-width');
   assert(quizCss.includes('max-width: none;'), 'quiz.css PC .app-shell.in-quiz should remove fixed max-width');
   assert(quizCss.includes('clamp('), 'quiz.css PC columns should use fluid clamp() sizing');
+  assert(viewsCss.includes('flex-wrap: wrap;') && viewsCss.includes('width: auto;'), 'views.css .practice-opts-bar should wrap compactly');
 });
 
 test('PWA version & local asset links match across version.json, index.html, sw.js, README.md', () => {
@@ -390,10 +392,10 @@ test('PWA version & local asset links match across version.json, index.html, sw.
 // ---------------------------------------------------------------------------
 // 2. All 5 Subject Data Banks & TTQT Deep Checks
 // ---------------------------------------------------------------------------
-test('All 5 subjects load cleanly with zero duplicate IDs or malformed options (899 total)', () => {
+test('All 5 subjects load cleanly with zero duplicate IDs or malformed options (895 total)', () => {
   const { sandbox } = bootApp();
   const app = sandbox.window.QuizApp;
-  const expectedCounts = { thue: 231, cnxhkh: 94, tttc: 223, qtnhtm: 81, ttqt: 270 };
+  const expectedCounts = { thue: 231, cnxhkh: 94, tttc: 223, qtnhtm: 81, ttqt: 266 };
   let total = 0;
 
   assert.strictEqual(app.SUBJECTS.length, 5);
@@ -417,15 +419,20 @@ test('All 5 subjects load cleanly with zero duplicate IDs or malformed options (
     const cs = sandbox.window.SUBJECT_CHEATSHEETS[subj.id];
     assert(cs && Array.isArray(cs.sections) && cs.sections.length > 0, `Missing cheatsheet for ${subj.id}`);
   }
-  assert.strictEqual(total, 899);
+  assert.strictEqual(total, 895);
 });
 
-test('TTQT data integrity: 270 questions, 100% preStudy coverage, 4 disjoint exams, 0 duplicates', () => {
+test('TTQT data integrity: 266 questions, 100% preStudy coverage, 4 disjoint exams, 0 meta/duplicates', () => {
   const { sandbox } = bootApp();
   const ttqt = sandbox.window.TTQT_QUIZ_DATA;
   const allQs = ttqt.chapters.flatMap((c) => c.questions);
-  assert.strictEqual(allQs.length, 270);
-  assert.strictEqual(ttqt.meta.totalQuestions, 270);
+  assert.strictEqual(allQs.length, 266);
+  assert.strictEqual(ttqt.meta.totalQuestions, 266);
+
+  const metaStemRx = /45 tiết|thi cuối kỳ|MS Teams|nộp bài|kiểm tra bài cũ|Nhóm \d|SV |Mỹ Châu|trừ điểm|chấm bài|Buổi \d|cô |ôn thi/i;
+  for (const q of allQs) {
+    assert(!metaStemRx.test(q.question), `Classroom-meta stem leaked in ${q.id}: ${q.question}`);
+  }
 
   // Check balanced answer letters
   const ansCount = { A: 0, B: 0, C: 0, D: 0 };
@@ -599,6 +606,76 @@ test('Exam mode grades questions accurately upon submitSession()', () => {
   assert.strictEqual(app.state.lastResultData.wrong, 3);
 });
 
+test('Chapter 20q sub-decks, disjoint 50q standard exams, random cycle & action popup', () => {
+  const { sandbox } = bootApp();
+  const app = sandbox.window.QuizApp;
+
+  // 1) Check buildStandardExamSets across ALL 5 subjects (100% coverage, 0 duplicates)
+  for (const subj of app.SUBJECTS) {
+    app.state.currentSubject = subj;
+    app.indexSubjectData();
+    const sets = app.buildStandardExamSets(app.state.ALL_QUESTIONS, app.state.DATA.chapters, 50);
+    const seen = new Set();
+    sets.forEach((st, idx) => {
+      if (idx < sets.length - 1 || app.state.ALL_QUESTIONS.length % 50 === 0) {
+        assert.strictEqual(st.count, Math.min(50, app.state.ALL_QUESTIONS.length));
+        assert.strictEqual(st.breakdown.length, app.state.DATA.chapters.length, `${subj.id} set ${idx + 1} should cover all chapters`);
+      }
+      st.questionIds.forEach((id) => {
+        assert(!seen.has(id), `Duplicate ID ${id} across standard sets in ${subj.id}`);
+        seen.add(id);
+      });
+    });
+    assert.strictEqual(seen.size, app.state.ALL_QUESTIONS.length, `Incomplete coverage for ${subj.id}`);
+  }
+
+  // 2) Test TTQT chapter sub-decks (max 20 questions each) + Action Popup
+  app.state.currentSubject = app.SUBJECTS.find((s) => s.id === 'ttqt');
+  app.indexSubjectData();
+  app.state.store = app.loadStore();
+  app.fn.renderHome();
+
+  const ch4 = app.state.CHAPTER_MAP[4]; // 51 questions -> 20 + 20 + 11
+  const subs = app.getChapterSubDecks(ch4, 20);
+  assert.strictEqual(JSON.stringify(subs.map((s) => s.count)), JSON.stringify([20, 20, 11]));
+
+  app.fn.openDeckActionPopup('chapter', 4);
+  app.fn.setDeckActionMode('exam');
+  app.els.chkActionShuffle.checked = true;
+  app.fn.startFromDeckAction('2');
+  assert.strictEqual(app.state.session.mode, 'exam');
+  assert.strictEqual(app.state.session.items.length, 20);
+  assert.strictEqual(app.state.session.durationSec, 30 * 60);
+  app.fn.stopExamTimer();
+
+  // 3) Test drawRandomStandardExam draws 5 disjoint 50q exams (250 unique) before cycle reset on #6
+  app.state.store.examCycleUsedIds = [];
+  const first250 = new Set();
+  for (let d = 1; d <= 5; d += 1) {
+    const draw = app.drawRandomStandardExam(50);
+    assert.strictEqual(draw.questions.length, 50);
+    assert.strictEqual(draw.cycleReset, false, `Draw ${d} should not reset cycle prematurely`);
+    const chaptersCovered = new Set(draw.questions.map((q) => q.chapter));
+    assert.strictEqual(chaptersCovered.size, 6, `Draw ${d} must cover all 6 TTQT chapters`);
+    draw.questions.forEach((q) => {
+      assert(!first250.has(q.id), `Draw ${d} repeated question ${q.id}`);
+      first250.add(q.id);
+    });
+  }
+  assert.strictEqual(first250.size, 250);
+
+  // Draw #6 consumes remaining 20 unseen questions cleanly, resets cycle, tops up to 50 with 0 intra-exam duplicates
+  const draw6 = app.drawRandomStandardExam(50);
+  assert.strictEqual(draw6.questions.length, 50);
+  assert.strictEqual(draw6.cycleReset, true);
+  assert.strictEqual(new Set(draw6.questions.map((q) => q.id)).size, 50);
+  // Check all 270 questions in TTQT have now been seen across draws 1..6!
+  const remain250 = app.state.ALL_QUESTIONS.filter(
+    (q) => !first250.has(q.id) && !draw6.questions.some((dq) => dq.id === q.id)
+  );
+  assert.strictEqual(remain250.length, 0, 'Every question in bank must be covered before cycle completes');
+});
+
 // ---------------------------------------------------------------------------
 // 5. Music Discovery URL & Service Worker Offline Tests
 // ---------------------------------------------------------------------------
@@ -706,5 +783,5 @@ test('sw.js handles offline fetch errors with valid Response objects (never unde
 (async () => {
   await Promise.all(asyncQueue);
   console.log(`\nSummary: ${passed} passed, ${failed} failed (total ${passed + failed})`);
-  if (failed > 0) process.exit(1);
+  process.exit(failed > 0 ? 1 : 0);
 })();

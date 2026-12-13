@@ -326,45 +326,53 @@
       }
     });
 
-    if (els.deckList) {
-      els.deckList.addEventListener('click', (e) => {
-        const studyBtn = e.target.closest('[data-deck-study]');
-        if (studyBtn) {
-          e.stopPropagation();
-          fn.openPreStudy('deck', studyBtn.dataset.deckStudy);
-          return;
-        }
-        const startBtn = e.target.closest('[data-deck-start]');
-        if (startBtn) {
-          e.stopPropagation();
-          fn.startDeckSession(startBtn.dataset.deckStart);
-          return;
-        }
-        const card = e.target.closest('.deck-card');
-        if (card) fn.startDeckSession(card.dataset.deck);
+    els.chapterList.addEventListener('click', (e) => {
+      const card = e.target.closest('.chapter-card');
+      if (!card) return;
+      fn.openDeckActionPopup('chapter', Number(card.dataset.chapter));
+    });
+
+    if (els.standardExamList) {
+      els.standardExamList.addEventListener('click', (e) => {
+        const card = e.target.closest('.std-exam-card');
+        if (!card) return;
+        fn.openDeckActionPopup('standard', card.dataset.stdExam);
       });
     }
 
-    els.chapterList.addEventListener('click', (e) => {
-      const studyBtn = e.target.closest('[data-ch-study]');
-      if (studyBtn) {
-        e.stopPropagation();
-        fn.openPreStudy('chapter', Number(studyBtn.dataset.chStudy));
-        return;
-      }
-      const card = e.target.closest('.chapter-card');
-      if (!card) return;
-      const ch = state.CHAPTER_MAP[Number(card.dataset.chapter)];
-      const prep = fn.preparePracticeQuestions(ch.questions);
-      if (prep) {
-        fn.startSession({
-          mode: 'practice',
-          title: `Chương ${ch.chapter}: ${ch.shortTitle}`,
-          questions: prep.questions,
-          shuffleOptions: prep.shuffleOptions,
-        });
-      }
-    });
+    if (els.btnRandomStandardExam) {
+      els.btnRandomStandardExam.addEventListener('click', () => {
+        fn.startRandomStandardExam();
+      });
+    }
+
+    if (els.btnCloseDeckAction) {
+      els.btnCloseDeckAction.addEventListener('click', fn.closeAllSheets);
+    }
+    if (els.actionModeSeg) {
+      els.actionModeSeg.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-action-mode]');
+        if (btn) fn.setDeckActionMode(btn.dataset.actionMode);
+      });
+    }
+    if (els.btnActionStudy) {
+      els.btnActionStudy.addEventListener('click', () => {
+        const tgt = state.deckActionTarget;
+        if (!tgt) return;
+        fn.closeAllSheets();
+        if (tgt.kind === 'chapter') {
+          fn.openPreStudy('chapter', Number(tgt.id));
+        } else {
+          fn.openPreStudy('all', 'all');
+        }
+      });
+    }
+    if (els.deckActionList) {
+      els.deckActionList.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-sub-idx]');
+        if (btn) fn.startFromDeckAction(btn.dataset.subIdx);
+      });
+    }
 
     if (els.btnClosePreStudy) els.btnClosePreStudy.addEventListener('click', fn.closeAllSheets);
     if (els.btnStartFromPreStudy) {
