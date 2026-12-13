@@ -2,7 +2,7 @@
 
 **Link truy cập trực tiếp (GitHub Pages):** https://trantien2k5.github.io/on-thi-trac-nghiem/  
 **Kho mã nguồn GitHub:** https://github.com/trantien2k5/on-thi-trac-nghiem  
-**Phiên bản hiện tại:** `20261213-61`
+**Phiên bản hiện tại:** `20261213-62`
 
 Ứng dụng web tĩnh (**PWA Offline**) ôn thi trắc nghiệm đa môn tối ưu cho cả **Mobile** và **PC**, hỗ trợ **Luyện tập thông minh 1 chạm**, **Học kiến thức trước khi làm bài**, giải thích chi tiết từng phương án `A/B/C/D` kèm dẫn chứng pháp lý/bài giảng, thi thử bấm giờ, sổ tay công thức, flashcard và lưu tiến độ bền vững bằng `IndexedDB`.
 
