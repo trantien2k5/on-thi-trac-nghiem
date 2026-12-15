@@ -996,22 +996,11 @@
     color: #ffffff;
   }
 
-  /* Center question card vertically before answering on mobile (normal view) */
-  .app-shell.in-quiz:not(.has-media-dock):not(.has-feedback) .app-workspace,
-  .app-shell.in-quiz:not(.has-media-dock):not(.has-feedback) .main-content,
-  .app-shell.in-quiz:not(.has-media-dock):not(.has-feedback) #viewQuiz.active,
-  .app-shell.in-quiz:not(.has-media-dock):not(.has-feedback) .quiz-pc-layout,
-  .app-shell.in-quiz:not(.has-media-dock):not(.has-feedback) .quiz-pc-main {
-    flex: 1 1 auto;
-    display: flex;
-    flex-direction: column;
-  }
-  .app-shell.in-quiz:not(.has-media-dock):not(.has-feedback) .question-stage {
-    margin-top: auto;
-  }
-  .app-shell.in-quiz:not(.has-media-dock):not(.has-feedback) .swipe-hint {
-    margin-top: 12px;
-    margin-bottom: auto;
+  /* Top-align question card consistently on mobile (no blank top gap & zero jump on answer) */
+  .app-shell.in-quiz .quiz-pc-main,
+  .app-shell.in-quiz .question-stage {
+    margin-top: 0;
+    margin-bottom: 0;
   }
 
   .app-shell.in-quiz .explanation-box {
@@ -1361,6 +1350,9 @@
   font-size: 1rem;
   line-height: 1.56;
   margin: 0 0 16px;
+}
+[data-font-family="times"] .app-shell.in-quiz .question-text {
+  font-size: 1.06rem;
 }
 .app-shell.in-quiz .question-text strong {
   font-weight: 800;

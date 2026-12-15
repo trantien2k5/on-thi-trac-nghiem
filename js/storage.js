@@ -113,17 +113,7 @@
   function warnStorage(where) {
     if (where === lastWarnedMode) return;
     lastWarnedMode = where;
-    if (where === 'local' || !App.utils || typeof App.utils.showToast !== 'function') return;
-    if (where === 'idb') {
-      App.utils.showToast('💾 localStorage đầy: đã tự chuyển sang bộ nhớ lớn IndexedDB (vẫn giữ lâu dài).', 3200);
-      return;
-    }
-    const reason = storage.lastError === 'full' ? 'đã đầy' : 'đang bị chặn';
-    const msg =
-      where === 'session'
-        ? `⚠️ Bộ nhớ lâu dài ${reason}: đang lưu tạm, đóng tab sẽ mất. Hãy bấm Xuất file sao lưu!`
-        : `⚠️ Trình duyệt ${reason} lưu trữ: dữ liệu chỉ giữ tới khi tải lại trang. Hãy bật cookie/lưu trữ cho trang này rồi thử lại.`;
-    App.utils.showToast(msg, 4500);
+    // Storage mode status remains available inside Settings (getStatusText); suppress popup toasts during study.
   }
 
   const storage = {
@@ -309,6 +299,7 @@
     settings: {
       theme: 'light',
       font: 'md',
+      fontFamily: 'be-vietnam',
       instantFeedback: true,
       autoScrollExp: true,
       autoAdvance: false,

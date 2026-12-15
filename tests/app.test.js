@@ -650,23 +650,44 @@ test('Direct Chapter practice/exam (all questions), disjoint 50q standard exams 
   const { sandbox } = bootApp();
   const app = sandbox.window.QuizApp;
 
-  // 1) Check buildStandardExamSets across ALL 5 subjects (100% coverage, 0 duplicates)
+  // 1) Check buildStandardExamSets across ALL 6 subjects (100% coverage; VHU 9x50 blueprint for TTQT)
   for (const subj of app.SUBJECTS) {
     app.state.currentSubject = subj;
     app.indexSubjectData();
-    const sets = app.buildStandardExamSets(app.state.ALL_QUESTIONS, app.state.DATA.chapters, 50);
+    const sets = app.buildStandardExamSets(
+      app.state.ALL_QUESTIONS,
+      app.state.DATA.chapters,
+      50,
+      subj.standardExamCount || 0
+    );
     const seen = new Set();
+    const fullDisjointCount = Math.floor(app.state.ALL_QUESTIONS.length / 50);
     sets.forEach((st, idx) => {
-      if (idx < sets.length - 1 || app.state.ALL_QUESTIONS.length % 50 === 0) {
+      assert.strictEqual(new Set(st.questionIds).size, st.count, `Intra-exam duplicate in ${subj.id} set ${idx + 1}`);
+      if (subj.id === 'ttqt') {
+        assert.strictEqual(st.count, 50, `TTQT VHU blueprint set ${idx + 1} must be 50 questions`);
+        assert.strictEqual(st.breakdown.length, 6, `TTQT set ${idx + 1} must cover all 6 chapters`);
+        // Verify 3-tier cognitive progression inside each exam: Q1..12 easy, final questions hard
+        assert.strictEqual(st.questions[0].level, 'easy', `TTQT set ${idx + 1} Q1 must start easy`);
+        assert.strictEqual(st.questions[49].level, 'hard', `TTQT set ${idx + 1} Q50 must end with hard/case`);
+      } else if (idx < sets.length - 1 || app.state.ALL_QUESTIONS.length % 50 === 0) {
         assert.strictEqual(st.count, Math.min(50, app.state.ALL_QUESTIONS.length));
         assert.strictEqual(st.breakdown.length, app.state.DATA.chapters.length, `${subj.id} set ${idx + 1} should cover all chapters`);
       }
       st.questionIds.forEach((id) => {
-        assert(!seen.has(id), `Duplicate ID ${id} across standard sets in ${subj.id}`);
+        if (idx < fullDisjointCount) {
+          assert(!seen.has(id), `Duplicate ID ${id} across disjoint standard sets in ${subj.id}`);
+        }
         seen.add(id);
       });
     });
     assert.strictEqual(seen.size, app.state.ALL_QUESTIONS.length, `Incomplete coverage for ${subj.id}`);
+    if (subj.id === 'ttqt') {
+      assert.strictEqual(sets.length, 9, 'TTQT must generate 9 VHU-structured 50-question exams');
+      const synth79Ids = new Set();
+      sets.slice(6, 9).forEach((s) => s.questionIds.forEach((id) => synth79Ids.add(id)));
+      assert.strictEqual(synth79Ids.size, 150, 'TTQT exams 07-09 must be mutually disjoint (150 unique)');
+    }
   }
 
   // 2) Test direct Chapter action popup: practice (all chapter questions) & exam (all chapter questions + shuffled)

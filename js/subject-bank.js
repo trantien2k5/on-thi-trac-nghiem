@@ -143,6 +143,30 @@
     });
   }
 
+  function orderQuestionsByThreeTiers(questions, shuffleWithinTiers = false) {
+    const list = Array.isArray(questions) ? questions.slice() : [];
+    if (!list.length) return [];
+    const shuffleFn = App.utils && App.utils.shuffleArray ? App.utils.shuffleArray : (a) => a.slice();
+
+    const tiers = { easy: [], medium: [], hard: [] };
+    list.forEach((q) => {
+      if (q && q.level === 'easy') tiers.easy.push(q);
+      else if (q && q.level === 'hard') tiers.hard.push(q);
+      else if (q) tiers.medium.push(q);
+    });
+
+    if (shuffleWithinTiers) {
+      return [...shuffleFn(tiers.easy), ...shuffleFn(tiers.medium), ...shuffleFn(tiers.hard)];
+    }
+    const sortStable = (arr, longestLast = true) =>
+      arr.slice().sort((a, b) => {
+        const lenDiff = ((a.question || '').length - (b.question || '').length) * (longestLast ? 1 : -1);
+        if (Math.abs(lenDiff) >= 12) return lenDiff;
+        return (a.chapter - b.chapter) || ((a.num || 0) - (b.num || 0));
+      });
+    return [...sortStable(tiers.easy, true), ...sortStable(tiers.medium, true), ...sortStable(tiers.hard, true)];
+  }
+
   function orderChapterPoolBalanced(questions) {
     const easy = [];
     const med = [];
@@ -162,6 +186,18 @@
       if (other.length) out.push(other.shift());
     }
     return out;
+  }
+
+  function recomputeBreakdown(questions, chList) {
+    const map = new Map();
+    questions.forEach((q) => map.set(q.chapter, (map.get(q.chapter) || 0) + 1));
+    return chList
+      .filter((ch) => map.has(ch.chapter))
+      .map((ch) => ({
+        chapter: ch.chapter,
+        shortTitle: ch.shortTitle || ch.title || `Ch.${ch.chapter}`,
+        count: map.get(ch.chapter),
+      }));
   }
 
   function allocateProportionalQuotas(queues, targetSize) {
@@ -203,7 +239,7 @@
     return quotas;
   }
 
-  function buildStandardExamSets(questions = state.ALL_QUESTIONS, chapters = state.DATA.chapters, examSize = 50) {
+  function buildStandardExamSets(questions = state.ALL_QUESTIONS, chapters = state.DATA.chapters, examSize = 50, targetSetCount = 0) {
     const list = Array.isArray(questions) ? questions : [];
     const chList = Array.isArray(chapters) ? chapters : [];
     if (!list.length) return [];
@@ -220,46 +256,114 @@
     for (let e = 0; e < fullCount; e += 1) {
       const quotas = allocateProportionalQuotas(queues, examSize);
       const picked = [];
-      const breakdown = [];
       queues.forEach((qObj, idx) => {
         const take = quotas[idx];
-        if (take > 0) {
-          picked.push(...qObj.items.splice(0, take));
-          breakdown.push({ chapter: qObj.chapter, shortTitle: qObj.shortTitle, count: take });
-        }
+        if (take > 0) picked.push(...qObj.items.splice(0, take));
       });
+      const ordered = orderQuestionsByThreeTiers(picked, false);
       sets.push({
         id: `std_exam_${e + 1}`,
         index: e + 1,
         title: `Đề chuẩn ${String(e + 1).padStart(2, '0')}`,
-        count: picked.length,
+        count: ordered.length,
         isPartial: false,
-        breakdown,
-        questions: picked,
-        questionIds: picked.map((x) => x.id),
+        isSynthesis: false,
+        breakdown: recomputeBreakdown(ordered, chList),
+        questions: ordered,
+        questionIds: ordered.map((x) => x.id),
       });
     }
 
     const leftover = [];
-    const leftBreakdown = [];
     queues.forEach((qObj) => {
-      if (qObj.items.length) {
-        leftover.push(...qObj.items);
-        leftBreakdown.push({ chapter: qObj.chapter, shortTitle: qObj.shortTitle, count: qObj.items.length });
-      }
+      if (qObj.items.length) leftover.push(...qObj.items);
     });
+
     if (leftover.length) {
       const idx = sets.length + 1;
-      sets.push({
-        id: `std_exam_${idx}`,
-        index: idx,
-        title: fullCount === 0 ? 'Đề chuẩn 01' : `Đề tổng hợp ${String(idx).padStart(2, '0')}`,
-        count: leftover.length,
-        isPartial: fullCount > 0 && leftover.length < examSize,
-        breakdown: leftBreakdown,
-        questions: leftover,
-        questionIds: leftover.map((x) => x.id),
+      const shouldTopUpToFull = targetSetCount >= idx && list.length >= examSize && leftover.length < examSize;
+      if (shouldTopUpToFull) {
+        const usedInLeft = new Set(leftover.map((q) => q.id));
+        const fillQueues = chList.map((ch) => ({
+          chapter: ch.chapter,
+          shortTitle: ch.shortTitle || ch.title || `Ch.${ch.chapter}`,
+          items: orderChapterPoolBalanced((ch.questions || []).filter((q) => !usedInLeft.has(q.id))),
+        }));
+        const need = examSize - leftover.length;
+        const topQuotas = allocateProportionalQuotas(fillQueues, need);
+        const combined = leftover.slice();
+        fillQueues.forEach((fq, qIdx) => {
+          const take = topQuotas[qIdx];
+          if (take > 0) combined.push(...fq.items.splice(0, take));
+        });
+        const ordered = orderQuestionsByThreeTiers(combined, false);
+        sets.push({
+          id: `std_exam_${idx}`,
+          index: idx,
+          title: `Đề chuẩn ${String(idx).padStart(2, '0')}`,
+          count: ordered.length,
+          isPartial: false,
+          isSynthesis: true,
+          breakdown: recomputeBreakdown(ordered, chList),
+          questions: ordered,
+          questionIds: ordered.map((x) => x.id),
+        });
+      } else {
+        const ordered = orderQuestionsByThreeTiers(leftover, false);
+        sets.push({
+          id: `std_exam_${idx}`,
+          index: idx,
+          title: fullCount === 0 ? 'Đề chuẩn 01' : `Đề tổng hợp ${String(idx).padStart(2, '0')}`,
+          count: ordered.length,
+          isPartial: fullCount > 0 && ordered.length < examSize,
+          isSynthesis: true,
+          breakdown: recomputeBreakdown(ordered, chList),
+          questions: ordered,
+          questionIds: ordered.map((x) => x.id),
+        });
+      }
+    }
+
+    // Build extra mutually-disjoint synthesis exams (e.g., Đề 07-09 matching VHU 9-exam pack)
+    if (targetSetCount > sets.length && list.length >= examSize) {
+      const synthQueues = chList.map((ch) => {
+        const coreFirst = (ch.questions || []).slice().sort((a, b) => {
+          if (Boolean(b.isCore) !== Boolean(a.isCore)) return (b.isCore ? 1 : 0) - (a.isCore ? 1 : 0);
+          return (a.num || 0) - (b.num || 0);
+        });
+        // Rotate by an offset so Đ7-Đ9 draw fresh combinations vs Đ1-Đ3
+        const shift = Math.floor(coreFirst.length / 3);
+        const rotated = coreFirst.slice(shift).concat(coreFirst.slice(0, shift));
+        return {
+          chapter: ch.chapter,
+          shortTitle: ch.shortTitle || ch.title || `Ch.${ch.chapter}`,
+          items: orderChapterPoolBalanced(rotated),
+        };
       });
+
+      while (sets.length < targetSetCount) {
+        const totalLeft = synthQueues.reduce((n, q) => n + q.items.length, 0);
+        if (totalLeft < examSize) break;
+        const idx = sets.length + 1;
+        const quotas = allocateProportionalQuotas(synthQueues, examSize);
+        const picked = [];
+        synthQueues.forEach((qObj, qIdx) => {
+          const take = quotas[qIdx];
+          if (take > 0) picked.push(...qObj.items.splice(0, take));
+        });
+        const ordered = orderQuestionsByThreeTiers(picked, false);
+        sets.push({
+          id: `std_exam_${idx}`,
+          index: idx,
+          title: `Đề chuẩn ${String(idx).padStart(2, '0')}`,
+          count: ordered.length,
+          isPartial: false,
+          isSynthesis: true,
+          breakdown: recomputeBreakdown(ordered, chList),
+          questions: ordered,
+          questionIds: ordered.map((x) => x.id),
+        });
+      }
     }
     return sets;
   }
@@ -317,7 +421,7 @@
     saveStore();
 
     return {
-      questions: shuffleFn(picked),
+      questions: orderQuestionsByThreeTiers(picked, true),
       shuffleOptions: true,
       cycleReset,
       cycleUsedCount: usedSet.size,
@@ -390,6 +494,7 @@
     getRecentSubjectOrder,
     touchRecentSubject,
     getOrderedSubjects,
+    orderQuestionsByThreeTiers,
     buildStandardExamSets,
     drawRandomStandardExam,
     selectSubject,

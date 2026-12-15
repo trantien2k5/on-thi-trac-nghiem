@@ -10,6 +10,7 @@
     const {
       theme,
       font,
+      fontFamily = 'be-vietnam',
       instantFeedback,
       autoScrollExp,
       autoAdvance,
@@ -20,11 +21,17 @@
 
     document.documentElement.setAttribute('data-theme', theme);
     document.documentElement.setAttribute('data-font', font);
+    document.documentElement.setAttribute('data-font-family', fontFamily);
     els.metaThemeColor.setAttribute('content', theme === 'dark' ? '#0b1120' : '#1d4ed8');
 
     els.fontSizeSeg.querySelectorAll('button').forEach((b) => {
       b.classList.toggle('active', b.dataset.font === font);
     });
+    if (els.fontFamilySeg) {
+      els.fontFamilySeg.querySelectorAll('button').forEach((b) => {
+        b.classList.toggle('active', b.dataset.fontFamily === fontFamily);
+      });
+    }
     els.setInstantFeedback.checked = instantFeedback;
     els.setAutoScrollExp.checked = autoScrollExp;
     if (els.setAutoAdvance) els.setAutoAdvance.checked = Boolean(autoAdvance);
@@ -355,15 +362,19 @@
       })
       .join('');
 
-    const stdSets = currentSubject.hideStandardExamSets ? [] : App.buildStandardExamSets(ALL_QUESTIONS, DATA.chapters, 50);
+    const targetStdCount = currentSubject.standardExamCount || 0;
+    const stdSets = currentSubject.hideStandardExamSets
+      ? []
+      : App.buildStandardExamSets(ALL_QUESTIONS, DATA.chapters, 50, targetStdCount);
     state.standardExamSets = stdSets;
     if (els.standardExamSection && els.standardExamList) {
       els.standardExamSection.classList.toggle('hidden', Boolean(currentSubject.hideStandardExamSets) || !stdSets.length);
       if (els.standardExamSub) {
         const usedInCycle = (store.examCycleUsedIds || []).filter((id) => state.QUESTION_MAP[id]).length;
         const remainCycle = Math.max(0, total - usedInCycle);
-        els.standardExamSub.textContent =
-          `${stdSets.length} đề phủ 100% kho (${total} câu, 0 trùng) • Lượt Random còn ${remainCycle}/${total} câu chưa bốc`;
+        els.standardExamSub.textContent = targetStdCount >= 9
+          ? `${stdSets.length} đề chuẩn 50 câu (3 tầng Biết → Hiểu → Vận dụng, Đề 1–6 phủ 100% kho ${total} câu) • Random còn ${remainCycle}/${total}`
+          : `${stdSets.length} đề phủ 100% kho (${total} câu, 0 trùng) • Lượt Random còn ${remainCycle}/${total} câu chưa bốc`;
       }
       els.standardExamList.innerHTML = stdSets
         .map((st) => {
@@ -373,6 +384,11 @@
           const savedEx = App.fn.getSavedDeckSession ? App.fn.getSavedDeckSession(`standard:${st.id}:exam`) : null;
           const savedPr = App.fn.getSavedDeckSession ? App.fn.getSavedDeckSession(`standard:${st.id}:practice`) : null;
           const latestSaved = [savedEx, savedPr].filter(Boolean).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0))[0] || null;
+          const tagRole = st.isPartial
+            ? 'Phần còn lại trong kho'
+            : st.isSynthesis
+              ? 'Tổng hợp 3 tầng VHU'
+              : 'Đề gốc 0 trùng';
           return `
             <div class="std-exam-card" role="button" tabindex="0" data-std-exam="${utils.escapeHtml(st.id)}">
               <div class="ch-top">
@@ -382,7 +398,7 @@
                   <div class="ch-meta">
                     <span>Phủ ${chCount}/${DATA.chapters.length} chương</span>
                     <span>•</span>
-                    <span>${st.isPartial ? 'Phần còn lại trong kho' : 'Chuẩn cấu trúc thi'}</span>
+                    <span>${tagRole}</span>
                     <span>•</span>
                     <span>Đã làm ${done}/${st.count}</span>
                     ${latestSaved ? `<span class="ch-resume-pill">▶ Đang ở câu ${latestSaved.currentNum}/${latestSaved.totalNum}</span>` : ''}
@@ -415,7 +431,7 @@
     });
   }
 
-  function preparePracticeQuestions(questions, forceUnseenOnly = false) {
+  function preparePracticeQuestions(questions, forceUnseenOnly = false, preserveExamOrder = false) {
     let pool = questions.slice();
     if (forceUnseenOnly) {
       pool = pool.filter((q) => !state.store.progress[q.id]);
@@ -432,7 +448,11 @@
     }
     const shouldShuffle = Boolean(state.store.settings.practiceShuffle);
     let smartTagsMap = null;
-    if (App.fn && typeof App.fn.orderQuestionsByAi === 'function') {
+    if (preserveExamOrder) {
+      if (shouldShuffle && App.orderQuestionsByThreeTiers) {
+        pool = App.orderQuestionsByThreeTiers(pool, true);
+      }
+    } else if (App.fn && typeof App.fn.orderQuestionsByAi === 'function') {
       const ordered = App.fn.orderQuestionsByAi(pool, []);
       pool = ordered.questions;
       smartTagsMap = ordered.tagsById;
@@ -721,7 +741,10 @@
     }
 
     if (isExamMode) {
-      pool = utils.shuffleArray(pool);
+      pool =
+        tgt.kind === 'standard' && App.orderQuestionsByThreeTiers
+          ? App.orderQuestionsByThreeTiers(pool, true)
+          : utils.shuffleArray(pool);
       closeAllSheets();
       App.fn.startSession({
         mode: 'exam',
@@ -734,7 +757,7 @@
       return;
     }
 
-    const prep = preparePracticeQuestions(pool, isUnseenOnly);
+    const prep = preparePracticeQuestions(pool, isUnseenOnly, tgt.kind === 'standard');
     if (!prep) return;
     closeAllSheets();
     App.fn.startSession({

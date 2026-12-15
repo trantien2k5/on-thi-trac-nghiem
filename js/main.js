@@ -86,6 +86,16 @@
       fn.applySettings();
     });
 
+    if (els.fontFamilySeg) {
+      els.fontFamilySeg.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-font-family]');
+        if (!btn) return;
+        state.store.settings.fontFamily = btn.dataset.fontFamily;
+        App.saveStore();
+        fn.applySettings();
+      });
+    }
+
     els.setInstantFeedback.addEventListener('change', (e) => {
       state.store.settings.instantFeedback = e.target.checked;
       App.saveStore();

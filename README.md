@@ -2,7 +2,7 @@
 
 **Link truy cập trực tiếp (GitHub Pages):** https://trantien2k5.github.io/on-thi-trac-nghiem/  
 **Kho mã nguồn GitHub:** https://github.com/trantien2k5/on-thi-trac-nghiem  
-**Phiên bản hiện tại:** `20261215-75`
+**Phiên bản hiện tại:** `20261215-80`
 
 Ứng dụng web tĩnh (**PWA Offline**) ôn thi trắc nghiệm đa môn tối ưu cho cả **Mobile** và **PC**, hỗ trợ **Luyện tập thông minh 1 chạm**, **Học kiến thức trước khi làm bài**, giải thích chi tiết từng phương án `A/B/C/D` kèm dẫn chứng pháp lý/bài giảng, thi thử bấm giờ, sổ tay công thức, flashcard và lưu tiến độ bền vững bằng `IndexedDB`.
 
@@ -12,7 +12,7 @@
 
 | STT | Môn học | Số câu | Phạm vi & Tài liệu đối chiếu |
 | --- | --- | --- | --- |
-| 1 | **Thanh toán quốc tế (`ttqt`)** | **266 câu** (`107` câu trọng tâm) • 6 chương | Bám sát 11 buổi giảng cô Phan Thị Phương Linh, đề cương FIN424 (VHU), giáo trình PGS.TS Trần Hoàng Ngân, ULB 1930, BEA 1882, Công ước Geneva 1931, Luật CCCN 2005, UCP 600, ISBP 821 (07/2023), eUCP 2.1, URR 725, URC 522, ISP 98, Incoterms® 2020, Luật Các TCTD 2024 & TT 21/2024/TT-NHNN. Kèm **40 bài giảng kiến thức (`preStudy`)** phủ 100% câu hỏi, **4 đề thi thử 50 câu / 75 phút** và tài liệu Word/Markdown. |
+| 1 | **Thanh toán quốc tế (`ttqt`)** | **266 câu** (`107` câu trọng tâm) • 6 chương | Bám sát 11 buổi giảng cô Phan Thị Phương Linh, đề cương FIN424 (VHU), giáo trình PGS.TS Trần Hoàng Ngân, ULB 1930, BEA 1882, Công ước Geneva 1931, Luật CCCN 2005, UCP 600, ISBP 821 (07/2023), eUCP 2.1, URR 725, URC 522, ISP 98, Incoterms® 2020, Luật Các TCTD 2024 & TT 21/2024/TT-NHNN. Kèm **40 bài giảng kiến thức (`preStudy`)** phủ 100% câu hỏi, **9 đề thi chuẩn cấu trúc VHU (50 câu / 75 phút, 3 tầng Biết → Hiểu → Vận dụng)** và tài liệu Word/Markdown. |
 | 2 | **Môn Thuế (`thue`)** | **231 câu** • 6 chương | Bao gồm các câu cập nhật theo hệ thống luật 2025–2026 (Luật GTGT 48/2024, TNDN 67/2025, TTĐB 66/2025, TNCN 109/2025, NQ 198/2025...), giải thích & căn cứ pháp lý kèm Sổ tay `6` chuyên đề luật 2026. |
 | 3 | **Thị trường tài chính (`tttc`)** | **223 câu** (`135` câu Trọng tâm 9+) • 7 chương | Giải thích chi tiết từng phương án `A/B/C/D`, dẫn chứng bài giảng & Luật Chứng khoán 54/2019/QH14 (sửa đổi bởi Luật 56/2024/QH15 & NĐ 245/2025/NĐ-CP), kèm Sổ tay `18` công thức, `14` mốc số và `14` bẫy hay sai. |
 | 4 | **Chủ nghĩa xã hội khoa học (`cnxhkh`)** | **94 câu** • 3 phần | Bộ câu hỏi trắc nghiệm chuẩn đề cương ôn tập kèm đáp án và `5` nhóm kiến thức cốt lõi trong Sổ tay. |

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi" data-theme="light" data-font="md">
+<html lang="vi" data-theme="light" data-font="md" data-font-family="be-vietnam">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -14,12 +14,15 @@
   <meta http-equiv="Expires" content="0" />
   <title>Ôn Thi Trắc Nghiệm &amp; Tự Luận — Thuế, TTTC, CNXHKH, QTr NHTM, TTQT &amp; QHQT</title>
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
-  <link rel="manifest" href="./manifest.json?v=20261215-75" />
-  <link rel="stylesheet" href="./css/base.css?v=20261215-75" />
-  <link rel="stylesheet" href="./css/layout.css?v=20261215-75" />
-  <link rel="stylesheet" href="./css/views.css?v=20261215-75" />
-  <link rel="stylesheet" href="./css/quiz.css?v=20261215-75" />
-  <script>window.APP_VERSION = '20261215-75';</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" />
+  <link rel="manifest" href="./manifest.json?v=20261215-80" />
+  <link rel="stylesheet" href="./css/base.css?v=20261215-80" />
+  <link rel="stylesheet" href="./css/layout.css?v=20261215-80" />
+  <link rel="stylesheet" href="./css/views.css?v=20261215-80" />
+  <link rel="stylesheet" href="./css/quiz.css?v=20261215-80" />
+  <script>window.APP_VERSION = '20261215-80';</script>
 </head>
 <body>
   <div id="app" class="app-shell">
@@ -614,6 +617,19 @@
           </div>
         </div>
 
+        <div class="setting-item setting-item-col">
+          <div class="setting-label">
+            <strong>Kiểu chữ hiển thị</strong>
+            <span>Be Vietnam Pro tối ưu dấu tiếng Việt rõ nét trên điện thoại</span>
+          </div>
+          <div class="segmented segmented-font" id="fontFamilySeg">
+            <button data-font-family="be-vietnam" class="active">Be Vietnam</button>
+            <button data-font-family="inter">Inter</button>
+            <button data-font-family="system">Hệ thống</button>
+            <button data-font-family="times">Times New</button>
+          </div>
+        </div>
+
         <label class="toggle-row">
           <div>
             <strong>Hiện đáp án ngay khi chọn (Ôn tập)</strong>
@@ -754,24 +770,24 @@
   </div>
 
   <!-- Datasets -->
-  <script src="./data/thue.js?v=20261215-75"></script>
-  <script src="./data/cnxhkh.js?v=20261215-75"></script>
-  <script src="./data/tttc.js?v=20261215-75"></script>
-  <script src="./data/qtnhtm.js?v=20261215-75"></script>
-  <script src="./data/ttqt.js?v=20261215-75"></script>
-  <script src="./data/qhqt.js?v=20261215-75"></script>
-  <script src="./data/cheatsheets.js?v=20261215-75"></script>
+  <script src="./data/thue.js?v=20261215-80"></script>
+  <script src="./data/cnxhkh.js?v=20261215-80"></script>
+  <script src="./data/tttc.js?v=20261215-80"></script>
+  <script src="./data/qtnhtm.js?v=20261215-80"></script>
+  <script src="./data/ttqt.js?v=20261215-80"></script>
+  <script src="./data/qhqt.js?v=20261215-80"></script>
+  <script src="./data/cheatsheets.js?v=20261215-80"></script>
 
   <!-- Modular App Logic -->
-  <script src="./js/storage.js?v=20261215-75"></script>
-  <script src="./js/config.js?v=20261215-75"></script>
-  <script src="./js/utils.js?v=20261215-75"></script>
-  <script src="./js/subject-bank.js?v=20261215-75"></script>
-  <script src="./js/smart-ai.js?v=20261215-75"></script>
-  <script src="./js/quiz.js?v=20261215-75"></script>
-  <script src="./js/views.js?v=20261215-75"></script>
-  <script src="./js/study-tools.js?v=20261215-75"></script>
-  <script src="./js/music.js?v=20261215-75"></script>
-  <script src="./js/main.js?v=20261215-75"></script>
+  <script src="./js/storage.js?v=20261215-80"></script>
+  <script src="./js/config.js?v=20261215-80"></script>
+  <script src="./js/utils.js?v=20261215-80"></script>
+  <script src="./js/subject-bank.js?v=20261215-80"></script>
+  <script src="./js/smart-ai.js?v=20261215-80"></script>
+  <script src="./js/quiz.js?v=20261215-80"></script>
+  <script src="./js/views.js?v=20261215-80"></script>
+  <script src="./js/study-tools.js?v=20261215-80"></script>
+  <script src="./js/music.js?v=20261215-80"></script>
+  <script src="./js/main.js?v=20261215-80"></script>
 </body>
 </html>
