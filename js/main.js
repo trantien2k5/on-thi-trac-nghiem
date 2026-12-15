@@ -50,10 +50,11 @@
         fn.switchView('subjects');
         return;
       }
-      if (state.currentView === 'quiz' && state.session && state.session.mode === 'exam' && !state.session.submitted) {
-        if (!confirm('Thoát khỏi bài thi thử? Tiến độ hiện tại sẽ được lưu để tiếp tục sau.')) return;
-        state.store.activeSession = state.session;
-        App.saveStore();
+      if (state.currentView === 'quiz' && state.session && !state.session.submitted && state.session.mode !== 'review') {
+        if (state.session.mode === 'exam') {
+          if (!confirm('Thoát khỏi bài thi thử? Tiến độ hiện tại sẽ được lưu để tiếp tục sau.')) return;
+        }
+        fn.persistActiveSession(state.session);
       }
       fn.stopExamTimer();
       fn.switchView('home');
@@ -223,27 +224,6 @@
     if (els.btnSmartPractice && fn.startSmartPractice) {
       els.btnSmartPractice.addEventListener('click', fn.startSmartPractice);
     }
-    if (els.qaExam) els.qaExam.addEventListener('click', () => fn.switchView('examSetup'));
-    if (els.qaLawUpdated) {
-      els.qaLawUpdated.addEventListener('click', () => {
-        fn.startSession({
-          mode: 'practice',
-          title: 'Điểm mới Luật Thuế 2025–2026',
-          questions: state.ALL_QUESTIONS.filter((q) => q.lawUpdated),
-        });
-      });
-    }
-    if (els.qaPracticeAllQuick) {
-      els.qaPracticeAllQuick.addEventListener('click', () => {
-        const hasCore = App.subjectHasCore();
-        const qs = hasCore ? state.ALL_QUESTIONS.filter((q) => q.isCore) : state.ALL_QUESTIONS;
-        fn.startSession({
-          mode: 'practice',
-          title: hasCore ? `Ôn Trọng tâm 9+ (${qs.length} câu)` : `Ôn tập toàn bộ ${qs.length} câu`,
-          questions: qs,
-        });
-      });
-    }
     if (els.qaWrong) {
       els.qaWrong.addEventListener('click', () => {
         const qs = state.store.wrongIds.map((id) => state.QUESTION_MAP[id]).filter(Boolean);
@@ -251,7 +231,15 @@
           utils.showToast('Tuyệt vời! Bạn chưa có câu làm sai nào.');
           return;
         }
-        fn.startSession({ mode: 'practice', title: 'Ôn tập câu làm sai', questions: qs });
+        const ordered = fn.orderQuestionsByAi ? fn.orderQuestionsByAi(qs, []) : { questions: qs, tagsById: null };
+        fn.startSession({
+          mode: 'practice',
+          title: `Ôn câu sai đến khi đúng 100% (${ordered.questions.length} câu)`,
+          questions: ordered.questions,
+          shuffleOptions: true,
+          loopUntilMastered: true,
+          smartTagsMap: ordered.tagsById,
+        });
       });
     }
     if (els.qaBookmark) {
@@ -261,33 +249,15 @@
           utils.showToast('Bạn chưa đánh dấu câu hỏi nào. Nhấn nút ⭐ khi làm bài nhé!');
           return;
         }
-        fn.startSession({ mode: 'practice', title: 'Câu hỏi đã đánh dấu', questions: qs });
-      });
-    }
-
-    if (els.weaknessActions) {
-      els.weaknessActions.addEventListener('click', (e) => {
-        const chBtn = e.target.closest('#btnPracticeWeakCh');
-        if (chBtn) {
-          const ch = state.CHAPTER_MAP[Number(chBtn.dataset.ch)];
-          if (!ch) return;
-          const prep = fn.preparePracticeQuestions(ch.questions);
-          if (prep) {
-            fn.startSession({
-              mode: 'practice',
-              title: `Củng cố Chương ${ch.chapter}: ${ch.shortTitle}`,
-              questions: prep.questions,
-              shuffleOptions: prep.shuffleOptions,
-            });
-          }
-          return;
-        }
-        if (e.target.closest('#btnPracticeRepeatWrong')) {
-          const qs = Object.keys(state.store.progress)
-            .filter((id) => (state.store.progress[id].wrong || 0) >= 2 && state.QUESTION_MAP[id])
-            .map((id) => state.QUESTION_MAP[id]);
-          fn.startSession({ mode: 'practice', title: 'Ôn câu hay sai nhiều lần', questions: qs });
-        }
+        const ordered = fn.orderQuestionsByAi ? fn.orderQuestionsByAi(qs, []) : { questions: utils.shuffleArray(qs), tagsById: null };
+        fn.startSession({
+          mode: 'practice',
+          title: `Ôn Đã lưu đến khi đúng 100% (${ordered.questions.length} câu)`,
+          questions: ordered.questions,
+          shuffleOptions: true,
+          loopUntilMastered: true,
+          smartTagsMap: ordered.tagsById,
+        });
       });
     }
 
@@ -313,15 +283,47 @@
         );
       });
     }
+    if (els.toggleRecall15s) {
+      els.toggleRecall15s.addEventListener('click', () => {
+        state.store.settings.recall15s = !state.store.settings.recall15s;
+        App.saveStore();
+        fn.applySettings();
+        utils.showToast(
+          state.store.settings.recall15s
+            ? '⚡ Đã bật quy tắc 15 giây phản xạ khi luyện tập'
+            : 'Đã tắt bộ đếm 15 giây',
+          1600
+        );
+      });
+    }
+    if (els.toggleKeywordHighlight) {
+      els.toggleKeywordHighlight.addEventListener('click', () => {
+        state.store.settings.keywordHighlight = !state.store.settings.keywordHighlight;
+        App.saveStore();
+        fn.applySettings();
+        utils.showToast(
+          state.store.settings.keywordHighlight
+            ? '🔍 Đã bật đánh dấu từ khóa tuyệt đối, chủ thể & mốc số'
+            : 'Đã tắt đánh dấu từ khóa',
+          1600
+        );
+      });
+    }
 
     els.btnPracticeAll.addEventListener('click', () => {
+      if (fn.getSavedDeckSession && fn.getSavedDeckSession('all:practice')) {
+        fn.openDeckActionPopup('all', 'all');
+        return;
+      }
       const prep = fn.preparePracticeQuestions(state.ALL_QUESTIONS);
       if (prep) {
         fn.startSession({
           mode: 'practice',
           title: `Ôn tập toàn bộ (${prep.questions.length} câu)`,
+          deckKey: 'all:practice',
           questions: prep.questions,
           shuffleOptions: prep.shuffleOptions,
+          smartTagsMap: prep.smartTagsMap,
         });
       }
     });
@@ -349,12 +351,6 @@
     if (els.btnCloseDeckAction) {
       els.btnCloseDeckAction.addEventListener('click', fn.closeAllSheets);
     }
-    if (els.actionModeSeg) {
-      els.actionModeSeg.addEventListener('click', (e) => {
-        const btn = e.target.closest('[data-action-mode]');
-        if (btn) fn.setDeckActionMode(btn.dataset.actionMode);
-      });
-    }
     if (els.btnActionStudy) {
       els.btnActionStudy.addEventListener('click', () => {
         const tgt = state.deckActionTarget;
@@ -369,8 +365,18 @@
     }
     if (els.deckActionList) {
       els.deckActionList.addEventListener('click', (e) => {
-        const btn = e.target.closest('[data-sub-idx]');
-        if (btn) fn.startFromDeckAction(btn.dataset.subIdx);
+        const resumeBtn = e.target.closest('[data-resume-deck-key]');
+        if (resumeBtn) {
+          fn.resumeFromDeckAction(resumeBtn.dataset.resumeDeckKey);
+          return;
+        }
+        const restartBtn = e.target.closest('[data-restart-deck-key]');
+        if (restartBtn) {
+          fn.restartFromDeckAction(restartBtn.dataset.restartDeckKey, restartBtn.dataset.restartMode);
+          return;
+        }
+        const btn = e.target.closest('[data-direct-mode]');
+        if (btn) fn.startFromDeckAction(btn.dataset.directMode);
       });
     }
 
@@ -423,17 +429,8 @@
 
       let picked;
       if (cfg.mode === 'smart') {
-        const shuffled = utils.shuffleArray(pool);
-        shuffled.sort((a, b) => {
-          const priority = (q) => {
-            const p = state.store.progress[q.id];
-            if (!p) return 2;
-            if (p.last === 'wrong' || (p.wrong || 0) > (p.correct || 0)) return 3;
-            return 1;
-          };
-          return priority(b) - priority(a);
-        });
-        picked = shuffled.slice(0, Math.min(cfg.count, shuffled.length));
+        const ordered = fn.orderQuestionsByAi ? fn.orderQuestionsByAi(pool, []) : { questions: utils.shuffleArray(pool) };
+        picked = ordered.questions.slice(0, Math.min(cfg.count, ordered.questions.length));
       } else {
         picked = utils.shuffleArray(pool).slice(0, Math.min(cfg.count, pool.length));
       }
@@ -448,8 +445,20 @@
     });
 
     els.optionsList.addEventListener('click', (e) => {
+      const elimBtn = e.target.closest('.opt-elim-btn');
+      if (elimBtn) {
+        fn.toggleOptionElimination(elimBtn.dataset.orig);
+        return;
+      }
       const btn = e.target.closest('.option-btn');
       if (btn && !btn.disabled) fn.selectOption(btn.dataset.orig);
+    });
+    els.optionsList.addEventListener('contextmenu', (e) => {
+      const btn = e.target.closest('.option-btn');
+      if (btn && !btn.disabled) {
+        e.preventDefault();
+        fn.toggleOptionElimination(btn.dataset.orig);
+      }
     });
     if (els.examA4Sheet) {
       els.examA4Sheet.addEventListener('click', (e) => {
@@ -469,11 +478,93 @@
           }
           App.saveStore();
           utils.haptic(10);
+          fn.renderPcLiveMap();
+          return;
+        }
+        const elimBtn = e.target.closest('.opt-elim-btn');
+        if (elimBtn) {
+          fn.toggleOptionElimination(elimBtn.dataset.orig, Number(elimBtn.dataset.qidx));
           return;
         }
         const optBtn = e.target.closest('.a4-opt-btn');
         if (optBtn && !optBtn.disabled) {
           fn.selectOption(optBtn.dataset.orig, Number(optBtn.dataset.qidx));
+        }
+      });
+      els.examA4Sheet.addEventListener('contextmenu', (e) => {
+        const optBtn = e.target.closest('.a4-opt-btn');
+        if (optBtn && !optBtn.disabled) {
+          e.preventDefault();
+          fn.toggleOptionElimination(optBtn.dataset.orig, Number(optBtn.dataset.qidx));
+        }
+      });
+    }
+    if (els.btnToggleRecallQuiz) {
+      els.btnToggleRecallQuiz.addEventListener('click', () => {
+        state.store.settings.recall15s = !state.store.settings.recall15s;
+        App.saveStore();
+        fn.applySettings();
+        fn.renderCurrentQuestion();
+        utils.showToast(state.store.settings.recall15s ? '⚡ Bật phản xạ 15s' : 'Tắt đếm 15s', 1300);
+      });
+    }
+    if (els.btnToggleKwQuiz) {
+      els.btnToggleKwQuiz.addEventListener('click', () => {
+        state.store.settings.keywordHighlight = !state.store.settings.keywordHighlight;
+        App.saveStore();
+        fn.applySettings();
+        fn.renderCurrentQuestion();
+        utils.showToast(state.store.settings.keywordHighlight ? '🖍️ Đã soi từ khóa bẫy & chủ thể' : 'Đã tắt soi từ khóa', 1300);
+      });
+    }
+    if (els.btnGuessSave) {
+      els.btnGuessSave.addEventListener('click', () => {
+        if (!state.session) return;
+        const item = state.session.items[state.session.index];
+        const qid = item && item.id;
+        if (!qid) return;
+        const idx = state.store.bookmarks.indexOf(qid);
+        if (idx >= 0) {
+          state.store.bookmarks.splice(idx, 1);
+          utils.showToast('Đã bỏ khỏi danh sách Đã lưu', 1300);
+        } else {
+          state.store.bookmarks.push(qid);
+          utils.showToast('🎲 Đã lưu câu đoán trúng vào mục Ôn đã lưu!', 1600);
+        }
+        App.saveStore();
+        utils.haptic(12);
+        fn.renderCurrentQuestion();
+      });
+    }
+    const saveQuickNoteHandler = () => {
+      if (!state.session || !els.quickNoteInput) return;
+      const item = state.session.items[state.session.index];
+      const qid = item && item.id;
+      if (!qid) return;
+      const clean = els.quickNoteInput.value.trim().slice(0, 140);
+      if (!state.store.notes || typeof state.store.notes !== 'object') state.store.notes = {};
+      if (clean) {
+        state.store.notes[qid] = clean;
+        if (!state.store.bookmarks.includes(qid)) {
+          state.store.bookmarks.push(qid);
+        }
+        utils.showToast('💾 Đã lưu câu hỏi + ghi chú 1 dòng!', 1500);
+      } else {
+        delete state.store.notes[qid];
+        utils.showToast('Đã xóa ghi chú câu này', 1300);
+      }
+      App.saveStore();
+      utils.haptic(10);
+      fn.renderCurrentQuestion();
+    };
+    if (els.btnSaveQuickNote) {
+      els.btnSaveQuickNote.addEventListener('click', saveQuickNoteHandler);
+    }
+    if (els.quickNoteInput) {
+      els.quickNoteInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          saveQuickNoteHandler();
         }
       });
     }
@@ -524,6 +615,31 @@
       utils.haptic(12);
       fn.renderCurrentQuestion();
     });
+
+    const handleMapFilterClick = (e, closeMobileSheet = false) => {
+      const fBtn = e.target.closest('.map-f-pill');
+      if (fBtn) {
+        state.mapFilter = fBtn.dataset.mfilter || 'all';
+        fn.renderPcLiveMap();
+        if (closeMobileSheet && !els.sheetMap.classList.contains('hidden')) {
+          fn.openQuestionMap();
+        }
+        return;
+      }
+      const jBtn = e.target.closest('[data-maction="next-empty"]');
+      if (jBtn) {
+        if (closeMobileSheet) fn.closeAllSheets();
+        if (!fn.jumpToNextUnansweredExam()) {
+          utils.showToast('Tuyệt vời! Không còn câu trống nào.', 1400);
+        }
+      }
+    };
+    if (els.pcMapFilterBar) {
+      els.pcMapFilterBar.addEventListener('click', (e) => handleMapFilterClick(e, false));
+    }
+    if (els.mobileMapFilterBar) {
+      els.mobileMapFilterBar.addEventListener('click', (e) => handleMapFilterClick(e, true));
+    }
 
     els.mapGrid.addEventListener('click', (e) => {
       const cell = e.target.closest('.map-cell');
@@ -762,8 +878,11 @@
       });
       els.btnFcUnknown.addEventListener('click', () => {
         if (!state.fcCards.length) return;
-        const id = state.fcCards[state.fcIndex].id;
-        state.store.fcKnown = (state.store.fcKnown || []).filter((x) => x !== id);
+        const card = state.fcCards[state.fcIndex];
+        state.store.fcKnown = (state.store.fcKnown || []).filter((x) => x !== card.id);
+        if (card.qid && state.QUESTION_MAP[card.qid] && fn.updateSmartMemoryStats) {
+          fn.updateSmartMemoryStats(state.QUESTION_MAP[card.qid], false, 0);
+        }
         App.saveStore();
         utils.haptic(10);
         state.fcIndex = (state.fcIndex + 1) % state.fcCards.length;
@@ -827,8 +946,7 @@
 
   function flushQuizProgress() {
     if (state.session && !state.session.submitted && state.session.mode !== 'review') {
-      state.store.activeSession = state.session;
-      App.saveStore();
+      fn.persistActiveSession(state.session);
     }
   }
 
@@ -846,8 +964,12 @@
           state.currentSubject = matched;
           App.indexSubjectData();
           state.examConfig.chapters = state.DATA.chapters.map((c) => c.chapter);
-          state.examConfig.count = Math.min(state.currentSubject.id === 'ttqt' ? 50 : 40, state.ALL_QUESTIONS.length);
-          state.examConfig.minutes = state.currentSubject.id === 'ttqt' ? 75 : 30;
+          state.examConfig.count = Math.min(
+            state.currentSubject.defaultExamCount || (state.currentSubject.id === 'ttqt' ? 50 : 40),
+            state.ALL_QUESTIONS.length
+          );
+          state.examConfig.minutes =
+            state.currentSubject.defaultExamMinutes || (state.currentSubject.id === 'ttqt' ? 75 : 30);
         }
       }
       state.store = App.loadStore();
@@ -856,7 +978,7 @@
       else if (state.currentView === 'home') fn.renderHome();
       else if (state.currentView === 'examSetup') fn.renderExamSetup();
       else if (state.currentView === 'bank') fn.renderBank();
-      else if (state.currentView === 'handbook') fn.renderHandbook();
+      else if (state.currentView === 'handbook') fn.renderHandbookView();
     } catch (e) {}
   }
 

@@ -318,10 +318,20 @@ function bootApp({ hostname = '127.0.0.1', pathname = '/', localStorageArea, ind
   sandbox.window.indexedDB = mockIDB;
 
   vm.createContext(sandbox);
-  for (const dataFile of ['data/thue.js', 'data/cnxhkh.js', 'data/tttc.js', 'data/qtnhtm.js', 'data/ttqt.js', 'data/cheatsheets.js']) {
+  for (const dataFile of ['data/thue.js', 'data/cnxhkh.js', 'data/tttc.js', 'data/qtnhtm.js', 'data/ttqt.js', 'data/qhqt.js', 'data/cheatsheets.js']) {
     vm.runInContext(readText(dataFile), sandbox, { filename: dataFile });
   }
-  for (const appFile of ['js/config.js', 'js/utils.js', 'js/views.js', 'js/quiz.js', 'js/music.js']) {
+  for (const appFile of [
+    'js/storage.js',
+    'js/config.js',
+    'js/utils.js',
+    'js/subject-bank.js',
+    'js/smart-ai.js',
+    'js/quiz.js',
+    'js/views.js',
+    'js/study-tools.js',
+    'js/music.js',
+  ]) {
     vm.runInContext(readText(appFile), sandbox, { filename: appFile });
   }
   return { sandbox, elementsById, mockLocal, mockSession, mockIDB };
@@ -350,7 +360,11 @@ test('All CSS files have balanced braces and quiz.css uses green/red option stat
   const tail = quizCss.slice(quizCss.indexOf('.app-shell.in-quiz .option-btn.selected'));
   assert(tail.includes('var(--success-soft)') && tail.includes('var(--success)'), 'Missing green correct rule');
   assert(tail.includes('var(--danger-soft)') && tail.includes('var(--danger)'), 'Missing red wrong rule');
-  assert(!tail.includes('line-through'), 'Found unwanted line-through rule on wrong options');
+  const wrongBlock = tail.slice(
+    tail.indexOf('.app-shell.in-quiz .option-btn.wrong'),
+    tail.indexOf('.app-shell.in-quiz .option-btn.dimmed')
+  );
+  assert(!wrongBlock.includes('line-through'), 'Found unwanted line-through rule on wrong options');
 
   // Verify fluid edge-to-edge PC layout (no fixed outer max-width box) & compact filter pills
   const layoutCss = readText('css/layout.css');
@@ -390,15 +404,15 @@ test('PWA version & local asset links match across version.json, index.html, sw.
 });
 
 // ---------------------------------------------------------------------------
-// 2. All 5 Subject Data Banks & TTQT Deep Checks
+// 2. All 6 Subject Data Banks, QHQT & TTQT Deep Checks
 // ---------------------------------------------------------------------------
-test('All 5 subjects load cleanly with zero duplicate IDs or malformed options (895 total)', () => {
+test('All 6 subjects load cleanly with zero duplicate IDs or malformed options (1345 total)', () => {
   const { sandbox } = bootApp();
   const app = sandbox.window.QuizApp;
-  const expectedCounts = { thue: 231, cnxhkh: 94, tttc: 223, qtnhtm: 81, ttqt: 266 };
+  const expectedCounts = { thue: 231, cnxhkh: 94, tttc: 223, qtnhtm: 81, ttqt: 266, qhqt: 450 };
   let total = 0;
 
-  assert.strictEqual(app.SUBJECTS.length, 5);
+  assert.strictEqual(app.SUBJECTS.length, 6);
   for (const subj of app.SUBJECTS) {
     const qs = subj.data.chapters.flatMap((c) => c.questions || []);
     assert.strictEqual(qs.length, expectedCounts[subj.id], `Unexpected count for ${subj.id}`);
@@ -419,7 +433,33 @@ test('All 5 subjects load cleanly with zero duplicate IDs or malformed options (
     const cs = sandbox.window.SUBJECT_CHEATSHEETS[subj.id];
     assert(cs && Array.isArray(cs.sections) && cs.sections.length > 0, `Missing cheatsheet for ${subj.id}`);
   }
-  assert.strictEqual(total, 895);
+  assert.strictEqual(total, 1345);
+});
+
+test('QHQT data integrity: 9 decks x 50 questions (450 total), full reasons, practice & 75m exam', () => {
+  const { sandbox } = bootApp();
+  const app = sandbox.window.QuizApp;
+  app.selectSubject('qhqt');
+  const qhqt = sandbox.window.QHQT_QUIZ_DATA;
+  assert.strictEqual(qhqt.chapters.length, 9);
+  for (const ch of qhqt.chapters) {
+    assert.strictEqual(ch.questions.length, 50, `Expected 50 questions in QHQT deck ${ch.chapter}`);
+    for (const q of ch.questions) {
+      for (const k of ['A', 'B', 'C', 'D']) {
+        assert(q.optionReasons && q.optionReasons[k] && q.optionReasons[k].trim(), `Missing optionReason ${q.id}.${k}`);
+      }
+      assert(q.legalRef && q.legalRef.trim(), `Missing legalRef in ${q.id}`);
+    }
+  }
+  app.fn.openDeckActionPopup('chapter', 1);
+  assert(app.els.deckActionBadge.textContent.includes('Đề gốc 1 • 50 câu'));
+  assert(app.els.deckActionList.innerHTML.includes('Luyện tập (50 câu)'));
+  assert(app.els.deckActionList.innerHTML.includes('Thi thử (50 câu • 75 phút)'));
+
+  app.fn.startFromDeckAction('exam');
+  assert.strictEqual(app.state.session.mode, 'exam');
+  assert.strictEqual(app.state.session.items.length, 50);
+  assert.strictEqual(app.state.session.durationSec, 75 * 60);
 });
 
 test('TTQT data integrity: 266 questions, 100% preStudy coverage, 4 disjoint exams, 0 meta/duplicates', () => {
@@ -606,7 +646,7 @@ test('Exam mode grades questions accurately upon submitSession()', () => {
   assert.strictEqual(app.state.lastResultData.wrong, 3);
 });
 
-test('Chapter 20q sub-decks, disjoint 50q standard exams, random cycle & action popup', () => {
+test('Direct Chapter practice/exam (all questions), disjoint 50q standard exams & random cycle', () => {
   const { sandbox } = bootApp();
   const app = sandbox.window.QuizApp;
 
@@ -629,23 +669,23 @@ test('Chapter 20q sub-decks, disjoint 50q standard exams, random cycle & action 
     assert.strictEqual(seen.size, app.state.ALL_QUESTIONS.length, `Incomplete coverage for ${subj.id}`);
   }
 
-  // 2) Test TTQT chapter sub-decks (max 20 questions each) + Action Popup
+  // 2) Test direct Chapter action popup: practice (all chapter questions) & exam (all chapter questions + shuffled)
   app.state.currentSubject = app.SUBJECTS.find((s) => s.id === 'ttqt');
   app.indexSubjectData();
   app.state.store = app.loadStore();
   app.fn.renderHome();
 
-  const ch4 = app.state.CHAPTER_MAP[4]; // 51 questions -> 20 + 20 + 11
-  const subs = app.getChapterSubDecks(ch4, 20);
-  assert.strictEqual(JSON.stringify(subs.map((s) => s.count)), JSON.stringify([20, 20, 11]));
+  const ch4 = app.state.CHAPTER_MAP[4]; // 51 questions
+  app.fn.openDeckActionPopup('chapter', 4);
+  app.fn.startFromDeckAction('practice');
+  assert.strictEqual(app.state.session.mode, 'practice');
+  assert.strictEqual(app.state.session.items.length, ch4.questions.length);
 
   app.fn.openDeckActionPopup('chapter', 4);
-  app.fn.setDeckActionMode('exam');
-  app.els.chkActionShuffle.checked = true;
-  app.fn.startFromDeckAction('2');
+  app.fn.startFromDeckAction('exam');
   assert.strictEqual(app.state.session.mode, 'exam');
-  assert.strictEqual(app.state.session.items.length, 20);
-  assert.strictEqual(app.state.session.durationSec, 30 * 60);
+  assert.strictEqual(app.state.session.items.length, ch4.questions.length);
+  assert.strictEqual(app.state.session.durationSec, Math.round(ch4.questions.length * 1.5) * 60);
   app.fn.stopExamTimer();
 
   // 3) Test drawRandomStandardExam draws 5 disjoint 50q exams (250 unique) before cycle reset on #6
@@ -780,7 +820,7 @@ test('sw.js handles offline fetch errors with valid Response objects (never unde
   assert(r3 instanceof MockResponse && r3.status === 0);
 });
 
-test('PC exam A4 CSS unboxes viewport height/overflow and hides redundant bottom bar', () => {
+test('PC exam A4 CSS unboxes viewport height/overflow, hides redundant bottom bar & centers Question col', () => {
   const css = readText('css/quiz.css');
   const pcMatch = css.match(/@media \(min-width: 960px\) \{[\s\S]*$/);
   assert(pcMatch, 'Missing PC media query block in css/quiz.css');
@@ -788,6 +828,327 @@ test('PC exam A4 CSS unboxes viewport height/overflow and hides redundant bottom
   assert(pcCss.includes('.app-shell.in-quiz.in-exam-a4'), 'Missing .app-shell.in-quiz.in-exam-a4 PC overrides');
   assert(pcCss.includes('max-height: none;'), 'PC exam A4 must uncap max-height to avoid vertical clipping');
   assert(pcCss.includes('.app-shell.in-exam-a4 .quiz-bottom-bar'), 'PC exam A4 must hide redundant bottom bar');
+  assert(pcCss.includes('.quiz-pc-main') && pcCss.includes('grid-column: 2;'), 'PC Quiz must place Question column in center');
+});
+
+test('Active Recall, Keyword Highlighting, Elimination & 100% Saved Drill work cleanly', () => {
+  const { sandbox } = bootApp();
+  const app = sandbox.window.QuizApp;
+  const ttqtSubj = app.SUBJECTS.find((s) => s.id === 'ttqt');
+  app.state.currentSubject = ttqtSubj;
+  app.indexSubjectData();
+  app.state.store = app.loadStore();
+
+  // 1) Unicode-safe keyword highlighter marks absolute words, actors, and units without corrupting HTML
+  const highlighted = app.utils.highlightExamKeywords(
+    'Người bán luôn luôn giao CIF trước 5 ngày làm việc & <script>',
+    true
+  );
+  assert(highlighted.includes('<mark class="kw-actor">Người bán</mark>'), 'Expected actor highlight');
+  assert(highlighted.includes('<mark class="kw-abs">luôn luôn</mark>'), 'Expected absolute word highlight');
+  assert(highlighted.includes('<mark class="kw-unit">CIF</mark>'), 'Expected Incoterm unit highlight');
+  assert(highlighted.includes('<mark class="kw-unit">5 ngày làm việc</mark>'), 'Expected numeric unit highlight');
+  assert(highlighted.includes('&lt;script&gt;'), 'Expected HTML escaping preserved');
+
+  // 2) Wrong answer auto-opens explanation & loopUntilMastered re-queues missed questions
+  const q2 = app.state.ALL_QUESTIONS.slice(0, 2);
+  app.fn.startSession({
+    mode: 'practice',
+    title: 'Ôn Đã lưu 100%',
+    questions: q2,
+    shuffleOptions: true,
+    loopUntilMastered: true,
+  });
+  const wrongChoice = ['A', 'B', 'C', 'D'].find((l) => l !== q2[0].answer);
+  app.fn.toggleOptionElimination(wrongChoice);
+  assert(app.state.session.eliminated[q2[0].id].includes(wrongChoice), 'Elimination must record struck option');
+  app.fn.selectOption(wrongChoice);
+  assert.strictEqual(app.state.showExpDetail, true, 'Wrong answer must auto-open explanation for Active Recall');
+  assert.strictEqual(app.state.session.items.length, 3, 'Wrong answer in loopUntilMastered must re-queue question');
+
+  // 3) Exam jumpToNextUnansweredExam skips answered items and jumps to first empty item
+  const q3 = app.state.ALL_QUESTIONS.slice(0, 3);
+  app.fn.startSession({
+    mode: 'exam',
+    title: 'Thi thử 3 câu',
+    questions: q3,
+    durationSec: 600,
+  });
+  app.fn.selectOption(q3[0].answer, 0);
+  const jumped = app.fn.jumpToNextUnansweredExam();
+  assert.strictEqual(jumped, true);
+  assert.strictEqual(app.state.session.index, 1, 'Expected jump to next unanswered index 1');
+});
+
+test('AI Smart Adaptive algorithm prioritizes wrong -> guess/slow -> unseen ahead of confident mastered', () => {
+  const { sandbox } = bootApp();
+  const app = sandbox.window.QuizApp;
+  app.state.currentSubject = app.SUBJECTS.find((s) => s.id === 'ttqt');
+  app.indexSubjectData();
+  app.state.store = app.loadStore();
+
+  const pool = app.state.ALL_QUESTIONS.slice(0, 6);
+  const [qFastCorrect, qWrong, qGuessSaved, qUnseenA, qUnseenB, qStaleDue] = pool;
+  const now = Date.now();
+  app.state.store.smartStep = 20;
+  app.state.store.wrongIds = [qWrong.id];
+  app.state.store.bookmarks = [qGuessSaved.id];
+  app.state.store.progress = {
+    [qFastCorrect.id]: { correct: 1, wrong: 0, last: 'correct' },
+    [qWrong.id]: { correct: 0, wrong: 2, last: 'wrong' },
+    [qGuessSaved.id]: { correct: 1, wrong: 0, last: 'correct' },
+    [qStaleDue.id]: { correct: 1, wrong: 0, last: 'correct' },
+  };
+  app.state.store.smartStats = {
+    [qFastCorrect.id]: { streak: 1, lapses: 0, ease: 2.3, lastAt: now - 60000, nextDueStep: 44, avgMs: 4500, lastMs: 4500 },
+    [qWrong.id]: { streak: 0, lapses: 2, ease: 1.5, lastAt: now - 120000, nextDueStep: 10, avgMs: 9000, lastMs: 9000 },
+    [qGuessSaved.id]: { streak: 1, lapses: 0, ease: 2.1, lastAt: now - 600000, nextDueStep: 15, avgMs: 18000, lastMs: 18000 },
+    [qStaleDue.id]: { streak: 1, lapses: 0, ease: 2.1, lastAt: now - 36 * 3600000, nextDueStep: 10, avgMs: 8000, lastMs: 8000 },
+  };
+
+  const batch = app.fn.buildSmartBatch(pool, 6, []);
+  const orderedIds = batch.map((it) => it.id);
+  assert.strictEqual(orderedIds[0], qWrong.id, 'Wrong question must rank #1');
+  assert.strictEqual(orderedIds[1], qGuessSaved.id, 'Bookmarked/guessed item must rank #2');
+  const idxUnseenA = orderedIds.indexOf(qUnseenA.id);
+  const idxUnseenB = orderedIds.indexOf(qUnseenB.id);
+  const idxStaleDue = orderedIds.indexOf(qStaleDue.id);
+  const idxFast = orderedIds.indexOf(qFastCorrect.id);
+  assert(idxUnseenA < idxStaleDue && idxUnseenB < idxStaleDue, 'Unseen questions must outrank routine due reviews');
+  assert(idxStaleDue < idxFast, 'Old stale review must outrank freshly answered fast question');
+
+  const ov = app.fn.getSmartStudyOverview();
+  assert.strictEqual(ov.wrongCount, 1);
+  assert.strictEqual(ov.guessCount, 1);
+  assert.strictEqual(ov.unseenCount, app.state.ALL_QUESTIONS.length - 4);
+  assert(ov.dueCount >= 1);
+
+  // Fast correct response schedules a wider gap than slow/guessed response
+  app.fn.startSmartPractice();
+  const s = app.state.session;
+  const targetQ = app.state.QUESTION_MAP[s.items[0].id];
+  app.state.questionShownAt = Date.now() - 3500;
+  app.fn.selectOption(targetQ.answer);
+  const fastGap = app.state.store.smartStats[targetQ.id].nextDueStep - app.state.store.smartStep;
+  assert(fastGap >= 20, `Expected wide time-saving gap (>=20) for fast correct answer, got ${fastGap}`);
+
+  // Global AI coverage: Chapter practice, Exam submission & Flashcard ordering all share smartStats
+  app.fn.openDeckActionPopup('chapter', 2);
+  app.fn.startFromDeckAction('practice');
+  assert(app.state.session.items[0].smartTag, 'Chapter practice items must carry AI smartTag');
+  const chQ = app.state.QUESTION_MAP[app.state.session.items[0].id];
+  const wrongChChoice = ['A', 'B', 'C', 'D'].find((l) => l !== chQ.answer);
+  app.fn.selectOption(wrongChChoice);
+  assert(app.state.store.smartStats[chQ.id].lapses >= 1, 'Regular Chapter practice must update AI smartStats');
+
+  const examQ = app.state.ALL_QUESTIONS[10];
+  app.fn.startSession({ mode: 'exam', title: 'Exam Sync', questions: [examQ], durationSec: 300 });
+  app.fn.selectOption(examQ.answer, 0);
+  app.fn.submitSession();
+  assert(app.state.store.smartStats[examQ.id] && app.state.store.smartStats[examQ.id].streak >= 1, 'Submitting exam must update smartStats');
+
+  app.state.fcSource = 'ch_2';
+  app.state.store.fcKnown = [`fc_q_${app.state.CHAPTER_MAP[2].questions[0].id}`];
+  app.fn.loadFlashcardDeck(false);
+  assert(!app.state.store.fcKnown.includes(app.state.fcCards[0].id), 'Flashcards must deprioritize already-known cards');
+});
+
+test('All active DOM IDs exist in index.html & all 5 subjects render cleanly', () => {
+  const indexHtml = readText('index.html');
+  const requiredIds = [
+    'app', 'btnBack', 'topBarTitle', 'examTimer', 'examTimerText',
+    'viewSubjects', 'viewHome', 'viewExamSetup', 'viewQuiz', 'viewResult', 'viewBank', 'viewHandbook',
+    'btnSmartPractice', 'smartPracticeSub', 'togglePracticeShuffle', 'togglePracticeUnseen',
+    'toggleRecall15s', 'toggleKeywordHighlight', 'qaWrong', 'qaBookmark', 'chapterList',
+    'quizCounter', 'quizTags', 'recallTimerBadge', 'btnToggleRecallQuiz', 'btnToggleKwQuiz',
+    'questionStage', 'examA4Sheet', 'questionCard', 'optionsList', 'quizQuickResult',
+    'btnGuessSave', 'btnToggleExpBox', 'quickNoteBar', 'quickNoteInput', 'btnSaveQuickNote',
+    'pcMapTitle', 'pcExamRoundBar', 'pcMapFilterBar', 'pcMapGrid', 'btnPcSubmitExam',
+    'sheetMap', 'mobileExamRoundBar', 'mobileMapFilterBar', 'mapGrid', 'btnSubmitExamMap',
+    'sheetDeckAction', 'deckActionList', 'sheetPreStudy', 'fcSourceSelect', 'fcCard',
+  ];
+  const missingIds = requiredIds.filter((id) => !indexHtml.includes(`id="${id}"`));
+  assert.strictEqual(missingIds.length, 0, `Critical DOM IDs missing from index.html: ${missingIds.join(', ')}`);
+
+  const { sandbox } = bootApp();
+  const app = sandbox.window.QuizApp;
+  app.fn.renderSubjects();
+  for (const subj of app.SUBJECTS) {
+    app.selectSubject(subj.id);
+    app.state.store.notes[app.state.ALL_QUESTIONS[0].id] = `Ghi chú test ${subj.id}`;
+    app.fn.renderHome();
+    app.fn.renderExamSetup();
+    app.fn.renderBank();
+    assert(app.els.bankList.innerHTML.includes(`Ghi chú test ${subj.id}`), `Bank must render saved note for ${subj.id}`);
+    app.fn.renderHandbookView();
+    assert(app.state.ALL_QUESTIONS.length > 0, `Subject ${subj.id} must have questions`);
+  }
+
+  // Test PreStudy -> startFromPreStudy uses AI personalization cleanly
+  app.selectSubject('ttqt');
+  app.fn.openPreStudy('chapter', 1);
+  app.fn.startFromPreStudy(false);
+  assert.strictEqual(app.state.session.mode, 'practice');
+  assert.strictEqual(app.state.session.items.length, app.state.CHAPTER_MAP[1].questions.length);
+  assert(app.state.session.items[0].smartTag, 'PreStudy practice must assign AI smartTag');
+});
+
+test('3-Round Exam Tactic, Map Filter, Confirm Cancel Jump, Math Calc & Full Folder Paths', () => {
+  const { sandbox } = bootApp();
+  const app = sandbox.window.QuizApp;
+  app.selectSubject('ttqt');
+  const qs = app.state.ALL_QUESTIONS.slice(0, 8);
+  app.fn.startSession({ mode: 'exam', title: 'Exam 3 Rounds', questions: qs, durationSec: 1000 });
+
+  // Round 1 (<50% elapsed) -> Round 2 (50..85%) -> Round 3 (>=85%)
+  app.state.session.remainingSec = 800; // 20% elapsed
+  app.fn.renderPcLiveMap();
+  assert(app.els.pcExamRoundBar.className.includes('round-1'), 'Expected Round 1 at 20% elapsed');
+  assert(app.els.pcExamRoundBar.innerHTML.includes('Vòng 1'));
+
+  app.state.session.remainingSec = 350; // 65% elapsed
+  app.fn.renderPcLiveMap();
+  assert(app.els.pcExamRoundBar.className.includes('round-2'), 'Expected Round 2 at 65% elapsed');
+
+  app.state.session.remainingSec = 100; // 90% elapsed
+  app.fn.renderPcLiveMap();
+  assert(app.els.pcExamRoundBar.className.includes('round-3'), 'Expected Round 3 at 90% elapsed');
+
+  // Filter map by unanswered and saved
+  app.fn.selectOption(qs[0].answer, 0);
+  app.state.store.bookmarks = [qs[3].id];
+  app.state.mapFilter = 'unanswered';
+  app.fn.renderPcLiveMap();
+  assert(!app.els.pcMapGrid.innerHTML.includes('>1</button>'), 'Answered question 1 must be hidden in unanswered filter');
+  assert(app.els.pcMapGrid.innerHTML.includes('>2</button>'), 'Unanswered question 2 must appear in unanswered filter');
+
+  app.state.mapFilter = 'saved';
+  app.fn.renderPcLiveMap();
+  assert(app.els.pcMapGrid.innerHTML.includes('>4</button>'), 'Bookmarked question 4 must appear in saved filter');
+  assert(!app.els.pcMapGrid.innerHTML.includes('>2</button>'), 'Unsaved question 2 must be hidden in saved filter');
+
+  // Cancel confirm when unanswered > 0 jumps straight to first unanswered question (index 1)
+  app.state.session.index = 5;
+  sandbox.confirm = () => false;
+  const ok = app.fn.confirmSubmitIfNeeded();
+  assert.strictEqual(ok, false);
+  assert.strictEqual(app.state.session.index, 1, 'Canceling submit must jump to first empty question');
+  app.fn.stopExamTimer();
+
+  // Safe calculator check (TTQT cross-rate math & div-by-zero / XSS rejection)
+  assert(Math.abs(app.utils.evalMathExpr('(24500 * 1.085) / 152.3') - 174.54038) < 0.001);
+  assert.strictEqual(app.utils.evalMathExpr('10 / 0'), null);
+  assert.strictEqual(app.utils.evalMathExpr('alert(1)'), null);
+
+  // Verify non-abbreviated docs directories exist and old abbreviated dirs are gone
+  for (const dir of ['quan-tri-ngan-hang-thuong-mai', 'thanh-toan-quoc-te', 'thi-truong-tai-chinh', 'thue']) {
+    assert(fs.existsSync(path.join(ROOT, 'docs', dir)), `Expected docs/${dir} directory to exist`);
+  }
+  for (const oldDir of ['qtnhtm', 'ttqt', 'tttc']) {
+    assert(!fs.existsSync(path.join(ROOT, 'docs', oldDir)), `Abbreviated docs/${oldDir} should not exist`);
+  }
+});
+
+test('100% Mastery Loop, 1-line Notes Sanitization & ActiveSession Resume Preservation', () => {
+  const { sandbox } = bootApp();
+  const app = sandbox.window.QuizApp;
+  app.selectSubject('ttqt');
+
+  // NormalizeStore sanitizes notes (trim + max 160 chars) & preserves eliminated/loopUntilMastered
+  const longNote = 'A'.repeat(210);
+  const norm = app.normalizeStore({
+    notes: {
+      ttqt_c1_q1: `  ${longNote}  `,
+      bad_empty: '   ',
+      bad_type: 123,
+    },
+    smartStats: {
+      ttqt_c1_q1: { streak: 2, lapses: 3, ease: 2.5, avgMs: 6200, lastMs: 5400 },
+    },
+    activeSession: {
+      mode: 'practice',
+      title: 'Test Resume',
+      items: [{ id: 'ttqt_c1_q1', optOrder: ['A', 'B', 'C', 'D'] }],
+      index: 0,
+      answers: {},
+      eliminated: { ttqt_c1_q1: ['B', 'D'] },
+      loopUntilMastered: true,
+      submitted: false,
+    },
+  });
+  assert.strictEqual(norm.notes.ttqt_c1_q1.length, 160);
+  assert.strictEqual(norm.notes.bad_empty, undefined);
+  assert.strictEqual(norm.notes.bad_type, undefined);
+  assert.strictEqual(norm.smartStats.ttqt_c1_q1.lapses, 3);
+  assert.strictEqual(norm.smartStats.ttqt_c1_q1.avgMs, 6200);
+  assert.deepStrictEqual(norm.activeSession.eliminated.ttqt_c1_q1, ['B', 'D']);
+  assert.strictEqual(norm.activeSession.loopUntilMastered, true);
+
+  // Full 100% loopUntilMastered completion flow
+  const q1 = app.state.ALL_QUESTIONS[0];
+  app.fn.startSession({
+    mode: 'practice',
+    title: 'Ôn 100%',
+    questions: [q1],
+    shuffleOptions: true,
+    loopUntilMastered: true,
+  });
+  const wrongOpt = ['A', 'B', 'C', 'D'].find((l) => l !== q1.answer);
+  app.fn.selectOption(wrongOpt);
+  assert.strictEqual(app.state.session.items.length, 2, 'Wrong pick must append repeat card');
+  assert(app.state.store.wrongIds.includes(q1.id));
+
+  app.fn.goQuestion(1);
+  app.fn.selectOption(q1.answer);
+  assert(!app.state.store.wrongIds.includes(q1.id), 'Answering queued copy right must clear wrongIds');
+  assert.strictEqual(app.state.session.items.length, 2, 'Right pick must not re-queue further');
+});
+
+test('Per-deck savedSessions preserve question position & show resume prompt in deck modal', () => {
+  const { sandbox } = bootApp();
+  const app = sandbox.window.QuizApp;
+  app.selectSubject('ttqt');
+
+  // Start Chapter 5 practice and advance to question 5 (index 4)
+  app.fn.openDeckActionPopup('chapter', 5);
+  app.fn.startFromDeckAction('practice');
+  assert.strictEqual(app.state.session.deckKey, 'chapter:5:practice');
+  const totalCh5 = app.state.session.items.length;
+  app.fn.selectOption(app.state.QUESTION_MAP[app.state.session.items[0].id].answer);
+  app.fn.goQuestion(4);
+  assert.strictEqual(app.state.session.index, 4);
+
+  // Switch away to Smart Practice -> Ch.5 saved session must survive
+  app.fn.startSmartPractice();
+  const savedInfo = app.fn.getSavedDeckSession('chapter:5:practice');
+  assert(savedInfo, 'Ch.5 unfinished session must persist after switching mode');
+  assert.strictEqual(savedInfo.currentNum, 5);
+  assert.strictEqual(savedInfo.totalNum, totalCh5);
+  assert.strictEqual(savedInfo.answeredCount, 1);
+
+  // Re-opening Ch.5 popup must show the "Muốn tiếp tục câu cũ" prompt with Câu 5
+  app.fn.openDeckActionPopup('chapter', 5);
+  const popupHtml = app.els.deckActionList.innerHTML;
+  assert(popupHtml.includes('data-resume-deck-key="chapter:5:practice"'), 'Popup should render resume button');
+  assert(popupHtml.includes('Tiếp tục Câu 5'), 'Popup should label exact question number');
+
+  // Resuming from deck action restores exact index 4 & existing answers
+  app.fn.resumeFromDeckAction('chapter:5:practice');
+  assert.strictEqual(app.state.session.deckKey, 'chapter:5:practice');
+  assert.strictEqual(app.state.session.index, 4);
+  assert.strictEqual(Object.keys(app.state.session.answers).length, 1);
+
+  // Submitting clears saved session so next visit starts clean
+  app.fn.submitSession();
+  assert.strictEqual(app.fn.getSavedDeckSession('chapter:5:practice'), null);
+
+  // Starting a session then restarting from deck action resets index to 0
+  app.fn.openDeckActionPopup('chapter', 5);
+  app.fn.startFromDeckAction('practice');
+  app.fn.goQuestion(3);
+  app.fn.restartFromDeckAction('chapter:5:practice', 'practice');
+  assert.strictEqual(app.state.session.index, 0);
+  assert.strictEqual(Object.keys(app.state.session.answers).length, 0);
 });
 
 (async () => {

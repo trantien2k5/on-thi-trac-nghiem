@@ -454,7 +454,7 @@ window.SUBJECT_CHEATSHEETS = {
           {
             name: 'Khung viết mọi câu Tự luận QTr NHTM (4 bước)',
             formula: '1. Định nghĩa & Công thức (25%) → 2. Cơ chế đánh đổi/truyền dẫn (45%) → 3. Ý nghĩa hệ thống → 4. Giải pháp quản trị & Giới hạn pháp lý (30%)',
-            note: 'Đọc kỹ file tài liệu tóm tắt đầy đủ tại docs/qtnhtm/tai-lieu-on-tu-luan-qtnhtm.md để ôn trước khi thi.'
+            note: 'Đọc kỹ file tài liệu tóm tắt đầy đủ tại docs/quan-tri-ngan-hang-thuong-mai/tai-lieu-on-tu-luan-qtnhtm.md để ôn trước khi thi.'
           }
         ]
       }
@@ -620,6 +620,79 @@ window.SUBJECT_CHEATSHEETS = {
             name: 'Cập nhật ISBP 821 (07/2023) & Dung sai Điều 30 UCP 600',
             formula: 'Đ.30a ("about"): ±10% | Đ.30b mặc định: ±5% (KHÔNG áp dụng cho hàng đếm bao kiện / chiếc)\nISBP 821: Thiếu/nhầm số L/C ≠ từ chối; Bản sao không cần ký/ngày; "$" = USD trên Invoice',
             note: 'Đ.18b UCP 600: Có thể nhận Invoice vượt trị giá L/C nhưng trả tối đa bằng L/C. Đ.20c: Hàng container 1 B/L được chuyển tải dù cấm. Đ.28c: Không nhận Cover Note.'
+          }
+        ]
+      }
+    ]
+  },
+  qhqt: {
+    sections: [
+      {
+        id: 'actors_law',
+        title: '🏛️ Chủ thể QHQT & Công ước Montevideo 1933',
+        badge: '5 trọng tâm',
+        items: [
+          {
+            name: 'Quốc gia có chủ quyền (Chủ thể cơ bản & quan trọng nhất)',
+            formula: '4 tiêu chí Công ước Montevideo 1933: (1) Lãnh thổ xác định + (2) Dân cư ổn định + (3) Chính quyền hiệu quả + (4) Năng lực quan hệ quốc tế',
+            note: 'Điểm khác biệt cốt lõi so với chủ thể phi quốc gia là CHỦ QUYỀN tối cao (đối nội & đối ngoại). Tôn giáo, quân đội hay gia nhập LHQ KHÔNG phải điều kiện cấu thành Quốc gia.'
+          },
+          {
+            name: 'Các chủ thể đặc biệt & Chủ thể phi Quốc gia (Non-state Actors)',
+            formula: 'IGO (LHQ, IMF, ASEAN, ADB, OPEC, AIIB) | INGO (Greenpeace, CARE, Amnesty) | TNCs (Samsung, Sony, Microsoft)',
+            note: 'Vatican (Tòa Thánh) = thực thể chính trị – tôn giáo đặc thù; Greenland = lãnh thổ tự trị của Đan Mạch. Chủ thể phi quốc gia KHÔNG có chủ quyền lãnh thổ, giữ vai trò bổ trợ & tác động gián tiếp (ngoại trừ TNCs tuân thủ luật nước sở tại).'
+          },
+          {
+            name: 'Công nhận Quốc gia & Phân loại Quốc gia',
+            formula: 'Công nhận Quốc gia = Tính Chính trị – Pháp lý | Phân loại chuẩn: Địa lý • Chế độ chính trị • Quyền lực • Kinh tế',
+            note: 'Theo quy mô quyền lực (4 tầng): Siêu cường → Cường quốc chủ yếu → Cường quốc hạng trung → Quốc gia khác (nước nhỏ). Phân loại luôn mang tính tương đối và biến đổi theo thời gian.'
+          },
+          {
+            name: 'Môi trường Quốc tế: Tình trạng Vô chính phủ (Anarchy)',
+            formula: 'Vô chính phủ ≠ Hỗn loạn; Vô chính phủ = Không có chính quyền tối cao đứng trên các Quốc gia → Hệ quả: Tự trợ (Self-help) & Thế lưỡng nan an ninh',
+            note: 'Cân bằng quyền lực (Balance of Power) giúp phân bổ lực lượng ngăn ngừa bá quyền tuyệt đối, nhưng mang nghịch lý buộc các nước chạy đua vũ trang.'
+          },
+          {
+            name: '3 Lý thuyết & Khái niệm Nền tảng',
+            formula: 'Hiện thực (Quyền lực, lợi ích QG) | Tự do (Thể chế, luật lệ, phụ thuộc lẫn nhau) | Kiến tạo (Ý tưởng, bản sắc, chuẩn mực) | Mác – Lênin (Kinh tế – giai cấp)',
+            note: 'Hiện thực cổ điển nhấn mạnh bản chất con người (Morgenthau); Hiện thực mới nhấn mạnh cấu trúc hệ thống (Waltz). Kiến tạo (Wendt): "Vô chính phủ là cái mà Quốc gia tạo ra từ nó".'
+          }
+        ]
+      },
+      {
+        id: 'power_diplomacy',
+        title: '⚖️ Quyền lực, Hội nhập & Lễ tân Ngoại giao',
+        badge: '6 quy tắc vàng',
+        items: [
+          {
+            name: '3 Cách Phân loại Quyền lực (Hoàng Khắc Nam & Joseph Nye)',
+            formula: 'Phương thức: Cứng vs Mềm | Biểu hiện: Hữu hình vs Vô hình | Thời gian: Thực tại vs Tiềm năng\nSmart Power = Quyền lực cứng + Quyền lực mềm',
+            note: 'Địa lý là thành tố ít biến đổi nhất; KHCN là "nguồn của nguồn lực"; Kinh tế là nền tảng vật chất. CBAM của EU = Quyền lực chuẩn mực.'
+          },
+          {
+            name: '5 Giai đoạn Hội nhập Kinh tế Quốc tế (từ thấp → cao)',
+            formula: '1. Khu vực mậu dịch tự do (NAFTA) → 2. Liên hiệp thuế quan → 3. Thị trường chung (AEC 2015) → 4. Liên minh kinh tế (đồng tiền chung) → 5. Hội nhập toàn bộ (EU)',
+            note: 'Hội nhập kinh tế luôn diễn ra trước hội nhập chính trị vì lợi ích đo lường được và ít đụng chạm trực tiếp chủ quyền.'
+          },
+          {
+            name: 'Ngoại giao & 7 Chức năng theo Công ước Viên 1961',
+            formula: 'Chính sách đối ngoại (Mục tiêu/Đường lối) → Ngoại giao (Công cụ hòa bình thực hiện)\nKênh I (Nhà nước) • Kênh II (Phi nhà nước) • Thượng đỉnh (Nguyên thủ) • Con thoi (Trung gian)',
+            note: 'Ngoại giao KHÔNG dùng cưỡng chế vũ trang. Ngoại giao công chúng khác truyền thống ở đối tượng hướng tới (công chúng nước ngoài).'
+          },
+          {
+            name: 'Quy tắc Lễ tân Ngoại giao Bắt buộc nhớ khi thi',
+            formula: 'Nguyên tắc số 1: Tôn trọng chủ quyền & Bình đẳng | Sắp xếp vị trí: Bên phải trước, bên trái sau; gần trước, xa sau\nTreo cờ đa phương: Thứ tự ABC ngôn ngữ thống nhất',
+            note: 'Khách chính đứng/ngồi BÊN PHẢI chủ nhà (cả hàng đứng, bàn hội đàm, chụp ảnh). Trên xe ô tô: khách chính ngồi GHẾ SAU BÊN PHẢI; chủ nhà ghế sau bên trái; phiên dịch ngồi ghế trước cạnh lái xe (họp song phương ngồi cạnh trưởng đoàn hơi lùi sau).'
+          },
+          {
+            name: 'Xung đột, Chiến tranh & Điểm nóng 2025–2026',
+            formula: 'Xung đột = Mâu thuẫn lợi ích (tình trạng xã hội) | Chiến tranh = Bạo lực vũ trang có tổ chức giữa các đơn vị chính trị đối kháng\nĐiểm nóng lãnh thổ: Biển Đông, Kuril, Senkaku, biên giới Thái Lan – Campuchia (2025)',
+            note: 'Bẫy Thucydides = Cường quốc mới nổi thách thức cường quốc thống trị (Mỹ–Trung). Vừa đánh vừa đàm / Paris 1973 = Phối hợp chặt quân sự & ngoại giao. Công ước Hà Nội (10/2025) = Hợp tác đa phương chống tội phạm mạng.'
+          },
+          {
+            name: 'Cơ chế An ninh Tập thể & Hệ thống Thế giới',
+            formula: 'An ninh tập thể: Tấn công 1 thành viên = Chống lại cả tổ chức (khác Liên minh chỉ bảo vệ một nhóm nước)\nWallerstein: Trung tâm ↔ Bán ngoại vi (Vùng đệm ổn định) ↔ Ngoại vi',
+            note: 'LHQ đôi khi bế tắc trước nước lớn do quyền phủ quyết (Veto) của 5 ủy viên thường trực P5 (Mỹ, Anh, Pháp, Nga, Trung Quốc).'
           }
         ]
       }

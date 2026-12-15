@@ -2,13 +2,13 @@
 
 **Link truy cập trực tiếp (GitHub Pages):** https://trantien2k5.github.io/on-thi-trac-nghiem/  
 **Kho mã nguồn GitHub:** https://github.com/trantien2k5/on-thi-trac-nghiem  
-**Phiên bản hiện tại:** `20261213-63`
+**Phiên bản hiện tại:** `20261215-74`
 
 Ứng dụng web tĩnh (**PWA Offline**) ôn thi trắc nghiệm đa môn tối ưu cho cả **Mobile** và **PC**, hỗ trợ **Luyện tập thông minh 1 chạm**, **Học kiến thức trước khi làm bài**, giải thích chi tiết từng phương án `A/B/C/D` kèm dẫn chứng pháp lý/bài giảng, thi thử bấm giờ, sổ tay công thức, flashcard và lưu tiến độ bền vững bằng `IndexedDB`.
 
 ---
 
-## Các môn học hiện có (Tổng cộng 895 câu)
+## Các môn học hiện có (Tổng cộng 1.345 câu)
 
 | STT | Môn học | Số câu | Phạm vi & Tài liệu đối chiếu |
 | --- | --- | --- | --- |
@@ -17,6 +17,7 @@
 | 3 | **Thị trường tài chính (`tttc`)** | **223 câu** (`135` câu Trọng tâm 9+) • 7 chương | Giải thích chi tiết từng phương án `A/B/C/D`, dẫn chứng bài giảng & Luật Chứng khoán 54/2019/QH14 (sửa đổi bởi Luật 56/2024/QH15 & NĐ 245/2025/NĐ-CP), kèm Sổ tay `18` công thức, `14` mốc số và `14` bẫy hay sai. |
 | 4 | **Chủ nghĩa xã hội khoa học (`cnxhkh`)** | **94 câu** • 3 phần | Bộ câu hỏi trắc nghiệm chuẩn đề cương ôn tập kèm đáp án và `5` nhóm kiến thức cốt lõi trong Sổ tay. |
 | 5 | **Quản trị ngân hàng thương mại (`qtnhtm`)** | **81 câu** • 9 chương | Chắt lọc Slide HK1 2026–2027 (Ch.1–Ch.9): câu hỏi bản chất đánh đổi, `8` chuyên đề bản chất, `7` công thức bài tập, `5` dàn ý tự luận và tài liệu ôn tự luận. |
+| 6 | **Quan hệ Quốc tế (`qhqt`)** | **450 câu** (`252` câu độc bản) • 9 đề gốc (50 câu/đề) | Biên soạn đáp án & giải thích chi tiết từng phương án `A/B/C/D` cho trọn bộ 9 đề HK3 2025–2026 (giữ nguyên cấu trúc 50 câu/đề, hỗ trợ cả Luyện tập & Thi thử 75 phút), đối chiếu giáo trình Nhập môn QHQT, Công ước Montevideo 1933, Công ước Viên 1961, UNCLOS 1982, Công ước Hà Nội 10/2025 & các điểm nóng 2025–2026. |
 
 ---
 
@@ -48,10 +49,14 @@
 │   ├── views.css                 # Màn hình chọn môn, trang chủ môn học, tra cứu, sổ tay, nhạc
 │   └── quiz.css                  # Giao diện làm bài, đáp án xanh/đỏ, giải thích và chế độ A4
 ├── js/
-│   ├── config.js                 # Đăng ký 5 môn học, kho lưu trữ IndexedDB/localStorage, bộ lọc
+│   ├── storage.js                # Kho lưu trữ IndexedDB + localStorage an toàn & chuẩn hoá dữ liệu
+│   ├── config.js                 # Đăng ký 5 môn học, DOM refs & trạng thái runtime toàn cục
 │   ├── utils.js                  # Tiện ích định dạng chuỗi, trộn mảng, tính toán an toàn, YouTube
-│   ├── views.js                  # Render danh sách môn, trang chủ chương, kiến thức, sổ tay, tra cứu
-│   ├── quiz.js                   # Engine làm bài, Luyện tập thông minh, thi thử A4, vuốt chuyển câu
+│   ├── subject-bank.js           # Lập chỉ mục câu hỏi, lọc chương/từ khoá & chia đề thi thử chuẩn
+│   ├── smart-ai.js               # Thuật toán AI Luyện tập thông minh (Ebbinghaus, thời gian phản xạ & vá lỗ hổng)
+│   ├── quiz.js                   # Engine làm bài, thi thử A4, giải thích, thống kê kết quả & điều hướng
+│   ├── views.js                  # Render màn hình chọn môn, trang chủ môn học, bài giảng & điều hướng view
+│   ├── study-tools.js            # Tra cứu ngân hàng câu hỏi, Sổ tay công thức & Flashcard lật thẻ
 │   ├── music.js                  # Trình phát nhạc nền MP3 nội bộ & YouTube mini
 │   └── main.js                   # Khởi tạo ứng dụng, nạp lại lưu trữ, sự kiện, phím tắt & PWA
 ├── data/
@@ -60,18 +65,22 @@
 │   ├── tttc.js                   # Dữ liệu Thị trường tài chính (223 câu)
 │   ├── cnxhkh.js                 # Dữ liệu CNXHKH (94 câu)
 │   ├── qtnhtm.js                 # Dữ liệu Quản trị NHTM (81 câu)
-│   └── cheatsheets.js            # Sổ tay tóm tắt, công thức & bẫy thi cho cả 5 môn
+│   ├── qhqt.js                   # Dữ liệu Quan hệ Quốc tế (9 đề gốc × 50 câu = 450 câu)
+│   └── cheatsheets.js            # Sổ tay tóm tắt, công thức & bẫy thi cho cả 6 môn
 ├── music/                        # Nhạc nền MP3 offline tích hợp sẵn
 └── docs/                         # Tài liệu học tập & đề cương tham khảo
+    ├── quan-he-quoc-te/
+    │   ├── 01..09. ĐỀ.docx       # 9 đề gốc Quan hệ Quốc tế (50 câu/đề)
+    │   └── dap-an-quan-he-quoc-te.md # Đáp án & giải thích chi tiết toàn bộ 9 đề
     ├── thue/
     │   └── de-cuong-on-tap-ly-thuyet.pdf
-    ├── qtnhtm/
+    ├── quan-tri-ngan-hang-thuong-mai/
     │   └── tai-lieu-on-tu-luan-qtnhtm.md
-    ├── ttqt/
+    ├── thanh-toan-quoc-te/
     │   ├── thanh-toan-quoc-te-phan-1.md
     │   ├── thanh-toan-quoc-te-phan-2.md
     │   └── tong-hop-kien-thuc-thanh-toan-quoc-te.docx
-    └── tttc/
+    └── thi-truong-tai-chinh/
         ├── bai-giang/            # bai-giang-chep-loi.docx, tong-hop-day-du-bai-giang-tttc-mobile.docx, tong-hop-on-thi-tttc.docx
         ├── bo-sung/              # cau-hoi-tttc.docx, on-tap-tttc.docx, trac-nghiem-tttc.docx
         └── giao-trinh/           # chuong-01..07-*.pdf

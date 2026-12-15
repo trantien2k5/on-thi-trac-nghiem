@@ -8,18 +8,18 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Ôn Thi Pro" />
-  <meta name="description" content="Ứng dụng web luyện thi trắc nghiệm đa môn (Thuế, Thị trường tài chính, CNXHKH, QTr NHTM, Thanh toán quốc tế) có đáp án, giải thích chi tiết, học trước kiến thức, flashcard và chạy offline." />
+  <meta name="description" content="Ứng dụng web luyện thi trắc nghiệm đa môn (Thuế, Thị trường tài chính, CNXHKH, QTr NHTM, Thanh toán quốc tế, Quan hệ Quốc tế) có đáp án, giải thích chi tiết, học trước kiến thức, flashcard và chạy offline." />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <title>Ôn Thi Trắc Nghiệm &amp; Tự Luận — Thuế, TTTC, CNXHKH, QTr NHTM &amp; TTQT</title>
+  <title>Ôn Thi Trắc Nghiệm &amp; Tự Luận — Thuế, TTTC, CNXHKH, QTr NHTM, TTQT &amp; QHQT</title>
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
-  <link rel="manifest" href="./manifest.json?v=20261213-63" />
-  <link rel="stylesheet" href="./css/base.css?v=20261213-63" />
-  <link rel="stylesheet" href="./css/layout.css?v=20261213-63" />
-  <link rel="stylesheet" href="./css/views.css?v=20261213-63" />
-  <link rel="stylesheet" href="./css/quiz.css?v=20261213-63" />
-  <script>window.APP_VERSION = '20261213-63';</script>
+  <link rel="manifest" href="./manifest.json?v=20261215-74" />
+  <link rel="stylesheet" href="./css/base.css?v=20261215-74" />
+  <link rel="stylesheet" href="./css/layout.css?v=20261215-74" />
+  <link rel="stylesheet" href="./css/views.css?v=20261215-74" />
+  <link rel="stylesheet" href="./css/quiz.css?v=20261215-74" />
+  <script>window.APP_VERSION = '20261215-74';</script>
 </head>
 <body>
   <div id="app" class="app-shell">
@@ -31,7 +31,7 @@
         </button>
         <div class="top-bar-title" id="topBarTitle">
           <span class="brand-title">Ôn Thi Thuế</span>
-          <span class="brand-badge">5 môn học</span>
+          <span class="brand-badge">6 môn học</span>
         </div>
         <div class="top-bar-actions">
           <div class="exam-timer hidden" id="examTimer" aria-live="polite">
@@ -186,12 +186,14 @@
 
         <!-- Chapters List (Simple clean cards; click opens 20q sub-decks & study/exam popup) -->
         <div class="section-header">
-          <h2>Ôn tập theo chương</h2>
+          <h2 id="homeChapterTitle">Ôn tập theo chương</h2>
           <button class="text-btn" id="btnPracticeAll">Làm cả 266 câu →</button>
         </div>
         <div class="practice-opts-bar" id="practiceOptsBar">
           <button class="opt-pill" id="togglePracticeShuffle" type="button" aria-pressed="false">🔀 Đảo câu &amp; đáp án</button>
           <button class="opt-pill" id="togglePracticeUnseen" type="button" aria-pressed="false">🆕 Chỉ câu chưa đúng</button>
+          <button class="opt-pill" id="toggleRecall15s" type="button" aria-pressed="false">⚡ Phản xạ 15s</button>
+          <button class="opt-pill" id="toggleKeywordHighlight" type="button" aria-pressed="false">🔍 Soi từ khóa bẫy</button>
           <button class="opt-pill opt-pill-danger hidden" id="qaWrong" type="button">🔁 <span id="qaWrongCount">0 câu sai</span></button>
           <button class="opt-pill opt-pill-amber hidden" id="qaBookmark" type="button">⭐ <span id="qaBookmarkCount">0 đã lưu</span></button>
         </div>
@@ -320,6 +322,11 @@
             <div class="quiz-meta-bar">
               <div class="quiz-counter" id="quizCounter">Câu 1 / 30</div>
               <div class="quiz-tags" id="quizTags"></div>
+              <div class="quiz-meta-tools" id="quizMetaTools">
+                <span class="recall-badge hidden" id="recallTimerBadge">⏱ 15s</span>
+                <button type="button" class="quiz-tool-pill" id="btnToggleRecallQuiz" aria-pressed="false" title="Bật/tắt quy tắc phản xạ 15 giây">⚡ 15s</button>
+                <button type="button" class="quiz-tool-pill" id="btnToggleKwQuiz" aria-pressed="false" title="Đánh dấu chủ thể, mốc số và từ tuyệt đối">🖍️ Từ khóa</button>
+              </div>
             </div>
 
             <!-- Swipeable Question Container -->
@@ -338,7 +345,15 @@
                     <span class="exp-badge ok" id="quizQuickBadge">✓ Chính xác</span>
                     <span class="quiz-quick-ans" id="quizQuickAns"></span>
                   </div>
-                  <button type="button" class="btn-exp-pill" id="btnToggleExpBox">💡 Giải thích</button>
+                  <div class="quiz-quick-actions">
+                    <button type="button" class="btn-guess-pill hidden" id="btnGuessSave">🎲 Đoán trúng? Lưu</button>
+                    <button type="button" class="btn-exp-pill" id="btnToggleExpBox">💡 Giải thích</button>
+                  </div>
+                </div>
+
+                <div class="quick-note-bar hidden" id="quickNoteBar">
+                  <input type="text" class="quick-note-input" id="quickNoteInput" maxlength="140" placeholder="📝 Ghi 1 dòng từ khóa nhớ nhanh (VD: Hàng đếm cái = 0% dung sai)..." autocomplete="off" />
+                  <button type="button" class="quick-note-save" id="btnSaveQuickNote">💾 Lưu ghi chú</button>
                 </div>
               </article>
             </div>
@@ -379,6 +394,8 @@
                 <strong id="pcMapTitle">Bảng câu hỏi (0/30)</strong>
                 <button type="button" class="btn-sm btn-outline" id="btnPcOpenCalc">🧮 Máy tính</button>
               </div>
+              <div class="exam-round-bar hidden" id="pcExamRoundBar"></div>
+              <div class="map-filter-bar hidden" id="pcMapFilterBar"></div>
               <div class="map-legend">
                 <span><i class="dot dot-current"></i>Đang xem</span>
                 <span><i class="dot dot-correct"></i>Đúng</span>
@@ -388,7 +405,7 @@
               </div>
               <div class="map-grid pc-map-grid" id="pcMapGrid"></div>
               <button type="button" class="btn-primary btn-block hidden" id="btnPcSubmitExam" style="margin-top:12px;">Nộp bài</button>
-              <div class="pc-quiz-kbd-tip">Phím tắt: <kbd>1–4</kbd> chọn • <kbd>←</kbd><kbd>→</kbd> chuyển • <kbd>S</kbd> lưu • <kbd>C</kbd> máy tính</div>
+              <div class="pc-quiz-kbd-tip">Phím tắt: <kbd>1–4</kbd> chọn • <kbd>Chuột phải</kbd> gạch • <kbd>←</kbd><kbd>→</kbd> • <kbd>S</kbd> lưu</div>
             </div>
           </aside>
         </div>
@@ -573,6 +590,8 @@
         <h3 id="mapSheetTitle">Danh sách câu hỏi</h3>
         <button class="btn-sm btn-primary hidden" id="btnSubmitExamMap">Nộp bài</button>
       </div>
+      <div class="exam-round-bar hidden" id="mobileExamRoundBar"></div>
+      <div class="map-filter-bar hidden" id="mobileMapFilterBar"></div>
       <div class="map-legend">
         <span><i class="dot dot-current"></i>Đang xem</span>
         <span><i class="dot dot-correct"></i>Đúng</span>
@@ -734,20 +753,6 @@
           <button type="button" class="btn-action-study hidden" id="btnActionStudy">📖 Học kiến thức</button>
         </div>
         <div class="deck-action-meta hidden" id="deckActionChaptersMeta"></div>
-        <div class="segmented deck-action-mode" id="actionModeSeg" role="tablist">
-          <button type="button" class="seg-btn active" data-action-mode="practice">📝 Luyện tập (xem đáp án)</button>
-          <button type="button" class="seg-btn" data-action-mode="exam">⏱️ Thi thử bấm giờ</button>
-        </div>
-        <div class="deck-action-opts">
-          <label class="deck-opt-chk">
-            <input type="checkbox" id="chkActionShuffle" checked />
-            <span>🔀 Đảo thứ tự câu &amp; đáp án A/B/C/D</span>
-          </label>
-          <label class="deck-opt-chk" id="wrapActionUnseen">
-            <input type="checkbox" id="chkActionUnseen" />
-            <span>🆕 Chỉ lọc câu chưa đúng</span>
-          </label>
-        </div>
         <div class="deck-action-list" id="deckActionList"></div>
       </div>
     </div>
@@ -757,19 +762,24 @@
   </div>
 
   <!-- Datasets -->
-  <script src="./data/thue.js?v=20261213-63"></script>
-  <script src="./data/cnxhkh.js?v=20261213-63"></script>
-  <script src="./data/tttc.js?v=20261213-63"></script>
-  <script src="./data/qtnhtm.js?v=20261213-63"></script>
-  <script src="./data/ttqt.js?v=20261213-63"></script>
-  <script src="./data/cheatsheets.js?v=20261213-63"></script>
+  <script src="./data/thue.js?v=20261215-74"></script>
+  <script src="./data/cnxhkh.js?v=20261215-74"></script>
+  <script src="./data/tttc.js?v=20261215-74"></script>
+  <script src="./data/qtnhtm.js?v=20261215-74"></script>
+  <script src="./data/ttqt.js?v=20261215-74"></script>
+  <script src="./data/qhqt.js?v=20261215-74"></script>
+  <script src="./data/cheatsheets.js?v=20261215-74"></script>
 
   <!-- Modular App Logic -->
-  <script src="./js/config.js?v=20261213-63"></script>
-  <script src="./js/utils.js?v=20261213-63"></script>
-  <script src="./js/views.js?v=20261213-63"></script>
-  <script src="./js/quiz.js?v=20261213-63"></script>
-  <script src="./js/music.js?v=20261213-63"></script>
-  <script src="./js/main.js?v=20261213-63"></script>
+  <script src="./js/storage.js?v=20261215-74"></script>
+  <script src="./js/config.js?v=20261215-74"></script>
+  <script src="./js/utils.js?v=20261215-74"></script>
+  <script src="./js/subject-bank.js?v=20261215-74"></script>
+  <script src="./js/smart-ai.js?v=20261215-74"></script>
+  <script src="./js/quiz.js?v=20261215-74"></script>
+  <script src="./js/views.js?v=20261215-74"></script>
+  <script src="./js/study-tools.js?v=20261215-74"></script>
+  <script src="./js/music.js?v=20261215-74"></script>
+  <script src="./js/main.js?v=20261215-74"></script>
 </body>
 </html>

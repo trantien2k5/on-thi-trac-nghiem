@@ -770,68 +770,8 @@
 
 
 /* ==========================================================================
-   New Features: Weakness Analytics, Practice Toggles, Handbook, Flashcards,
-   Calculator & Backup/Restore
+   Practice Toggles, Handbook, Flashcards, Calculator & Backup/Restore
    ========================================================================== */
-
-.weakness-card {
-  background: var(--surface);
-  border: 1px solid var(--warning-border);
-  border-radius: var(--radius-md);
-  padding: 13px 14px;
-  margin: 12px 0 14px;
-  box-shadow: var(--shadow-sm);
-}
-
-.weakness-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-  margin-bottom: 10px;
-}
-
-.weakness-badge {
-  font-size: 0.85rem;
-  font-weight: 800;
-  color: var(--warning);
-}
-
-.weakness-sub {
-  font-size: 0.78rem;
-  color: var(--text-muted);
-}
-
-.weakness-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.weak-action-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 8px 12px;
-  border-radius: var(--radius-sm);
-  background: var(--warning-soft);
-  color: var(--warning);
-  border: 1px solid var(--warning-border);
-  font-size: 0.8rem;
-  font-weight: 700;
-  transition: transform 0.12s ease;
-}
-
-.weak-action-btn:active {
-  transform: scale(0.98);
-}
-
-.weak-action-btn.danger {
-  background: var(--danger-soft);
-  color: var(--danger);
-  border-color: var(--danger-border);
-}
 
 /* Practice Toggles Bar — Compact Inline Pills (Never stretched across full width) */
 .practice-opts-bar {
@@ -2058,29 +1998,95 @@
   color: var(--text-secondary);
   border: 1px solid var(--border);
 }
-.deck-action-opts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px 16px;
-}
-.deck-opt-chk {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--text);
-  cursor: pointer;
-}
-.deck-opt-chk input {
-  width: 16px;
-  height: 16px;
-  accent-color: var(--primary);
-}
 .deck-action-list {
   display: flex;
   flex-direction: column;
   gap: 8px;
+}
+.ch-resume-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  background: var(--success-soft);
+  color: var(--success);
+  border: 1px solid var(--success-border);
+}
+.deck-resume-card {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 12px 13px;
+  border-radius: 13px;
+  background: var(--primary-soft);
+  border: 1.5px solid var(--primary-border);
+}
+.deck-resume-head {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--primary);
+}
+.deck-resume-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 9px 10px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+.deck-resume-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.deck-resume-info strong {
+  font-size: 0.83rem;
+  color: var(--text);
+}
+.deck-resume-info span {
+  font-size: 0.73rem;
+  color: var(--text-secondary);
+}
+.deck-resume-btns {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.deck-resume-go {
+  padding: 7px 12px;
+  border-radius: 9px;
+  background: var(--primary);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 800;
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.deck-resume-go:hover {
+  filter: brightness(1.06);
+}
+.deck-resume-reset {
+  padding: 7px 10px;
+  border-radius: 9px;
+  background: var(--surface-2);
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.deck-resume-reset:hover {
+  background: var(--surface);
+  color: var(--text);
 }
 .deck-sub-item {
   width: 100%;

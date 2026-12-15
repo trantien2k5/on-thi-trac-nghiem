@@ -182,6 +182,54 @@
     return { videoId, listId, startSec, url: raw, label };
   }
 
+  const KW_NEG_WORDS = new Set([
+    'KHÔNG ĐÚNG',
+    'KHÔNG ĐƯỢC',
+    'KHÔNG',
+    'SAI',
+    'ĐÚNG NHẤT',
+    'ĐÚNG',
+    'NGOẠI TRỪ',
+    'DUY NHẤT',
+    'BẮT BUỘC',
+    'CHỈ',
+    'TRỪ',
+  ]);
+  const KW_TOKEN_RE =
+    /(KHÔNG ĐÚNG|KHÔNG ĐƯỢC|KHÔNG|SAI|ĐÚNG NHẤT|ĐÚNG|NGOẠI TRỪ|DUY NHẤT|BẮT BUỘC|CHỈ|TRỪ)(?=$|[\s.,:;?!"')/])|(luôn luôn|tất cả|mọi trường hợp|không bao giờ|hoàn toàn miễn trách|mọi rủi ro|bất kỳ lúc nào|trong mọi|tuyệt đối|tự động)(?=$|[\s.,:;?!"')/])|(người bán|người mua|nhà xuất khẩu|nhà nhập khẩu|ngân hàng phát hành|ngân hàng thông báo|ngân hàng xác nhận|ngân hàng chuyển chứng từ|ngân hàng thu hộ|người ký phát|người bị ký phát|người hưởng lợi|Issuing Bank|Advising Bank|Confirming Bank|Beneficiary|Applicant|Drawee|Drawer)(?=$|[\s.,:;?!"')/])|(\d+(?:[.,]\d+)?\s*(?:ngày làm việc|ngày lịch|ngày|tháng|năm|%|USD|EUR|GBP|JPY|VND|banking days?|calendar days?)|\b(?:CIF|CIP|FOB|FCA|DAP|DDP|EXW|CFR|DPU|D\/P|D\/A|T\/T|M\/T|CAD|L\/C|UCP\s*600|ISBP\s*821|eUCP(?:\s*2\.1)?|URR\s*725|URC\s*522|ISP\s*98|ULB\s*1930|BEA\s*1882|CCCN\s*2005|Geneva\s*1931)\b)/gi;
+
+  function highlightExamKeywords(str, highlightTraps = false) {
+    const raw = String(str || '');
+    if (!raw) return '';
+    KW_TOKEN_RE.lastIndex = 0;
+    let out = '';
+    let lastIdx = 0;
+    let match;
+    while ((match = KW_TOKEN_RE.exec(raw)) !== null) {
+      if (match.index > lastIdx) {
+        out += escapeHtml(raw.slice(lastIdx, match.index));
+      }
+      const token = match[0];
+      const safeTok = escapeHtml(token);
+      if (match[1] && KW_NEG_WORDS.has(token)) {
+        out += `<strong>${safeTok}</strong>`;
+      } else if (highlightTraps && match[2]) {
+        out += `<mark class="kw-abs">${safeTok}</mark>`;
+      } else if (highlightTraps && match[3]) {
+        out += `<mark class="kw-actor">${safeTok}</mark>`;
+      } else if (highlightTraps && match[4]) {
+        out += `<mark class="kw-unit">${safeTok}</mark>`;
+      } else {
+        out += safeTok;
+      }
+      lastIdx = KW_TOKEN_RE.lastIndex;
+    }
+    if (lastIdx < raw.length) {
+      out += escapeHtml(raw.slice(lastIdx));
+    }
+    return out;
+  }
+
   App.utils = {
     escapeHtml,
     removeDiacritics,
@@ -192,5 +240,6 @@
     formatTime,
     evalMathExpr,
     parseYouTubeUrl,
+    highlightExamKeywords,
   };
 })(window.QuizApp);
