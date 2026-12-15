@@ -220,6 +220,10 @@
   gap: 6px;
   padding: 8px calc(10px + var(--safe-right)) calc(8px + var(--safe-bottom)) calc(10px + var(--safe-left));
 }
+.quiz-bottom-bar:has(.qbar-exp:not(.hidden)) {
+  grid-template-columns: auto minmax(0, 0.9fr) minmax(0, 1.25fr) minmax(0, 0.85fr) minmax(0, 1.05fr);
+  gap: 5px;
+}
 .qbar-btn {
   height: 44px;
   min-width: 0;
@@ -236,11 +240,24 @@
   border: 1px solid var(--border);
   white-space: nowrap;
   overflow: hidden;
-  transition: transform 0.1s, background 0.15s;
+  transition: transform 0.1s, background 0.15s, border-color 0.15s, color 0.15s;
+}
+.qbar-btn.hidden {
+  display: none;
 }
 .qbar-btn svg { flex-shrink: 0; }
 .qbar-btn:active { transform: scale(0.95); }
 .qbar-btn:disabled { opacity: 0.4; pointer-events: none; }
+.qbar-exp.is-ready {
+  background: var(--primary-soft);
+  border-color: var(--primary-border);
+  color: var(--primary);
+}
+.qbar-exp.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
 .qbar-btn.bookmarked {
   color: var(--warning);
   background: var(--warning-soft);
@@ -253,6 +270,20 @@
   background: var(--primary);
   border-color: var(--primary);
   color: #ffffff;
+}
+@media (max-width: 440px) {
+  .quiz-bottom-bar:has(.qbar-exp:not(.hidden)) #btnPrevQ {
+    width: 38px;
+    padding: 0;
+  }
+  .quiz-bottom-bar:has(.qbar-exp:not(.hidden)) #btnPrevQ span {
+    display: none;
+  }
+  .quiz-bottom-bar:has(.qbar-exp:not(.hidden)) .qbar-btn {
+    font-size: 0.76rem;
+    padding: 0 5px;
+    gap: 3px;
+  }
 }
 
 /* Bottom Sheets */

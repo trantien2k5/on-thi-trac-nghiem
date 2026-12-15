@@ -445,11 +445,6 @@
     });
 
     els.optionsList.addEventListener('click', (e) => {
-      const elimBtn = e.target.closest('.opt-elim-btn');
-      if (elimBtn) {
-        fn.toggleOptionElimination(elimBtn.dataset.orig);
-        return;
-      }
       const btn = e.target.closest('.option-btn');
       if (btn && !btn.disabled) fn.selectOption(btn.dataset.orig);
     });
@@ -481,11 +476,6 @@
           fn.renderPcLiveMap();
           return;
         }
-        const elimBtn = e.target.closest('.opt-elim-btn');
-        if (elimBtn) {
-          fn.toggleOptionElimination(elimBtn.dataset.orig, Number(elimBtn.dataset.qidx));
-          return;
-        }
         const optBtn = e.target.closest('.a4-opt-btn');
         if (optBtn && !optBtn.disabled) {
           fn.selectOption(optBtn.dataset.orig, Number(optBtn.dataset.qidx));
@@ -515,25 +505,6 @@
         fn.applySettings();
         fn.renderCurrentQuestion();
         utils.showToast(state.store.settings.keywordHighlight ? '🖍️ Đã soi từ khóa bẫy & chủ thể' : 'Đã tắt soi từ khóa', 1300);
-      });
-    }
-    if (els.btnGuessSave) {
-      els.btnGuessSave.addEventListener('click', () => {
-        if (!state.session) return;
-        const item = state.session.items[state.session.index];
-        const qid = item && item.id;
-        if (!qid) return;
-        const idx = state.store.bookmarks.indexOf(qid);
-        if (idx >= 0) {
-          state.store.bookmarks.splice(idx, 1);
-          utils.showToast('Đã bỏ khỏi danh sách Đã lưu', 1300);
-        } else {
-          state.store.bookmarks.push(qid);
-          utils.showToast('🎲 Đã lưu câu đoán trúng vào mục Ôn đã lưu!', 1600);
-        }
-        App.saveStore();
-        utils.haptic(12);
-        fn.renderCurrentQuestion();
       });
     }
     const saveQuickNoteHandler = () => {

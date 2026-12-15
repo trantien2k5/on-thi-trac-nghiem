@@ -773,34 +773,46 @@
    Practice Toggles, Handbook, Flashcards, Calculator & Backup/Restore
    ========================================================================== */
 
-/* Practice Toggles Bar — Compact Inline Pills (Never stretched across full width) */
+/* Practice Toggles Bar — Symmetrical 2-col grid on mobile, compact row on wider screens */
 .practice-opts-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
   margin-bottom: 12px;
 }
 
 .opt-pill {
-  width: auto;
+  width: 100%;
   min-width: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 5px;
-  padding: 7px 14px;
-  min-height: 35px;
-  border-radius: 999px;
+  padding: 8px 10px;
+  min-height: 36px;
+  border-radius: 11px;
   background: var(--surface);
   border: 1.5px solid var(--border-strong);
   color: var(--text);
-  font-size: 0.78rem;
+  font-size: 0.77rem;
   font-weight: 700;
   line-height: 1.25;
   white-space: nowrap;
   box-shadow: var(--shadow-xs);
   transition: all 0.15s ease;
+}
+
+@media (min-width: 720px) {
+  .practice-opts-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .opt-pill {
+    width: auto;
+    padding: 7px 14px;
+    border-radius: 999px;
+  }
 }
 
 .opt-pill.is-wide {
@@ -2122,7 +2134,9 @@
 }
 .deck-sub-go {
   flex-shrink: 0;
-  padding: 5px 11px;
+  min-width: 90px;
+  text-align: center;
+  padding: 6px 11px;
   border-radius: 9px;
   background: var(--primary);
   color: #ffffff;
@@ -2132,7 +2146,7 @@
 }
 .deck-sub-item.is-all {
   background: var(--surface);
-  border-style: dashed;
+  border-color: var(--border-strong);
 }
 .deck-sub-item.is-primary-launch {
   background: var(--primary-soft);

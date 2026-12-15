@@ -14,12 +14,12 @@
   <meta http-equiv="Expires" content="0" />
   <title>Ôn Thi Trắc Nghiệm &amp; Tự Luận — Thuế, TTTC, CNXHKH, QTr NHTM, TTQT &amp; QHQT</title>
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
-  <link rel="manifest" href="./manifest.json?v=20261215-74" />
-  <link rel="stylesheet" href="./css/base.css?v=20261215-74" />
-  <link rel="stylesheet" href="./css/layout.css?v=20261215-74" />
-  <link rel="stylesheet" href="./css/views.css?v=20261215-74" />
-  <link rel="stylesheet" href="./css/quiz.css?v=20261215-74" />
-  <script>window.APP_VERSION = '20261215-74';</script>
+  <link rel="manifest" href="./manifest.json?v=20261215-75" />
+  <link rel="stylesheet" href="./css/base.css?v=20261215-75" />
+  <link rel="stylesheet" href="./css/layout.css?v=20261215-75" />
+  <link rel="stylesheet" href="./css/views.css?v=20261215-75" />
+  <link rel="stylesheet" href="./css/quiz.css?v=20261215-75" />
+  <script>window.APP_VERSION = '20261215-75';</script>
 </head>
 <body>
   <div id="app" class="app-shell">
@@ -339,22 +339,6 @@
                 <div class="options-list" id="optionsList" role="radiogroup">
                   <!-- Options A B C D -->
                 </div>
-
-                <div class="quiz-quick-result hidden" id="quizQuickResult">
-                  <div class="quiz-quick-status">
-                    <span class="exp-badge ok" id="quizQuickBadge">✓ Chính xác</span>
-                    <span class="quiz-quick-ans" id="quizQuickAns"></span>
-                  </div>
-                  <div class="quiz-quick-actions">
-                    <button type="button" class="btn-guess-pill hidden" id="btnGuessSave">🎲 Đoán trúng? Lưu</button>
-                    <button type="button" class="btn-exp-pill" id="btnToggleExpBox">💡 Giải thích</button>
-                  </div>
-                </div>
-
-                <div class="quick-note-bar hidden" id="quickNoteBar">
-                  <input type="text" class="quick-note-input" id="quickNoteInput" maxlength="140" placeholder="📝 Ghi 1 dòng từ khóa nhớ nhanh (VD: Hàng đếm cái = 0% dung sai)..." autocomplete="off" />
-                  <button type="button" class="quick-note-save" id="btnSaveQuickNote">💾 Lưu ghi chú</button>
-                </div>
               </article>
             </div>
 
@@ -383,6 +367,10 @@
               <button type="button" class="exp-more-btn hidden" id="btnToggleExpMore">▾ Xem phân tích cả 4 đáp án</button>
               <div class="exp-ref hidden" id="expRef">
                 <strong>Dẫn chứng / Căn cứ:</strong> <span id="expRefText"></span>
+              </div>
+              <div class="quick-note-bar hidden" id="quickNoteBar">
+                <input type="text" class="quick-note-input" id="quickNoteInput" maxlength="140" placeholder="📝 Ghi 1 dòng từ khóa nhớ nhanh..." autocomplete="off" />
+                <button type="button" class="quick-note-save" id="btnSaveQuickNote">💾 Lưu ghi chú</button>
               </div>
             </div>
           </aside>
@@ -569,6 +557,10 @@
       <button class="qbar-btn qbar-grid" id="btnOpenMap" aria-label="Danh sách câu hỏi">
         <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
         <span id="qbarMapLabel">1/30</span>
+      </button>
+      <button class="qbar-btn qbar-exp hidden" id="btnToggleExpBox" aria-label="Xem giải thích" disabled>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></svg>
+        <span id="btnToggleExpLabel">Giải thích</span>
       </button>
       <button class="qbar-btn" id="btnBookmarkQ" aria-label="Đánh dấu câu này">
         <svg class="star-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
@@ -762,24 +754,24 @@
   </div>
 
   <!-- Datasets -->
-  <script src="./data/thue.js?v=20261215-74"></script>
-  <script src="./data/cnxhkh.js?v=20261215-74"></script>
-  <script src="./data/tttc.js?v=20261215-74"></script>
-  <script src="./data/qtnhtm.js?v=20261215-74"></script>
-  <script src="./data/ttqt.js?v=20261215-74"></script>
-  <script src="./data/qhqt.js?v=20261215-74"></script>
-  <script src="./data/cheatsheets.js?v=20261215-74"></script>
+  <script src="./data/thue.js?v=20261215-75"></script>
+  <script src="./data/cnxhkh.js?v=20261215-75"></script>
+  <script src="./data/tttc.js?v=20261215-75"></script>
+  <script src="./data/qtnhtm.js?v=20261215-75"></script>
+  <script src="./data/ttqt.js?v=20261215-75"></script>
+  <script src="./data/qhqt.js?v=20261215-75"></script>
+  <script src="./data/cheatsheets.js?v=20261215-75"></script>
 
   <!-- Modular App Logic -->
-  <script src="./js/storage.js?v=20261215-74"></script>
-  <script src="./js/config.js?v=20261215-74"></script>
-  <script src="./js/utils.js?v=20261215-74"></script>
-  <script src="./js/subject-bank.js?v=20261215-74"></script>
-  <script src="./js/smart-ai.js?v=20261215-74"></script>
-  <script src="./js/quiz.js?v=20261215-74"></script>
-  <script src="./js/views.js?v=20261215-74"></script>
-  <script src="./js/study-tools.js?v=20261215-74"></script>
-  <script src="./js/music.js?v=20261215-74"></script>
-  <script src="./js/main.js?v=20261215-74"></script>
+  <script src="./js/storage.js?v=20261215-75"></script>
+  <script src="./js/config.js?v=20261215-75"></script>
+  <script src="./js/utils.js?v=20261215-75"></script>
+  <script src="./js/subject-bank.js?v=20261215-75"></script>
+  <script src="./js/smart-ai.js?v=20261215-75"></script>
+  <script src="./js/quiz.js?v=20261215-75"></script>
+  <script src="./js/views.js?v=20261215-75"></script>
+  <script src="./js/study-tools.js?v=20261215-75"></script>
+  <script src="./js/music.js?v=20261215-75"></script>
+  <script src="./js/main.js?v=20261215-75"></script>
 </body>
 </html>

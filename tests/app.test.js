@@ -863,8 +863,9 @@ test('Active Recall, Keyword Highlighting, Elimination & 100% Saved Drill work c
   app.fn.toggleOptionElimination(wrongChoice);
   assert(app.state.session.eliminated[q2[0].id].includes(wrongChoice), 'Elimination must record struck option');
   app.fn.selectOption(wrongChoice);
-  assert.strictEqual(app.state.showExpDetail, true, 'Wrong answer must auto-open explanation for Active Recall');
+  assert.strictEqual(app.state.showExpDetail, false, 'Explanation must remain hidden by default until user clicks');
   assert.strictEqual(app.state.session.items.length, 3, 'Wrong answer in loopUntilMastered must re-queue question');
+  assert(!app.els.optionsList.innerHTML.includes('opt-elim-btn'), 'Options must not render X elimination clutter buttons');
 
   // 3) Exam jumpToNextUnansweredExam skips answered items and jumps to first empty item
   const q3 = app.state.ALL_QUESTIONS.slice(0, 3);
@@ -961,8 +962,8 @@ test('All active DOM IDs exist in index.html & all 5 subjects render cleanly', (
     'btnSmartPractice', 'smartPracticeSub', 'togglePracticeShuffle', 'togglePracticeUnseen',
     'toggleRecall15s', 'toggleKeywordHighlight', 'qaWrong', 'qaBookmark', 'chapterList',
     'quizCounter', 'quizTags', 'recallTimerBadge', 'btnToggleRecallQuiz', 'btnToggleKwQuiz',
-    'questionStage', 'examA4Sheet', 'questionCard', 'optionsList', 'quizQuickResult',
-    'btnGuessSave', 'btnToggleExpBox', 'quickNoteBar', 'quickNoteInput', 'btnSaveQuickNote',
+    'questionStage', 'examA4Sheet', 'questionCard', 'optionsList',
+    'btnToggleExpBox', 'quickNoteBar', 'quickNoteInput', 'btnSaveQuickNote',
     'pcMapTitle', 'pcExamRoundBar', 'pcMapFilterBar', 'pcMapGrid', 'btnPcSubmitExam',
     'sheetMap', 'mobileExamRoundBar', 'mobileMapFilterBar', 'mapGrid', 'btnSubmitExamMap',
     'sheetDeckAction', 'deckActionList', 'sheetPreStudy', 'fcSourceSelect', 'fcCard',

@@ -866,6 +866,9 @@
     gap: 10px;
     padding: 7px 12px;
   }
+  .quiz-bottom-bar:not(.hidden):has(.qbar-exp:not(.hidden)) {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.2fr) minmax(0, 0.95fr) minmax(0, 1.25fr);
+  }
   .quiz-bottom-bar .qbar-btn {
     height: 38px;
     font-size: 0.86rem;
@@ -1113,14 +1116,28 @@
     height: 40px;
     font-size: 0.8rem;
     border-radius: 11px;
-    border: none;
-    background: transparent;
-  }
-  .app-shell.in-quiz .qbar-grid {
+    border: 1px solid var(--border);
     background: var(--surface-2);
+  }
+  .app-shell.in-quiz .qbar-exp.is-ready {
+    background: var(--primary-soft);
+    border-color: var(--primary-border);
+    color: var(--primary);
+  }
+  .app-shell.in-quiz .qbar-exp.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #ffffff;
+  }
+  .app-shell.in-quiz .qbar-btn.bookmarked {
+    background: var(--warning-soft);
+    border-color: var(--warning-border);
+    color: var(--warning);
   }
   .app-shell.in-quiz .qbar-next {
     background: var(--primary);
+    border-color: var(--primary);
+    color: #ffffff;
   }
 
   /* Compact split-screen card look on mobile ONLY when YouTube/music dock is open */
@@ -1367,9 +1384,9 @@
   gap: 11px;
   font-size: 0.93rem;
   line-height: 1.48;
-  font-weight: 400;
+  font-weight: 500;
   box-shadow: none;
-  transition: background 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+  transition: background 0.14s ease, border-color 0.14s ease, opacity 0.14s ease;
 }
 .app-shell.in-quiz .option-btn:active:not(:disabled) {
   transform: scale(0.99);
@@ -1392,7 +1409,7 @@
   border-color: var(--primary);
   box-shadow: none;
   padding: 12px 13px;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--text);
 }
 .app-shell.in-quiz .option-btn.selected .option-letter {
@@ -1405,7 +1422,7 @@
   border-color: var(--success);
   box-shadow: none;
   padding: 12px 13px;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--text);
 }
 .app-shell.in-quiz .option-btn.correct .option-letter {
@@ -1419,6 +1436,7 @@
   box-shadow: none;
   padding: 12px 13px;
   opacity: 1;
+  font-weight: 500;
   color: var(--text);
 }
 .app-shell.in-quiz .option-btn.wrong .option-letter {
@@ -1436,9 +1454,7 @@
 }
 
 @media (max-width: 959px) {
-  .app-shell.in-quiz:not(.in-exam-a4):not(.has-media-dock):not(.has-feedback) .question-stage {
-    margin-top: auto;
-    margin-bottom: auto;
+  .app-shell.in-quiz .question-stage {
     padding: 4px 0 12px;
   }
 }
@@ -1447,81 +1463,7 @@
   display: none !important;
 }
 
-/* Colorful feedback pill, explain button & bottom action bar */
-.app-shell.in-quiz .quiz-quick-result {
-  margin-top: 12px;
-  padding-top: 10px;
-  border-top: 1px dashed var(--border-strong);
-}
-.app-shell.in-quiz .quiz-quick-ans {
-  font-weight: 800;
-  color: var(--primary);
-}
-.quiz-quick-actions {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-.btn-guess-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 5px 10px;
-  border-radius: 999px;
-  border: 1px solid var(--warning-border);
-  background: var(--warning-soft);
-  color: var(--warning);
-  font-size: 0.74rem;
-  font-weight: 700;
-  cursor: pointer;
-  white-space: nowrap;
-}
-.btn-guess-pill.active {
-  background: var(--warning);
-  border-color: var(--warning);
-  color: #ffffff;
-}
-.btn-guess-pill.hidden {
-  display: none;
-}
-
-/* Option row + Elimination button + Keyword Trap Highlighter */
-.option-row {
-  display: flex;
-  align-items: stretch;
-  gap: 6px;
-  width: 100%;
-  min-width: 0;
-}
-.option-row .option-btn {
-  flex: 1 1 auto;
-}
-.opt-elim-btn {
-  flex: 0 0 32px;
-  border-radius: 10px;
-  border: 1px dashed var(--paper-line, var(--border));
-  background: transparent;
-  color: var(--paper-muted, var(--text-muted));
-  font-size: 0.8rem;
-  font-weight: 700;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transition: background 0.14s, color 0.14s, border-color 0.14s;
-}
-.opt-elim-btn:hover {
-  background: var(--paper-soft, var(--surface-2));
-  color: var(--paper-ink, var(--text));
-  border-color: var(--border-strong);
-}
-.opt-elim-btn.active {
-  background: var(--warning-soft);
-  border-style: solid;
-  border-color: var(--warning-border);
-  color: var(--warning);
-}
+/* Eliminated option visual & Keyword Trap Highlighter */
 .option-btn.eliminated {
   opacity: 0.45 !important;
   border-style: dashed !important;
@@ -1552,12 +1494,14 @@ mark.kw-unit {
   padding: 0 2px;
 }
 
-/* 1-line Keyword Note Bar */
+/* 1-line Keyword Note Bar inside Explanation Box */
 .quick-note-bar {
   display: flex;
   align-items: center;
   gap: 6px;
-  margin-top: 9px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
 }
 .quick-note-bar.hidden {
   display: none;

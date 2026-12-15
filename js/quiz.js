@@ -536,17 +536,11 @@
               if (isSelected) cls += ' selected';
               if (isElim) cls += ' eliminated';
             }
-            const elimBtn = s.submitted
-              ? ''
-              : `<button type="button" class="opt-elim-btn${isElim ? ' active' : ''}" data-qidx="${idx}" data-orig="${origLetter}" title="Loại trừ đáp án ${dispLetter} (hoặc chuột phải)" aria-label="Loại trừ đáp án ${dispLetter}">${isElim ? '↩' : '✕'}</button>`;
             return `
-              <div class="option-row">
-                <button type="button" class="${cls}" data-qidx="${idx}" data-orig="${origLetter}" ${s.submitted ? 'disabled' : ''}>
-                  <span class="option-letter">${dispLetter}.</span>
-                  <span class="option-content">${utils.highlightExamKeywords(q.options[origLetter], highlightTraps)}</span>
-                </button>
-                ${elimBtn}
-              </div>
+              <button type="button" class="${cls}" data-qidx="${idx}" data-orig="${origLetter}" ${s.submitted ? 'disabled' : ''}>
+                <span class="option-letter">${dispLetter}.</span>
+                <span class="option-content">${utils.highlightExamKeywords(q.options[origLetter], highlightTraps)}</span>
+              </button>
             `;
           })
           .join('');
@@ -612,11 +606,6 @@
         btn.classList.toggle('selected', orig === userAns);
         btn.classList.toggle('eliminated', !s.submitted && elimList.includes(orig));
       });
-      qEl.querySelectorAll('.opt-elim-btn').forEach((btn) => {
-        const isElim = elimList.includes(btn.dataset.orig);
-        btn.classList.toggle('active', isElim);
-        btn.textContent = isElim ? '↩' : '✕';
-      });
     }
     const answered = Object.keys(s.answers || {}).length;
     const total = s.items.length;
@@ -662,7 +651,7 @@
       els.quizCounter.textContent = `Đã làm ${answered} / ${total}`;
       els.qbarMapLabel.textContent = `${answered}/${total}`;
       els.quizTags.innerHTML = '<span class="q-tag">Giấy thi A4</span>';
-      if (els.quizQuickResult) els.quizQuickResult.classList.add('hidden');
+      if (els.btnToggleExpBox) els.btnToggleExpBox.classList.add('hidden');
       if (els.quickNoteBar) els.quickNoteBar.classList.add('hidden');
       els.explanationBox.classList.add('hidden');
       els.btnPrevQ.disabled = true;
@@ -743,20 +732,25 @@
         }
 
         const disabled = canEliminate ? '' : 'disabled';
-        const elimBtn = canEliminate
-          ? `<button type="button" class="opt-elim-btn${isElim ? ' active' : ''}" data-orig="${origLetter}" title="Loại trừ đáp án ${dispLetter} (hoặc chuột phải)" aria-label="Loại trừ đáp án ${dispLetter}">${isElim ? '↩' : '✕'}</button>`
-          : '';
         return `
-          <div class="option-row">
-            <button type="button" class="${cls}" data-orig="${origLetter}" ${disabled}>
-              <span class="option-letter">${dispLetter}.</span>
-              <span class="option-content">${utils.highlightExamKeywords(optText, highlightTraps)}</span>
-            </button>
-            ${elimBtn}
-          </div>
+          <button type="button" class="${cls}" data-orig="${origLetter}" ${disabled}>
+            <span class="option-letter">${dispLetter}.</span>
+            <span class="option-content">${utils.highlightExamKeywords(optText, highlightTraps)}</span>
+          </button>
         `;
       })
       .join('');
+
+    const hideExpBottomBtn = s.mode === 'exam' && !s.submitted;
+    if (els.btnToggleExpBox) {
+      els.btnToggleExpBox.classList.toggle('hidden', hideExpBottomBtn);
+      els.btnToggleExpBox.disabled = !showFeedback;
+      els.btnToggleExpBox.classList.toggle('active', Boolean(showFeedback && showExp));
+      els.btnToggleExpBox.classList.toggle('is-ready', Boolean(showFeedback && !showExp));
+      if (els.btnToggleExpLabel) {
+        els.btnToggleExpLabel.textContent = showFeedback && showExp ? 'Ẩn giải thích' : 'Giải thích';
+      }
+    }
 
     if (showFeedback) {
       const isRight = userAns === q.answer;
@@ -764,30 +758,7 @@
       const correctDispLetter = displayLetters[correctDispIdx] || q.answer;
       const statusText = !userAns ? 'Chưa trả lời' : isRight ? '✓ Chính xác' : '✕ Chưa chính xác';
       const statusCls = isRight ? 'exp-badge ok' : 'exp-badge bad';
-      const isBookmarked = state.store.bookmarks.includes(q.id);
 
-      if (els.quizQuickResult) {
-        els.quizQuickResult.classList.remove('hidden');
-        if (els.quizQuickBadge) {
-          els.quizQuickBadge.textContent = statusText;
-          els.quizQuickBadge.className = statusCls;
-        }
-        if (els.quizQuickAns) {
-          els.quizQuickAns.textContent = isRight ? '' : `Đáp án đúng: ${correctDispLetter}`;
-        }
-        if (els.btnGuessSave) {
-          const showGuessBtn = isRight && isPracticeLike;
-          els.btnGuessSave.classList.toggle('hidden', !showGuessBtn);
-          if (showGuessBtn) {
-            els.btnGuessSave.classList.toggle('active', isBookmarked);
-            els.btnGuessSave.textContent = isBookmarked ? '★ Đã lưu ôn lại' : '🎲 Đoán trúng? Lưu';
-          }
-        }
-        if (els.btnToggleExpBox) {
-          els.btnToggleExpBox.textContent = showExp ? '▴ Ẩn giải thích' : '💡 Giải thích';
-          els.btnToggleExpBox.classList.toggle('active', showExp);
-        }
-      }
       if (els.quickNoteBar && els.quickNoteInput) {
         els.quickNoteBar.classList.remove('hidden');
         if (els.quickNoteInput.dataset.qid !== q.id) {
@@ -849,7 +820,6 @@
         }
       }
     } else {
-      if (els.quizQuickResult) els.quizQuickResult.classList.add('hidden');
       if (els.quickNoteBar) els.quickNoteBar.classList.add('hidden');
       els.explanationBox.classList.add('hidden');
       if (els.pcExpPlaceholder) {
@@ -951,9 +921,6 @@
       if (!s.recorded[ansKey]) {
         recordAnswerProgress(q.id, isRight);
         s.recorded[ansKey] = true;
-      }
-      if (!isRight) {
-        state.showExpDetail = true;
       }
       if (s.mode === 'smart') {
         App.ai.updateSmartAfterAnswer(s, q, isRight, elapsedMs);
